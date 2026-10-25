@@ -30,7 +30,8 @@ public sealed class NagatoBoss : ModMonsterTemplate
     public override int MinInitialHp => PhaseHp;
     public override int MaxInitialHp => PhaseHp;
     public override MonsterAssetProfile AssetProfile => new(VisualsScenePath);
-    public override IEnumerable<string> AssetPaths => base.AssetPaths.Append(NNagatoKamuiAuraVfx.ShaderPath);
+    public override IEnumerable<string> AssetPaths => base.AssetPaths
+        .Concat([NNagatoKamuiAuraVfx.ShaderPath, NNagatoKamuiStormVfx.ShaderPath]);
     public override LocString Title => IsKamui ? L10NMonsterLookup(Id.Entry + ".kamui.name") : base.Title;
     protected override string AttackSfx => NagatoAudio.AttackEvent;
     protected override string CastSfx => NagatoAudio.CastEvent;
@@ -50,6 +51,8 @@ public sealed class NagatoBoss : ModMonsterTemplate
         var aura = new NNagatoKamuiAuraVfx { Name = AuraName, Visible = IsKamui };
         visuals.AddChild(aura);
         visuals.MoveChild(aura, 0);
+        if (IsKamui)
+            visuals.Ready += () => Godot.Callable.From(() => NagatoKamuiStormVfx.Ensure(this)).CallDeferred();
         return visuals;
     }
 
@@ -103,6 +106,7 @@ public sealed class NagatoBoss : ModMonsterTemplate
         await CreatureCmd.SetMaxHp(Creature, hp);
         await CreatureCmd.Heal(Creature, hp);
         _isReviving = false;
+        NagatoKamuiStormVfx.Ensure(this);
     }
 
     public override CreatureAnimator GenerateAnimator(MegaSprite controller)

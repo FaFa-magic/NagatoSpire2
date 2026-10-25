@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://src/Core/Nodes/Rooms/NCombatBackground.cs" id="1_background"]
+[ext_resource type="Texture2D" path="res://NagatoSpire2/images/background/sakura_tree_battle_scarred.png" id="2_tree"]
+
+[node name="SakuraTreeBattleScarredBackground" type="Control"]
+mouse_filter = 2
+script = ExtResource("1_background")
+
+[node name="SacredTree" type="TextureRect" parent="."]
+offset_left = -1024.0
+offset_top = -576.0
+offset_right = 1024.0
+offset_bottom = 576.0
+mouse_filter = 2
+texture = ExtResource("2_tree")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Foreground" type="Control" parent="."]
+mouse_filter = 2

@@ -6,7 +6,9 @@ using STS2RitsuLib.Keywords;
 namespace NagatoSpire2.NagatoSpire2Code.Keywords;
 
 [RegisterOwnedCardKeyword(nameof(Choice), CardDescriptionPlacement = ModKeywordCardDescriptionPlacement.BeforeCardDescription)]
+[RegisterOwnedCardKeyword(nameof(Ambush))]
 public sealed class NagatoKeywords
 {
+	public static readonly CardKeyword Ambush = ModContentRegistry.GetQualifiedKeywordId(MainFile.ModId, nameof(Ambush)).GetModCardKeyword();
 	public static readonly CardKeyword Choice = ModContentRegistry.GetQualifiedKeywordId(MainFile.ModId, nameof(Choice)).GetModCardKeyword();
 }

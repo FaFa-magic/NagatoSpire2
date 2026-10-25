@@ -1,5 +1,4 @@
 using MegaCrit.Sts2.Core.Combat;
-using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
@@ -52,8 +51,7 @@ public sealed class ShellSelection() : NagatoCardModel(1, CardType.Skill, CardRa
 		await NagatoChoiceCmd.Choose(choiceContext, Owner, options, async shell =>
 		{
 			var orb = ModelDb.GetById<OrbModel>(NagatoCardOrbs.Get(shell).Single().Id);
-			await CardPileCmd.AddGeneratedCardToCombat(shell, PileType.Play, Owner);
-			await NagatoCardSlots.Load(choiceContext, shell);
+			await NagatoCardSlots.Load(choiceContext, shell, generated: true);
 			if (IsUpgraded && !HasBeenRemovedFromState && Pile?.IsCombatPile == true && Owner.PlayerCombatState == state &&
 				!CombatManager.Instance.IsOverOrEnding && !Owner.Creature.IsDead)
 				await NagatoCardOrbs.Bind(choiceContext, this, orb.ToMutable());

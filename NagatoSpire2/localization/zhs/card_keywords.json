@@ -1,4 +1,6 @@
 {
+  "NAGATO_SPIRE2_KEYWORD_AMBUSH.title": "骤袭",
+  "NAGATO_SPIRE2_KEYWORD_AMBUSH.description": "抽到此牌时，计数增加1。\n打出时清空计数，每点计数触发一次[gold]骤袭[/gold]效果。",
   "NAGATO_SPIRE2_KEYWORD_CHOICE.title": "抉择",
   "NAGATO_SPIRE2_KEYWORD_CHOICE.selectionScreenPrompt": "选择1个选项",
   "NAGATO_SPIRE2_KEYWORD_CHOICE.description": "从展示的选项中选择[blue]1[/blue]项并执行其效果。"

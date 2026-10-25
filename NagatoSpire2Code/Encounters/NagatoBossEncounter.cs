@@ -11,11 +11,14 @@ namespace NagatoSpire2.NagatoSpire2Code.Encounters;
 [RegisterActEncounter(typeof(InkStainedSteelSakura))]
 public sealed class NagatoBossEncounter : ModEncounterTemplate
 {
+    protected override bool UseActCombatBackground => false;
     public override RoomType RoomType => RoomType.Boss;
     public override bool IsValidForAct(ActModel act) => act is InkStainedSteelSakura;
     public override string BossNodePath => InkStainedSteelSakura.MapAssetDirectory + "nagato_boss_icon";
     public override MegaSkeletonDataResource? BossNodeSpineResource => null;
     public override EncounterAssetProfile AssetProfile => new(
+        BackgroundScenePath: InkStainedSteelSakura.BossBackgroundScenePath,
+        BackgroundLayersDirectoryPath: InkStainedSteelSakura.CombatBackgroundLayersDirectory,
         MapNodeAssetPaths: [BossNodePath + ".png", BossNodePath + "_outline.png"],
         RunHistoryIconPath: InkStainedSteelSakura.BossHudIconPath,
         RunHistoryIconOutlinePath: InkStainedSteelSakura.BossHudIconPath);

@@ -5,6 +5,7 @@ namespace NagatoSpire2.NagatoSpire2Code.Nodes.Vfx;
 public partial class NNagatoKamuiAuraVfx : Node2D
 {
     public const string ShaderPath = "res://NagatoSpire2/shaders/vfx/nagato_kamui_aura.gdshader";
+    private readonly List<ShaderMaterial> _materials = [];
     private float _age;
 
     public override void _Ready()
@@ -27,16 +28,20 @@ public partial class NNagatoKamuiAuraVfx : Node2D
             return;
         _age += (float)delta;
         Modulate = new Color(1f, 1f, 1f, Mathf.Clamp(_age / 0.8f, 0f, 1f));
+        foreach (ShaderMaterial material in _materials)
+            material.SetShaderParameter("elapsed", _age);
     }
 
-    private void AddLayer(Shader shader, bool flames)
+    private void AddLayer(Shader shader, bool wisps)
     {
         var material = new ShaderMaterial { Shader = shader };
-        material.SetShaderParameter("flames", flames);
+        material.SetShaderParameter("wisps", wisps);
+        _materials.Add(material);
         AddChild(new ColorRect
         {
-            Position = new Vector2(-260f, -400f),
-            Size = new Vector2(520f, 450f),
+            Name = wisps ? "BlackFlameWisps" : "AshVeil",
+            Position = new Vector2(-260f, -405f),
+            Size = new Vector2(520f, 445f),
             MouseFilter = Control.MouseFilterEnum.Ignore,
             Material = material
         });

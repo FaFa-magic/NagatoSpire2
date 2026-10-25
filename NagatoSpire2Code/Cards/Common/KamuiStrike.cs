@@ -12,34 +12,33 @@ using NagatoSpire2.NagatoSpire2Code.HoverTips;
 
 namespace NagatoSpire2.NagatoSpire2Code.Cards.Common;
 
-public sealed class KamuiStrike() : NagatoCardModel(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
+public sealed class KamuiStrike() : NagatoAmbushCardModel(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
 {
-	public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Ethereal];
+	public override IEnumerable<CardKeyword> CanonicalKeywords => [.. base.CanonicalKeywords, CardKeyword.Ethereal];
 	protected override HashSet<CardTag> CanonicalTags => [CardTag.Strike];
 
-	protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(4m, ValueProp.Move), new IntVar("Shells", 2)];
+	protected override IEnumerable<DynamicVar> CanonicalVars => [.. base.CanonicalVars, new DamageVar(4m, ValueProp.Move), new IntVar("Shells", 2)];
 	protected override IEnumerable<IHoverTip> AdditionalHoverTips => [NagatoHoverTips.Loading, HoverTipFactory.FromCard<Shell>()];
 	protected override IEnumerable<string> ExtraRunAssetPaths => [.. base.ExtraRunAssetPaths, .. ModelDb.Card<Shell>().RunAssetPaths];
 
-	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+	protected override async Task OnPlayBeforeAmbush(PlayerChoiceContext choiceContext, CardPlay cardPlay)
 	{
 		ArgumentNullException.ThrowIfNull(cardPlay.Target, nameof(cardPlay.Target));
 		await DamageCmd.Attack(DynamicVars.Damage.BaseValue).FromCard(this, cardPlay).Targeting(cardPlay.Target)
 			.WithHitFx("vfx/vfx_attack_blunt").Execute(choiceContext);
 	}
 
-	public override async Task AfterCardDrawn(PlayerChoiceContext choiceContext, CardModel card, bool fromHandDraw)
+	protected override async Task OnAmbush(PlayerChoiceContext choiceContext, CardPlay cardPlay)
 	{
-		if (card != this || Owner.PlayerCombatState is not { } state || CombatState is not { } combat ||
-			Owner.Creature.IsDead || CombatManager.Instance.IsOverOrEnding)
+		if (Owner.PlayerCombatState is not { } state || CombatState is not { } combat)
 			return;
 		for (int i = 0; i < DynamicVars["Shells"].IntValue; i++)
 		{
-			if (Owner.Creature.IsDead || CombatManager.Instance.IsOverOrEnding || Owner.PlayerCombatState != state)
+			if (Owner.Creature.IsDead || CombatManager.Instance.IsOverOrEnding || Owner.PlayerCombatState != state ||
+				NagatoCardSlots.GetEmptySlotCount(Owner) == 0)
 				break;
 			var shell = combat.CreateCard<Shell>(Owner);
-			await CardPileCmd.AddGeneratedCardToCombat(shell, PileType.Play, Owner);
-			await NagatoCardSlots.Load(choiceContext, shell);
+			await NagatoCardSlots.Load(choiceContext, shell, generated: true);
 		}
 	}
 

@@ -1,5 +1,4 @@
 using MegaCrit.Sts2.Core.Combat;
-using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -38,11 +37,11 @@ public sealed class BigSevenPower : NagatoPowerModel
 		Flash();
 		for (int i = 0; i < count; i++)
 		{
-			if (Owner.IsDead || CombatManager.Instance.IsOverOrEnding || Owner.Player.PlayerCombatState != state)
+			if (Owner.IsDead || CombatManager.Instance.IsOverOrEnding || Owner.Player.PlayerCombatState != state ||
+				NagatoCardSlots.GetEmptySlotCount(Owner.Player) == 0)
 				break;
 			var shell = combat.CreateCard<Shell>(Owner.Player);
-			await CardPileCmd.AddGeneratedCardToCombat(shell, PileType.Play, Owner.Player);
-			await NagatoCardSlots.Load(choiceContext, shell);
+			await NagatoCardSlots.Load(choiceContext, shell, generated: true);
 		}
 	}
 }

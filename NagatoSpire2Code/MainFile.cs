@@ -3,7 +3,9 @@ using NagatoSpire2.NagatoSpire2Code.Acts;
 using NagatoSpire2.NagatoSpire2Code.Audio;
 using NagatoSpire2.NagatoSpire2Code.Configs;
 using NagatoSpire2.NagatoSpire2Code.Combat;
+using NagatoSpire2.NagatoSpire2Code.Currency;
 using NagatoSpire2.NagatoSpire2Code.Networking;
+using NagatoSpire2.NagatoSpire2Code.Nodes.Ui;
 using NagatoSpire2.NagatoSpire2Code.Rewards;
 using MegaCrit.Sts2.Core.Modding;
 using NagatoSpire2.NagatoSpire2Code.Patches;
@@ -29,6 +31,8 @@ public static class MainFile
 		ModTypeDiscoveryHub.RegisterModAssembly(ModId, assembly);
 		RitsuLibFramework.EnsureGodotScriptsRegistered(assembly, Logger);
 		NagatoConfigPage.Register();
+		NagatoDiamonds.Register();
+		NNagatoDiamondCounter.Register();
 		NagatoAudio.Register();
 		NagatoCombatStartVoice.Register();
 		NagatoFleetVoteSync.Register();
@@ -101,6 +105,7 @@ public static class MainFile
 		orbPatcher.RegisterPatch<NagatoCardOrbKeywordPatch>();
 		orbPatcher.RegisterPatch<NagatoCardSlotPatches.DrawPatch>();
 		orbPatcher.RegisterPatch<NagatoCardSlotPatches.PlayPatch>();
+		orbPatcher.RegisterPatch<NagatoCardSlotPatches.TurnEndPatch>();
 		orbPatcher.RegisterPatch<NagatoCardSlotPatches.ReadyPatch>();
 		orbPatcher.RegisterPatch<NagatoCardSlotPatches.LayoutPatch>();
 		if (!orbPatcher.PatchAll())
@@ -125,10 +130,6 @@ public static class MainFile
 		if (!platingPatcher.PatchAll())
 			throw new InvalidOperationException("Critical Nagato Plating patches failed.");
 
-		var drawPatcher = RitsuLibFramework.CreatePatcher(ModId, "nagato_draw_patches");
-		drawPatcher.RegisterPatch<NagatoCardDrawnPatch>();
-		if (!drawPatcher.PatchAll())
-			throw new InvalidOperationException("Critical Nagato card draw patches failed.");
 		RitsuLibFramework.SubscribeLifecycleOnce<DeferredInitializationCompletedEvent>(_ =>
 		{
 			var overflowPatcher = RitsuLibFramework.CreatePatcher(ModId, "nagato_overflow_draw_patches");

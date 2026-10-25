@@ -1,10 +1,12 @@
 {
+  "NAGATO_SPIRE2_DIAMOND.title": "ダイヤ",
+  "NAGATO_SPIRE2_DIAMOND.description": "長門専用の通貨。\nボス戦に勝利するたびに1個獲得する。\n同じプロフィール内で周回をまたいで保存され、ソロとマルチで共有する。",
   "NAGATO_SPIRE2_LOADING.title": "装填",
-  "NAGATO_SPIRE2_LOADING.description": "カードをカードスロットに入れる。\nすべてのスロットが埋まると[gold]斉射[/gold]し、中のカードを順に自動プレイする。",
+  "NAGATO_SPIRE2_LOADING.description": "カードを空いているカードスロットに入れる。\nターン終了時、すべてのスロットが埋まっていれば[gold]斉射[/gold]する。",
   "NAGATO_SPIRE2_RESIDENCE.title": "寄宿",
   "NAGATO_SPIRE2_RESIDENCE.description": "1枚のカードに最大3個のオーブが宿り、効果を発揮する。上限で追加すると、最初のオーブを[gold]解放[/gold]する。\nそのカードが[gold]廃棄[/gold]されると、宿ったオーブを順に[gold]解放[/gold]する。",
   "NAGATO_SPIRE2_SALVO.title": "斉射",
-  "NAGATO_SPIRE2_SALVO.description": "カードスロットがすべて埋まると、中のカードを順に自動プレイする。",
+  "NAGATO_SPIRE2_SALVO.description": "ターン終了時、すべてのカードスロットが埋まっていれば、中のカードを順に自動プレイする。",
   "NAGATO_SPIRE2_TEMPORARY_POWER.title": "一時的な効果",
   "NAGATO_SPIRE2_TEMPORARY_POWER.description": "ターン終了時に消える一時的なバフとデバフ。"
 }

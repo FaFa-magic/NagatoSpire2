@@ -28,11 +28,11 @@ public sealed class OpenMagazine() : NagatoCardModel(3, CardType.Skill, CardRari
 		int count = state.Hand.Cards.Sum(card => NagatoCardOrbs.Get(card).Count);
 		for (int i = 0; i < count; i++)
 		{
-			if (Owner.Creature.IsDead || CombatManager.Instance.IsOverOrEnding || Owner.PlayerCombatState != state)
+			if (Owner.Creature.IsDead || CombatManager.Instance.IsOverOrEnding || Owner.PlayerCombatState != state ||
+				NagatoCardSlots.GetEmptySlotCount(Owner) == 0)
 				break;
 			var shell = combat.CreateCard<Shell>(Owner);
-			await CardPileCmd.AddGeneratedCardToCombat(shell, PileType.Play, Owner);
-			await NagatoCardSlots.Load(choiceContext, shell);
+			await NagatoCardSlots.Load(choiceContext, shell, generated: true);
 		}
 	}
 

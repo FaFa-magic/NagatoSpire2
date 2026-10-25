@@ -1,6 +1,4 @@
 using MegaCrit.Sts2.Core.Combat;
-using MegaCrit.Sts2.Core.Commands;
-using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
@@ -22,13 +20,13 @@ public abstract class LoadingRelicModel : NagatoRelicModel
 		IEnumerable<Creature> participants)
 	{
 		if (side != CombatSide.Player || !participants.Contains(Owner.Creature) || Owner.Creature.IsDead ||
-			CombatManager.Instance.IsOverOrEnding || Owner.Creature.CombatState is not { } combat)
+			CombatManager.Instance.IsOverOrEnding || Owner.Creature.CombatState is not { } combat ||
+			NagatoCardSlots.GetEmptySlotCount(Owner) == 0)
 			return;
 		Flash();
 		var card = combat.CreateCard<Shell>(Owner);
 		if (ShellOrb is { } orb)
 			await NagatoCardOrbs.Bind(choiceContext, card, orb.ToMutable());
-		await CardPileCmd.AddGeneratedCardToCombat(card, PileType.Play, Owner);
-		await NagatoCardSlots.Load(choiceContext, card);
+		await NagatoCardSlots.Load(choiceContext, card, generated: true);
 	}
 }

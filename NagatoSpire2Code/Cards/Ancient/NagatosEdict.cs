@@ -10,7 +10,7 @@ using STS2RitsuLib.Models.Capabilities;
 
 namespace NagatoSpire2.NagatoSpire2Code.Cards.Ancient;
 
-public sealed class NagatosEdict() : NagatoCardModel(41, CardType.Power, CardRarity.Ancient, TargetType.Self), IModelCapabilitySource
+public sealed class NagatosEdict() : NagatoCardModel(7, CardType.Power, CardRarity.Ancient, TargetType.Self), IModelCapabilitySource
 {
 	protected override IEnumerable<string> ExtraRunAssetPaths => [.. base.ExtraRunAssetPaths, .. ModelDb.Orb<WindOrb>().AssetPaths];
 

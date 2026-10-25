@@ -1,5 +1,4 @@
 using MegaCrit.Sts2.Core.Combat;
-using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
@@ -24,11 +23,11 @@ public sealed class ReloadComplete() : NagatoCardModel(1, CardType.Skill, CardRa
 		int count = NagatoCardSlots.GetEmptySlotCount(Owner);
 		for (int i = 0; i < count; i++)
 		{
-			if (Owner.Creature.IsDead || CombatManager.Instance.IsOverOrEnding || Owner.PlayerCombatState != state)
+			if (Owner.Creature.IsDead || CombatManager.Instance.IsOverOrEnding || Owner.PlayerCombatState != state ||
+				NagatoCardSlots.GetEmptySlotCount(Owner) == 0)
 				break;
 			var shell = combat.CreateCard<Shell>(Owner);
-			await CardPileCmd.AddGeneratedCardToCombat(shell, PileType.Play, Owner);
-			await NagatoCardSlots.Load(choiceContext, shell);
+			await NagatoCardSlots.Load(choiceContext, shell, generated: true);
 		}
 	}
 

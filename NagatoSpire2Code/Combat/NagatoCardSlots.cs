@@ -21,10 +21,11 @@ public static class NagatoCardSlots
 	private sealed class Slots(int capacity)
 	{
 		public int Capacity = capacity;
-		public readonly Queue<DrawEntry> Pending = new();
+		public readonly Queue<LoadEntry> Pending = new();
 		public readonly Dictionary<CardModel, PlayEntry> Playing = [];
 		public CardModel? NextSalvoCard;
 		public bool Resolving;
+		public int LastSalvoTurn;
 	}
 
 	internal sealed class PlayEntry(CardModel card, PlayerCombatState combat, PlayEntry? previous, bool isSalvo)
@@ -36,10 +37,9 @@ public static class NagatoCardSlots
 		public bool LoadAfterPlay;
 	}
 
-	public sealed class DrawEntry(CardModel card)
+	private sealed class LoadEntry(CardModel card)
 	{
 		public CardModel Card { get; } = card;
-		public CardPile? DrawnPile { get; } = card.Pile;
 		internal bool Ready;
 		internal bool Load;
 	}
@@ -64,7 +64,8 @@ public static class NagatoCardSlots
 		if (player.PlayerCombatState is not { } state)
 			return 0;
 		int pending = GetState(player).Pending
-			.Where(entry => entry.Load && IsStored(entry.Card, state) && GetSlot(entry.Card) == 0)
+			.Where(entry => entry.Card.Owner == player && !entry.Card.HasBeenRemovedFromState &&
+				(!entry.Ready || entry.Load && IsStored(entry.Card, state)) && GetSlot(entry.Card) == 0)
 			.Select(entry => entry.Card).Distinct().Count();
 		return Math.Max(0, InitialCapacity - GetCards(player).Count - pending);
 	}
@@ -110,51 +111,33 @@ public static class NagatoCardSlots
 			await Load(choiceContext, entry.Card);
 	}
 
-	public static DrawEntry? BeginDraw(CardModel card)
+	public static async Task Load(PlayerChoiceContext choiceContext, CardModel card, bool generated = false)
 	{
-		if (card.Owner?.PlayerCombatState == null)
-			return null;
-		var entry = new DrawEntry(card);
-		GetState(card.Owner).Pending.Enqueue(entry);
-		return entry;
-	}
-
-	public static async Task FinishDraw(PlayerChoiceContext choiceContext, DrawEntry entry)
-	{
-		var card = entry.Card;
-		if (card.Owner.PlayerCombatState is not { } state)
+		var player = card.Owner;
+		if (player.PlayerCombatState is not { } state || !CanResolve(player, state))
 			return;
-		entry.Load = card.Affliction is Sealed && !card.HasBeenRemovedFromState &&
-			(card.Pile == state.Hand || card.Pile == state.DiscardPile && entry.DrawnPile == state.DiscardPile);
-		if (entry.Load)
-			entry.Load = await Stage(card);
-		entry.Ready = true;
-		await Resolve(choiceContext, card.Owner, state);
-	}
-
-	public static void CancelDraw(DrawEntry entry)
-	{
-		entry.Load = false;
-		entry.Ready = true;
-	}
-
-	public static async Task Load(PlayerChoiceContext choiceContext, CardModel card)
-	{
-		if (card.Owner.PlayerCombatState is not { } state || !CanResolve(card.Owner, state))
-			return;
-		var slots = GetState(card.Owner);
+		var slots = GetState(player);
 		if (slots.Playing.TryGetValue(card, out var play))
 		{
 			play.LoadAfterPlay = true;
 			return;
 		}
-		if (GetCards(card.Owner).Contains(card) || slots.Pending.Any(entry => entry.Card == card && entry.Load))
+		if (GetCards(player).Contains(card) || slots.Pending.Any(entry => entry.Card == card) ||
+			GetEmptySlotCount(player) == 0)
 			return;
-		var entry = new DrawEntry(card);
+		var entry = new LoadEntry(card);
 		slots.Pending.Enqueue(entry);
-		entry.Load = await Stage(card);
-		entry.Ready = true;
-		await Resolve(choiceContext, card.Owner, state);
+		try
+		{
+			if (generated)
+				await CardPileCmd.AddGeneratedCardToCombat(card, PileType.Play, player);
+			entry.Load = card.Owner == player && player.PlayerCombatState == state && await Stage(card);
+		}
+		finally
+		{
+			entry.Ready = true;
+			AssignSlots(player, state);
+		}
 	}
 
 	private static async Task<bool> Stage(CardModel card)
@@ -171,57 +154,67 @@ public static class NagatoCardSlots
 		return (await CardPileCmd.Add(card, PileType.Play, skipVisuals: true)).success && card.Pile == state.PlayPile;
 	}
 
-	private static async Task Resolve(PlayerChoiceContext choiceContext, Player player, PlayerCombatState state)
+	private static void AssignSlots(Player player, PlayerCombatState state)
 	{
+		if (!CanResolve(player, state) || !States.TryGetValue(state, out var slots))
+			return;
+		while (CanResolve(player, state) && slots.Pending.TryPeek(out var entry) && entry.Ready)
+		{
+			slots.Pending.Dequeue();
+			var loaded = GetCards(player);
+			if (!entry.Load || entry.Card.Owner != player || !IsStored(entry.Card, state) || loaded.Contains(entry.Card))
+				continue;
+			for (int i = 0; i < loaded.Count; i++)
+				loaded[i].Capability<LoadedCardCapability>()!.SetSlot(i + 1);
+			entry.Card.GetOrCreateCapability<LoadedCardCapability>().SetSlot(loaded.Count + 1);
+		}
+	}
+
+	internal static async Task SalvoAtTurnEnd(PlayerChoiceContext choiceContext, Player player)
+	{
+		if (player.PlayerCombatState is not { Phase: PlayerTurnPhase.End } state || !CanResolve(player, state) ||
+			GetCapacity(player) == 0)
+			return;
 		var slots = GetState(player);
-		if (slots.Resolving)
+		if (slots.Resolving || slots.LastSalvoTurn == state.TurnNumber)
+			return;
+		slots.LastSalvoTurn = state.TurnNumber;
+		var batch = GetCards(player);
+		if (batch.Count != slots.Capacity || slots.Pending.Count > 0)
 			return;
 		slots.Resolving = true;
 		try
 		{
-			while (CanResolve(player, state) && slots.Pending.TryPeek(out var entry) && entry.Ready)
+			foreach (var card in batch)
+				card.Capability<LoadedCardCapability>()!.SetSlot(0);
+			foreach (var card in batch)
 			{
-				slots.Pending.Dequeue();
-				var loaded = GetCards(player);
-				if (!entry.Load || !IsStored(entry.Card, state) || loaded.Contains(entry.Card))
+				if (!CanResolve(player, state))
+					break;
+				if (!IsStored(card, state))
 					continue;
-				for (int i = 0; i < loaded.Count; i++)
-					loaded[i].Capability<LoadedCardCapability>()!.SetSlot(i + 1);
-				entry.Card.GetOrCreateCapability<LoadedCardCapability>().SetSlot(loaded.Count + 1);
-				if (loaded.Count + 1 < slots.Capacity)
+				slots.NextSalvoCard = card;
+				try
+				{
+					if (card.Affliction is Sealed seal)
+						await seal.Play(choiceContext);
+					else
+						await CardCmd.AutoPlay(choiceContext, card, null);
+				}
+				finally
+				{
+					slots.NextSalvoCard = null;
+				}
+			}
+			foreach (var listener in player.Creature.Powers.Cast<AbstractModel>().Concat(player.Relics.Where(relic => !relic.IsMelted))
+				.Where(model => model is INagatoSalvoListener).ToArray())
+			{
+				if (!CanResolve(player, state))
+					break;
+				if (listener is PowerModel power && !player.Creature.Powers.Contains(power) ||
+					listener is RelicModel relic && (!player.Relics.Contains(relic) || relic.IsMelted))
 					continue;
-				var batch = GetCards(player);
-				foreach (var card in batch)
-					card.Capability<LoadedCardCapability>()!.SetSlot(0);
-				foreach (var card in batch)
-				{
-					if (!CanResolve(player, state))
-						break;
-					if (!IsStored(card, state))
-						continue;
-					slots.NextSalvoCard = card;
-					try
-					{
-						if (card.Affliction is Sealed seal)
-							await seal.Play(choiceContext);
-						else
-							await CardCmd.AutoPlay(choiceContext, card, null);
-					}
-					finally
-					{
-						slots.NextSalvoCard = null;
-					}
-				}
-				foreach (var listener in player.Creature.Powers.Cast<AbstractModel>().Concat(player.Relics.Where(relic => !relic.IsMelted))
-					.Where(model => model is INagatoSalvoListener).ToArray())
-				{
-					if (!CanResolve(player, state))
-						break;
-					if (listener is PowerModel power && !player.Creature.Powers.Contains(power) ||
-						listener is RelicModel relic && (!player.Relics.Contains(relic) || relic.IsMelted))
-						continue;
-					await ((INagatoSalvoListener)listener).AfterNagatoSalvo(choiceContext);
-				}
+				await ((INagatoSalvoListener)listener).AfterNagatoSalvo(choiceContext);
 			}
 		}
 		finally

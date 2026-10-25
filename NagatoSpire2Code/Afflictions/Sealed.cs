@@ -4,7 +4,6 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Models;
-using NagatoSpire2.NagatoSpire2Code.HoverTips;
 
 namespace NagatoSpire2.NagatoSpire2Code.Afflictions;
 
@@ -16,7 +15,7 @@ public sealed class Sealed : NagatoAfflictionModel
 
 	internal bool IsAutoplaying => _autoplaying;
 
-	protected override IEnumerable<IHoverTip> AdditionalHoverTips => [NagatoHoverTips.Loading, HoverTipFactory.FromKeyword(CardKeyword.Exhaust)];
+	protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.FromKeyword(CardKeyword.Exhaust)];
 
 	public override bool ShouldPlay(CardModel card, AutoPlayType autoPlayType) =>
 		!HasCard || card != Card || autoPlayType != AutoPlayType.None;
@@ -30,7 +29,7 @@ public sealed class Sealed : NagatoAfflictionModel
 			? cardLocation with { player = card.Owner, pileType = PileType.Exhaust, position = CardPilePosition.Bottom }
 			: cardLocation;
 
-	internal async Task Play(PlayerChoiceContext choiceContext)
+	internal async Task Play(PlayerChoiceContext choiceContext, bool alreadyPlayed = false)
 	{
 		if (!HasCard || _autoplaying || Card.Owner.PlayerCombatState is not { } state ||
 			CombatManager.Instance.IsOverOrEnding || Card.Owner.Creature.IsDead)
@@ -39,7 +38,8 @@ public sealed class Sealed : NagatoAfflictionModel
 		_autoplaying = true;
 		try
 		{
-			await CardCmd.AutoPlay(choiceContext, card, null);
+			if (!alreadyPlayed)
+				await CardCmd.AutoPlay(choiceContext, card, null);
 			if (!CombatManager.Instance.IsOverOrEnding && !card.Owner.Creature.IsDead &&
 				card.Owner.PlayerCombatState == state && !card.HasBeenRemovedFromState &&
 				card.Pile is { Type: not PileType.Exhaust })

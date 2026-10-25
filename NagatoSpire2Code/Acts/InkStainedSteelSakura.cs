@@ -18,6 +18,10 @@ public sealed class InkStainedSteelSakura : ModActTemplate
     public const string BossTitleKey = "NAGATO_SPIRE2_ACT_INK_STAINED_STEEL_SAKURA.boss.title";
     public const string BossHudIconPath = MapAssetDirectory + "nagato_miko_boss.png";
     public const string RestSiteScenePath = "res://NagatoSpire2/scenes/rest_site/ink_stained_steel_sakura_rest_site.tscn";
+    public const string CombatBackgroundDirectory = "res://NagatoSpire2/scenes/backgrounds/ink_stained_steel_sakura/";
+    public const string EliteBackgroundScenePath = CombatBackgroundDirectory + "sakura_tree_background.tscn";
+    public const string BossBackgroundScenePath = CombatBackgroundDirectory + "sakura_tree_battle_scarred_background.tscn";
+    public const string CombatBackgroundLayersDirectory = CombatBackgroundDirectory + "layers";
     private static Glory VanillaAct => ModelDb.Act<Glory>();
 
     public static EncounterModel Boss => ModelDb.Encounter<NagatoBossEncounter>();
@@ -42,6 +46,10 @@ public sealed class InkStainedSteelSakura : ModActTemplate
     public override string ChestOpenSfx => VanillaAct.ChestOpenSfx;
     public override ActAssetProfile AssetProfile => ContentAssetProfiles.FromVanillaActId("glory") with
     {
+        // Only this act's two elite encounters inherit the intact sacred tree.
+        // Override layers too, otherwise Glory's scenery is drawn over the tree.
+        BackgroundScenePath = EliteBackgroundScenePath,
+        BackgroundLayersDirectoryPath = CombatBackgroundLayersDirectory,
         ChestSpineResourcePath = VanillaAct.ChestSpineResourcePath,
         RestSiteBackgroundPath = RestSiteScenePath,
         MapTopBgPath = MapAssetDirectory + "map_scroll.png",

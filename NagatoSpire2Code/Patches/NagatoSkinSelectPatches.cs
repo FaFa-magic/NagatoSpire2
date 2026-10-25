@@ -8,6 +8,7 @@ using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Nodes.Screens.CharacterSelect;
 using NagatoSpire2.NagatoSpire2Code.Characters;
 using NagatoSpire2.NagatoSpire2Code.Nodes;
+using NagatoSpire2.NagatoSpire2Code.Nodes.Ui;
 using STS2RitsuLib.Patching.Models;
 
 namespace NagatoSpire2.NagatoSpire2Code.Patches;
@@ -89,9 +90,11 @@ public sealed class NagatoSkinSelectPatch : IPatchMethod
 	];
 
 	[HarmonyPostfix]
-	public static void Postfix(NCharacterSelectScreen __instance, CharacterModel characterModel)
+	public static void Postfix(NCharacterSelectScreen __instance, NCharacterSelectButton charSelectButton, CharacterModel characterModel)
 	{
 		NagatoSkinSelectPanelController.OnCharacterSelected(__instance, characterModel);
+		NNagatoCharacterSelectDiamondCounter.Update(__instance,
+			characterModel is NagatoCharacter && !charSelectButton.IsLocked && !charSelectButton.IsRandom);
 	}
 }
 

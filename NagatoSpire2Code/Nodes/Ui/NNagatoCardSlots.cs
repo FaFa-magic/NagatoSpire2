@@ -68,10 +68,13 @@ public partial class NNagatoCardSlots : Control
 	public static void RemoveHandVisual(CardModel card)
 	{
 		var node = NCard.FindOnTable(card);
+		if (!GodotObject.IsInstanceValid(node) || !node!.IsInsideTree())
+			return;
+		node.PlayPileTween?.Kill();
+		node.PlayPileTween = null;
 		if (LocalContext.IsMe(card.Owner) && NCombatRoom.Instance?.Ui?.Hand is { } hand && hand.GetCardHolder(card) != null)
 			hand.Remove(card);
-		if (GodotObject.IsInstanceValid(node))
-			node!.QueueFreeSafely();
+		node.QueueFreeSafely();
 	}
 
 	public override void _EnterTree() => CombatManager.Instance.StateTracker.CombatStateChanged += Changed;
@@ -164,7 +167,7 @@ public partial class NNagatoCardSlots : Control
 			{
 				if (_hovered == entry)
 					ClearPreview();
-				entry.Node?.QueueFreeSafely();
+				entry.Node?.QueueFreeSafelyNoPool();
 				entry.Model = model;
 				entry.Node = model != null ? CreateCard(model) : null;
 				if (entry.Node != null)
@@ -223,7 +226,7 @@ public partial class NNagatoCardSlots : Control
 		if (GodotObject.IsInstanceValid(_preview))
 		{
 			NHoverTipSet.Remove(_preview!);
-			_preview!.QueueFreeSafely();
+			_preview!.QueueFreeSafelyNoPool();
 		}
 		_preview = null;
 		_hovered = null;
