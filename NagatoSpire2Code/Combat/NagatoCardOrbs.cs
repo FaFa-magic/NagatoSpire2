@@ -1,8 +1,5 @@
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Players;
-using MegaCrit.Sts2.Core.Entities.Multiplayer;
-using MegaCrit.Sts2.Core.Context;
-using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Nodes.Cards;
 using MegaCrit.Sts2.Core.Combat;
@@ -55,29 +52,6 @@ public static class NagatoCardOrbs
 		card.GetOrCreateCapability<CardOrbCapability>().SetOrbs([.. Get(card), orb]);
 		await card.Capability<CardOrbCapability>()!.UpdateHandFocus();
 		NCard.FindOnTable(card)?.UpdateVisuals(card.Pile?.Type ?? PileType.None, CardPreviewMode.Normal);
-	}
-
-	public static void BindOnUpgrade(CardModel card, params OrbModel[] orbs)
-	{
-		var capability = card.GetOrCreateCapability<CardOrbCapability>();
-		if (!capability.RegisterOrbUpgrade(card.CurrentUpgradeLevel))
-			return;
-		if (card.Pile?.IsCombatPile != true)
-		{
-			foreach (var orb in orbs)
-				capability.SetOrbs([.. Get(card).TakeLast(CardOrbCapability.MaxOrbs - 1), orb]);
-			return;
-		}
-		var context = new HookPlayerChoiceContext(card, card.Owner, LocalContext.NetId!.Value, GameActionType.Combat);
-		TaskHelper.RunSafely(context.AssignTaskAndWaitForPauseOrCompletion(BindAfterUpgrade(context, card, orbs)));
-	}
-
-	private static async Task BindAfterUpgrade(HookPlayerChoiceContext context, CardModel card, IEnumerable<OrbModel> orbs)
-	{
-		await context.SignalPlayerChoiceBegun(card.Owner, PlayerChoiceOptions.None);
-		await context.SignalPlayerChoiceEnded();
-		foreach (var orb in orbs)
-			await Bind(context, card, orb);
 	}
 
 	public static async Task<IReadOnlyList<OrbModel>> Unbind(CardModel card)

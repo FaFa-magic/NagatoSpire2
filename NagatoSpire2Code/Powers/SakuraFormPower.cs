@@ -42,7 +42,7 @@ public sealed class SakuraFormPower : NagatoPowerModel
 			return;
 		data.AttacksDrawn++;
 		Flash();
-		await NagatoCardSlots.Load(choiceContext, card);
+		await NagatoLoadingPile.Load(choiceContext, card);
 		if (!Owner.IsDead && !CombatManager.Instance.IsOverOrEnding && player.PlayerCombatState == state)
 			await CardPileCmd.Draw(choiceContext, 1, player);
 	}

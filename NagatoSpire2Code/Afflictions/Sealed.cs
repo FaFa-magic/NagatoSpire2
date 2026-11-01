@@ -29,7 +29,7 @@ public sealed class Sealed : NagatoAfflictionModel
 			? cardLocation with { player = card.Owner, pileType = PileType.Exhaust, position = CardPilePosition.Bottom }
 			: cardLocation;
 
-	internal async Task Play(PlayerChoiceContext choiceContext, bool alreadyPlayed = false)
+	internal async Task Play(PlayerChoiceContext choiceContext, bool alreadyPlayed = false, bool preserveXValue = false)
 	{
 		if (!HasCard || _autoplaying || Card.Owner.PlayerCombatState is not { } state ||
 			CombatManager.Instance.IsOverOrEnding || Card.Owner.Creature.IsDead)
@@ -39,7 +39,7 @@ public sealed class Sealed : NagatoAfflictionModel
 		try
 		{
 			if (!alreadyPlayed)
-				await CardCmd.AutoPlay(choiceContext, card, null);
+				await CardCmd.AutoPlay(choiceContext, card, null, skipXCapture: preserveXValue);
 			if (!CombatManager.Instance.IsOverOrEnding && !card.Owner.Creature.IsDead &&
 				card.Owner.PlayerCombatState == state && !card.HasBeenRemovedFromState &&
 				card.Pile is { Type: not PileType.Exhaust })

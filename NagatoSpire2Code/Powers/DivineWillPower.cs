@@ -43,7 +43,7 @@ public sealed class DivineWillPower : NagatoPowerModel, INagatoChoiceListener
 		for (int i = 0; i < count; i++)
 		{
 			if (Owner.IsDead || CombatManager.Instance.IsOverOrEnding || Owner.Player.PlayerCombatState != state ||
-				NagatoCardSlots.GetEmptySlotCount(Owner.Player) == 0)
+				NagatoLoadingPile.GetRemainingCapacity(Owner.Player) == 0)
 				break;
 			var shell = combat.CreateCard<Shell>(Owner.Player);
 			if (i < upgraded)
@@ -51,7 +51,7 @@ public sealed class DivineWillPower : NagatoPowerModel, INagatoChoiceListener
 				shell.UpgradeInternal();
 				shell.FinalizeUpgradeInternal();
 			}
-			await NagatoCardSlots.Load(choiceContext, shell, generated: true);
+			await NagatoLoadingPile.Load(choiceContext, shell, generated: true);
 		}
 	}
 }

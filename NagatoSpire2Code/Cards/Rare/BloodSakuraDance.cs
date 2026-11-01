@@ -6,16 +6,13 @@ using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
-using NagatoSpire2.NagatoSpire2Code.Capabilities;
 using NagatoSpire2.NagatoSpire2Code.Cards.Token;
 using NagatoSpire2.NagatoSpire2Code.Commands;
 using NagatoSpire2.NagatoSpire2Code.Keywords;
-using NagatoSpire2.NagatoSpire2Code.Orbs;
-using STS2RitsuLib.Models.Capabilities;
 
 namespace NagatoSpire2.NagatoSpire2Code.Cards.Rare;
 
-public sealed class BloodSakuraDance() : NagatoCardModel(0, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy), IModelCapabilitySource
+public sealed class BloodSakuraDance() : NagatoCardModel(0, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy)
 {
 	public override IEnumerable<CardKeyword> CanonicalKeywords => [NagatoKeywords.Choice];
 	protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(7m, ValueProp.Move)];
@@ -25,9 +22,6 @@ public sealed class BloodSakuraDance() : NagatoCardModel(0, CardType.Attack, Car
 		.. base.ExtraRunAssetPaths, .. NagatoChoiceCmd.AssetPaths,
 		.. ModelDb.Card<BloodSakuraDanceRepeat>().RunAssetPaths, .. ModelDb.Card<BloodSakuraDanceExhaust>().RunAssetPaths
 	];
-
-	public void BuildDefaultCapabilities(ModelCapabilityList capabilities) =>
-		capabilities.Add<CardOrbCapability>().SetOrbs(ModelDb.Orb<FireOrb>().ToMutable());
 
 	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
 	{

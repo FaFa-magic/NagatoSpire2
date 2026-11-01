@@ -32,7 +32,7 @@ public sealed class UndyingEmbers() : NagatoCardModel(0, CardType.Attack, CardRa
 	{
 		if (side == CombatSide.Player && participants.Contains(Owner.Creature) && Pile?.Type == PileType.Exhaust &&
 			!CombatManager.Instance.IsOverOrEnding && !Owner.Creature.IsDead)
-			await NagatoCardSlots.Load(choiceContext, this);
+			await NagatoLoadingPile.Load(choiceContext, this);
 	}
 
 	protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(3m);

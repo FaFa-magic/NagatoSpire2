@@ -15,7 +15,7 @@ public sealed class PiercingOnslaught() : NagatoCardModel(3, CardType.Attack, Ca
 	protected override IEnumerable<IHoverTip> AdditionalHoverTips => [NagatoHoverTips.Loading];
 
 	public override Task BeforeCombatStart() => Pile?.IsCombatPile == true
-		? NagatoCardSlots.Load(new BlockingPlayerChoiceContext(), this) : Task.CompletedTask;
+		? NagatoLoadingPile.Load(new BlockingPlayerChoiceContext(), this) : Task.CompletedTask;
 
 	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
 	{

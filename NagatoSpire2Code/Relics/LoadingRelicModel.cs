@@ -21,12 +21,12 @@ public abstract class LoadingRelicModel : NagatoRelicModel
 	{
 		if (side != CombatSide.Player || !participants.Contains(Owner.Creature) || Owner.Creature.IsDead ||
 			CombatManager.Instance.IsOverOrEnding || Owner.Creature.CombatState is not { } combat ||
-			NagatoCardSlots.GetEmptySlotCount(Owner) == 0)
+			NagatoLoadingPile.GetRemainingCapacity(Owner) == 0)
 			return;
 		Flash();
 		var card = combat.CreateCard<Shell>(Owner);
 		if (ShellOrb is { } orb)
 			await NagatoCardOrbs.Bind(choiceContext, card, orb.ToMutable());
-		await NagatoCardSlots.Load(choiceContext, card, generated: true);
+		await NagatoLoadingPile.Load(choiceContext, card, generated: true);
 	}
 }

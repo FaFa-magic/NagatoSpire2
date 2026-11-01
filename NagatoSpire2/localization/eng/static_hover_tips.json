@@ -1,12 +1,20 @@
 {
+  "NAGATO_SPIRE2_BIG_SEVEN_SAKURA.title": "BIG SEVEN - Sakura",
+  "NAGATO_SPIRE2_BIG_SEVEN_SAKURA.description": "Fire 44 small shells and 16 large shells from the left edge of the screen.\nEach shell disappears on hitting its first enemy. Misses deal no damage.\nSalvo progress carries between turns and resets after combat.",
   "NAGATO_SPIRE2_DIAMOND.title": "Diamonds",
   "NAGATO_SPIRE2_DIAMOND.description": "Nagato's currency.\nGain 1 after each Boss victory.\nPersists across runs within this profile, shared between singleplayer and multiplayer.",
   "NAGATO_SPIRE2_LOADING.title": "Load",
-  "NAGATO_SPIRE2_LOADING.description": "Place a card in an empty card slot.\nAt the end of your turn, fire a [gold]Salvo[/gold] if all slots are full.",
+  "NAGATO_SPIRE2_LOADING.description": "Place a card in the Loading area, up to 8 cards.\nRight-click a hand card to Load it without spending Energy: start at cost 0 when empty, then 1 more than the last card's recorded loading cost. X records your current Energy.\nLoading by effects ignores this cost rule.\nFire a [gold]Salvo[/gold] at the end of your turn.",
+  "NAGATO_SPIRE2_LOADING_PILE.heading": "Loading {Count}/{Capacity} · Next: {NextCost}",
+  "NAGATO_SPIRE2_LOADING_PILE.instruction": "Right-click hand to Load · Click to inspect",
+  "NAGATO_SPIRE2_LOADING_PILE.remoteInstruction": "Click to inspect · Last in, first out",
+  "NAGATO_SPIRE2_CARDPILE_LOADING_PILE.title": "Loading Area",
+  "NAGATO_SPIRE2_CARDPILE_LOADING_PILE.description": "Cards appear in loading order and fire last in, first out.",
+  "NAGATO_SPIRE2_CARDPILE_LOADING_PILE.empty": "The Loading area is empty.",
   "NAGATO_SPIRE2_RESIDENCE.title": "Residence",
   "NAGATO_SPIRE2_RESIDENCE.description": "Each card can host up to 3 Orbs and use their effects. Hosting another when full [gold]Evokes[/gold] the first Orb.\nWhen the card is [gold]Exhausted[/gold], [gold]Evoke[/gold] its hosted Orbs in order.",
   "NAGATO_SPIRE2_SALVO.title": "Salvo",
-  "NAGATO_SPIRE2_SALVO.description": "At the end of your turn, if all card slots are full, automatically play all cards in them in order.",
+  "NAGATO_SPIRE2_SALVO.description": "After the end-of-turn discard, automatically play the loaded cards for free, last in, first out.\nCards loaded during a Salvo wait for the next Salvo.",
   "NAGATO_SPIRE2_TEMPORARY_POWER.title": "Temporary Powers",
   "NAGATO_SPIRE2_TEMPORARY_POWER.description": "Temporary buffs and debuffs that expire at the end of a turn."
 }

@@ -21,12 +21,16 @@ public sealed class NagatoCardOrbHooks() : HookedSingletonModel(HookType.Combat)
 
 	public override Task AfterCardChangedPiles(CardModel card, PileType oldPileType, AbstractModel? clonedBy)
 	{
-		NagatoCardSlots.AfterCardChangedPiles(card);
+		NagatoLoadingPile.AfterCardChangedPiles(card);
 		return card.Capability<CardOrbCapability>()?.UpdateHandFocus() ?? Task.CompletedTask;
 	}
 
 	public override Task AfterPlayerTurnStartLate(PlayerChoiceContext choiceContext, Player player) =>
 		Trigger(choiceContext, player, true);
+
+	public override Task AfterFlush(PlayerChoiceContext choiceContext, Player player,
+		IReadOnlyCollection<CardModel> flushedCards, IReadOnlyCollection<CardModel> retainedCards) =>
+		NagatoLoadingPile.SalvoAfterFlush(choiceContext, player);
 
 	public override Task BeforeSideTurnEndVeryEarly(PlayerChoiceContext choiceContext, CombatSide side,
 		IEnumerable<Creature> participants) => TriggerEnd(choiceContext, side, participants, true);
@@ -72,7 +76,7 @@ public sealed class NagatoCardOrbHooks() : HookedSingletonModel(HookType.Combat)
 	{
 		foreach (var player in room.CombatState.Players)
 		{
-			NagatoCardSlots.Clear(player);
+			NagatoLoadingPile.Clear(player);
 			await NagatoCardOrbs.Clear(player);
 		}
 	}

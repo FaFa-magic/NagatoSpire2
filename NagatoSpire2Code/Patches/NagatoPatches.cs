@@ -23,13 +23,16 @@ internal sealed class NagatoCardChromePatch : IPatchMethod
 
 	private static readonly ConditionalWeakTable<NinePatchRect, OriginalPlaqueTexture> OriginalPlaques = new();
 	private static readonly ConditionalWeakTable<TextureRect, OriginalTextureLayout> OriginalLayouts = new();
-	private const float ToriiFrameWidthScale = 1.06f;
-	// Align the vertical rail centers with each frame's pillar/illustration boundary.
-	private const float ToriiAttackPortraitBorderWidthScale = 1.034f;
-	private const float ToriiSkillPortraitBorderWidthScale = 0.994f;
-	private const float ToriiPowerPortraitBorderWidthScale = 1.009f;
-	private const float ToriiPortraitScale = 1.10f;
-	private const float ToriiBannerScale = 1.12f;
+	// Fit chrome around the unchanged official 250x190 portrait, not vice versa.
+	private const float ToriiAttackPortraitBorderWidthScale = 1.040f;
+	private const float ToriiSkillPortraitBorderWidthScale = 1.045f;
+	private const float ToriiPowerPortraitBorderWidthScale = 1.045f;
+	// A small silhouette trim; keep the portrait, rails and description area unchanged.
+	private const float ToriiAttackFrameWidthScale = 1.051f;
+	private const float ToriiSkillFrameWidthScale = 1.100f;
+	private const float ToriiPowerFrameWidthScale = 1.081f;
+	private const float ToriiBannerWidthScale = 1.109f;
+	private const float ToriiBannerHeightScale = 1.12f;
 
 	private static Texture2D? _commonPlaque;
 	private static Texture2D? _uncommonPlaque;
@@ -102,11 +105,20 @@ internal sealed class NagatoCardChromePatch : IPatchMethod
 			CardType.Power => ToriiPowerPortraitBorderWidthScale,
 			_ => 1f
 		};
-		ApplyNodeLayout(card, "%Frame", useToriiLayout, new Vector2(ToriiFrameWidthScale, 1f));
+		float frameWidthScale = card.Model?.Type switch
+		{
+			CardType.Attack => ToriiAttackFrameWidthScale,
+			CardType.Skill => ToriiSkillFrameWidthScale,
+			CardType.Power => ToriiPowerFrameWidthScale,
+			_ => 1f
+		};
+		// Release the former 1.10 portrait zoom. The base game owns the portrait's
+		// rectangle, aspect-preserving stretch mode, scale and position unchanged.
+		ApplyNodeLayout(card, "%Portrait", false, Vector2.One);
 		ApplyNodeLayout(card, "%PortraitBorder", useToriiLayout, new Vector2(portraitBorderWidthScale, 1f));
-		// Fill the wider opening with an equal-axis zoom, preserving the illustration's proportions.
-		ApplyNodeLayout(card, "%Portrait", useToriiLayout, Vector2.One * ToriiPortraitScale);
-		ApplyNodeLayout(card, "%TitleBanner", useToriiLayout, Vector2.One * ToriiBannerScale);
+		ApplyNodeLayout(card, "%Frame", useToriiLayout, new Vector2(frameWidthScale, 1f));
+		ApplyNodeLayout(card, "%TitleBanner", useToriiLayout,
+			new Vector2(ToriiBannerWidthScale, ToriiBannerHeightScale));
 	}
 
 	private static void ApplyNodeLayout(NCard card, string path, bool useToriiLayout, Vector2 factor)

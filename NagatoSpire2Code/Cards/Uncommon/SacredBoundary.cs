@@ -13,7 +13,8 @@ namespace NagatoSpire2.NagatoSpire2Code.Cards.Uncommon;
 
 public sealed class SacredBoundary() : NagatoCardModel(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
-	protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(2)];
+	public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
+	protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(1)];
 
 	protected override IEnumerable<IHoverTip> AdditionalHoverTips => HoverTipFactory.FromAffliction<Sealed>();
 
@@ -40,5 +41,9 @@ public sealed class SacredBoundary() : NagatoCardModel(1, CardType.Skill, CardRa
 		}
 	}
 
-	protected override void OnUpgrade() => DynamicVars.Cards.UpgradeValueBy(1m);
+	protected override void OnUpgrade()
+	{
+		DynamicVars.Cards.UpgradeValueBy(1m);
+		RemoveKeyword(CardKeyword.Exhaust);
+	}
 }

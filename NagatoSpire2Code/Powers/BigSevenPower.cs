@@ -23,7 +23,7 @@ public sealed class BigSevenPower : NagatoPowerModel
 
 	public override Task BeforeCardPlayed(CardPlay cardPlay)
 	{
-		if (cardPlay.Player == Owner.Player && !(cardPlay.Card is Shell && NagatoCardSlots.IsSalvo(cardPlay.Card)))
+		if (cardPlay.Player == Owner.Player && !(cardPlay.Card is Shell && NagatoLoadingPile.IsSalvo(cardPlay.Card)))
 			GetInternalData<Data>().Plays[cardPlay] = Amount;
 		return Task.CompletedTask;
 	}
@@ -38,10 +38,10 @@ public sealed class BigSevenPower : NagatoPowerModel
 		for (int i = 0; i < count; i++)
 		{
 			if (Owner.IsDead || CombatManager.Instance.IsOverOrEnding || Owner.Player.PlayerCombatState != state ||
-				NagatoCardSlots.GetEmptySlotCount(Owner.Player) == 0)
+				NagatoLoadingPile.GetRemainingCapacity(Owner.Player) == 0)
 				break;
 			var shell = combat.CreateCard<Shell>(Owner.Player);
-			await NagatoCardSlots.Load(choiceContext, shell, generated: true);
+			await NagatoLoadingPile.Load(choiceContext, shell, generated: true);
 		}
 	}
 }

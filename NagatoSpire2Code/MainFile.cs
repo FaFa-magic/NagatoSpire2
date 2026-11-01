@@ -28,6 +28,8 @@ public static class MainFile
 		var assembly = Assembly.GetExecutingAssembly();
 
 		Logger = RitsuLibFramework.CreateLogger(ModId);
+		NagatoLoadingPile.Register();
+		NagatoLoadingInput.Register();
 		ModTypeDiscoveryHub.RegisterModAssembly(ModId, assembly);
 		RitsuLibFramework.EnsureGodotScriptsRegistered(assembly, Logger);
 		NagatoConfigPage.Register();
@@ -37,7 +39,6 @@ public static class MainFile
 		NagatoCombatStartVoice.Register();
 		NagatoFleetVoteSync.Register();
 		InkStainedSteelSakuraRun.Register();
-		NagatoOrbHistory.Register();
 		CardUpgradeReward.Register();
 		CardSealReward.Register();
 		ModHelper.SubscribeForCombatStateHooks("nagato_card_bound_orbs", state =>
@@ -77,6 +78,7 @@ public static class MainFile
 		cardVisualPatcher.RegisterPatch<NagatoChoiceScreenPatch>();
 		cardVisualPatcher.RegisterPatch<NagatoCardOrbVisualPatch>();
 		cardVisualPatcher.RegisterPatch<NagatoWhiteLightVisualBootstrapPatch>();
+		cardVisualPatcher.RegisterPatch<NagatoBarrageHitTimingPatch>();
 		if (!cardVisualPatcher.PatchAll())
 			Logger.ErrorNoTrace("Nagato card visual patches failed to apply.");
 
@@ -101,13 +103,11 @@ public static class MainFile
 			throw new InvalidOperationException("Critical Nagato Spine patches failed.");
 
 		var orbPatcher = RitsuLibFramework.CreatePatcher(ModId, "nagato_orb_patches");
-		orbPatcher.RegisterPatch<NagatoOrbHistoryPatches.RecordPatch>();
 		orbPatcher.RegisterPatch<NagatoCardOrbKeywordPatch>();
-		orbPatcher.RegisterPatch<NagatoCardSlotPatches.DrawPatch>();
-		orbPatcher.RegisterPatch<NagatoCardSlotPatches.PlayPatch>();
-		orbPatcher.RegisterPatch<NagatoCardSlotPatches.TurnEndPatch>();
-		orbPatcher.RegisterPatch<NagatoCardSlotPatches.ReadyPatch>();
-		orbPatcher.RegisterPatch<NagatoCardSlotPatches.LayoutPatch>();
+		orbPatcher.RegisterPatch<NagatoLoadingPatches.DrawPatch>();
+		orbPatcher.RegisterPatch<NagatoLoadingPatches.PlayPatch>();
+		orbPatcher.RegisterPatch<NagatoLoadingPatches.ReadyPatch>();
+		orbPatcher.RegisterPatch<NagatoLoadingPatches.LayoutPatch>();
 		if (!orbPatcher.PatchAll())
 			throw new InvalidOperationException("Critical Nagato orb patches failed.");
 
@@ -129,6 +129,11 @@ public static class MainFile
 		platingPatcher.RegisterPatch<NagatoDexterityPlatingPatch>();
 		if (!platingPatcher.PatchAll())
 			throw new InvalidOperationException("Critical Nagato Plating patches failed.");
+
+		var removalPatcher = RitsuLibFramework.CreatePatcher(ModId, "nagato_deck_removal_patches");
+		removalPatcher.RegisterPatch<NagatoDeckRemovalPatch>();
+		if (!removalPatcher.PatchAll())
+			throw new InvalidOperationException("Critical Nagato deck removal patch failed.");
 
 		RitsuLibFramework.SubscribeLifecycleOnce<DeferredInitializationCompletedEvent>(_ =>
 		{

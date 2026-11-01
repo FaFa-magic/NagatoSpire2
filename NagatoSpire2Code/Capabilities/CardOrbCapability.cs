@@ -26,7 +26,6 @@ public sealed class CardOrbCapability : CardCapability, ICardDescriptionContribu
 	private int _handFocus;
 	private Player? _focusOwner;
 	private int _shadowDiscount;
-	private int _orbUpgradeLevel;
 
 	public IReadOnlyList<OrbModel> Orbs
 	{
@@ -80,12 +79,11 @@ public sealed class CardOrbCapability : CardCapability, ICardDescriptionContribu
 		return clone;
 	}
 
-	protected override JsonNode? SaveAdditionalState() => _orbs.Count == 0 && _shadowDiscount == 0 && _handFocus == 0 && _orbUpgradeLevel == 0 ? null : new JsonObject
+	protected override JsonNode? SaveAdditionalState() => _orbs.Count == 0 && _shadowDiscount == 0 && _handFocus == 0 ? null : new JsonObject
 	{
 		["orbs"] = new JsonArray(_orbs.Select(orb => (JsonNode?)JsonValue.Create(orb.Id.ToString())).ToArray()),
 		["handFocus"] = _handFocus,
-		["shadowDiscount"] = _shadowDiscount,
-		["orbUpgradeLevel"] = _orbUpgradeLevel
+		["shadowDiscount"] = _shadowDiscount
 	};
 
 	protected override void LoadAdditionalState(JsonNode? state, int schemaVersion)
@@ -97,16 +95,6 @@ public sealed class CardOrbCapability : CardCapability, ICardDescriptionContribu
 		_handFocus = state?["handFocus"]?.GetValue<int>() ?? 0;
 		_focusOwner = null;
 		_shadowDiscount = Math.Max(0, state?["shadowDiscount"]?.GetValue<int>() ?? _orbs.Count(orb => orb is ShadowOrb));
-		_orbUpgradeLevel = state?["orbUpgradeLevel"]?.GetValue<int>() ?? 0;
-	}
-
-	internal bool RegisterOrbUpgrade(int level)
-	{
-		if (level <= _orbUpgradeLevel)
-			return false;
-		_orbUpgradeLevel = level;
-		MarkDirty();
-		return true;
 	}
 
 	internal void ApplyInnateAffliction()

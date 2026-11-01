@@ -1,12 +1,20 @@
 {
+  "NAGATO_SPIRE2_BIG_SEVEN_SAKURA.title": "BIG SEVEN-桜",
+  "NAGATO_SPIRE2_BIG_SEVEN_SAKURA.description": "画面左から小型弾44発と大型弾16発を発射する。\n弾は最初に命中した敵で消え、命中しなければダメージを与えない。\n斉射カウントはターンをまたいで累積し、戦闘終了時に0になる。",
   "NAGATO_SPIRE2_DIAMOND.title": "ダイヤ",
   "NAGATO_SPIRE2_DIAMOND.description": "長門専用の通貨。\nボス戦に勝利するたびに1個獲得する。\n同じプロフィール内で周回をまたいで保存され、ソロとマルチで共有する。",
   "NAGATO_SPIRE2_LOADING.title": "装填",
-  "NAGATO_SPIRE2_LOADING.description": "カードを空いているカードスロットに入れる。\nターン終了時、すべてのスロットが埋まっていれば[gold]斉射[/gold]する。",
+  "NAGATO_SPIRE2_LOADING.description": "装填エリアにカードを入れる。上限8枚。\n手札を右クリックするとエナジーを消費せず装填できる。空なら0コストから始め、直前の装填時に記録したコストより1高いカードを装填する。Xは現在のエナジーを記録する。\n効果による装填はコスト制限を受けない。\nターン終了時に[gold]斉射[/gold]する。",
+  "NAGATO_SPIRE2_LOADING_PILE.heading": "装填 {Count}/{Capacity} · 次は{NextCost}コスト",
+  "NAGATO_SPIRE2_LOADING_PILE.instruction": "手札を右クリックで装填 · クリックで確認",
+  "NAGATO_SPIRE2_LOADING_PILE.remoteInstruction": "クリックで確認 · 後入れ先出し",
+  "NAGATO_SPIRE2_CARDPILE_LOADING_PILE.title": "装填エリア",
+  "NAGATO_SPIRE2_CARDPILE_LOADING_PILE.description": "装填順に表示され、斉射では後から装填したカードからプレイする。",
+  "NAGATO_SPIRE2_CARDPILE_LOADING_PILE.empty": "装填エリアは空。",
   "NAGATO_SPIRE2_RESIDENCE.title": "寄宿",
   "NAGATO_SPIRE2_RESIDENCE.description": "1枚のカードに最大3個のオーブが宿り、効果を発揮する。上限で追加すると、最初のオーブを[gold]解放[/gold]する。\nそのカードが[gold]廃棄[/gold]されると、宿ったオーブを順に[gold]解放[/gold]する。",
   "NAGATO_SPIRE2_SALVO.title": "斉射",
-  "NAGATO_SPIRE2_SALVO.description": "ターン終了時、すべてのカードスロットが埋まっていれば、中のカードを順に自動プレイする。",
+  "NAGATO_SPIRE2_SALVO.description": "ターン終了時の手札破棄後、装填したカードを後入れ先出しで、コストを支払わず自動プレイする。\n斉射中に装填したカードは次の斉射まで待機する。",
   "NAGATO_SPIRE2_TEMPORARY_POWER.title": "一時的な効果",
   "NAGATO_SPIRE2_TEMPORARY_POWER.description": "ターン終了時に消える一時的なバフとデバフ。"
 }

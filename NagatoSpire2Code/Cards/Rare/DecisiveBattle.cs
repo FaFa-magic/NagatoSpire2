@@ -24,12 +24,12 @@ public sealed class DecisiveBattle() : NagatoCardModel(3, CardType.Skill, CardRa
 		for (int i = 0; i < count; i++)
 		{
 			if (Owner.Creature.IsDead || CombatManager.Instance.IsOverOrEnding || Owner.PlayerCombatState != state ||
-				NagatoCardSlots.GetEmptySlotCount(Owner) == 0)
+				NagatoLoadingPile.GetRemainingCapacity(Owner) == 0)
 				break;
 			var shell = combat.CreateCard<Shell>(Owner);
 			if (IsUpgraded)
 				CardCmd.Upgrade(shell);
-			await NagatoCardSlots.Load(choiceContext, shell, generated: true);
+			await NagatoLoadingPile.Load(choiceContext, shell, generated: true);
 		}
 	}
 

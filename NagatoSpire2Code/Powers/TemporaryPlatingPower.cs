@@ -23,6 +23,13 @@ public sealed class TemporaryPlatingPower : NagatoTempPowerModel<PlatingPower, P
 
 	protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.FromPower<PlatingPower>()];
 
+	public override async Task BeforeApplied(Creature target, decimal amount, Creature? applier, CardModel? cardSource)
+	{
+		if (amount > 0m)
+			target.GetPower<ForgeKaguraPower>()?.ConsumePendingBonus();
+		await base.BeforeApplied(target, amount, applier, cardSource);
+	}
+
 	public override async Task AfterPowerAmountChanged(PlayerChoiceContext choiceContext, PowerModel power,
 		decimal amount, Creature? applier, CardModel? cardSource)
 	{
@@ -35,6 +42,8 @@ public sealed class TemporaryPlatingPower : NagatoTempPowerModel<PlatingPower, P
 		}
 		if (power != this)
 			return;
+		if (amount > 0m && amount != Amount)
+			Owner.GetPower<ForgeKaguraPower>()?.ConsumePendingBonus();
 		_internalChanges++;
 		try
 		{

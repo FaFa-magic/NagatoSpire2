@@ -51,7 +51,7 @@ public sealed class ShellSelection() : NagatoCardModel(1, CardType.Skill, CardRa
 		await NagatoChoiceCmd.Choose(choiceContext, Owner, options, async shell =>
 		{
 			var orb = ModelDb.GetById<OrbModel>(NagatoCardOrbs.Get(shell).Single().Id);
-			await NagatoCardSlots.Load(choiceContext, shell, generated: true);
+			await NagatoLoadingPile.Load(choiceContext, shell, generated: true);
 			if (IsUpgraded && !HasBeenRemovedFromState && Pile?.IsCombatPile == true && Owner.PlayerCombatState == state &&
 				!CombatManager.Instance.IsOverOrEnding && !Owner.Creature.IsDead)
 				await NagatoCardOrbs.Bind(choiceContext, this, orb.ToMutable());
