@@ -1,0 +1,10 @@
+{
+  "NAGATO_SPIRE2_POWER_BIG_SEVEN_POWER.description": "Whenever you play a card, [gold]Load[/gold] {Amount} {Amount:plural:[gold]Shell[/gold]|[gold]Shells[/gold]}.\n[gold]Shells[/gold] automatically played by [gold]Salvo[/gold] do not trigger this effect.",
+  "NAGATO_SPIRE2_POWER_BIG_SEVEN_POWER.title": "BIG SEVEN",
+  "NAGATO_SPIRE2_POWER_OPERATION_VICTORY_POWER.description": "Whenever you generate a card, host {Amount} random {Amount:plural:Orb|Orbs} in it.",
+  "NAGATO_SPIRE2_POWER_OPERATION_VICTORY_POWER.title": "Operation Victory",
+  "NAGATO_SPIRE2_POWER_OVERFLOW_DRAW_POWER.description": "Cards drawn while your hand is full go to your discard pile.",
+  "NAGATO_SPIRE2_POWER_OVERFLOW_DRAW_POWER.title": "Overflow",
+  "NAGATO_SPIRE2_POWER_STILL_WATERS_POWER.description": "At the start of each turn, draw {Amount} additional cards.\nYour hand limit is [red]reduced[/red] by {Amount}.",
+  "NAGATO_SPIRE2_POWER_STILL_WATERS_POWER.title": "Still Waters"
+}

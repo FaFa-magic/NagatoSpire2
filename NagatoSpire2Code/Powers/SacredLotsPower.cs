@@ -39,8 +39,7 @@ public sealed class SacredLotsPower : NagatoPowerModel
 			await CardPileCmd.AddGeneratedCardToCombat(selected, PileType.Draw, player, CardPilePosition.Random);
 		foreach (var card in cards.Where(card => card != selected))
 		{
-			if (Owner.IsDead || CombatManager.Instance.IsOverOrEnding || player.PlayerCombatState != state ||
-				NagatoLoadingPile.GetRemainingCapacity(player) == 0)
+			if (Owner.IsDead || CombatManager.Instance.IsOverOrEnding || player.PlayerCombatState != state)
 				break;
 			if (card.Affliction is not Sealed)
 			{

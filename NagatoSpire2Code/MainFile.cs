@@ -134,13 +134,5 @@ public static class MainFile
 		removalPatcher.RegisterPatch<NagatoDeckRemovalPatch>();
 		if (!removalPatcher.PatchAll())
 			throw new InvalidOperationException("Critical Nagato deck removal patch failed.");
-
-		RitsuLibFramework.SubscribeLifecycleOnce<DeferredInitializationCompletedEvent>(_ =>
-		{
-			var overflowPatcher = RitsuLibFramework.CreatePatcher(ModId, "nagato_overflow_draw_patches");
-			overflowPatcher.RegisterPatch<NagatoOverflowDrawPatch>();
-			if (!overflowPatcher.PatchAll())
-				throw new InvalidOperationException("Critical Nagato overflow draw patches failed.");
-		});
 	}
 }

@@ -20,8 +20,7 @@ public abstract class LoadingRelicModel : NagatoRelicModel
 		IEnumerable<Creature> participants)
 	{
 		if (side != CombatSide.Player || !participants.Contains(Owner.Creature) || Owner.Creature.IsDead ||
-			CombatManager.Instance.IsOverOrEnding || Owner.Creature.CombatState is not { } combat ||
-			NagatoLoadingPile.GetRemainingCapacity(Owner) == 0)
+			CombatManager.Instance.IsOverOrEnding || Owner.Creature.CombatState is not { } combat)
 			return;
 		Flash();
 		var card = combat.CreateCard<Shell>(Owner);

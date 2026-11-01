@@ -1,0 +1,14 @@
+{
+  "NAGATO_SPIRE2_CARD_OPERATION_VICTORY.title": "捷号作戦",
+  "NAGATO_SPIRE2_CARD_OPERATION_VICTORY.description": "カードを1枚生成するたび、そのカードにランダムなオーブを1個宿す。",
+  "NAGATO_SPIRE2_CARD_RELOAD_COMPLETE.title": "装填完了",
+  "NAGATO_SPIRE2_CARD_RELOAD_COMPLETE.description": "[gold]装填[/gold]エリアを[gold]砲弾[/gold]で埋める。",
+  "NAGATO_SPIRE2_CARD_SHELL_SELECTION.title": "弾種選定",
+  "NAGATO_SPIRE2_CARD_SHELL_SELECTION.description": "[gold]風[/gold]・[gold]林[/gold]・[gold]火[/gold]・[gold]山[/gold]のいずれかを宿した[gold]砲弾[/gold]1枚を[gold]装填[/gold]する。{IfUpgraded:show:\nこのカードにも選んだオーブを宿す。|}",
+  "NAGATO_SPIRE2_CARD_BIG_SEVEN.title": "BIG SEVEN",
+  "NAGATO_SPIRE2_CARD_BIG_SEVEN.description": "カードを1枚プレイするたび、[gold]砲弾[/gold]1枚を[gold]装填[/gold]する。\n[gold]斉射[/gold]で自動プレイされた[gold]砲弾[/gold]はこの効果を発動しない。",
+  "NAGATO_SPIRE2_CARD_DECISIVE_BATTLE.title": "艦隊決戦",
+  "NAGATO_SPIRE2_CARD_DECISIVE_BATTLE.description": "[gold]廃棄札[/gold]の[gold]砲弾[/gold]1枚につき、{IfUpgraded:show:[gold]砲弾+[/gold]|[gold]砲弾[/gold]}1枚を[gold]装填[/gold]する。",
+  "NAGATO_SPIRE2_CARD_STILL_WATERS.title": "明鏡止水",
+  "NAGATO_SPIRE2_CARD_STILL_WATERS.description": "ターン開始時、追加で{Cards:diff()}枚引く。\n手札上限が{Cards:diff()}枚[red]減る[/red]。\n手札が満杯の時、引いたカードは捨て札になる。"
+}

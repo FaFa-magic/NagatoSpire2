@@ -1,0 +1,10 @@
+{
+  "NAGATO_SPIRE2_POWER_BIG_SEVEN_POWER.description": "每打出1张牌，[gold]装填[/gold]{Amount}张[gold]炮弹[/gold]。\n[gold]齐射[/gold]自动打出的[gold]炮弹[/gold]不会触发此效果。",
+  "NAGATO_SPIRE2_POWER_BIG_SEVEN_POWER.title": "BIG SEVEN",
+  "NAGATO_SPIRE2_POWER_OPERATION_VICTORY_POWER.description": "每当你生成1张牌，在其上寄宿{Amount}个随机充能球。",
+  "NAGATO_SPIRE2_POWER_OPERATION_VICTORY_POWER.title": "捷号作战",
+  "NAGATO_SPIRE2_POWER_OVERFLOW_DRAW_POWER.description": "手牌满时，抽到的牌进入弃牌堆。",
+  "NAGATO_SPIRE2_POWER_OVERFLOW_DRAW_POWER.title": "溢流",
+  "NAGATO_SPIRE2_POWER_STILL_WATERS_POWER.description": "每回合开始时，额外抽{Amount}张牌。\n手牌上限[red]减少[/red]{Amount}张。",
+  "NAGATO_SPIRE2_POWER_STILL_WATERS_POWER.title": "明镜止水"
+}

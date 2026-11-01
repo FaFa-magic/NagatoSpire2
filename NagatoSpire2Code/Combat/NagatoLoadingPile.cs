@@ -16,7 +16,6 @@ namespace NagatoSpire2.NagatoSpire2Code.Combat;
 
 public static class NagatoLoadingPile
 {
-	public const int Capacity = 8;
 	private static readonly ConditionalWeakTable<PlayerCombatState, LoadingState> States = new();
 	public static PileType PileType { get; private set; }
 
@@ -56,14 +55,6 @@ public static class NagatoLoadingPile
 		PileType.GetPile(player).Cards.Where(card => !card.HasBeenRemovedFromState)
 			.OrderBy(card => card.Capability<LoadingCardCapability>()?.Sequence ?? 0).ToArray();
 
-	public static int GetRemainingCapacity(Player player)
-	{
-		if (player.PlayerCombatState == null)
-			return 0;
-		var cards = GetCards(player);
-		return Math.Max(0, Capacity - cards.Count - GetState(player).Pending.Count(card => !cards.Contains(card)));
-	}
-
 	public static int GetCurrentCost(CardModel card) => card.EnergyCost.CostsX
 		? card.EnergyCost.GetAmountToSpend() : card.EnergyCost.GetWithModifiers(CostModifiers.All);
 
@@ -75,7 +66,7 @@ public static class NagatoLoadingPile
 
 	public static bool CanLoadManually(CardModel card) => card.Owner?.PlayerCombatState is { Phase: PlayerTurnPhase.Play } state &&
 		CanResolve(card.Owner, state) && card.Owner.IsActiveForHooks && card.Pile == state.Hand && IsEnabled(card.Owner) &&
-		GetRemainingCapacity(card.Owner) > 0 && GetCurrentCost(card) >= 0 && GetCurrentCost(card) == GetNextCost(card.Owner);
+		GetCurrentCost(card) >= 0 && GetCurrentCost(card) == GetNextCost(card.Owner);
 
 	public static bool IsLoaded(CardModel card) => card.Owner?.PlayerCombatState != null && card.Pile?.Type == PileType;
 
@@ -130,7 +121,7 @@ public static class NagatoLoadingPile
 				play.LoadAfterPlay = true;
 			return;
 		}
-		if (IsLoaded(card) || loading.Pending.Contains(card) || GetRemainingCapacity(player) == 0)
+		if (IsLoaded(card) || loading.Pending.Contains(card))
 			return;
 		loading.Enabled = true;
 		loading.Sequence = Math.Max(loading.Sequence, GetCards(player).Select(model =>

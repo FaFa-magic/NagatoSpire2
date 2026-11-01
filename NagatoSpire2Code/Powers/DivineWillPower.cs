@@ -42,8 +42,7 @@ public sealed class DivineWillPower : NagatoPowerModel, INagatoChoiceListener
 		Flash();
 		for (int i = 0; i < count; i++)
 		{
-			if (Owner.IsDead || CombatManager.Instance.IsOverOrEnding || Owner.Player.PlayerCombatState != state ||
-				NagatoLoadingPile.GetRemainingCapacity(Owner.Player) == 0)
+			if (Owner.IsDead || CombatManager.Instance.IsOverOrEnding || Owner.Player.PlayerCombatState != state)
 				break;
 			var shell = combat.CreateCard<Shell>(Owner.Player);
 			if (i < upgraded)

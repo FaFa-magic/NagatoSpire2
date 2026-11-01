@@ -1,0 +1,14 @@
+{
+  "NAGATO_SPIRE2_CARD_OPERATION_VICTORY.title": "Operation Victory",
+  "NAGATO_SPIRE2_CARD_OPERATION_VICTORY.description": "Whenever you generate a card, host 1 random Orb in it.",
+  "NAGATO_SPIRE2_CARD_RELOAD_COMPLETE.title": "Reload Complete",
+  "NAGATO_SPIRE2_CARD_RELOAD_COMPLETE.description": "Fill the [gold]Loading[/gold] area with [gold]Shells[/gold].",
+  "NAGATO_SPIRE2_CARD_SHELL_SELECTION.title": "Shell Selection",
+  "NAGATO_SPIRE2_CARD_SHELL_SELECTION.description": "[gold]Load[/gold] a [gold]Shell[/gold] hosting [gold]Wind[/gold], [gold]Forest[/gold], [gold]Fire[/gold], or [gold]Mountain[/gold].{IfUpgraded:show:\nThis card also hosts the chosen Orb.|}",
+  "NAGATO_SPIRE2_CARD_BIG_SEVEN.title": "BIG SEVEN",
+  "NAGATO_SPIRE2_CARD_BIG_SEVEN.description": "Whenever you play a card, [gold]Load[/gold] a [gold]Shell[/gold].\n[gold]Shells[/gold] automatically played by [gold]Salvo[/gold] do not trigger this effect.",
+  "NAGATO_SPIRE2_CARD_DECISIVE_BATTLE.title": "Decisive Battle",
+  "NAGATO_SPIRE2_CARD_DECISIVE_BATTLE.description": "For each [gold]Shell[/gold] in your Exhaust Pile, [gold]Load[/gold] a {IfUpgraded:show:[gold]Shell+[/gold]|[gold]Shell[/gold]}.",
+  "NAGATO_SPIRE2_CARD_STILL_WATERS.title": "Still Waters",
+  "NAGATO_SPIRE2_CARD_STILL_WATERS.description": "At the start of each turn, draw {Cards:diff()} additional cards.\nYour hand limit is [red]reduced[/red] by {Cards:diff()}.\nCards drawn while your hand is full go to your discard pile."
+}

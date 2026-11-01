@@ -200,7 +200,6 @@ public partial class NNagatoLoadingPile : Control
 		}
 		var title = new LocString("static_hover_tips", "NAGATO_SPIRE2_LOADING_PILE.heading");
 		title.Add("Count", cards.Count);
-		title.Add("Capacity", NagatoLoadingPile.Capacity);
 		title.Add("NextCost", NagatoLoadingPile.GetNextCost(_player));
 		_heading.Text = title.GetFormattedText();
 		_heading.Position = new Vector2(12f, 4f);
@@ -222,7 +221,7 @@ public partial class NNagatoLoadingPile : Control
 			var entry = _entries.First(entry => entry.Model == cards[i]);
 			entry.Hitbox.Size = size;
 			entry.Hitbox.Position = new Vector2(12f + spacing * i, 37f);
-			entry.Hitbox.ZIndex = i;
+			_panel.MoveChild(entry.Hitbox, i + 2);
 			entry.Hitbox.MouseFilter = PreviewBlocked ? MouseFilterEnum.Ignore : MouseFilterEnum.Pass;
 			entry.Node.Scale = Vector2.One * scale;
 			entry.Node.Position = size * 0.5f;

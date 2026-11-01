@@ -1,0 +1,10 @@
+{
+  "NAGATO_SPIRE2_POWER_BIG_SEVEN_POWER.description": "カードを1枚プレイするたび、[gold]砲弾[/gold]{Amount}枚を[gold]装填[/gold]する。\n[gold]斉射[/gold]で自動プレイされた[gold]砲弾[/gold]はこの効果を発動しない。",
+  "NAGATO_SPIRE2_POWER_BIG_SEVEN_POWER.title": "BIG SEVEN",
+  "NAGATO_SPIRE2_POWER_OPERATION_VICTORY_POWER.description": "カードを1枚生成するたび、そのカードにランダムなオーブを{Amount}個宿す。",
+  "NAGATO_SPIRE2_POWER_OPERATION_VICTORY_POWER.title": "捷号作戦",
+  "NAGATO_SPIRE2_POWER_OVERFLOW_DRAW_POWER.description": "手札が満杯の時、引いたカードは捨て札になる。",
+  "NAGATO_SPIRE2_POWER_OVERFLOW_DRAW_POWER.title": "溢流",
+  "NAGATO_SPIRE2_POWER_STILL_WATERS_POWER.description": "ターン開始時、追加で{Amount}枚引く。\n手札上限が{Amount}枚[red]減る[/red]。",
+  "NAGATO_SPIRE2_POWER_STILL_WATERS_POWER.title": "明鏡止水"
+}

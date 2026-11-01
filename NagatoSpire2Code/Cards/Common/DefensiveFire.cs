@@ -25,8 +25,7 @@ public sealed class DefensiveFire() : NagatoCardModel(1, CardType.Skill, CardRar
 			return;
 
 		await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, cardPlay);
-		if (CombatManager.Instance.IsOverOrEnding || Owner.Creature.IsDead || Owner.PlayerCombatState != state ||
-			NagatoLoadingPile.GetRemainingCapacity(Owner) == 0)
+		if (CombatManager.Instance.IsOverOrEnding || Owner.Creature.IsDead || Owner.PlayerCombatState != state)
 			return;
 		var selected = (await CardSelectCmd.FromHand(choiceContext, Owner,
 			new CardSelectorPrefs(SelectionScreenPrompt, 1), filter: null, source: this)).FirstOrDefault();
