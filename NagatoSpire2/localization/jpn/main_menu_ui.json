@@ -1,0 +1,6 @@
+{
+  "NAGATO_BACKYARD.entrance": "寮舎",
+  "NAGATO_BACKYARD.tooltip": "寮舎で旅の仲間とひと休み。マルチプレイでは入室時に準備を解除します。退出後に改めて準備してください。",
+  "NAGATO_BACKYARD.status": "寮舎 · 桜の間のひと休み",
+  "NAGATO_BACKYARD.multiplayer_status": "寮舎 · 準備未完了"
+}

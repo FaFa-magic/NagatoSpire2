@@ -95,6 +95,8 @@ public sealed class NagatoSkinSelectPatch : IPatchMethod
 		NagatoSkinSelectPanelController.OnCharacterSelected(__instance, characterModel);
 		NNagatoCharacterSelectDiamondCounter.Update(__instance,
 			characterModel is NagatoCharacter && !charSelectButton.IsLocked && !charSelectButton.IsRandom);
+		NagatoBackyardController.Update(__instance,
+			characterModel is NagatoCharacter && !charSelectButton.IsLocked && !charSelectButton.IsRandom);
 	}
 }
 

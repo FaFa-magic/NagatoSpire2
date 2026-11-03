@@ -96,6 +96,9 @@ public static class MainFile
 		spinePatcher.RegisterPatch<NagatoSkinSelectPatch>();
 		spinePatcher.RegisterPatch<NagatoSkinSelectEmbarkPatch>();
 		spinePatcher.RegisterPatch<NagatoSkinSelectUnreadyPatch>();
+		spinePatcher.RegisterPatch<NagatoBackyardReadyGuardPatch>();
+		spinePatcher.RegisterPatch<NagatoBackyardEmbarkGuardPatch>();
+		spinePatcher.RegisterPatch<NagatoBackyardLifecyclePatch>();
 		spinePatcher.RegisterPatch<NagatoCombatSpineIdleBootstrapPatch>();
 		spinePatcher.RegisterPatch<NagatoDeathAnimationCuePatch>();
 

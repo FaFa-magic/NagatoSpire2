@@ -1,0 +1,54 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://NagatoSpire2Code/Nodes/Ui/NNagatoBackyardScreen.cs" id="1_script"]
+[ext_resource type="Texture2D" path="res://NagatoSpire2/images/ui/backyard/nagato_backyard_day.png" id="2_background"]
+[ext_resource type="PackedScene" path="res://scenes/ui/back_button.tscn" id="3_back"]
+[ext_resource type="FontVariation" path="res://themes/spectral_glphy_space_two.tres" id="4_font"]
+
+[node name="NagatoBackyard" type="Control"]
+z_index = 100
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+script = ExtResource("1_script")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_background")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Stage" type="Node2D" parent="."]
+
+[node name="Status" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -510.0
+offset_top = 24.0
+offset_right = -35.0
+offset_bottom = 72.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.965, 0.89, 1)
+theme_override_colors/font_outline_color = Color(0.19, 0.11, 0.09, 0.85)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="BackButton" parent="." instance=ExtResource("3_back")]
+offset_top = -165.0
+offset_bottom = -55.0
