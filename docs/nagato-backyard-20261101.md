@@ -54,6 +54,16 @@
 - 最新 Release 构建 0 警告、0 错误；最新隔离原生引擎回归 **1003 项检查通过，错误日志为空**。包含原有主机／客户端取消准备与返回测试，但不等于 Steam 双端实机联机测试。
 - 检查文件：`.codex-build/nagato-backyard-20261101/layout-final-native.log`、`layout-final-error.log`；三语预览 `entrance-{zhs,eng,jpn}-final.png`。预览副本存于项目 `art_sources/ui/backyard_20261101/`。
 
+## 后宅入口悬停调整（2026-11-08）
+
+- 按钮使用 `Arrow` 光标类型，沿用游戏 `NCursorManager` 已注册的自定义光标，不切换系统手形、不接管或隐藏全局光标。
+- 清空 `TooltipText`，不再显示后宅悬停说明。按钮下方常驻的中英日名称继续保留。
+- 仅 `Icon` 围绕自身中心平滑缩放至 **1.05 倍**；根节点、点击范围和名称文字不缩放、不移动，也不再整体调色。
+- 图标使用独立的 `nagato_backyard_icon_outline.gdshader` 生成暖白细轮廓，悬停时显示、离开时取消，保留原图，不重绘贴图；材质 `resource_local_to_scene=true`，多个入口实例之间互不影响。
+- Release 编译 0 警告、0 错误。隔离 Godot 原生回归 **1017 项检查通过，错误日志为空**：包括光标类型、空提示、准确缩放、描边开关、文字/点击范围不变、实例独立、快速进出、禁用/隐藏清理，以及原有中英日布局、后宅进入退出与主机/客户端取消准备测试。
+- 记录：`.codex-build/nagato-backyard-20261101/hover-20261108-native.log`、`hover-20261108-error.log`；预览 `entrance-hover-20261108.png` 左侧正常、右侧悬停。副本在 `art_sources/ui/backyard_hover_20261108/`。
+- 未修改正式游戏安装目录。发布时需同步更新 DLL 与含新 shader 的 PCK。
+
 ## 美术与提示词
 
 使用内置 imagegen，未使用 CLI/API 后备路径。背景以项目原夜间休息房为编辑对象；图标以本地 AssetBundles 导出的 `bg_moran_2` 为建筑与配色参考。以下为最终生成提示词。

@@ -8,31 +8,41 @@ namespace NagatoSpire2.NagatoSpire2Code.Nodes.Ui;
 public partial class NNagatoBackyardEntrance : NButton
 {
 	private Tween? _hoverTween;
+	private TextureRect _icon = null!;
+	private ShaderMaterial _outline = null!;
 	public Action? OpenRequested { get; set; }
 
 	public override void _Ready()
 	{
+		_icon = GetNode<TextureRect>("Icon");
+		_outline = (ShaderMaterial)_icon.Material;
+		_icon.PivotOffset = _icon.Size * 0.5f;
+		_icon.Scale = Vector2.One;
+		_outline.SetShaderParameter("outline_strength", 0f);
+		// The game's custom cursor is registered for Arrow, not PointingHand.
+		MouseDefaultCursorShape = CursorShape.Arrow;
+		TooltipText = string.Empty;
 		ConnectSignals();
 		GetNode<Label>("Label").Text = new LocString("main_menu_ui", "NAGATO_BACKYARD.entrance").GetFormattedText();
-		TooltipText = new LocString("main_menu_ui", "NAGATO_BACKYARD.tooltip").GetFormattedText();
 		Connect(SignalName.Released, Callable.From<NClickableControl>(_ => OpenRequested?.Invoke()));
 	}
 
 	protected override void OnFocus()
 	{
 		base.OnFocus();
-		AnimateHover(1.06f, new Color(1.08f, 1.04f, 1.02f));
+		AnimateHover(true);
 	}
 
-	protected override void OnUnfocus() => AnimateHover(1f, Colors.White);
+	protected override void OnUnfocus() => AnimateHover(false);
 
-	private void AnimateHover(float scale, Color color)
+	private void AnimateHover(bool focused)
 	{
 		_hoverTween?.Kill();
 		_hoverTween = CreateTween().SetParallel();
-		_hoverTween.TweenProperty(this, "scale", Vector2.One * scale, 0.14f)
+		// Only the artwork grows: keep the hit rectangle and caption stationary.
+		_hoverTween.TweenProperty(_icon, "scale", Vector2.One * (focused ? 1.05f : 1f), 0.14f)
 			.SetTrans(Tween.TransitionType.Cubic).SetEase(Tween.EaseType.Out);
-		_hoverTween.TweenProperty(this, "modulate", color, 0.14f);
+		_hoverTween.TweenProperty(_outline, "shader_parameter/outline_strength", focused ? 1f : 0f, 0.14f);
 	}
 
 	public override void _ExitTree()
