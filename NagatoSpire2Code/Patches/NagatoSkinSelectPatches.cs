@@ -86,12 +86,13 @@ public sealed class NagatoSkinSelectPatch : IPatchMethod
 		new(
 			typeof(NCharacterSelectScreen),
 			nameof(NCharacterSelectScreen.SelectCharacter),
-			[typeof(NCharacterSelectButton), typeof(CharacterModel)])
+			[typeof(NCharacterSelectButton)])
 	];
 
 	[HarmonyPostfix]
-	public static void Postfix(NCharacterSelectScreen __instance, NCharacterSelectButton charSelectButton, CharacterModel characterModel)
+	public static void Postfix(NCharacterSelectScreen __instance, NCharacterSelectButton charSelectButton)
 	{
+		CharacterModel characterModel = charSelectButton.Character;
 		NagatoSkinSelectPanelController.OnCharacterSelected(__instance, characterModel);
 		NNagatoCharacterSelectDiamondCounter.Update(__instance,
 			characterModel is NagatoCharacter && !charSelectButton.IsLocked && !charSelectButton.IsRandom);

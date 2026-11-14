@@ -200,7 +200,7 @@ public partial class NNagatoFleetVoteScreen : Control, IOverlayScreen
 				NDebugAudioManager.Instance?.Play("map_split_tick.mp3", 0.15f, PitchVariance.Small);
 			}), 0f, 1f, 1.2).SetTrans(Tween.TransitionType.Sine).SetEase(Tween.EaseType.Out);
 			tween.TweenInterval(rng.NextFloat(0.05f, 0.3f));
-			if (!await tween.AwaitFinished(this))
+			if (await tween.AwaitFinished(this, Lifetime) != TweenOutcome.Finished)
 				return;
 		}
 		Highlight(winner);

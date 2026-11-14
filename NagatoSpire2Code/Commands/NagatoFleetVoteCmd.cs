@@ -1,5 +1,4 @@
 using MegaCrit.Sts2.Core.Combat;
-using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Entities.Multiplayer;
 using MegaCrit.Sts2.Core.Entities.Players;
@@ -26,12 +25,14 @@ public static class NagatoFleetVoteCmd
 			return;
 		int[] votes;
 		int winner;
-		if (CardSelectCmd.Selector is { } selector)
+		var selectorStack = RunManager.Instance.CardSelectorStack;
+		var selectors = players.Select(selectorStack.GetSelector).ToArray();
+		if (selectors.All(selector => selector != null))
 		{
 			votes = new int[players.Length];
 			for (int i = 0; i < players.Length; i++)
 			{
-				var selected = (await selector.GetSelectedCards(options, 1, 1)).Single();
+				var selected = (await selectors[i]!.GetSelectedCards(options, 1, 1)).Single();
 				votes[i] = options.ToList().IndexOf((NagatoFleetChoiceOption)selected);
 			}
 			winner = SelectWinner(GetWinningOptions(votes, options.Count), source);
@@ -55,10 +56,10 @@ public static class NagatoFleetVoteCmd
 				var local = players.FirstOrDefault(LocalContext.IsMe);
 				var failed = new TaskCompletionSource<int[]>();
 				uint revision = 0;
-				if (local != null && !replay)
-					screen = NNagatoFleetVoteScreen.Show(options, players, local, ballot!.Votes, index =>
+				void SubmitVote(int index)
 				{
-					if (ballot.IsLocked || ballot.Votes.TryGetValue(local.NetId, out int previous) && previous == index)
+					if (local == null || ballot == null || ballot.IsLocked ||
+						ballot.Votes.TryGetValue(local.NetId, out int previous) && previous == index)
 						return;
 					try
 					{
@@ -69,7 +70,17 @@ public static class NagatoFleetVoteCmd
 					{
 						failed.TrySetException(exception);
 					}
-				});
+				}
+				if (local != null && !replay)
+				{
+					if ((selectors[Array.IndexOf(players, local)] ?? selectorStack.LocalSelector) is { } localSelector)
+					{
+						var selected = (await localSelector.GetSelectedCards(options, 1, 1)).Single();
+						SubmitVote(options.ToList().IndexOf((NagatoFleetChoiceOption)selected));
+					}
+					else
+						screen = NNagatoFleetVoteScreen.Show(options, players, local, ballot!.Votes, SubmitVote);
+				}
 				async Task<int[]> Finish()
 				{
 					if (!replay && LocalContext.IsMe(source.Owner))

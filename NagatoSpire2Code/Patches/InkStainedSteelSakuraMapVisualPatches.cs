@@ -12,6 +12,7 @@ using MegaCrit.sts2.Core.Nodes.TopBar;
 using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.Runs;
 using NagatoSpire2.NagatoSpire2Code.Acts;
+using NagatoSpire2.NagatoSpire2Code.Encounters;
 using STS2RitsuLib.Patching.Models;
 
 namespace NagatoSpire2.NagatoSpire2Code.Patches;
@@ -150,41 +151,28 @@ public sealed class InkStainedSteelSakuraMapTexturePatch : IPatchMethod
 
 public sealed class InkStainedSteelSakuraBossIconPatch : IPatchMethod
 {
-    private static readonly AccessTools.FieldRef<NBossMapPoint, ActModel> Act =
-        AccessTools.FieldRefAccess<NBossMapPoint, ActModel>("_act");
-    private static readonly AccessTools.FieldRef<NBossMapPoint, bool> UsesSpine =
-        AccessTools.FieldRefAccess<NBossMapPoint, bool>("_usesSpine");
-    private static readonly AccessTools.FieldRef<NBossMapPoint, TextureRect> Image =
-        AccessTools.FieldRefAccess<NBossMapPoint, TextureRect>("_placeholderImage");
-    private static readonly AccessTools.FieldRef<NBossMapPoint, TextureRect> Outline =
-        AccessTools.FieldRefAccess<NBossMapPoint, TextureRect>("_placeholderOutline");
-
     public static string PatchId => "nagato_fourth_act_boss_icon";
     public static string Description => "Use Nagato's ink portrait only on the custom fourth-act boss node";
     public static bool IsCritical => true;
-    public static ModPatchTarget[] GetTargets() => [new(typeof(NBossMapPoint), nameof(NBossMapPoint._Ready))];
+    public static ModPatchTarget[] GetTargets() =>
+        [new(typeof(NBossMapPoint), nameof(NBossMapPoint.Create),
+            [typeof(MapPoint), typeof(NMapScreen), typeof(EncounterModel), typeof(IRunState)])];
 
     [HarmonyPostfix]
-    public static void Postfix(NBossMapPoint __instance)
+    public static void Postfix(NBossMapPoint __result, EncounterModel bossEncounter, IRunState runState)
     {
-        if (Act(__instance) is not InkStainedSteelSakura act)
-            return;
+        if (bossEncounter is NagatoBossEncounter && runState.Act is InkStainedSteelSakura act)
+            __result.Ready += () => ApplyMaterial(__result, act.MapBgColor);
+    }
 
-        UsesSpine(__instance) = false;
-        __instance.GetNode<Node2D>("%SpineSprite").Visible = false;
-        TextureRect image = __instance.GetNode<TextureRect>("%PlaceholderImage");
-        TextureRect outline = __instance.GetNode<TextureRect>("%PlaceholderOutline");
-        Image(__instance) = image;
-        Outline(__instance) = outline;
-        image.Texture = ResourceLoader.Load<Texture2D>(InkStainedSteelSakura.MapAssetDirectory + "nagato_boss_icon.png");
-        image.Material = new ShaderMaterial
+    private static void ApplyMaterial(NBossMapPoint node, Color paperColor)
+    {
+        var material = new ShaderMaterial
         {
             Shader = ResourceLoader.Load<Shader>("res://NagatoSpire2/shaders/map/nagato_boss_icon.gdshader")
         };
-        ((ShaderMaterial)image.Material).SetShaderParameter("paper_color", act.MapBgColor);
-        image.Visible = true;
-        image.SelfModulate = __instance.State is MapPointState.Traveled or MapPointState.Travelable
-            ? act.MapTraveledColor : act.MapUntraveledColor;
-        outline.Visible = false;
+        material.SetShaderParameter("paper_color", paperColor);
+        node.GetNode<TextureRect>("%PlaceholderImage").Material = material;
+        node.GetNode<TextureRect>("%PlaceholderOutline").Hide();
     }
 }
