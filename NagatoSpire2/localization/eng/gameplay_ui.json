@@ -1,4 +1,6 @@
 {
+  "NAGATO_BATTLE_REWARDS.victory": "Victory",
+  "NAGATO_BATTLE_REWARDS.result": "BATTLE RESULTS",
   "NAGATO_SPIRE2_REWARD_CARD_SEAL": "Seal a card",
   "NAGATO_SPIRE2_REWARD_CARD_SEAL.selectionScreenPrompt": "Choose a card to Seal",
   "NAGATO_SPIRE2_REWARD_CARD_UPGRADE": "Upgrade a card",

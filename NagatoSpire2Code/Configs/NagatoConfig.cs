@@ -16,6 +16,7 @@ public sealed class NagatoConfig
 {
     public NagatoModelMode 多人模式使用哪种模型 { get; set; } = NagatoModelMode.手部模型;
     public bool 进入第四幕 { get; set; } = true;
+    public bool CustomBattleRewards { get; set; } = true;
 }
 
 public static class NagatoConfigPage
@@ -35,6 +36,11 @@ public static class NagatoConfigPage
         MainFile.ModId, DataKey, SaveScope.Profile,
         static s => s.进入第四幕,
         static (s, v) => s.进入第四幕 = v);
+
+    public static readonly ModSettingsValueBinding<NagatoConfig, bool> CustomBattleRewardsBinding = new(
+        MainFile.ModId, DataKey, SaveScope.Profile,
+        static s => s.CustomBattleRewards,
+        static (s, v) => s.CustomBattleRewards = v);
 
     public static void Register()
     {
@@ -61,7 +67,10 @@ public static class NagatoConfigPage
                     presentation: ModSettingsChoicePresentation.Dropdown)
                 .AddToggle("fourth_act", Text("config.fourthAct.label", "Enter the fourth act"),
                     FourthActBinding,
-                    Text("config.fourthAct.description", "Applies to new runs containing Nagato. Multiplayer uses the host's setting. Saved runs retain their original route."))));
+                    Text("config.fourthAct.description", "Applies to new runs containing Nagato. Multiplayer uses the host's setting. Saved runs retain their original route."))
+                .AddToggle("custom_battle_rewards", Text("config.battleRewards.label", "Enable Nagato battle results screen"),
+                    CustomBattleRewardsBinding,
+                    Text("config.battleRewards.description", "Local visual setting. Disable to use the original rewards screen next time."))));
     }
 
     private static ModSettingsText Text(string key, string fallback) =>

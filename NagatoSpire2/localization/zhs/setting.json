@@ -1,4 +1,6 @@
 {
+  "config.battleRewards.label": "启用长门专属战斗奖励界面",
+  "config.battleRewards.description": "仅影响本机显示。关闭后，下次战斗结算使用原版界面。",
   "config.page.title": "长门设置",
   "config.modDisplayName": "长门",
   "config.section.general": "通用",

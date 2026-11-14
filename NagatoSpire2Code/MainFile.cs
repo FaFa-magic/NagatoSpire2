@@ -35,6 +35,7 @@ public static class MainFile
 		NagatoConfigPage.Register();
 		NagatoDiamonds.Register();
 		NNagatoDiamondCounter.Register();
+		NNagatoBattleRewards.Register();
 		NagatoAudio.Register();
 		NagatoCombatStartVoice.Register();
 		NagatoFleetVoteSync.Register();
@@ -79,6 +80,9 @@ public static class MainFile
 		cardVisualPatcher.RegisterPatch<NagatoCardOrbVisualPatch>();
 		cardVisualPatcher.RegisterPatch<NagatoWhiteLightVisualBootstrapPatch>();
 		cardVisualPatcher.RegisterPatch<NagatoBarrageHitTimingPatch>();
+		cardVisualPatcher.RegisterPatch<NagatoBattleRewardsShownPatch>();
+		cardVisualPatcher.RegisterPatch<NagatoBattleRewardsHiddenPatch>();
+		cardVisualPatcher.RegisterPatch<NagatoBattleRewardsProceedPatch>();
 		if (!cardVisualPatcher.PatchAll())
 			Logger.ErrorNoTrace("Nagato card visual patches failed to apply.");
 

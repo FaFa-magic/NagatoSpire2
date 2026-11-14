@@ -1,4 +1,6 @@
 {
+  "NAGATO_BATTLE_REWARDS.victory": "战斗胜利",
+  "NAGATO_BATTLE_REWARDS.result": "战斗结算  /  BATTLE RESULTS",
   "NAGATO_SPIRE2_REWARD_CARD_SEAL": "封印1张牌",
   "NAGATO_SPIRE2_REWARD_CARD_SEAL.selectionScreenPrompt": "选择1张牌施加封印",
   "NAGATO_SPIRE2_REWARD_CARD_UPGRADE": "升级1张牌",

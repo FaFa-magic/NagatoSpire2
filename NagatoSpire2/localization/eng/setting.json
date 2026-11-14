@@ -1,4 +1,6 @@
 {
+  "config.battleRewards.label": "Enable Nagato battle results screen",
+  "config.battleRewards.description": "Local visual setting. Disable to use the original rewards screen next time.",
   "config.page.title": "Nagato Settings",
   "config.modDisplayName": "Nagato",
   "config.section.general": "General",

@@ -1,4 +1,6 @@
 {
+  "config.battleRewards.label": "長門専用の戦闘報酬画面を有効にする",
+  "config.battleRewards.description": "この端末の表示にのみ適用されます。無効にすると次回から標準の報酬画面を使用します。",
   "config.page.title": "長門設定",
   "config.modDisplayName": "長門",
   "config.section.general": "一般",

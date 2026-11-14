@@ -1,4 +1,6 @@
 {
+  "NAGATO_BATTLE_REWARDS.victory": "戦闘勝利",
+  "NAGATO_BATTLE_REWARDS.result": "戦闘結果  /  BATTLE RESULTS",
   "NAGATO_SPIRE2_REWARD_CARD_SEAL": "カード1枚を封印",
   "NAGATO_SPIRE2_REWARD_CARD_SEAL.selectionScreenPrompt": "封印するカードを1枚選ぶ",
   "NAGATO_SPIRE2_REWARD_CARD_UPGRADE": "カード1枚をアップグレード",
