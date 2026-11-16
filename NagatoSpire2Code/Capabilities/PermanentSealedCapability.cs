@@ -2,6 +2,7 @@ using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Models;
 using NagatoSpire2.NagatoSpire2Code.Afflictions;
+using NagatoSpire2.NagatoSpire2Code.Cards.Token;
 using NagatoSpire2.NagatoSpire2Code.Nodes.Vfx;
 using STS2RitsuLib.Interop.AutoRegistration;
 using STS2RitsuLib.Models.Capabilities;
@@ -9,6 +10,7 @@ using STS2RitsuLib.Models.Capabilities;
 namespace NagatoSpire2.NagatoSpire2Code.Capabilities;
 
 [RegisterModelCapability]
+[RegisterDefaultModelCapability(typeof(Shell))]
 public sealed class PermanentSealedCapability : CardCapability, ICardDescriptionContributor, ICardHoverTipContributor,
 	ICardOverlayAssetPathContributor, ICardOverlayContributor
 {

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://djxj5f3shm53d"
-path="res://.godot/imported/GunneryManualPower.png-765220feabc494028dcdff54676ca7a1.ctex"
+uid="uid://c3pd6i7r6ch5r"
+path="res://.godot/imported/star_level_bg_111.png-2efa08d7deb02fb055e9f584113d0976.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://NagatoSpire2/images/powers/big/GunneryManualPower.png"
-dest_files=["res://.godot/imported/GunneryManualPower.png-765220feabc494028dcdff54676ca7a1.ctex"]
+source_file="res://NagatoSpire2/images/ui/battle_rewards/star_level_bg_111.png"
+dest_files=["res://.godot/imported/star_level_bg_111.png-2efa08d7deb02fb055e9f584113d0976.ctex"]
 
 [params]
 

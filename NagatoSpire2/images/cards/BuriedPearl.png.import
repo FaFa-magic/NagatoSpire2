@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b4152g3k7naj0"
-path="res://.godot/imported/GunneryManualPower.png-f1a8b924f2772c3aa5d88659011c16cc.ctex"
+uid="uid://d4aiixa0bxqt6"
+path="res://.godot/imported/BuriedPearl.png-af7f6ecd63faa5874f278a2d66cf8fa7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://NagatoSpire2/images/powers/packed/GunneryManualPower.png"
-dest_files=["res://.godot/imported/GunneryManualPower.png-f1a8b924f2772c3aa5d88659011c16cc.ctex"]
+source_file="res://NagatoSpire2/images/cards/BuriedPearl.png"
+dest_files=["res://.godot/imported/BuriedPearl.png-af7f6ecd63faa5874f278a2d66cf8fa7.ctex"]
 
 [params]
 

@@ -21,6 +21,9 @@
   "NAGATO_SPIRE2_RELIC_SACRED_FURNACE.title": "Sacred Furnace",
   "NAGATO_SPIRE2_RELIC_SACRED_FURNACE.description": "At the start of each turn, gain {Energy:energyIcons()} extra.\nYou cannot gain [gold]Energy[/gold] during your turn.",
   "NAGATO_SPIRE2_RELIC_SACRED_FURNACE.flavor": "The sacred flame grants its blessing at dawn, then answers no further prayers.",
+  "NAGATO_SPIRE2_RELIC_THREEFOLD_SEAL.title": "Threefold Seal",
+  "NAGATO_SPIRE2_RELIC_THREEFOLD_SEAL.description": "After you play at least one Attack, Skill, and Power in the same turn, gain {Energy:energyIcons()} at the start of each remaining turn this combat.",
+  "NAGATO_SPIRE2_RELIC_THREEFOLD_SEAL.flavor": "The seal answers only when all three rites are fulfilled.",
   "NAGATO_SPIRE2_RELIC_Z_FLAG.title": "Z Flag",
   "NAGATO_SPIRE2_RELIC_Z_FLAG.description": "After your first [gold]Salvo[/gold] each combat, gain [blue]{StrengthPower}[/blue] [gold]Strength[/gold] and [blue]{FocusPower}[/blue] [gold]Focus[/gold].",
   "NAGATO_SPIRE2_RELIC_Z_FLAG.flavor": "The flag rises. The fleet commits its resolve to a single salvo."

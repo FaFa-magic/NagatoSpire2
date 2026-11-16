@@ -21,6 +21,9 @@
   "NAGATO_SPIRE2_RELIC_SACRED_FURNACE.title": "御神炉",
   "NAGATO_SPIRE2_RELIC_SACRED_FURNACE.description": "ターン開始時、追加で{Energy:energyIcons()}を得る。\n自身のターン中は[gold]エナジー[/gold]を得られない。",
   "NAGATO_SPIRE2_RELIC_SACRED_FURNACE.flavor": "神火が恵みを授けるのは夜明けのみ。その後は祈りにも応えない。",
+  "NAGATO_SPIRE2_RELIC_THREEFOLD_SEAL.title": "三儀の神印",
+  "NAGATO_SPIRE2_RELIC_THREEFOLD_SEAL.description": "同じターンにアタック、スキル、パワーを各1枚以上プレイすると、この戦闘の残りのターン開始時に{Energy:energyIcons()}を得る。",
+  "NAGATO_SPIRE2_RELIC_THREEFOLD_SEAL.flavor": "三つの儀が揃うとき、神印が応える。",
   "NAGATO_SPIRE2_RELIC_Z_FLAG.title": "Z旗",
   "NAGATO_SPIRE2_RELIC_Z_FLAG.description": "各戦闘で最初の[gold]斉射[/gold]後、[gold]筋力[/gold][blue]{StrengthPower}[/blue]と[gold]集中力[/gold][blue]{FocusPower}[/blue]を得る。",
   "NAGATO_SPIRE2_RELIC_Z_FLAG.flavor": "旗が翻る。艦隊の決意は、その一斉射に託された。"

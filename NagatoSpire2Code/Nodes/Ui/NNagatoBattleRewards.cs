@@ -73,10 +73,15 @@ public partial class NNagatoBattleRewards : Node
         var portrait = Texture(path);
         bool matching = portrait != null && (path != NagatoBattleRewardsView.DefaultPortrait || character.CurrentSkin == NagatoSkin.Default);
         portrait ??= Texture(NagatoBattleRewardsView.DefaultPortrait);
-        var backdrop = Texture(NagatoBattleRewardsView.BackgroundPath);
+        string backgroundPath = NagatoBattleRewardsView.BackgroundForSkin(character.CurrentSkin);
+        var backdrop = Texture(backgroundPath);
+        bool shadeBackground = backdrop != null && backgroundPath != NagatoBattleRewardsView.BackgroundPath;
+        if (backgroundPath != NagatoBattleRewardsView.BackgroundPath)
+            backdrop ??= Texture(NagatoBattleRewardsView.BackgroundPath);
+        var grade = Texture(NagatoBattleRewardsView.GradePath);
         var button = Texture(NagatoBattleRewardsView.ButtonPath);
         var outline = Texture(NagatoBattleRewardsView.OutlinePath);
-        if (portrait == null || backdrop == null || button == null || outline == null ||
+        if (portrait == null || backdrop == null || grade == null || button == null || outline == null ||
             _screen.GetNodeOrNull<Control>("Rewards") is not { } rewards ||
             _screen.GetNodeOrNull<NProceedButton>("ProceedButton") is not { } proceed ||
             proceed.GetNodeOrNull<TextureRect>("Image") is not { } image ||
@@ -88,7 +93,8 @@ public partial class NNagatoBattleRewards : Node
         _hasMatchingPortrait = matching;
         _rewards = rewards;
         _proceed = proceed;
-        _view = new NagatoBattleRewardsView(backdrop, portrait);
+        _view = new NagatoBattleRewardsView(backdrop, portrait, matching ? character.CurrentSkin : NagatoSkin.Default,
+            grade, shadeBackground);
         _view.Root.Hide();
         _screen.AddChild(_view.Root);
         _screen.MoveChild(_view.Root, 0);
