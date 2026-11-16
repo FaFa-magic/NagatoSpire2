@@ -7,12 +7,13 @@ using NagatoSpire2.NagatoSpire2Code.Powers;
 
 namespace NagatoSpire2.NagatoSpire2Code.Cards.Uncommon;
 
-public sealed class ArmorSuperiority() : NagatoCardModel(2, CardType.Power, CardRarity.Uncommon, TargetType.Self)
+public sealed class StandByInFormation() : NagatoCardModel(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
+	public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 	protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.FromPower<PlatingPower>()];
 
 	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay) =>
-		await PowerCmd.Apply<ArmorSuperiorityPower>(choiceContext, Owner.Creature, 1m, Owner.Creature, this);
+		await PowerCmd.Apply<PlatingFromHandPower>(choiceContext, Owner.Creature, 1m, Owner.Creature, this);
 
-	protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);
+	protected override void OnUpgrade() => RemoveKeyword(CardKeyword.Exhaust);
 }

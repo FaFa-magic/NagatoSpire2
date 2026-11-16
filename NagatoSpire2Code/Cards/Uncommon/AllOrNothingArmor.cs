@@ -1,4 +1,3 @@
-using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -20,9 +19,7 @@ public sealed class AllOrNothingArmor() : NagatoCardModel(2, CardType.Skill, Car
 	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
 	{
 		await PowerCmd.Apply<PlatingPower>(choiceContext, Owner.Creature, DynamicVars["PlatingPower"].BaseValue, Owner.Creature, this);
-		while (!CombatManager.Instance.IsOverOrEnding && !Owner.Creature.IsDead &&
-			Owner.Creature.GetPower<PlatingPower>() is { Amount: > 0 })
-			await NagatoPlatingCmd.Trigger(choiceContext, Owner);
+		await NagatoPlatingCmd.TriggerAll(choiceContext, Owner);
 	}
 
 	protected override void OnUpgrade() => RemoveKeyword(CardKeyword.Exhaust);

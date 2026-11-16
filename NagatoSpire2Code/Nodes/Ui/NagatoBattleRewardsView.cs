@@ -82,36 +82,22 @@ internal sealed class NagatoBattleRewardsView
         };
         if (portraitSkin == NagatoSkin.VariantSix)
         {
-            // The source includes a wide room around the seated figure. Frame the figure itself.
-            Vector2 sourceSize = portrait.GetSize();
-            Vector2 cropOrigin = new(340f / 1770, 112f / 1181);
-            Vector2 cropSize = new(1090f / 1770, 796f / 1181);
-            _portrait.Texture = new AtlasTexture
-            {
-                Atlas = portrait,
-                Region = new Rect2(cropOrigin * sourceSize, cropSize * sourceSize),
-                FilterClip = true
-            };
-            var fade = new ShaderMaterial
+            // The high-resolution still is rendered directly around the seated figure.
+            _portrait.Material = new ShaderMaterial
             {
                 Shader = new Shader
                 {
                     Code = """
                         shader_type canvas_item;
 
-                        uniform vec4 crop;
-
                         void fragment() {
-                            vec2 point = (UV - crop.xy) / crop.zw;
-                            vec2 near_edge = smoothstep(vec2(0.0), vec2(0.23, 0.15), point);
-                            vec2 far_edge = smoothstep(vec2(0.0), vec2(0.13, 0.17), 1.0 - point);
+                            vec2 near_edge = smoothstep(vec2(0.0), vec2(0.23, 0.15), UV);
+                            vec2 far_edge = smoothstep(vec2(0.0), vec2(0.13, 0.08), 1.0 - UV);
                             COLOR.a *= near_edge.x * near_edge.y * far_edge.x * far_edge.y;
                         }
                         """
                 }
             };
-            fade.SetShaderParameter("crop", new Vector4(cropOrigin.X, cropOrigin.Y, cropSize.X, cropSize.Y));
-            _portrait.Material = fade;
             _portraitPosition = new(850, -53);
             _portrait.Position = _portraitPosition;
             _portrait.Size = new(1040, 760);

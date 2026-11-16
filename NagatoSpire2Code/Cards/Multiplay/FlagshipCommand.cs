@@ -9,7 +9,7 @@ using NagatoSpire2.NagatoSpire2Code.Powers;
 
 namespace NagatoSpire2.NagatoSpire2Code.Cards.Multiplay;
 
-public sealed class FlagshipCommand() : NagatoCardModel(0, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy)
+public sealed class FlagshipCommand() : NagatoCardModel(1, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy)
 {
 	public override CardMultiplayerConstraint MultiplayerConstraint => CardMultiplayerConstraint.MultiplayerOnly;
 	public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];

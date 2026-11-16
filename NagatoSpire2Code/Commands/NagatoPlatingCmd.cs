@@ -25,6 +25,20 @@ public static class NagatoPlatingCmd
 		await Trigger(choiceContext, plating);
 	}
 
+	public static async Task TriggerAll(PlayerChoiceContext choiceContext, Player player)
+	{
+		var creature = player.Creature;
+		var combat = creature.CombatState;
+		while (combat != null && creature.CombatState == combat && !CombatManager.Instance.IsOverOrEnding && !creature.IsDead &&
+			creature.GetPower<PlatingPower>() is { Amount: > 0 } plating)
+		{
+			int amount = plating.Amount;
+			await Trigger(choiceContext, plating);
+			if (creature.GetPower<PlatingPower>() is { } remaining && remaining.Amount >= amount)
+				break;
+		}
+	}
+
 	internal static async Task Trigger(PlayerChoiceContext choiceContext, PlatingPower plating)
 	{
 		var owner = plating.Owner;

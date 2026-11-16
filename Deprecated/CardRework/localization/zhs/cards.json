@@ -3,12 +3,8 @@
   "NAGATO_SPIRE2_CARD_OPERATION_VICTORY.description": "每当你生成1张牌，在其上寄宿1个随机充能球。",
   "NAGATO_SPIRE2_CARD_RELOAD_COMPLETE.title": "装填完毕",
   "NAGATO_SPIRE2_CARD_RELOAD_COMPLETE.description": "用[gold]炮弹[/gold]填满[gold]装填[/gold]区。",
-  "NAGATO_SPIRE2_CARD_SHELL_SELECTION.title": "弹种选定",
-  "NAGATO_SPIRE2_CARD_SHELL_SELECTION.description": "[gold]装填[/gold]1张寄宿[gold]风[/gold]、[gold]林[/gold]、[gold]火[/gold]或[gold]山[/gold]的[gold]炮弹[/gold]。{IfUpgraded:show:\n此牌也寄宿所选充能球。|}",
   "NAGATO_SPIRE2_CARD_BIG_SEVEN.title": "BIG SEVEN",
   "NAGATO_SPIRE2_CARD_BIG_SEVEN.description": "每打出1张牌，[gold]装填[/gold]1张[gold]炮弹[/gold]。\n[gold]齐射[/gold]自动打出的[gold]炮弹[/gold]不会触发此效果。",
-  "NAGATO_SPIRE2_CARD_DECISIVE_BATTLE.title": "舰队决战",
-  "NAGATO_SPIRE2_CARD_DECISIVE_BATTLE.description": "消耗牌堆中每有1张[gold]炮弹[/gold]，[gold]装填[/gold]1张{IfUpgraded:show:[gold]炮弹+[/gold]|[gold]炮弹[/gold]}。",
   "NAGATO_SPIRE2_CARD_STILL_WATERS.title": "明镜止水",
   "NAGATO_SPIRE2_CARD_STILL_WATERS.description": "每回合开始时，额外抽{Cards:diff()}张牌。\n手牌上限[red]减少[/red]{Cards:diff()}张。\n手牌满时，抽到的牌进入弃牌堆。"
 }

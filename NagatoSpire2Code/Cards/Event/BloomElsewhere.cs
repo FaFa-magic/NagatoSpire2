@@ -1,15 +1,22 @@
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.CardPools;
 using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.Saves.Runs;
+using NagatoSpire2.NagatoSpire2Code.Characters;
 using NagatoSpire2.NagatoSpire2Code.Rewards;
 using NagatoSpire2.NagatoSpire2Code.Commands;
+using STS2RitsuLib.Interop.AutoRegistration;
 
-namespace NagatoSpire2.NagatoSpire2Code.Cards.Common;
+namespace NagatoSpire2.NagatoSpire2Code.Cards.Event;
 
-public sealed class BloomElsewhere() : NagatoSalvageCardModel(0, CardType.Skill, CardRarity.Common, TargetType.Self, 2)
+[RegisterCard(typeof(EventCardPool))]
+public sealed class BloomElsewhere() : NagatoSalvageCardModel(0, CardType.Skill, CardRarity.Event, TargetType.Self, 2)
 {
 	private bool _salvageUpgradeHandled;
+
+	public override CardPoolModel VisualCardPool => ModelDb.CardPool<NagatoCardPool>();
 
 	[SavedProperty]
 	public bool SalvageUpgradeHandled
