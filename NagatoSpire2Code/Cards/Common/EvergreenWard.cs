@@ -13,7 +13,7 @@ public sealed class EvergreenWard() : NagatoCardModel(1, CardType.Skill, CardRar
 {
 	public override bool GainsBlock => true;
 	protected override IEnumerable<DynamicVar> CanonicalVars =>
-		[new BlockVar(5m, ValueProp.Move), new PowerVar<PlatingPower>(2m)];
+		[new BlockVar(5m, ValueProp.Move), new PowerVar<PlatingPower>(3m)];
 	protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.FromPower<PlatingPower>()];
 
 	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
@@ -27,5 +27,5 @@ public sealed class EvergreenWard() : NagatoCardModel(1, CardType.Skill, CardRar
 				DynamicVars["PlatingPower"].BaseValue, Owner.Creature, this);
 	}
 
-	protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(2m);
+	protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(3m);
 }

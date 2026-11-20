@@ -38,9 +38,17 @@ public sealed class WindupPower : NagatoPowerModel
 	{
 		if (CombatManager.Instance.IsOverOrEnding || Owner.IsDead || Amount <= 0 || Owner.CombatState is not { } combat)
 			return;
-		Flash();
-		await PowerCmd.Apply<VigorPower>(choiceContext, Owner, Amount, Owner, null);
-		if (!CombatManager.Instance.IsOverOrEnding && !Owner.IsDead && Owner.CombatState == combat && Owner.Powers.Contains(this))
+		int repeats = NavyHolidayPower.GetTriggerCount(Owner, Amount);
+		for (int i = 0; i < repeats && CanTrigger(); i++)
+		{
+			Flash();
+			await PowerCmd.Apply<VigorPower>(choiceContext, Owner, Amount, Owner, null);
+			if (!CanTrigger())
+				break;
 			await PowerCmd.ModifyAmount(choiceContext, this, -1m, null, null);
+		}
+
+		bool CanTrigger() => !CombatManager.Instance.IsOverOrEnding && !Owner.IsDead && Owner.CombatState == combat &&
+			Amount > 0 && Owner.Powers.Contains(this);
 	}
 }

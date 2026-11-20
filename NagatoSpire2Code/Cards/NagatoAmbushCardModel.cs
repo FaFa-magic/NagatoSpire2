@@ -36,10 +36,15 @@ public abstract class NagatoAmbushCardModel(int energyCost, CardType type, CardR
 		return Task.CompletedTask;
 	}
 
-	protected sealed override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+	protected sealed override Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
 	{
 		int count = AmbushCount;
 		AmbushCount = 0;
+		return OnPlayWithAmbush(choiceContext, cardPlay, count);
+	}
+
+	protected virtual async Task OnPlayWithAmbush(PlayerChoiceContext choiceContext, CardPlay cardPlay, int count)
+	{
 		var state = Owner.PlayerCombatState;
 		await OnPlayBeforeAmbush(choiceContext, cardPlay);
 		for (int i = 0; i < count; i++)
@@ -51,5 +56,5 @@ public abstract class NagatoAmbushCardModel(int energyCost, CardType type, CardR
 	}
 
 	protected virtual Task OnPlayBeforeAmbush(PlayerChoiceContext choiceContext, CardPlay cardPlay) => Task.CompletedTask;
-	protected abstract Task OnAmbush(PlayerChoiceContext choiceContext, CardPlay cardPlay);
+	protected virtual Task OnAmbush(PlayerChoiceContext choiceContext, CardPlay cardPlay) => Task.CompletedTask;
 }

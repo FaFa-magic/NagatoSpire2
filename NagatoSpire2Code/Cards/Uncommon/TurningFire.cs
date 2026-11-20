@@ -2,6 +2,7 @@ using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.ValueProps;
 
@@ -14,8 +15,10 @@ public sealed class TurningFire() : NagatoCardModel(1, CardType.Attack, CardRari
 	protected override IEnumerable<DynamicVar> CanonicalVars =>
 	[
 		new BlockVar(3m, ValueProp.Move),
-		new DamageVar(5m, ValueProp.Move)
+		new DamageVar(5m, ValueProp.Move),
+		new EnergyVar(1)
 	];
+	protected override IEnumerable<IHoverTip> AdditionalHoverTips => [EnergyHoverTip];
 
 	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
 	{
@@ -34,7 +37,7 @@ public sealed class TurningFire() : NagatoCardModel(1, CardType.Attack, CardRari
 			.WithHitFx("vfx/vfx_attack_blunt").Execute(choiceContext);
 		if (CombatManager.Instance.IsOverOrEnding || Owner.Creature.IsDead || Owner.PlayerCombatState != state)
 			return;
-		EnergyCost.AddThisCombat(alreadyTargeted ? 1 : -1);
+		EnergyCost.AddThisCombat(alreadyTargeted ? DynamicVars.Energy.IntValue : -DynamicVars.Energy.IntValue);
 		InvokeEnergyCostChanged();
 	}
 

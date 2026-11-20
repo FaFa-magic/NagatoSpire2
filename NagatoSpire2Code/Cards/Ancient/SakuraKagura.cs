@@ -3,7 +3,7 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 
 namespace NagatoSpire2.NagatoSpire2Code.Cards.Ancient;
 
-public sealed class SakuraKagura() : NagatoCardModel(1, CardType.Skill, CardRarity.Ancient, TargetType.Self)
+public sealed class SakuraKagura() : NagatoCardModel(1, CardType.Attack, CardRarity.Ancient, TargetType.Self)
 {
 	protected override Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay) => Task.CompletedTask;
 

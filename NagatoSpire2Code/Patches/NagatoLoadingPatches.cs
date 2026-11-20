@@ -6,7 +6,7 @@ using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Hooks;
 using MegaCrit.Sts2.Core.Models;
-using MegaCrit.Sts2.Core.Nodes.Orbs;
+using MegaCrit.Sts2.Core.Nodes.Combat;
 using NagatoSpire2.NagatoSpire2Code.Afflictions;
 using NagatoSpire2.NagatoSpire2Code.Combat;
 using NagatoSpire2.NagatoSpire2Code.Nodes.Ui;
@@ -90,20 +90,10 @@ public static class NagatoLoadingPatches
 	public sealed class ReadyPatch : IPatchMethod
 	{
 		public static string PatchId => "nagato_loading_ready";
-		public static string Description => "Attach the loading-pile display to each player's orb manager";
+		public static string Description => "Mount the loading-pile button above each player creature";
 		public static bool IsCritical => true;
-		public static ModPatchTarget[] GetTargets() => [new(typeof(NOrbManager), nameof(NOrbManager._Ready), [])];
+		public static ModPatchTarget[] GetTargets() => [new(typeof(NCreature), nameof(NCreature._Ready), [])];
 		[HarmonyPostfix]
-		public static void Postfix(NOrbManager __instance) => NNagatoLoadingPile.Attach(__instance);
-	}
-
-	public sealed class LayoutPatch : IPatchMethod
-	{
-		public static string PatchId => "nagato_loading_orb_layout";
-		public static string Description => "Lay out native orbs horizontally above the loading pile";
-		public static bool IsCritical => true;
-		public static ModPatchTarget[] GetTargets() => [new(typeof(NOrbManager), "TweenLayout", [])];
-		[HarmonyPrefix]
-		public static bool Prefix(NOrbManager __instance) => !NNagatoLoadingPile.TryLayout(__instance);
+		public static void Postfix(NCreature __instance) => NNagatoLoadingPile.Attach(__instance);
 	}
 }

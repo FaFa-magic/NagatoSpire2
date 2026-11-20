@@ -98,8 +98,16 @@ public static class MainFile
 		spinePatcher.RegisterPatch<NagatoSkinAncientDialogueLookupPatch>();
 		spinePatcher.RegisterPatch<NagatoSharedGameOverProgressionPatch>();
 		spinePatcher.RegisterPatch<NagatoSkinSelectPatch>();
+		spinePatcher.RegisterPatch<NagatoRestorePreferredSkinPatch>();
+		spinePatcher.RegisterPatch<NagatoSavePreferredSkinPatch>();
 		spinePatcher.RegisterPatch<NagatoSkinSelectEmbarkPatch>();
 		spinePatcher.RegisterPatch<NagatoSkinSelectUnreadyPatch>();
+		spinePatcher.RegisterPatch<NagatoDreadSkinPanelPatch>();
+		spinePatcher.RegisterPatch<NagatoDreadRotationTogglePatch>();
+		spinePatcher.RegisterPatch<NagatoDreadRotationIdPatch>();
+		spinePatcher.RegisterPatch<NagatoDreadSaveRotationPatch>();
+		spinePatcher.RegisterPatch<NagatoDreadPreferredCharacterPatch>();
+		spinePatcher.RegisterPatch<NagatoSpecialModeRemoteSelectionPatch>();
 		spinePatcher.RegisterPatch<NagatoBackyardReadyGuardPatch>();
 		spinePatcher.RegisterPatch<NagatoBackyardEmbarkGuardPatch>();
 		spinePatcher.RegisterPatch<NagatoBackyardLifecyclePatch>();
@@ -113,8 +121,8 @@ public static class MainFile
 		orbPatcher.RegisterPatch<NagatoCardOrbKeywordPatch>();
 		orbPatcher.RegisterPatch<NagatoLoadingPatches.DrawPatch>();
 		orbPatcher.RegisterPatch<NagatoLoadingPatches.PlayPatch>();
+		orbPatcher.RegisterPatch<NagatoPassingFlameExhaustPatch>();
 		orbPatcher.RegisterPatch<NagatoLoadingPatches.ReadyPatch>();
-		orbPatcher.RegisterPatch<NagatoLoadingPatches.LayoutPatch>();
 		if (!orbPatcher.PatchAll())
 			throw new InvalidOperationException("Critical Nagato orb patches failed.");
 

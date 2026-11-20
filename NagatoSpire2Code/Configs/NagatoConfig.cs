@@ -1,5 +1,6 @@
 using STS2RitsuLib;
 using STS2RitsuLib.Data;
+using NagatoSpire2.NagatoSpire2Code.Characters;
 using STS2RitsuLib.Settings;
 using STS2RitsuLib.Utils;
 using STS2RitsuLib.Utils.Persistence;
@@ -17,6 +18,7 @@ public sealed class NagatoConfig
     public NagatoModelMode 多人模式使用哪种模型 { get; set; } = NagatoModelMode.手部模型;
     public bool 进入第四幕 { get; set; } = true;
     public bool CustomBattleRewards { get; set; } = true;
+    public NagatoSkin LastPlayedSkin { get; set; } = NagatoSkin.Default;
 }
 
 public static class NagatoConfigPage
@@ -41,6 +43,11 @@ public static class NagatoConfigPage
         MainFile.ModId, DataKey, SaveScope.Profile,
         static s => s.CustomBattleRewards,
         static (s, v) => s.CustomBattleRewards = v);
+
+    internal static readonly ModSettingsValueBinding<NagatoConfig, NagatoSkin> LastPlayedSkinBinding = new(
+        MainFile.ModId, DataKey, SaveScope.Profile,
+        static s => s.LastPlayedSkin,
+        static (s, v) => s.LastPlayedSkin = v);
 
     public static void Register()
     {

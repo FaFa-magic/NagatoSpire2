@@ -43,10 +43,7 @@ public static class NagatoPlatingCmd
 	{
 		var owner = plating.Owner;
 		var combatState = owner.CombatState;
-		var holiday = owner.GetPower<NavyHolidayPower>();
-		int repeats = 1 + Math.Min(Math.Max(holiday?.Amount ?? 0, 0), Math.Max(plating.Amount - 1, 0));
-		if (repeats > 1)
-			FlashPower(holiday!);
+		int repeats = NavyHolidayPower.GetTriggerCount(owner, plating.Amount);
 		for (int i = 0; i < repeats; i++)
 		{
 			if (CombatManager.Instance.IsOverOrEnding || owner.IsDead || owner.CombatState != combatState ||

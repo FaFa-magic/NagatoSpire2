@@ -12,7 +12,8 @@ public sealed class NavyHoliday() : NagatoCardModel(1, CardType.Power, CardRarit
 {
 	protected override IEnumerable<DynamicVar> CanonicalVars => [new RepeatVar(1)];
 
-	protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.FromPower<PlatingPower>()];
+	protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
+		[HoverTipFactory.FromPower<PlatingPower>(), HoverTipFactory.FromPower<WindupPower>()];
 
 	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
 	{

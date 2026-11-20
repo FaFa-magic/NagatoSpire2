@@ -3,7 +3,7 @@ using MegaCrit.Sts2.Core.Bindings.MegaSpine;
 using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Models;
-using MegaCrit.Sts2.Core.Nodes.Screens.CharacterSelect;
+using MegaCrit.Sts2.Core.Multiplayer.Game.Lobby;
 using NagatoSpire2.NagatoSpire2Code.Characters;
 
 namespace NagatoSpire2.NagatoSpire2Code.Nodes;
@@ -26,10 +26,14 @@ public partial class NagatoSkinSelectPanel : Control
 	private TextureButton _rightArrow = null!;
 	private Control _visualContainer = null!;
 	private Label _skinNameLabel = null!;
-	private NCharacterSelectScreen _selectScreen = null!;
+	private StartRunLobby _lobby = null!;
 	private Node2D? _currentVisualNode;
 	private ModelId? _renderedSkinId;
 	private int _currentIndex;
+	private bool _interactable = true;
+
+	internal static NagatoCharacter ResolvePreferredSkin(NagatoSkin preferred, NagatoCharacter fallback) =>
+		Array.Find(Skins, skin => skin.CurrentSkin == preferred) ?? fallback;
 
 	public override void _Ready()
 	{
@@ -44,6 +48,7 @@ public partial class NagatoSkinSelectPanel : Control
 
 	public void SetInteractable(bool interactable)
 	{
+		_interactable = interactable;
 		if (GodotObject.IsInstanceValid(_leftArrow))
 		{
 			_leftArrow.Visible = interactable;
@@ -57,9 +62,31 @@ public partial class NagatoSkinSelectPanel : Control
 		}
 	}
 
-	public void ShowAndSync(NCharacterSelectScreen screen, NagatoCharacter selectedSkin)
+	internal void SetScreenLayout(Vector2 anchor, float scale = 1f, Vector2 centerOffset = default)
 	{
-		_selectScreen = screen;
+		var content = GetNode<Control>("VBoxContainer");
+		content.AnchorLeft = content.AnchorRight = anchor.X;
+		content.AnchorTop = content.AnchorBottom = anchor.Y;
+		content.OffsetLeft = centerOffset.X - 350f * scale;
+		content.OffsetTop = centerOffset.Y - 180f * scale;
+		content.OffsetRight = content.OffsetLeft + 700f;
+		content.OffsetBottom = content.OffsetTop + 360f;
+		content.Scale = Vector2.One * scale;
+	}
+
+	internal void PlaceAboveSeed(Control seedInput)
+	{
+		var layout = GetNode<VBoxContainer>("VBoxContainer");
+		var size = layout.Size;
+		layout.SetAnchorsAndOffsetsPreset(LayoutPreset.CenterTop, LayoutPresetMode.KeepSize);
+		layout.GrowVertical = GrowDirection.Begin;
+		layout.Position = new Vector2((Size.X - size.X) / 2f,
+			seedInput.GlobalPosition.Y - GlobalPosition.Y - size.Y - 12f);
+	}
+
+	public void ShowAndSync(StartRunLobby lobby, NagatoCharacter selectedSkin)
+	{
+		_lobby = lobby;
 		Visible = true;
 
 		var selectedIndex = Array.FindIndex(Skins, skin => skin.Id == selectedSkin.Id);
@@ -71,20 +98,24 @@ public partial class NagatoSkinSelectPanel : Control
 
 	private void OnLeftPressed()
 	{
-		_currentIndex = (_currentIndex + Skins.Length - 1) % Skins.Length;
-		ApplySelection();
+		ApplySelection(-1);
 	}
 
 	private void OnRightPressed()
 	{
-		_currentIndex = (_currentIndex + 1) % Skins.Length;
-		ApplySelection();
+		ApplySelection(1);
 	}
 
-	private void ApplySelection()
+	private void ApplySelection(int offset)
 	{
+		if (!_interactable || !IsVisibleInTree())
+			return;
+		var player = _lobby.LocalPlayer;
+		if (player.isReady || player.character is not NagatoCharacter)
+			return;
+		_currentIndex = (_currentIndex + Skins.Length + offset) % Skins.Length;
 		var skin = Skins[_currentIndex];
-		_selectScreen.Lobby.SetLocalCharacter(skin);
+		_lobby.SetLocalCharacter(skin, player.isRotatingDread);
 		RenderSkinVisuals(skin);
 	}
 
@@ -107,20 +138,26 @@ public partial class NagatoSkinSelectPanel : Control
 		if (scene is null)
 			return;
 
-		_currentVisualNode = scene.Instantiate<Node2D>(PackedScene.GenEditState.Disabled);
-		_visualContainer.AddChild(_currentVisualNode);
-		_currentVisualNode.Position = new Vector2(150f, 285f);
-
-		var spineNode = _currentVisualNode.GetNodeOrNull<Node2D>("%Visuals");
+		var visualNode = scene.Instantiate<Node2D>(PackedScene.GenEditState.Disabled);
+		var spineNode = visualNode.GetNodeOrNull<Node2D>("%Visuals");
 		if (!GodotObject.IsInstanceValid(spineNode) || spineNode.GetClass() != MegaSprite.spineClassName)
+		{
+			visualNode.Free();
 			return;
+		}
 
 		var skeletonData = ResourceLoader.Load<Resource>(skin.CurrentSkinDefinition.SpineSkeletonDataPath);
 		if (skeletonData is null)
+		{
+			visualNode.Free();
 			return;
+		}
 
 		var sprite = new MegaSprite((Variant)(GodotObject)spineNode);
 		sprite.SetSkeletonDataRes(new MegaSkeletonDataResource(skeletonData));
+		_currentVisualNode = visualNode;
+		_visualContainer.AddChild(visualNode);
+		visualNode.Position = new Vector2(150f, 270f);
 		this.RunWhenSpineReady(sprite, animationState => animationState.SetAnimation("normal"));
 	}
 }
