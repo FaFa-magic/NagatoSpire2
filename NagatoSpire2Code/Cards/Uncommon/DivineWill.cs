@@ -19,7 +19,7 @@ public sealed class DivineWill() : NagatoCardModel(1, CardType.Power, CardRarity
 	public override IEnumerable<CardKeyword> CanonicalKeywords => [NagatoKeywords.Choice];
 	protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<DivineWillPlatingPower>(3m)];
 	protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
-		[NagatoHoverTips.Loading, HoverTipFactory.FromCard<Shell>(IsUpgraded),
+		[NagatoHoverTips.Loading, HoverTipFactory.FromCard<Warhead>(IsUpgraded),
 			HoverTipFactory.FromPower<PlatingPower>()];
 	protected override IEnumerable<string> ExtraRunAssetPaths =>
 		[.. base.ExtraRunAssetPaths, .. ModelDb.Card<DivineWillLoading>().RunAssetPaths, .. ModelDb.Card<DivineWillPlating>().RunAssetPaths];

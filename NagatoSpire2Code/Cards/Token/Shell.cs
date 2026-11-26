@@ -1,32 +1,56 @@
-using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
-using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.HoverTips;
+using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.CardPools;
-using MegaCrit.Sts2.Core.ValueProps;
+using NagatoSpire2.NagatoSpire2Code.Capabilities;
 using NagatoSpire2.NagatoSpire2Code.Characters;
+using NagatoSpire2.NagatoSpire2Code.Combat;
 using STS2RitsuLib.Interop.AutoRegistration;
+using STS2RitsuLib.Models.Capabilities;
 
 namespace NagatoSpire2.NagatoSpire2Code.Cards.Token;
 
 [RegisterCard(typeof(TokenCardPool))]
-public sealed class Shell() : NagatoCardModel(0, CardType.Attack, CardRarity.Token, TargetType.AllEnemies)
+public sealed class Shell() : NagatoCardModel(0, CardType.Skill, CardRarity.Token, TargetType.Self)
 {
+	public override bool CanBeGeneratedInCombat => false;
 	public override CardPoolModel VisualCardPool => ModelDb.CardPool<NagatoCardPool>();
 
-	protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(4m, ValueProp.Move)];
+	internal IReadOnlyList<PackedShellCapability.Entry> Contents =>
+		this.Capability<PackedShellCapability>()?.Entries ?? [];
 
-	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+	protected override void AddExtraArgsToDescription(LocString description)
 	{
-		if (CombatState is not { } combat)
-			return;
-		await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
-			.FromCard(this, cardPlay)
-			.TargetingAllOpponents(combat)
-			.WithHitFx("vfx/vfx_attack_blunt")
-			.Execute(choiceContext);
+		base.AddExtraArgsToDescription(description);
+		var names = Contents.Take(3).Select(entry => entry.Card.Title).ToList();
+		if (Contents.Count > 3)
+			names.Add("……");
+		description.Add("Cards", string.Join("\n", names));
 	}
 
-	protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(2m);
+	protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
+		[new HoverTip(TitleLocString, FullContentsText())];
+
+	private string FullContentsText()
+	{
+		var names = new List<string>();
+		var pending = new Stack<(PackedShellCapability.Entry Entry, int Depth)>(Contents.Reverse().Select(entry => (entry, 0)));
+		while (pending.TryPop(out var item))
+		{
+			names.Add(new string('　', item.Depth) + item.Entry.Card.Title);
+			if (item.Entry.Card is Shell shell)
+				foreach (var child in shell.Contents.Reverse())
+					pending.Push((child, item.Depth + 1));
+		}
+		var text = new LocString("cards", Id.Entry + ".description");
+		text.Add("Cards", string.Join("\n", names));
+		return text.GetFormattedText();
+	}
+
+	protected override Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay) =>
+		NagatoLoadingPile.FireShell(choiceContext, this);
+
+	protected override void OnUpgrade() { }
 }

@@ -11,10 +11,10 @@ namespace NagatoSpire2.NagatoSpire2Code.Relics;
 
 public abstract class LoadingRelicModel : NagatoRelicModel
 {
-	protected virtual OrbModel? ShellOrb => null;
+	protected virtual OrbModel? WarheadOrb => null;
 
 	protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
-		[NagatoHoverTips.Loading, HoverTipFactory.FromCard<Shell>(), .. ShellOrb?.HoverTips ?? []];
+		[NagatoHoverTips.Loading, HoverTipFactory.FromCard<Warhead>(), .. WarheadOrb?.HoverTips ?? []];
 
 	public override async Task BeforeSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side,
 		IEnumerable<Creature> participants)
@@ -23,8 +23,8 @@ public abstract class LoadingRelicModel : NagatoRelicModel
 			CombatManager.Instance.IsOverOrEnding || Owner.Creature.CombatState is not { } combat)
 			return;
 		Flash();
-		var card = combat.CreateCard<Shell>(Owner);
-		if (ShellOrb is { } orb)
+		var card = combat.CreateCard<Warhead>(Owner);
+		if (WarheadOrb is { } orb)
 			await NagatoCardOrbs.Bind(choiceContext, card, orb.ToMutable());
 		await NagatoLoadingPile.Load(choiceContext, card, generated: true);
 	}

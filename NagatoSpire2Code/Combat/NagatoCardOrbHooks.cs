@@ -30,7 +30,7 @@ public sealed class NagatoCardOrbHooks() : HookedSingletonModel(HookType.Combat)
 
 	public override Task AfterFlush(PlayerChoiceContext choiceContext, Player player,
 		IReadOnlyCollection<CardModel> flushedCards, IReadOnlyCollection<CardModel> retainedCards) =>
-		NagatoLoadingPile.SalvoAfterFlush(choiceContext, player);
+		NagatoLoadingPile.PackAfterFlush(choiceContext, player);
 
 	public override Task BeforeSideTurnEndVeryEarly(PlayerChoiceContext choiceContext, CombatSide side,
 		IEnumerable<Creature> participants) => TriggerEnd(choiceContext, side, participants, true);

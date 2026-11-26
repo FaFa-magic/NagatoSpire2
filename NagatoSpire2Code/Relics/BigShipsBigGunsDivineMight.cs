@@ -7,5 +7,5 @@ namespace NagatoSpire2.NagatoSpire2Code.Relics;
 public sealed class BigShipsBigGunsDivineMight : LoadingRelicModel
 {
 	public override RelicRarity Rarity => RelicRarity.Starter;
-	protected override OrbModel ShellOrb => ModelDb.Orb<ThunderOrb>();
+	protected override OrbModel WarheadOrb => ModelDb.Orb<ThunderOrb>();
 }

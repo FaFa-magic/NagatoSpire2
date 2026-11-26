@@ -4,14 +4,14 @@
   "NAGATO_SPIRE2_DIAMOND.title": "ダイヤ",
   "NAGATO_SPIRE2_DIAMOND.description": "長門専用の通貨。\nボス戦に勝利するたびに1個獲得する。\n同じプロフィール内で周回をまたいで保存され、ソロとマルチで共有する。",
   "NAGATO_SPIRE2_LOADING.title": "装填",
-  "NAGATO_SPIRE2_LOADING.description": "装填エリアにカードを入れる。\n手札を右クリックするとエナジーを消費せず装填できる。空なら0コストから始め、直前の装填時に記録したコストより1高いカードを装填する。Xは現在のエナジーを記録する。\n効果による装填はコスト制限を受けない。\nターン終了時に[gold]斉射[/gold]する。",
+  "NAGATO_SPIRE2_LOADING.description": "カードを装填エリアに移す。\n長門は手札を右クリックして無料で装填できる。空なら0コストから始まり、次は直前の装填時のコストより1高いカード。Xは現在のエナジーを記録する。\n効果による装填はコストを無視する。\n手札を捨てた後、装填したカードを[gold]封印[/gold]された[gold]砲弾[/gold]1枚にまとめ、山札の一番下に置く。",
   "NAGATO_SPIRE2_CARDPILE_LOADING_PILE.title": "装填エリア",
-  "NAGATO_SPIRE2_CARDPILE_LOADING_PILE.description": "装填順に表示され、斉射では後から装填したカードからプレイする。",
+  "NAGATO_SPIRE2_CARDPILE_LOADING_PILE.description": "カードは装填順に並ぶ。\nターン終了時に砲弾へまとめ、砲弾をプレイすると中のカードを順にプレイする。",
   "NAGATO_SPIRE2_CARDPILE_LOADING_PILE.empty": "装填エリアは空。",
   "NAGATO_SPIRE2_RESIDENCE.title": "寄宿",
   "NAGATO_SPIRE2_RESIDENCE.description": "1枚のカードに最大3個のオーブが宿り、効果を発揮する。上限で追加すると、最初のオーブを[gold]解放[/gold]する。\nそのカードが[gold]廃棄[/gold]されると、宿ったオーブを順に[gold]解放[/gold]する。",
   "NAGATO_SPIRE2_SALVO.title": "斉射",
-  "NAGATO_SPIRE2_SALVO.description": "ターン終了時の手札破棄後、装填したカードを後入れ先出しで、コストを支払わず自動プレイする。\n斉射中に装填したカードは次の斉射まで待機する。",
+  "NAGATO_SPIRE2_SALVO.description": "砲弾をプレイすると、装填順に中のカードを無料でプレイする。\n砲弾をリプレイするたび、中のカードを再び順にプレイする。",
   "NAGATO_SPIRE2_TEMPORARY_POWER.title": "一時的な効果",
   "NAGATO_SPIRE2_TEMPORARY_POWER.description": "ターン終了時に消える一時的なバフとデバフ。"
 }

@@ -7,6 +7,7 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
 using NagatoSpire2.NagatoSpire2Code.Afflictions;
 using NagatoSpire2.NagatoSpire2Code.Capabilities;
+using NagatoSpire2.NagatoSpire2Code.Cards.Token;
 using NagatoSpire2.NagatoSpire2Code.Characters;
 using NagatoSpire2.NagatoSpire2Code.Nodes.Ui;
 using NagatoSpire2.NagatoSpire2Code.Powers;
@@ -29,6 +30,7 @@ public static class NagatoLoadingPile
 		public CardModel? NextSalvoCard;
 		public readonly HashSet<CardModel> Pending = [];
 		public readonly Dictionary<CardModel, PlayEntry> Playing = [];
+		public readonly HashSet<Shell> FiringShells = [];
 	}
 
 	internal sealed class PlayEntry(CardModel card, PlayerCombatState combat, PlayEntry? previous, bool isSalvo)
@@ -155,28 +157,75 @@ public static class NagatoLoadingPile
 			await soulWelcoming.AfterLoad(choiceContext);
 	}
 
-	internal static async Task SalvoAfterFlush(PlayerChoiceContext choiceContext, Player player)
+	internal static async Task PackAfterFlush(PlayerChoiceContext choiceContext, Player player)
 	{
 		if (player.PlayerCombatState is not { Phase: PlayerTurnPhase.End } state || !CanResolve(player, state))
 			return;
 		var loading = GetState(player);
 		if (loading.Resolving || loading.LastSalvoTurn == state.TurnNumber || loading.Pending.Count > 0)
 			return;
-		loading.LastSalvoTurn = state.TurnNumber;
-		var batch = GetCards(player).Reverse().ToArray();
-		if (batch.Length == 0)
+		var batch = GetCards(player).Select(card => (Card: card,
+			Energy: card.Capability<LoadingCardCapability>()?.EnergyValue ?? Math.Max(0, GetCurrentCost(card)))).ToArray();
+		if (batch.Length == 0 || player.Creature.CombatState is not { } combat)
 			return;
 		loading.Resolving = true;
 		try
 		{
-			foreach (var card in batch)
+			var shell = combat.CreateCard<Shell>(player);
+			shell.GetOrCreateCapability<PackedShellCapability>().Bind(batch);
+			try
+			{
+				await CardPileCmd.RemoveFromCombat(batch.Select(entry => entry.Card), skipVisuals: true);
+				if (!CanResolve(player, state))
+					return;
+				var result = await CardPileCmd.AddGeneratedCardToCombat(shell, PileType.Draw, player, CardPilePosition.Bottom);
+				if (!result.success)
+					throw new InvalidOperationException("Could not add packed Shell to the draw pile.");
+				loading.LastSalvoTurn = state.TurnNumber;
+			}
+			catch
+			{
+				if (CanResolve(player, state))
+					foreach (var entry in batch)
+					{
+						if (entry.Card.Pile != null)
+							continue;
+						entry.Card.HasBeenRemovedFromState = false;
+						entry.Card.GetOrCreateCapability<LoadingCardCapability>().Set(++loading.Sequence, entry.Energy);
+						await CardPileCmd.Add([entry.Card], PileType.GetPile(player), isChangingOwners: true, skipVisuals: true);
+					}
+				throw;
+			}
+		}
+		finally { loading.Resolving = false; }
+	}
+
+	internal static async Task FireShell(PlayerChoiceContext choiceContext, Shell shell)
+	{
+		var player = shell.Owner;
+		if (player.PlayerCombatState is not { } state || !CanResolve(player, state))
+			return;
+		var loading = GetState(player);
+		if (!loading.FiringShells.Add(shell))
+			return;
+		try
+		{
+			foreach (var entry in shell.Contents)
 			{
 				if (!CanResolve(player, state))
 					break;
-				if (!IsLoaded(card))
+				var card = entry.Card;
+				if (loading.Playing.ContainsKey(card))
+					continue;
+				card.HasBeenRemovedFromState = false;
+				if (card.Owner != player)
+					await CardPileCmd.GiveToAnotherPlayer(card, player, PileType.Play);
+				else
+					await CardPileCmd.Add([card], PileType.Play.GetPile(player), isChangingOwners: true);
+				if (!CanResolve(player, state) || card.Owner != player || card.Pile?.Type != PileType.Play)
 					continue;
 				if (card.EnergyCost.CostsX)
-					card.EnergyCost.CapturedXValue = card.Capability<LoadingCardCapability>()?.EnergyValue ?? 0;
+					card.EnergyCost.CapturedXValue = entry.EnergyValue;
 				loading.NextSalvoCard = card;
 				try
 				{
@@ -198,9 +247,8 @@ public static class NagatoLoadingPile
 				await ((INagatoSalvoListener)listener).AfterNagatoSalvo(choiceContext);
 			}
 		}
-		finally { loading.Resolving = false; }
+		finally { loading.FiringShells.Remove(shell); }
 	}
-
 	private static bool CanResolve(Player player, PlayerCombatState state) =>
 		player.PlayerCombatState == state && !player.Creature.IsDead && !CombatManager.Instance.IsOverOrEnding;
 

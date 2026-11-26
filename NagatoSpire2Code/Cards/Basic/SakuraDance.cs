@@ -16,8 +16,8 @@ namespace NagatoSpire2.NagatoSpire2Code.Cards.Basic;
 public sealed class SakuraDance() : NagatoAmbushCardModel(1, CardType.Attack, CardRarity.Basic, TargetType.AnyEnemy)
 {
 	protected override IEnumerable<DynamicVar> CanonicalVars => [.. base.CanonicalVars, new DamageVar(5m, ValueProp.Move)];
-	protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.FromCard<Shell>(IsUpgraded)];
-	protected override IEnumerable<string> ExtraRunAssetPaths => [.. base.ExtraRunAssetPaths, .. ModelDb.Card<Shell>().RunAssetPaths];
+	protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.FromCard<Warhead>(IsUpgraded)];
+	protected override IEnumerable<string> ExtraRunAssetPaths => [.. base.ExtraRunAssetPaths, .. ModelDb.Card<Warhead>().RunAssetPaths];
 
 	protected override async Task OnPlayBeforeAmbush(PlayerChoiceContext choiceContext, CardPlay cardPlay)
 	{
@@ -30,7 +30,7 @@ public sealed class SakuraDance() : NagatoAmbushCardModel(1, CardType.Attack, Ca
 	{
 		if (CombatState is not { } combat || Owner.Creature.IsDead || CombatManager.Instance.IsOverOrEnding)
 			return;
-		var shell = combat.CreateCard<Shell>(Owner);
+		var shell = combat.CreateCard<Warhead>(Owner);
 		if (IsUpgraded)
 			CardCmd.Upgrade(shell);
 		await CardPileCmd.AddGeneratedCardToCombat(shell, PileType.Hand, Owner);
