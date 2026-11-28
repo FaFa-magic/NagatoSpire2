@@ -18,15 +18,19 @@ using MegaCrit.Sts2.Core.Nodes.Screens.TreasureRoomRelic;
 using MegaCrit.Sts2.Core.Random;
 using MegaCrit.Sts2.Core.Runs;
 using NagatoSpire2.NagatoSpire2Code.Nodes.Ui;
+using NagatoSpire2.NagatoSpire2Code.Cards.Token;
 
 namespace NagatoSpire2.NagatoSpire2Code.Nodes.Screens;
 
 public partial class NNagatoFleetVoteScreen : Control, IOverlayScreen
 {
 	public const string ScenePath = "res://NagatoSpire2/scenes/screens/fleet_vote_screen.tscn";
+	public const string ElectionScenePath = "res://NagatoSpire2/scenes/screens/flagship_vote_screen.tscn";
+	public const string ElectionTablePath = "res://NagatoSpire2/scenes/ui/flagship_vote_table.tscn";
 	public static IEnumerable<string> AssetPaths =>
 	[
-		ScenePath, NNagatoFleetVoteCardHolder.ScenePath, NNagatoFleetVoteCardHolder.CardScenePath,
+		ScenePath, ElectionScenePath, ElectionTablePath, "res://NagatoSpire2/images/background/sakura_tree.png",
+		NNagatoFleetVoteCardHolder.ScenePath, NNagatoFleetVoteCardHolder.CardScenePath,
 		NagatoChoiceTable.ScenePath, NagatoChoiceTable.BackgroundPath,
 		"res://scenes/ui/hand_image.tscn", .. NagatoChoicePointingImage.AssetPaths,
 		.. NMultiplayerVoteContainer.AssetPaths
@@ -38,7 +42,8 @@ public partial class NNagatoFleetVoteScreen : Control, IOverlayScreen
 	private IReadOnlyDictionary<ulong, int> _votes = null!;
 	private Action<int> _submitVote = null!;
 	private readonly CancellationTokenSource _lifetime = new();
-	private readonly List<NNagatoFleetVoteCardHolder> _holders = [];
+	private readonly List<Control> _holders = [];
+	private bool _election;
 	private readonly List<NMultiplayerVoteContainer> _voteContainers = [];
 	private readonly List<NHandImage> _hands = [];
 	private NagatoChoiceTable _table = null!;
@@ -57,9 +62,10 @@ public partial class NNagatoFleetVoteScreen : Control, IOverlayScreen
 	public Control? DefaultFocusedControl => _peek.IsPeeking ? NCombatRoom.Instance?.DefaultFocusedControl : _holders.FirstOrDefault();
 
 	public static NNagatoFleetVoteScreen Show(IReadOnlyList<CardModel> options, IReadOnlyList<Player> players,
-		Player local, IReadOnlyDictionary<ulong, int> votes, Action<int> submitVote)
+		Player local, IReadOnlyDictionary<ulong, int> votes, Action<int> submitVote, bool election = false)
 	{
-		var screen = PreloadManager.Cache.GetScene(ScenePath).Instantiate<NNagatoFleetVoteScreen>();
+		var screen = PreloadManager.Cache.GetScene(election ? ElectionScenePath : ScenePath).Instantiate<NNagatoFleetVoteScreen>();
+		screen._election = election;
 		screen._options = options;
 		screen._players = players;
 		screen._local = local;
@@ -80,20 +86,30 @@ public partial class NNagatoFleetVoteScreen : Control, IOverlayScreen
 		piles.Hide();
 		GetNode<Control>("%InspectPrompt").Hide();
 		_row = GetNode<Control>("CardRow");
-		_table = ResourceLoader.Load<PackedScene>(NagatoChoiceTable.ScenePath).Instantiate<NagatoChoiceTable>();
+		_table = ResourceLoader.Load<PackedScene>(_election ? ElectionTablePath : NagatoChoiceTable.ScenePath).Instantiate<NagatoChoiceTable>();
 		AddChild(_table);
 		MoveChild(_table, 0);
-		_table.Configure(_options.Count, new LocString("gameplay_ui", "NAGATO_FLEET_VOTE.title").GetFormattedText(),
-			new LocString("gameplay_ui", "NAGATO_FLEET_VOTE.instruction").GetFormattedText(), false);
+		_table.Configure(_options.Count, new LocString("gameplay_ui", _election ? "NAGATO_FLAGSHIP_VOTE.title" : "NAGATO_FLEET_VOTE.title").GetFormattedText(),
+			new LocString("gameplay_ui", _election ? "NAGATO_FLAGSHIP_VOTE.instruction" : "NAGATO_FLEET_VOTE.instruction").GetFormattedText(), false);
 		for (int i = 0; i < _options.Count; i++)
 		{
-			var holder = NNagatoFleetVoteCardHolder.Create(_options[i]);
-			_row.AddChild(holder);
 			int index = i;
-			holder.Connect(NCardHolder.SignalName.Pressed, Callable.From<NCardHolder>(_ => SubmitVote(index)));
-			holder.Connect(NCardHolder.SignalName.AltPressed, Callable.From<NCardHolder>(_ =>
-				NGame.Instance?.GetInspectCardScreen().Open(_options.ToList(), index)));
-			_holders.Add(holder);
+			if (_election)
+			{
+				var candidate = NNagatoFlagshipCandidate.Create(((FlagshipNominee)_options[i]).Candidate);
+				_row.AddChild(candidate);
+				candidate.Connect(NClickableControl.SignalName.Released, Callable.From<NClickableControl>(_ => SubmitVote(index)));
+				_holders.Add(candidate);
+			}
+			else
+			{
+				var holder = NNagatoFleetVoteCardHolder.Create(_options[i]);
+				_row.AddChild(holder);
+				holder.Connect(NCardHolder.SignalName.Pressed, Callable.From<NCardHolder>(_ => SubmitVote(index)));
+				holder.Connect(NCardHolder.SignalName.AltPressed, Callable.From<NCardHolder>(_ =>
+					NGame.Instance?.GetInspectCardScreen().Open(_options.ToList(), index)));
+				_holders.Add(holder);
+			}
 			var container = new NMultiplayerVoteContainer { MouseFilter = MouseFilterEnum.Ignore };
 			_row.AddChild(container);
 			container.Initialize(player => _votes.TryGetValue(player.NetId, out int vote) && vote == index, _players);
@@ -143,7 +159,8 @@ public partial class NNagatoFleetVoteScreen : Control, IOverlayScreen
 		if (_resolving)
 			return;
 		_table.GetNode<Label>("Design/Instruction").Text = new LocString("gameplay_ui",
-			_votes.ContainsKey(_local.NetId) ? "NAGATO_FLEET_VOTE.waiting" : "NAGATO_FLEET_VOTE.instruction").GetFormattedText();
+			_votes.ContainsKey(_local.NetId) ? "NAGATO_FLEET_VOTE.waiting" :
+				_election ? "NAGATO_FLAGSHIP_VOTE.instruction" : "NAGATO_FLEET_VOTE.instruction").GetFormattedText();
 		foreach (var container in _voteContainers)
 		{
 			container.RefreshPlayerVotes(false);
@@ -168,7 +185,10 @@ public partial class NNagatoFleetVoteScreen : Control, IOverlayScreen
 		_peek.SetPeeking(false);
 		_peek.Disable();
 		foreach (var holder in _holders)
-			holder.SetClickable(false);
+			if (holder is NCardHolder cardHolder)
+				cardHolder.SetClickable(false);
+			else if (holder is NClickableControl clickable)
+				clickable.Disable();
 		foreach (var hand in _hands)
 			hand.Hide();
 		_table.GetNode<Label>("Design/Instruction").Text = "";
@@ -217,7 +237,10 @@ public partial class NNagatoFleetVoteScreen : Control, IOverlayScreen
 		for (int i = 0; i < _holders.Count; i++)
 		{
 			_holders[i].GlobalPosition = _table.OptionGlobalPosition(i);
-			_voteContainers[i].Position = _holders[i].Position + new Vector2(0f, 205f);
+			if (_election)
+				_holders[i].Position -= _holders[i].Size * 0.5f;
+			_voteContainers[i].Position = _holders[i].Position + new Vector2(0f, 205f) +
+				(_election ? _holders[i].Size * 0.5f : Vector2.Zero);
 		}
 		foreach (var hand in _hands)
 			hand.Scale = Vector2.One * _table.LayoutScale;
@@ -228,7 +251,8 @@ public partial class NNagatoFleetVoteScreen : Control, IOverlayScreen
 		Layout();
 		bool active = IsVisibleInTree() && !_peek.IsPeeking && ReferenceEquals(ActiveScreenContext.Instance.GetCurrentScreen(), this);
 		bool controller = NControllerManager.Instance?.IsUsingDirectionalNavigation == true;
-		int focused = _holders.FindIndex(holder => controller ? holder.HasFocus() : holder.Hitbox.GetGlobalRect().HasPoint(GetGlobalMousePosition()));
+		int focused = _holders.FindIndex(holder => controller ? holder.HasFocus() :
+			(holder is NCardHolder cardHolder ? cardHolder.Hitbox.GetGlobalRect() : holder.GetGlobalRect()).HasPoint(GetGlobalMousePosition()));
 		if (!_resolving)
 			_table.SetFocusedOption(active ? focused : -1);
 		foreach (var hand in _hands)

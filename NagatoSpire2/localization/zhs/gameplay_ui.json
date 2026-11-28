@@ -1,12 +1,11 @@
 {
-  "NAGATO_BATTLE_REWARDS.victory": "战斗胜利",
   "NAGATO_BATTLE_REWARDS.result": "战斗结算  /  BATTLE RESULTS",
-  "NAGATO_SPIRE2_REWARD_CARD_SEAL": "封印1张牌",
-  "NAGATO_SPIRE2_REWARD_CARD_SEAL.selectionScreenPrompt": "选择1张牌施加封印",
-  "NAGATO_SPIRE2_REWARD_CARD_UPGRADE": "升级1张牌",
+  "NAGATO_BATTLE_REWARDS.victory": "战斗胜利",
   "NAGATO_CHOICE.multi": "万象启示 · 选择一项或多项军令后确认",
   "NAGATO_CHOICE.single": "审阅军书，择一颁令",
   "NAGATO_CHOICE.title": "军议 · 抉择",
+  "NAGATO_FLAGSHIP_VOTE.instruction": "选择一名玩家担任旗舰。票数最多者当选，同票时随机选择。",
+  "NAGATO_FLAGSHIP_VOTE.title": "联合舰队 · 旗舰推举",
   "NAGATO_FLEET_VOTE.instruction": "每人选择一项。所有人获得最多票的效果，同票时随机选择。",
   "NAGATO_FLEET_VOTE.title": "联合舰队 · 作战会议",
   "NAGATO_FLEET_VOTE.waiting": "等待其他玩家，仍可更换选择。",
@@ -19,5 +18,8 @@
   "NAGATO_ORDER.reset": "恢复原序",
   "NAGATO_ORDER.selected": "已选第 {Position} 张 · 点击另一张交换，点击自身取消",
   "NAGATO_ORDER.status": "部署 {Count} 张牌 · {State}",
-  "NAGATO_ORDER.undo": "撤销一步"
+  "NAGATO_ORDER.undo": "撤销一步",
+  "NAGATO_SPIRE2_REWARD_CARD_SEAL": "封印1张牌",
+  "NAGATO_SPIRE2_REWARD_CARD_SEAL.selectionScreenPrompt": "选择1张牌施加封印",
+  "NAGATO_SPIRE2_REWARD_CARD_UPGRADE": "升级1张牌"
 }

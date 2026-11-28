@@ -1,12 +1,11 @@
 {
-  "NAGATO_BATTLE_REWARDS.victory": "戦闘勝利",
   "NAGATO_BATTLE_REWARDS.result": "戦闘結果  /  BATTLE RESULTS",
-  "NAGATO_SPIRE2_REWARD_CARD_SEAL": "カード1枚を封印",
-  "NAGATO_SPIRE2_REWARD_CARD_SEAL.selectionScreenPrompt": "封印するカードを1枚選ぶ",
-  "NAGATO_SPIRE2_REWARD_CARD_UPGRADE": "カード1枚をアップグレード",
+  "NAGATO_BATTLE_REWARDS.victory": "戦闘勝利",
   "NAGATO_CHOICE.multi": "万象の啓示 · 一つ以上の軍令を選び、確定する",
   "NAGATO_CHOICE.single": "軍書を読み、一つの命を下す",
   "NAGATO_CHOICE.title": "軍議 · 決断",
+  "NAGATO_FLAGSHIP_VOTE.instruction": "旗艦を1人選出する。最多票の候補が当選し、同票の場合はランダムに決定する。",
+  "NAGATO_FLAGSHIP_VOTE.title": "連合艦隊・旗艦選出",
   "NAGATO_FLEET_VOTE.instruction": "一人一票。最多票の効果を全員が得る。同票ならランダム。",
   "NAGATO_FLEET_VOTE.title": "連合艦隊・作戦会議",
   "NAGATO_FLEET_VOTE.waiting": "他のプレイヤーを待っています。投票先は変更できます。",
@@ -19,5 +18,8 @@
   "NAGATO_ORDER.reset": "元の順序",
   "NAGATO_ORDER.selected": "{Position}番目を選択 · 別の札で交換、同じ札で解除",
   "NAGATO_ORDER.status": "{Count}枚を配置 · {State}",
-  "NAGATO_ORDER.undo": "一手戻す"
+  "NAGATO_ORDER.undo": "一手戻す",
+  "NAGATO_SPIRE2_REWARD_CARD_SEAL": "カード1枚を封印",
+  "NAGATO_SPIRE2_REWARD_CARD_SEAL.selectionScreenPrompt": "封印するカードを1枚選ぶ",
+  "NAGATO_SPIRE2_REWARD_CARD_UPGRADE": "カード1枚をアップグレード"
 }

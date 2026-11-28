@@ -108,6 +108,11 @@ public static class MainFile
 		spinePatcher.RegisterPatch<NagatoDreadSaveRotationPatch>();
 		spinePatcher.RegisterPatch<NagatoDreadPreferredCharacterPatch>();
 		spinePatcher.RegisterPatch<NagatoSpecialModeRemoteSelectionPatch>();
+		spinePatcher.RegisterPatch<NagatoDailySkinSetupPatch>();
+		spinePatcher.RegisterPatch<NagatoDailySkinPanelPatch>();
+		spinePatcher.RegisterPatch<NagatoDailySkinAscensionPatch>();
+		spinePatcher.RegisterPatch<NagatoDailySaveSkinPatch>();
+		spinePatcher.RegisterPatch<NagatoSkinModifierCharactersPatch>();
 		spinePatcher.RegisterPatch<NagatoBackyardReadyGuardPatch>();
 		spinePatcher.RegisterPatch<NagatoBackyardEmbarkGuardPatch>();
 		spinePatcher.RegisterPatch<NagatoBackyardLifecyclePatch>();

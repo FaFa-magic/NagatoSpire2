@@ -1,4 +1,5 @@
 using MegaCrit.Sts2.Core.Combat;
+using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Entities.Multiplayer;
 using MegaCrit.Sts2.Core.Entities.Players;
@@ -8,8 +9,10 @@ using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Multiplayer.Game;
 using MegaCrit.Sts2.Core.Runs;
 using NagatoSpire2.NagatoSpire2Code.Cards;
+using NagatoSpire2.NagatoSpire2Code.Cards.Token;
 using NagatoSpire2.NagatoSpire2Code.Networking;
 using NagatoSpire2.NagatoSpire2Code.Nodes.Screens;
+using NagatoSpire2.NagatoSpire2Code.Powers;
 
 namespace NagatoSpire2.NagatoSpire2Code.Commands;
 
@@ -17,12 +20,48 @@ public static class NagatoFleetVoteCmd
 {
 	public static async Task Choose(PlayerChoiceContext choiceContext, CardModel source, IReadOnlyList<NagatoFleetChoiceOption> options)
 	{
-		var combatState = source.CombatState;
-		var players = source.Owner.RunState.Players
-			.Where(player => player.PlayerCombatState != null && !player.Creature.IsDead && player.Creature.CombatState == combatState)
-			.ToArray();
-		if (players.Length == 0 || options.Count == 0 || CombatManager.Instance.IsOverOrEnding)
+		var combat = source.CombatState;
+		var players = GetPlayers(source);
+		int winner = await Vote(choiceContext, source, players, options);
+		if (winner < 0)
 			return;
+		foreach (var player in players)
+			if (player.Creature.CombatState == combat)
+				await NagatoChoiceCmd.Resolve(choiceContext, player, () => options[winner].ApplyTo(choiceContext, player, source));
+	}
+
+	public static async Task ElectFlagship(PlayerChoiceContext choiceContext, CardModel source)
+	{
+		var players = GetPlayers(source);
+		if (source.CombatState is not { } combat)
+			return;
+		var options = players.Select(player =>
+		{
+			var option = combat.CreateCard<FlagshipNominee>(source.Owner);
+			option.PlayerNetId = player.NetId;
+			return option;
+		}).ToArray();
+		int winner = await Vote(choiceContext, source, players, options, election: true);
+		if (winner < 0)
+			return;
+		foreach (var voter in players)
+			await NagatoChoiceCmd.Resolve(choiceContext, voter, async () =>
+			{
+				if (voter == players[winner] && voter.Creature.CombatState == combat)
+					await PowerCmd.Apply<FlagshipPower>(choiceContext, voter.Creature, 1m, source.Owner.Creature, source);
+			});
+	}
+
+	private static Player[] GetPlayers(CardModel source) => source.Owner.RunState.Players
+		.Where(player => player.PlayerCombatState != null && !player.Creature.IsDead &&
+			player.Creature.CombatState == source.CombatState).ToArray();
+
+	private static async Task<int> Vote(PlayerChoiceContext choiceContext, CardModel source, Player[] players,
+		IReadOnlyList<CardModel> options, bool election = false)
+	{
+		var combatState = source.CombatState;
+		if (players.Length == 0 || options.Count == 0 || CombatManager.Instance.IsOverOrEnding)
+			return -1;
 		int[] votes;
 		int winner;
 		var selectorStack = RunManager.Instance.CardSelectorStack;
@@ -33,7 +72,7 @@ public static class NagatoFleetVoteCmd
 			for (int i = 0; i < players.Length; i++)
 			{
 				var selected = (await selectors[i]!.GetSelectedCards(options, 1, 1)).Single();
-				votes[i] = options.ToList().IndexOf((NagatoFleetChoiceOption)selected);
+				votes[i] = options.ToList().IndexOf(selected);
 			}
 			winner = SelectWinner(GetWinningOptions(votes, options.Count), source);
 		}
@@ -76,10 +115,10 @@ public static class NagatoFleetVoteCmd
 					if ((selectors[Array.IndexOf(players, local)] ?? selectorStack.LocalSelector) is { } localSelector)
 					{
 						var selected = (await localSelector.GetSelectedCards(options, 1, 1)).Single();
-						SubmitVote(options.ToList().IndexOf((NagatoFleetChoiceOption)selected));
+						SubmitVote(options.ToList().IndexOf(selected));
 					}
 					else
-						screen = NNagatoFleetVoteScreen.Show(options, players, local, ballot!.Votes, SubmitVote);
+						screen = NNagatoFleetVoteScreen.Show(options, players, local, ballot!.Votes, SubmitVote, election);
 				}
 				async Task<int[]> Finish()
 				{
@@ -117,10 +156,8 @@ public static class NagatoFleetVoteCmd
 			}
 		}
 		if (CombatManager.Instance.IsOverOrEnding || source.Owner.Creature.IsDead || source.CombatState != combatState)
-			return;
-		foreach (var player in players)
-			if (player.PlayerCombatState != null && !player.Creature.IsDead && player.Creature.CombatState == combatState)
-				await NagatoChoiceCmd.Resolve(choiceContext, player, () => options[winner].ApplyTo(choiceContext, player, source));
+			return -1;
+		return winner;
 	}
 
 	private static int SelectWinner(int[] winners, CardModel source)

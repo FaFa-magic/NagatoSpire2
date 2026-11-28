@@ -16,6 +16,7 @@ using MegaCrit.Sts2.Core.Nodes.Screens.Blitz;
 using MegaCrit.Sts2.Core.Nodes.Screens.CharacterSelect;
 using MegaCrit.Sts2.Core.Nodes.Screens.CustomRun;
 using MegaCrit.Sts2.Core.Nodes.Screens.Dread;
+using MegaCrit.Sts2.Core.Nodes.Screens.DailyRun;
 using MegaCrit.Sts2.Core.Saves;
 using MegaCrit.Sts2.Core.TestSupport;
 using STS2RitsuLib.Patching.Models;
@@ -59,9 +60,11 @@ internal static class NagatoSkinSelectPanelController
 			NagatoAudio.StopCharacterSelectVoice();
 	}
 
-	internal static void Refresh(Control screen)
+	internal static void Refresh(Control screen) =>
+		Refresh(screen, ((ICharacterSelectButtonDelegate)screen).Lobby);
+
+	internal static void Refresh(Control screen, StartRunLobby? lobby)
 	{
-		var lobby = ((ICharacterSelectButtonDelegate)screen).Lobby;
 		Control? parent = GetPanelParent(screen);
 		if (lobby is null || parent is null)
 			return;
@@ -89,10 +92,19 @@ internal static class NagatoSkinSelectPanelController
 				// Dread has no InfoPanel. Match the standard panel's center relative to the screen.
 				panel.SetScreenLayout(new Vector2(0.5f, 0.5f), centerOffset: new Vector2(613f, 22f));
 			}
-			else if (screen is NCustomRunScreen && screen.GetNodeOrNull<Control>("%SeedInput") is { } seedInput)
-				panel.PlaceAboveSeed(seedInput);
-			else
+			else if (screen is not (NCustomRunScreen or NDailyRunScreen))
 				panel.Position = new Vector2(400f, 0f);
+		}
+
+		if (screen is NDailyRunScreen)
+			panel.SetCompactScreenLayout(new Vector2(0.5f, 0.5f), new Vector2(10f, -90f), 0.5f);
+		else if (screen is NCustomRunScreen)
+		{
+			bool multiplayer = lobby.NetService.Type.IsMultiplayer();
+			if (multiplayer)
+				panel.SetCompactScreenLayout(Vector2.Zero, new Vector2(135f, 365f), 0.5f, narrow: true);
+			else if (screen.GetNodeOrNull<Control>("%SeedInput") is { } seedInput)
+				panel.PlaceAboveSeed(seedInput);
 		}
 
 		panel.SetInteractable(!player.isReady);
@@ -111,7 +123,7 @@ internal static class NagatoSkinSelectPanelController
 
 	private static Control? GetPanelParent(Control screen) => screen switch
 	{
-		NDreadScreen => screen,
+		NDreadScreen or NDailyRunScreen => screen,
 		NCustomRunScreen => screen.GetNodeOrNull<Control>("LeftContainer"),
 		_ => screen.GetNodeOrNull<Control>("InfoPanel")
 	};
@@ -178,6 +190,11 @@ public sealed class NagatoRestorePreferredSkinPatch : IPatchMethod
 	[HarmonyPrefix]
 	public static void Prefix(StartRunLobby __instance, ref CharacterModel character)
 	{
+		if (ReferenceEquals(__instance, NagatoDailySkinSetupPatch.SetupLobby))
+		{
+			character = NagatoDailySkinSetupPatch.ResolveSkin(character, __instance.LocalPlayer.character);
+			return;
+		}
 		if (ReferenceEquals(__instance, NagatoSkinSelectPatch.SelectionLobby) &&
 			character is NagatoCharacter { CurrentSkin: NagatoSkin.Default } nagato)
 		{
@@ -259,7 +276,9 @@ public sealed class NagatoSkinSelectEmbarkPatch : IPatchMethod
 		new(typeof(NDreadScreen), "OnEmbarkPressed", null),
 		new(typeof(NDreadScreen), nameof(NDreadScreen.OnSubmenuClosed), []),
 		new(typeof(NCustomRunScreen), "OnEmbarkPressed", null),
-		new(typeof(NCustomRunScreen), nameof(NCustomRunScreen.OnSubmenuClosed), [])
+		new(typeof(NCustomRunScreen), nameof(NCustomRunScreen.OnSubmenuClosed), []),
+		new(typeof(NDailyRunScreen), "OnEmbarkPressed", null),
+		new(typeof(NDailyRunScreen), nameof(NDailyRunScreen.OnSubmenuClosed), [])
 	];
 
 	[HarmonyPostfix]
@@ -280,7 +299,8 @@ public sealed class NagatoSkinSelectUnreadyPatch : IPatchMethod
 		new(typeof(NCharacterSelectScreen), "OnUnreadyPressed", null),
 		new(typeof(NBlitzScreen), "OnUnreadyPressed", null),
 		new(typeof(NDreadScreen), "OnUnreadyPressed", null),
-		new(typeof(NCustomRunScreen), "OnUnreadyPressed", null)
+		new(typeof(NCustomRunScreen), "OnUnreadyPressed", null),
+		new(typeof(NDailyRunScreen), "OnUnreadyPressed", null)
 	];
 
 	[HarmonyPostfix]

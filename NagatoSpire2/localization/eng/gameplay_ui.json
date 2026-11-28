@@ -1,12 +1,11 @@
 {
-  "NAGATO_BATTLE_REWARDS.victory": "Victory",
   "NAGATO_BATTLE_REWARDS.result": "BATTLE RESULTS",
-  "NAGATO_SPIRE2_REWARD_CARD_SEAL": "Seal a card",
-  "NAGATO_SPIRE2_REWARD_CARD_SEAL.selectionScreenPrompt": "Choose a card to Seal",
-  "NAGATO_SPIRE2_REWARD_CARD_UPGRADE": "Upgrade a card",
+  "NAGATO_BATTLE_REWARDS.victory": "Victory",
   "NAGATO_CHOICE.multi": "Myriad Revelations · Select one or more orders, then confirm.",
   "NAGATO_CHOICE.single": "Review the dispatches. Issue one order.",
   "NAGATO_CHOICE.title": "War Council · Decision",
+  "NAGATO_FLAGSHIP_VOTE.instruction": "Elect a flagship. Most votes wins; ties are decided randomly.",
+  "NAGATO_FLAGSHIP_VOTE.title": "Combined Fleet · Flagship Election",
   "NAGATO_FLEET_VOTE.instruction": "One vote each. Everyone gains the most-voted effect; ties are random.",
   "NAGATO_FLEET_VOTE.title": "COMBINED FLEET / COUNCIL",
   "NAGATO_FLEET_VOTE.waiting": "Waiting for the other players. You can still change your vote.",
@@ -19,5 +18,8 @@
   "NAGATO_ORDER.reset": "Restore order",
   "NAGATO_ORDER.selected": "Position {Position} selected · Choose another to swap, or select again to cancel",
   "NAGATO_ORDER.status": "Deploy {Count} cards · {State}",
-  "NAGATO_ORDER.undo": "Undo"
+  "NAGATO_ORDER.undo": "Undo",
+  "NAGATO_SPIRE2_REWARD_CARD_SEAL": "Seal a card",
+  "NAGATO_SPIRE2_REWARD_CARD_SEAL.selectionScreenPrompt": "Choose a card to Seal",
+  "NAGATO_SPIRE2_REWARD_CARD_UPGRADE": "Upgrade a card"
 }

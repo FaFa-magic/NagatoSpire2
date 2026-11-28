@@ -46,9 +46,10 @@ public static class NagatoLoadingPile
 		new ModCardPileSpec
 		{
 			Style = ModCardPileUiStyle.Headless,
-			IconPath = "res://images/atlases/ui_atlas.sprites/top_bar/top_bar_deck.tres",
+			IconPath = "res://NagatoSpire2/images/ui/loading/loading_shell_icon.tres",
 			VisibleWhen = context => context.Player is { PlayerCombatState: not null } player &&
-				!player.Creature.IsDead && !CombatManager.Instance.IsOverOrEnding && context.Pile is { Cards.Count: > 0 },
+				!player.Creature.IsDead && !CombatManager.Instance.IsOverOrEnding &&
+				(player.Character is NagatoCharacter || context.Pile is { Cards.Count: > 0 }),
 			View = new ModCardPileViewSpec { EnableCardInspect = true },
 			OnOpen = NNagatoLoadingPile.Open,
 			FlightTargetPositionResolver = NNagatoLoadingPile.GetFlightTarget
@@ -171,6 +172,9 @@ public static class NagatoLoadingPile
 		loading.Resolving = true;
 		try
 		{
+			await NNagatoLoadingPile.PackAnimation(player);
+			if (!CanResolve(player, state))
+				return;
 			var shell = combat.CreateCard<Shell>(player);
 			shell.GetOrCreateCapability<PackedShellCapability>().Bind(batch);
 			try
