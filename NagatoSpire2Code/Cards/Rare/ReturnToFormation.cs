@@ -1,7 +1,5 @@
-using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
-using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
@@ -10,9 +8,8 @@ using NagatoSpire2.NagatoSpire2Code.Powers;
 
 namespace NagatoSpire2.NagatoSpire2Code.Cards.Rare;
 
-public sealed class ReturnToFormation() : NagatoCardModel(0, CardType.Skill, CardRarity.Rare, TargetType.Self)
+public sealed class ReturnToFormation() : NagatoCardModel(2, CardType.Power, CardRarity.Rare, TargetType.Self)
 {
-	public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 	protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<PlatingPower>(2m), new PowerVar<WindupPower>(2m)];
 	protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
 		[HoverTipFactory.FromPower<PlatingPower>(), HoverTipFactory.FromPower<WindupPower>()];
@@ -21,18 +18,8 @@ public sealed class ReturnToFormation() : NagatoCardModel(0, CardType.Skill, Car
 	{
 		await PowerCmd.Apply<PlatingPower>(choiceContext, Owner.Creature, DynamicVars["PlatingPower"].BaseValue, Owner.Creature, this);
 		await PowerCmd.Apply<WindupPower>(choiceContext, Owner.Creature, DynamicVars["WindupPower"].BaseValue, Owner.Creature, this);
+		await PowerCmd.Apply<ReturnToFormationPower>(choiceContext, Owner.Creature, 1m, Owner.Creature, this);
 	}
 
-	public override async Task BeforeHandDraw(Player player, PlayerChoiceContext choiceContext, ICombatState combatState)
-	{
-		if (player == Owner && Pile?.Type != PileType.Hand &&
-			CombatManager.Instance.History.CardPlaysFinished.Any(entry => entry.CardPlay.Card == this && entry.HappenedLastPlayerTurn(player)))
-			await CardPileCmd.Add(this, PileType.Hand);
-	}
-
-	protected override void OnUpgrade()
-	{
-		DynamicVars["PlatingPower"].UpgradeValueBy(1m);
-		DynamicVars["WindupPower"].UpgradeValueBy(1m);
-	}
+	protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);
 }

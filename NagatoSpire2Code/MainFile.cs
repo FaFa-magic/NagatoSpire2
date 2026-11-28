@@ -126,7 +126,6 @@ public static class MainFile
 		orbPatcher.RegisterPatch<NagatoCardOrbKeywordPatch>();
 		orbPatcher.RegisterPatch<NagatoLoadingPatches.DrawPatch>();
 		orbPatcher.RegisterPatch<NagatoLoadingPatches.PlayPatch>();
-		orbPatcher.RegisterPatch<NagatoPassingFlameExhaustPatch>();
 		orbPatcher.RegisterPatch<NagatoLoadingPatches.ReadyPatch>();
 		if (!orbPatcher.PatchAll())
 			throw new InvalidOperationException("Critical Nagato orb patches failed.");

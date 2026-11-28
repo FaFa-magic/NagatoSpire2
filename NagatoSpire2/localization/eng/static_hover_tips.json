@@ -1,17 +1,13 @@
 {
-  "NAGATO_SPIRE2_BIG_SEVEN_SAKURA.title": "BIG SEVEN - Sakura",
-  "NAGATO_SPIRE2_BIG_SEVEN_SAKURA.description": "Fire 44 small shells and 16 large shells from the left edge of the screen.\nEach shell disappears on hitting its first enemy. Misses deal no damage.\nSalvo progress carries between turns and resets after combat.",
   "NAGATO_SPIRE2_DIAMOND.title": "Diamonds",
   "NAGATO_SPIRE2_DIAMOND.description": "Nagato's currency.\nGain 1 after each Boss victory.\nPersists across runs within this profile, shared between singleplayer and multiplayer.",
   "NAGATO_SPIRE2_LOADING.title": "Load",
-  "NAGATO_SPIRE2_LOADING.description": "Move a card into the Loading area.\nNagato can right-click cards to Load for free, starting at 0 cost and increasing by 1 from the last card's recorded cost. X records current Energy.\nEffects ignore this cost sequence.\nAfter discarding your hand at turn end, pack the loaded cards into a [gold]Sealed Shell[/gold] and put it on the bottom of your draw pile.",
+  "NAGATO_SPIRE2_LOADING.description": "Right-click a card in your hand to Load it, starting at 0 cost. Each next card must cost 1 more than the last card's recorded cost.\nAfter your turn ends, pack loaded cards into a [gold]Shell[/gold] and put it on the bottom of your draw pile.",
   "NAGATO_SPIRE2_CARDPILE_LOADING_PILE.title": "Loading Area",
   "NAGATO_SPIRE2_CARDPILE_LOADING_PILE.description": "Cards are listed in loading order.\nAt turn end they are packed into a Shell, which plays them in order.",
   "NAGATO_SPIRE2_CARDPILE_LOADING_PILE.empty": "The Loading area is empty.",
   "NAGATO_SPIRE2_RESIDENCE.title": "Residence",
   "NAGATO_SPIRE2_RESIDENCE.description": "Each card can host up to 3 Orbs and use their effects. Hosting another when full [gold]Evokes[/gold] the first Orb.\nWhen the card is [gold]Exhausted[/gold], [gold]Evoke[/gold] its hosted Orbs in order.",
-  "NAGATO_SPIRE2_SALVO.title": "Salvo",
-  "NAGATO_SPIRE2_SALVO.description": "Playing a Shell plays its packed cards for free in loading order.\nEach Replay of the Shell plays its cards again in the same order.",
   "NAGATO_SPIRE2_TEMPORARY_POWER.title": "Temporary Powers",
   "NAGATO_SPIRE2_TEMPORARY_POWER.description": "Temporary buffs and debuffs that expire at the end of a turn."
 }

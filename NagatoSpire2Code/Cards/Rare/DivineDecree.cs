@@ -17,14 +17,14 @@ public sealed class DivineDecree() : NagatoCardModel(0, CardType.Skill, CardRari
 
 	protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
 	[
-		HoverTipFactory.FromPower<DivineDecreeGuardPower>(),
-		HoverTipFactory.FromPower<DivineDecreeWrathPower>()
+		HoverTipFactory.FromPower<DivineDecreeWrathPower>(),
+		HoverTipFactory.FromPower<DivineDecreeGuardPower>()
 	];
 
 	protected override IEnumerable<string> ExtraRunAssetPaths =>
 	[
 		.. base.ExtraRunAssetPaths, .. NagatoChoiceCmd.AssetPaths,
-		.. ModelDb.Card<DivineDecreeGuard>().RunAssetPaths, .. ModelDb.Card<DivineDecreeWrath>().RunAssetPaths
+		.. ModelDb.Card<DivineDecreeWrath>().RunAssetPaths, .. ModelDb.Card<DivineDecreeGuard>().RunAssetPaths
 	];
 
 	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
@@ -35,8 +35,8 @@ public sealed class DivineDecree() : NagatoCardModel(0, CardType.Skill, CardRari
 
 		CardModel[] options =
 		[
-			combatState.CreateCard<DivineDecreeGuard>(Owner),
-			combatState.CreateCard<DivineDecreeWrath>(Owner)
+			combatState.CreateCard<DivineDecreeWrath>(Owner),
+			combatState.CreateCard<DivineDecreeGuard>(Owner)
 		];
 
 		await NagatoChoiceCmd.Choose(choiceContext, Owner, options);

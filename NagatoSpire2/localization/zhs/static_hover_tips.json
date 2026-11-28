@@ -1,17 +1,13 @@
 {
-  "NAGATO_SPIRE2_BIG_SEVEN_SAKURA.title": "BIG SEVEN-樱",
-  "NAGATO_SPIRE2_BIG_SEVEN_SAKURA.description": "从屏幕左侧发射44枚小弹和16枚大弹。\n每颗子弹命中首个敌人后消失，未命中的子弹不造成伤害。\n齐射计数跨回合累积，战斗结束时清零。",
   "NAGATO_SPIRE2_DIAMOND.title": "钻石",
   "NAGATO_SPIRE2_DIAMOND.description": "长门专属货币。\n每次赢得BOSS战斗后获得1枚。\n同一档案内跨局保存，单人与多人共用余额。",
   "NAGATO_SPIRE2_LOADING.title": "装填",
-  "NAGATO_SPIRE2_LOADING.description": "将卡牌加入装填区。\n长门可以右键手牌免费装填：空区从0费开始，此后须比最后装入时的费用高1费，X费按当前能量记录。\n效果装填不受费用限制。\n弃牌阶段结束后，将装填的牌打包为1张带有[gold]封印[/gold]的[gold]炮弹[/gold]，放到抽牌堆底。",
+  "NAGATO_SPIRE2_LOADING.description": "右键手牌将卡牌加入装填区，从0费开始，此后须比最后装入时的费用高1费。\n回合结束后，将装填的牌打包为[gold]炮弹[/gold]放入抽牌堆底。",
   "NAGATO_SPIRE2_CARDPILE_LOADING_PILE.title": "装填区",
   "NAGATO_SPIRE2_CARDPILE_LOADING_PILE.description": "卡牌按装填先后顺序排列。\n回合结束时打包为炮弹，打出炮弹时依次打出其中的牌。",
   "NAGATO_SPIRE2_CARDPILE_LOADING_PILE.empty": "装填区为空。",
   "NAGATO_SPIRE2_RESIDENCE.title": "寄宿",
   "NAGATO_SPIRE2_RESIDENCE.description": "每张卡牌最多寄宿3个充能球并发挥其效果。已满时再寄宿，则[gold]激发[/gold]第1个充能球、\n被寄宿的卡牌[gold]消耗[/gold]时，依次[gold]激发[/gold]寄宿的充能球。",
-  "NAGATO_SPIRE2_SALVO.title": "齐射",
-  "NAGATO_SPIRE2_SALVO.description": "打出炮弹时，按装填先后顺序免费打出其中的卡牌。\n炮弹获得重放时，每次重放都会再次依次打出其中的牌。",
   "NAGATO_SPIRE2_TEMPORARY_POWER.title": "临时能力",
   "NAGATO_SPIRE2_TEMPORARY_POWER.description": "回合结束时到期的临时增益与减益。"
 }

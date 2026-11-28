@@ -2,38 +2,36 @@ using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.ValueProps;
+using NagatoSpire2.NagatoSpire2Code.Combat;
+using NagatoSpire2.NagatoSpire2Code.HoverTips;
 
 namespace NagatoSpire2.NagatoSpire2Code.Cards.Multiplay;
 
-public sealed class PassingFlame() : NagatoAmbushCardModel(1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
+public sealed class PassingFlame() : NagatoCardModel(1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
 {
 	public override CardMultiplayerConstraint MultiplayerConstraint => CardMultiplayerConstraint.MultiplayerOnly;
-	public override IEnumerable<CardKeyword> CanonicalKeywords => [.. base.CanonicalKeywords, CardKeyword.Ethereal];
+	public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
+	protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(8m, ValueProp.Move)];
+	protected override IEnumerable<IHoverTip> AdditionalHoverTips => [NagatoHoverTips.Loading];
 
-	protected override IEnumerable<DynamicVar> CanonicalVars =>
-		[.. base.CanonicalVars, new DamageVar(3m, ValueProp.Move), new IntVar("Hits", 2), new IntVar("AmbushHits", 2)];
-
-	protected override Task OnPlayWithAmbush(PlayerChoiceContext choiceContext, CardPlay cardPlay, int count)
+	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
 	{
 		ArgumentNullException.ThrowIfNull(cardPlay.Target, nameof(cardPlay.Target));
-		int hits = (int)Math.Min(int.MaxValue, DynamicVars["Hits"].IntValue + (long)count * DynamicVars["AmbushHits"].IntValue);
-		return DamageCmd.Attack(DynamicVars.Damage.BaseValue).WithHitCount(hits)
-			.FromCard(this, cardPlay).Targeting(cardPlay.Target).WithHitFx("vfx/vfx_attack_slash").Execute(choiceContext);
-	}
-
-	internal async Task PassAfterExhaust()
-	{
-		if (CombatManager.Instance.IsOverOrEnding || CombatState is not { } combat || Pile?.Type != PileType.Exhaust ||
-			HasBeenRemovedFromState)
+		if (CombatState is not { } combat)
 			return;
-		var allies = combat.GetTeammatesOf(Owner.Creature)
-			.Where(ally => ally.IsAlive && ally.Player != null && ally.Player != Owner && ally.Player.PlayerCombatState != null)
-			.ToArray();
-		if (allies.Length > 0 && Owner.RunState.Rng.CombatTargets.NextItem(allies)?.Player is { } recipient)
-			await CardPileCmd.GiveToAnotherPlayer(this, recipient, PileType.Draw, CardPilePosition.Random);
+		await DamageCmd.Attack(DynamicVars.Damage.BaseValue).FromCard(this, cardPlay).Targeting(cardPlay.Target)
+			.WithHitFx("vfx/vfx_attack_slash").Execute(choiceContext);
+		foreach (var player in combat.Players)
+		{
+			if (CombatManager.Instance.IsOverOrEnding || Owner.Creature.IsDead || CombatState != combat)
+				break;
+			if (player.Creature.IsAlive && player.Creature.CombatState == combat && player.PlayerCombatState != null)
+				await NagatoLoadingPile.Load(choiceContext, CreateCloneForPlayer(player), generated: true);
+		}
 	}
 
-	protected override void OnUpgrade() => DynamicVars["AmbushHits"].UpgradeValueBy(1m);
+	protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(3m);
 }

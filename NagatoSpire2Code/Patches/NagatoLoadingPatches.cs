@@ -19,7 +19,7 @@ public static class NagatoLoadingPatches
 	public sealed class PlayPatch : IPatchMethod
 	{
 		public static string PatchId => "nagato_loading_play";
-		public static string Description => "Track Salvo plays and load a played card only after its native resolution completes";
+		public static string Description => "Load a played card only after its native resolution completes";
 		public static bool IsCritical => true;
 		public static ModPatchTarget[] GetTargets() =>
 		[

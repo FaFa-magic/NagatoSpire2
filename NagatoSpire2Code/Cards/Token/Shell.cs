@@ -13,9 +13,10 @@ using STS2RitsuLib.Models.Capabilities;
 namespace NagatoSpire2.NagatoSpire2Code.Cards.Token;
 
 [RegisterCard(typeof(TokenCardPool))]
-public sealed class Shell() : NagatoCardModel(0, CardType.Skill, CardRarity.Token, TargetType.Self)
+public sealed class Shell() : NagatoCardModel(0, CardType.Status, CardRarity.Status, TargetType.Self)
 {
 	public override bool CanBeGeneratedInCombat => false;
+	public override int MaxUpgradeLevel => 0;
 	public override CardPoolModel VisualCardPool => ModelDb.CardPool<NagatoCardPool>();
 
 	internal IReadOnlyList<PackedShellCapability.Entry> Contents =>
@@ -24,6 +25,7 @@ public sealed class Shell() : NagatoCardModel(0, CardType.Skill, CardRarity.Toke
 	protected override void AddExtraArgsToDescription(LocString description)
 	{
 		base.AddExtraArgsToDescription(description);
+		description.Add("HasContents", Contents.Count > 0);
 		var names = Contents.Take(3).Select(entry => entry.Card.Title).ToList();
 		if (Contents.Count > 3)
 			names.Add("……");
@@ -31,7 +33,7 @@ public sealed class Shell() : NagatoCardModel(0, CardType.Skill, CardRarity.Toke
 	}
 
 	protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
-		[new HoverTip(TitleLocString, FullContentsText())];
+		Contents.Count == 0 ? [] : [new HoverTip(TitleLocString, FullContentsText())];
 
 	private string FullContentsText()
 	{
@@ -45,12 +47,11 @@ public sealed class Shell() : NagatoCardModel(0, CardType.Skill, CardRarity.Toke
 					pending.Push((child, item.Depth + 1));
 		}
 		var text = new LocString("cards", Id.Entry + ".description");
+		text.Add("HasContents", Contents.Count > 0);
 		text.Add("Cards", string.Join("\n", names));
 		return text.GetFormattedText();
 	}
 
 	protected override Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay) =>
 		NagatoLoadingPile.FireShell(choiceContext, this);
-
-	protected override void OnUpgrade() { }
 }

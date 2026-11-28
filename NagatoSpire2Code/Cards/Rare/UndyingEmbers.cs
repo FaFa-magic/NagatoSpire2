@@ -1,7 +1,7 @@
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
-using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
@@ -28,9 +28,9 @@ public sealed class UndyingEmbers() : NagatoCardModel(0, CardType.Attack, CardRa
 		CardCmd.PreviewCardPileAdd(await CardPileCmd.AddGeneratedCardToCombat(CreateClone(), PileType.Discard, Owner), 2.2f);
 	}
 
-	public override async Task BeforeSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)
+	public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
 	{
-		if (side == CombatSide.Player && participants.Contains(Owner.Creature) && Pile?.Type == PileType.Exhaust &&
+		if (player == Owner && Pile?.Type == PileType.Exhaust &&
 			!CombatManager.Instance.IsOverOrEnding && !Owner.Creature.IsDead)
 			await NagatoLoadingPile.Load(choiceContext, this);
 	}

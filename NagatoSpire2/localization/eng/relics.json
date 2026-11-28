@@ -7,11 +7,11 @@
   "SEA_GLASS.NAGATO_SPIRE2_CHARACTER_NAGATO_VARIANT_SIX.title": "Sakura Sea Glass",
   "SEA_GLASS.NAGATO_SPIRE2_CHARACTER_NAGATO_VARIANT_H.title": "Sakura Sea Glass",
   "NAGATO_SPIRE2_RELIC_BIG_SHIPS_BIG_GUNS.title": "Big Ships, Big Guns",
-  "NAGATO_SPIRE2_RELIC_BIG_SHIPS_BIG_GUNS.description": "For every [blue]{Cards}[/blue] cards played by [gold]Salvo[/gold], fire a [gold]BIG SEVEN - Sakura[/gold] barrage.\nLarge shells deal [blue]{LargeDamage}[/blue] damage and small shells deal [blue]{SmallDamage}[/blue] damage.",
+  "NAGATO_SPIRE2_RELIC_BIG_SHIPS_BIG_GUNS.description": "After playing [blue]{Cards}[/blue] [gold]Shells[/gold] each combat, fire a [gold]BIG SEVEN - Sakura[/gold] barrage.\nLarge shells deal [blue]{LargeDamage}[/blue] damage and small shells deal [blue]{SmallDamage}[/blue] damage.",
   "NAGATO_SPIRE2_RELIC_BIG_SHIPS_BIG_GUNS.flavor": "Beneath a vermilion torii, the Sakura flagship vows to protect her fleet.",
   "NAGATO_SPIRE2_RELIC_BIG_SHIPS_BIG_GUNS_DIVINE_MIGHT.title": "Big Ships, Big Guns: Divine Might",
   "NAGATO_SPIRE2_RELIC_BIG_SHIPS_BIG_GUNS_DIVINE_MIGHT.flavor": "The gilded gate bears the flagship's oath beneath a crescent of sakura.",
-  "NAGATO_SPIRE2_RELIC_BIG_SHIPS_BIG_GUNS_DIVINE_MIGHT.description": "At the end of your turn, [gold]Load[/gold] a [gold]Warhead[/gold] hosting [gold]Thunder[/gold].",
+  "NAGATO_SPIRE2_RELIC_BIG_SHIPS_BIG_GUNS_DIVINE_MIGHT.description": "After playing [blue]{Cards}[/blue] [gold]Shells[/gold] each combat, fire a [gold]BIG SEVEN - Sakura[/gold] barrage.\nLarge shells deal [blue]{LargeDamage}[/blue] damage and small shells deal [blue]{SmallDamage}[/blue] damage.",
   "NAGATO_SPIRE2_RELIC_CROSSFIRE_DIRECTOR.title": "Crossfire Director",
   "NAGATO_SPIRE2_RELIC_CROSSFIRE_DIRECTOR.description": "Whenever you deal card damage to an enemy, deal [blue]{Damage}[/blue] damage to all other enemies.",
   "NAGATO_SPIRE2_RELIC_CROSSFIRE_DIRECTOR.flavor": "Crossing firing lines weave a barrage with nowhere left to hide.",
@@ -25,6 +25,6 @@
   "NAGATO_SPIRE2_RELIC_THREEFOLD_SEAL.description": "After you play at least one Attack, Skill, and Power in the same turn, gain {Energy:energyIcons()} at the start of each remaining turn this combat.",
   "NAGATO_SPIRE2_RELIC_THREEFOLD_SEAL.flavor": "The seal answers only when all three rites are fulfilled.",
   "NAGATO_SPIRE2_RELIC_Z_FLAG.title": "Z Flag",
-  "NAGATO_SPIRE2_RELIC_Z_FLAG.description": "After your first [gold]Salvo[/gold] each combat, gain [blue]{StrengthPower}[/blue] [gold]Strength[/gold] and [blue]{FocusPower}[/blue] [gold]Focus[/gold].",
-  "NAGATO_SPIRE2_RELIC_Z_FLAG.flavor": "The flag rises. The fleet commits its resolve to a single salvo."
+  "NAGATO_SPIRE2_RELIC_Z_FLAG.description": "After playing your first [gold]Shell[/gold] each combat, gain [blue]{StrengthPower}[/blue] [gold]Strength[/gold] and [blue]{DexterityPower}[/blue] [gold]Dexterity[/gold].",
+  "NAGATO_SPIRE2_RELIC_Z_FLAG.flavor": "The flag rises. The fleet's resolve flies with the shell."
 }
