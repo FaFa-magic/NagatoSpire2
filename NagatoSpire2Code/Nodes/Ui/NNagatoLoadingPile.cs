@@ -8,9 +8,6 @@ using MegaCrit.Sts2.Core.Nodes;
 using MegaCrit.Sts2.Core.Nodes.Combat;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
 using NagatoSpire2.NagatoSpire2Code.Combat;
-using NagatoSpire2.NagatoSpire2Code.Capabilities;
-using NagatoSpire2.NagatoSpire2Code.Characters;
-using STS2RitsuLib.Models.Capabilities;
 using STS2RitsuLib.CardPiles;
 using STS2RitsuLib.CardPiles.Nodes;
 
@@ -25,7 +22,7 @@ public partial class NNagatoLoadingPile : Control
 	private NLoadingShellArt _art = null!;
 	private PlayerCombatState? _combatState;
 	private int _count = -1;
-	private string _cost = "";
+	private int _cost = -1;
 	private bool _packing;
 	private float _refreshRemaining;
 
@@ -77,9 +74,7 @@ public partial class NNagatoLoadingPile : Control
 		if (_refreshRemaining > 0) return;
 		_refreshRemaining = .1f;
 		var cards = NagatoLoadingPile.GetCards(_player);
-		var top = cards.LastOrDefault();
-		string cost = top == null ? "—" : (top.Capability<LoadingCardCapability>()?.EnergyValue ??
-			Math.Max(0, NagatoLoadingPile.GetCurrentCost(top))).ToString();
+		int cost = NagatoLoadingPile.GetNextCost(_player);
 		if (_count != cards.Count || _cost != cost)
 		{
 			_count = cards.Count;

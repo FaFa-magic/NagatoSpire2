@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://okvshxi80k4s"
-path="res://.godot/imported/RecklessSalvo.png-a151feccfe4bb352ed12a742d26dffd6.ctex"
+uid="uid://50mwfaxhno1u"
+path="res://.godot/imported/CourseCorrection.png-7cfc90f403fe55a7dde79d34e67033d0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://NagatoSpire2/images/cards/RecklessSalvo.png"
-dest_files=["res://.godot/imported/RecklessSalvo.png-a151feccfe4bb352ed12a742d26dffd6.ctex"]
+source_file="res://NagatoSpire2/images/cards/CourseCorrection.png"
+dest_files=["res://.godot/imported/CourseCorrection.png-7cfc90f403fe55a7dde79d34e67033d0.ctex"]
 
 [params]
 

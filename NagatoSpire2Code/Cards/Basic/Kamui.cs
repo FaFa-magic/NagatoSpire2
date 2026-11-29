@@ -15,7 +15,6 @@ using STS2RitsuLib.Interop.AutoRegistration;
 
 namespace NagatoSpire2.NagatoSpire2Code.Cards.Basic;
 
-[RegisterCard(typeof(NagatoCardPool), FullPublicEntry = "NAGATO_SPIRE2_CARD_KAMUI_STRIKE")]
 [RegisterCharacterStarterCard(typeof(NagatoCharacter), 1, Order = 3)]
 public sealed class Kamui() : NagatoCardModel(0, CardType.Skill, CardRarity.Basic, TargetType.AnyEnemy)
 {

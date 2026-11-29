@@ -76,6 +76,7 @@ public sealed class NagatoCardOrbHooks() : HookedSingletonModel(HookType.Combat)
 	{
 		foreach (var player in room.CombatState.Players)
 		{
+			NagatoChoiceHistory.Clear(player);
 			NagatoLoadingPile.Clear(player);
 			await NagatoCardOrbs.Clear(player);
 		}

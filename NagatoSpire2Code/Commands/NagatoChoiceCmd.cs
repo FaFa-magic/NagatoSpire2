@@ -90,6 +90,8 @@ public static class NagatoChoiceCmd
 			return;
 		var listeners = player.Creature.Powers.Where(power => power is INagatoChoiceListener).ToArray();
 		await apply();
+		if (player.PlayerCombatState == state && !CombatManager.Instance.IsOverOrEnding)
+			NagatoChoiceHistory.Record(player);
 		foreach (var power in listeners)
 		{
 			if (CombatManager.Instance.IsOverOrEnding || player.Creature.IsDead || player.PlayerCombatState != state)

@@ -16,8 +16,8 @@ public partial class NLoadingShellFlight : Control
 		MouseFilter = MouseFilterEnum.Ignore;
 		_bend = (Start + End) * .5f + new Vector2(-95, -150);
 		_shell = new TextureRect { ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
-			Texture = NLoadingShellArt.Texture(2), Size = new(40, 80),
-			PivotOffset = new(20, 40), MouseFilter = MouseFilterEnum.Ignore,
+			Texture = NLoadingShellArt.Texture(2), Size = new(60, 120),
+			PivotOffset = new(30, 60), MouseFilter = MouseFilterEnum.Ignore,
 			StretchMode = TextureRect.StretchModeEnum.Scale };
 		AddChild(_shell);
 	}
@@ -45,9 +45,9 @@ public partial class NLoadingShellFlight : Control
 		{
 			float a = Mathf.Lerp(tail, head, (i - 1) / 24f);
 			float b = Mathf.Lerp(tail, head, i / 24f);
-			DrawLine(Point(a), Point(b), new Color(1, .72f, .78f, i / 24f * .8f), 2, true);
+			DrawLine(Point(a), Point(b), new Color(1, .72f, .78f, i / 24f * .8f), 4, true);
 			if (i % 4 == 0)
-				DrawCircle(Point(a) + new Vector2(7 * Mathf.Sin(i), -8 * Mathf.Cos(i)), 2.5f,
+				DrawCircle(Point(a) + new Vector2(10 * Mathf.Sin(i), -12 * Mathf.Cos(i)), 4,
 					new Color(1, .82f, .67f, .7f));
 		}
 	}

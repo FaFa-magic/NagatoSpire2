@@ -9,6 +9,7 @@ public partial class NLoadingShellArt : Control
 	private TextureRect _door = null!;
 	private Label _count = null!;
 	private Label _cost = null!;
+	private readonly List<Polygon2D> _charges = [];
 	private float _opening;
 	private bool _open;
 
@@ -25,19 +26,39 @@ public partial class NLoadingShellArt : Control
 		MouseFilter = MouseFilterEnum.Ignore;
 		Size = new(144, 320);
 		AddChild(Sprite(Texture(0)));
+		for (int i = 0; i < 6; i++)
+		{
+			float bottom = 249 - i * 17;
+			var charge = new Polygon2D
+			{
+				Name = "LoadedCharge" + i, Visible = false, Color = new Color("d5a553"),
+				Polygon = [new(51, bottom - 13), new(91, bottom - 13), new(94, bottom - 7),
+					new(91, bottom), new(51, bottom), new(48, bottom - 7)]
+			};
+			charge.AddChild(new Polygon2D
+			{
+				Color = new Color("963b2b"),
+				Polygon = [new(53, bottom - 10), new(89, bottom - 10), new(91, bottom - 7),
+					new(89, bottom - 3), new(53, bottom - 3), new(51, bottom - 7)]
+			});
+			_charges.Add(charge);
+			AddChild(charge);
+		}
 		_door = Sprite(Texture(1));
 		AddChild(_door);
-		_count = Text(new(38, 148), new(68, 39), 30);
-		_cost = Text(new(38, 188), new(68, 32), 23);
-		AddChild(_count);
-		AddChild(_cost);
-		SetValues(0, "—");
+		_cost = AddBadge("NextEnergy", new(96, 222),
+			"res://NagatoSpire2/images/packed/sprite_fonts/Nagato_energy_icon_original.png");
+		_count = AddBadge("PileCount", new(96, 270),
+			"res://images/packed/combat_ui/pile_button_count.png");
+		SetValues(0, 0);
 	}
 
-	internal void SetValues(int count, string cost)
+	internal void SetValues(int count, int nextCost)
 	{
-		_count.Text = "×" + count;
-		_cost.Text = "E " + cost;
+		_count.Text = count.ToString();
+		_cost.Text = nextCost.ToString();
+		for (int i = 0; i < _charges.Count; i++)
+			_charges[i].Visible = i < Math.Clamp(count, 0, 6);
 	}
 
 	internal void SetOpen(bool open, bool immediate = false)
@@ -50,9 +71,8 @@ public partial class NLoadingShellArt : Control
 	{
 		_opening = Mathf.MoveToward(_opening, _open ? 1 : 0, (float)delta * 3.8f);
 		float eased = _opening * _opening * (3 - 2 * _opening);
-		_door.Position = new(-30 * eased, 0);
-		_door.Scale = new(1 - .50f * eased, 1);
-		_door.Modulate = new Color(1, 1, 1, 1 - .25f * eased);
+		// Full-width cover: its right edge meets the left edge of the hatch opening.
+		_door.Position = new(-49 * eased, 0);
 	}
 
 	private static TextureRect Sprite(Texture2D texture) => new()
@@ -60,6 +80,27 @@ public partial class NLoadingShellArt : Control
 		ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, Texture = texture, Size = new(144, 320),
 		MouseFilter = MouseFilterEnum.Ignore, StretchMode = TextureRect.StretchModeEnum.Scale
 	};
+
+	private Label AddBadge(string name, Vector2 position, string texturePath)
+	{
+		var badge = new Control { Name = name, Position = position, Size = new(48, 48),
+			MouseFilter = MouseFilterEnum.Ignore };
+		badge.AddChild(new TextureRect
+		{
+			ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
+			Texture = ResourceLoader.Load<Texture2D>(texturePath), Size = new(48, 48),
+			StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered, MouseFilter = MouseFilterEnum.Ignore
+		});
+		var number = Text(Vector2.Zero, new(48, 48), 26);
+		number.Name = "Number";
+		number.AddThemeColorOverride("font_color", new Color(1, .964706f, .886275f));
+		number.AddThemeColorOverride("font_outline_color", new Color(.532586f, .122998f, .123998f));
+		number.AddThemeFontOverride("font", ResourceLoader.Load<Font>("res://themes/kreon_bold_glyph_space_one.tres"));
+		number.AddThemeConstantOverride("outline_size", name == "PileCount" ? 12 : 7);
+		badge.AddChild(number);
+		AddChild(badge);
+		return number;
+	}
 
 	private static Label Text(Vector2 position, Vector2 size, int fontSize)
 	{

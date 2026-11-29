@@ -1,3 +1,4 @@
+using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -5,34 +6,32 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models.Powers;
-using MegaCrit.Sts2.Core.ValueProps;
-using NagatoSpire2.NagatoSpire2Code.Combat;
-using NagatoSpire2.NagatoSpire2Code.HoverTips;
+using NagatoSpire2.NagatoSpire2Code.Powers;
 
 namespace NagatoSpire2.NagatoSpire2Code.Cards.Common;
 
-public sealed class CedarPalisade() : NagatoCardModel(1, CardType.Skill, CardRarity.Common, TargetType.Self)
+public sealed class CedarPalisade() : NagatoCardModel(0, CardType.Skill, CardRarity.Common, TargetType.Self)
 {
-	public override bool GainsBlock => true;
-	protected override IEnumerable<DynamicVar> CanonicalVars =>
-		[new BlockVar(6m, ValueProp.Move), new PowerVar<BlockNextTurnPower>(4m)];
+	protected override IEnumerable<DynamicVar> CanonicalVars => [new IntVar("Multiplier", 7)];
 	protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
-		[NagatoHoverTips.Loading, HoverTipFactory.FromPower<BlockNextTurnPower>()];
+		[HoverTipFactory.FromKeyword(CardKeyword.Exhaust), HoverTipFactory.FromPower<PlatingPower>()];
 
 	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
 	{
-		if (Owner.PlayerCombatState is not { } state)
+		if (Owner.PlayerCombatState is not { } state || Owner.Creature.IsDead || CombatManager.Instance.IsOverOrEnding)
 			return;
-		await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, cardPlay);
-		if (!CombatManager.Instance.IsOverOrEnding && !Owner.Creature.IsDead &&
-			Owner.PlayerCombatState == state && NagatoLoadingPile.GetCards(Owner).Count > 0)
-			await PowerCmd.Apply<BlockNextTurnPower>(choiceContext, Owner.Creature,
-				DynamicVars["BlockNextTurnPower"].BaseValue, Owner.Creature, this);
+		var card = (await CardSelectCmd.FromHand(choiceContext, Owner,
+			new CardSelectorPrefs(SelectionScreenPrompt, 1), filter: null, source: this)).FirstOrDefault();
+		if (Owner.PlayerCombatState != state || Owner.Creature.IsDead || CombatManager.Instance.IsOverOrEnding ||
+			card?.Owner != Owner || card.Pile != state.Hand)
+			return;
+		int cost = card.EnergyCost.CostsX ? state.Energy : card.EnergyCost.GetWithModifiers(CostModifiers.All);
+		var result = await CardCmd.Exhaust(choiceContext, card);
+		if (result is { success: true } && cost > 0 && Owner.PlayerCombatState == state && !Owner.Creature.IsDead &&
+			!CombatManager.Instance.IsOverOrEnding)
+			await PowerCmd.Apply<TemporaryPlatingPower>(choiceContext, Owner.Creature,
+				cost * DynamicVars["Multiplier"].BaseValue, Owner.Creature, this);
 	}
 
-	protected override void OnUpgrade()
-	{
-		DynamicVars.Block.UpgradeValueBy(2m);
-		DynamicVars["BlockNextTurnPower"].UpgradeValueBy(1m);
-	}
+	protected override void OnUpgrade() => DynamicVars["Multiplier"].UpgradeValueBy(3m);
 }

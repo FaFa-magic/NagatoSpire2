@@ -11,10 +11,10 @@ using NagatoSpire2.NagatoSpire2Code.Powers;
 
 namespace NagatoSpire2.NagatoSpire2Code.Cards.Common;
 
-public sealed class AntiAircraftBattery() : NagatoSalvageCardModel(0, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy, 5)
+public sealed class AntiAircraftBattery() : NagatoCardModel(0, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
 {
 	protected override IEnumerable<DynamicVar> CanonicalVars =>
-		[.. base.CanonicalVars, new DamageVar(1m, ValueProp.Move), new IntVar("Hits", 3), new PowerVar<StrengthPower>(1m)];
+		[new DamageVar(1m, ValueProp.Move), new IntVar("Hits", 3), new PowerVar<StrengthPower>(1m)];
 
 	protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.FromPower<StrengthPower>()];
 
@@ -32,5 +32,5 @@ public sealed class AntiAircraftBattery() : NagatoSalvageCardModel(0, CardType.A
 			.WithHitFx("vfx/vfx_attack_slash").Execute(choiceContext);
 	}
 
-	protected override void OnUpgrade() => DynamicVars["Hits"].UpgradeValueBy(1m);
+	protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(1m);
 }

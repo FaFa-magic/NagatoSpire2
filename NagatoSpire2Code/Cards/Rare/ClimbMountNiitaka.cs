@@ -40,10 +40,9 @@ public sealed class ClimbMountNiitaka() : NagatoCardModel(1, CardType.Skill, Car
 			if (Owner.PlayerCombatState != state || Owner.Creature.IsDead || CombatManager.Instance.IsOverOrEnding ||
 				state.DrawPile.Cards.FirstOrDefault() != attack)
 				break;
-			foreach (var card in await CardPileCmd.Draw(choiceContext, 1m, Owner))
-				if (Owner.PlayerCombatState == state && !CombatManager.Instance.IsOverOrEnding &&
-					card.Owner == Owner && !card.HasBeenRemovedFromState && instinct.CanEnchant(card))
-					CardCmd.Enchant<Instinct>(card, 1m);
+			if (instinct.CanEnchant(attack))
+				CardCmd.Enchant<Instinct>(attack, 1m);
+			await CardPileCmd.Draw(choiceContext, 1m, Owner);
 		}
 	}
 

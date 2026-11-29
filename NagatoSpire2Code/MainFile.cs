@@ -29,6 +29,7 @@ public static class MainFile
 
 		Logger = RitsuLibFramework.CreateLogger(ModId);
 		NagatoLoadingPile.Register();
+		NagatoChoiceHistory.Register();
 		NagatoLoadingInput.Register();
 		ModTypeDiscoveryHub.RegisterModAssembly(ModId, assembly);
 		RitsuLibFramework.EnsureGodotScriptsRegistered(assembly, Logger);

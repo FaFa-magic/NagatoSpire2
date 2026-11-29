@@ -2,29 +2,60 @@ using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.Powers;
+using MegaCrit.Sts2.Core.Saves.Runs;
+using MegaCrit.Sts2.Core.ValueProps;
 
 namespace NagatoSpire2.NagatoSpire2Code.Cards.Common;
 
 public sealed class CommandHandover() : NagatoCardModel(3, CardType.Skill, CardRarity.Common, TargetType.Self)
 {
-	protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(2)];
+	private int _handOwnerSlot = -1;
+	public override bool GainsBlock => true;
+	public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Retain];
+	protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<VigorPower>(5m), new BlockVar(9m, ValueProp.Move)];
+	protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.FromPower<VigorPower>()];
 
-	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+	[SavedProperty]
+	public int HandOwnerSlot
 	{
-		if (Owner.PlayerCombatState is not { } state || Owner.Creature.IsDead || CombatManager.Instance.IsOverOrEnding)
-			return;
-		await CardPileCmd.Draw(choiceContext, DynamicVars.Cards.BaseValue, Owner);
-		if (Owner.PlayerCombatState != state || Owner.Creature.IsDead || CombatManager.Instance.IsOverOrEnding)
-			return;
-		var card = state.Hand.Cards.Where(card => card.Type == CardType.Power && !card.EnergyCost.CostsX &&
-				!card.Keywords.Contains(CardKeyword.Unplayable))
-			.MaxBy(card => card.EnergyCost.GetWithModifiers(CostModifiers.All));
-		if (card == null || card.EnergyCost.GetWithModifiers(CostModifiers.All) <= 0)
-			return;
-		card.EnergyCost.SetThisTurn(0, reduceOnly: true);
-		card.InvokeEnergyCostChanged();
+		get => _handOwnerSlot;
+		set
+		{
+			AssertMutable();
+			_handOwnerSlot = value;
+		}
 	}
 
-	protected override void OnUpgrade() => DynamicVars.Cards.UpgradeValueBy(1m);
+	public override async Task AfterCardChangedPiles(CardModel card, PileType oldPileType, AbstractModel? clonedBy)
+	{
+		if (card != this)
+			return;
+		var previous = HandOwnerSlot >= 0 ? Owner.RunState.Players.ElementAtOrDefault(HandOwnerSlot)
+			: oldPileType == PileType.Hand ? Owner : null;
+		var current = Pile?.Type == PileType.Hand ? Owner : null;
+		HandOwnerSlot = current?.RunState.GetPlayerSlotIndex(current) ?? -1;
+		if (previous == current || CombatManager.Instance.IsOverOrEnding)
+			return;
+		if (previous is { PlayerCombatState: not null, Creature.IsDead: false })
+			await CreatureCmd.GainBlock(previous.Creature, DynamicVars.Block, null);
+		if (current is { PlayerCombatState: not null, Creature.IsDead: false } && !CombatManager.Instance.IsOverOrEnding)
+			await PowerCmd.Apply<VigorPower>(new BlockingPlayerChoiceContext(), current.Creature,
+				DynamicVars["VigorPower"].BaseValue, current.Creature, this);
+	}
+
+	protected override void AfterCloned()
+	{
+		base.AfterCloned();
+		HandOwnerSlot = -1;
+	}
+
+	protected override void OnUpgrade()
+	{
+		DynamicVars["VigorPower"].UpgradeValueBy(2m);
+		DynamicVars.Block.UpgradeValueBy(3m);
+	}
 }
