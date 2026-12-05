@@ -26,7 +26,14 @@ public sealed class TwinMountStrike() : NagatoCardModel(0, CardType.Attack, Card
 		await DamageCmd.Attack(DynamicVars.Damage.BaseValue).WithHitCount(DynamicVars["Hits"].IntValue)
 			.FromCard(this, cardPlay).Targeting(cardPlay.Target)
 			.WithHitFx("vfx/vfx_attack_slash").Execute(choiceContext);
-		await NagatoLoadingPile.Load(choiceContext, this);
+	}
+
+	protected override CardLocation GetResultLocationForCardPlay()
+	{
+		var location = base.GetResultLocationForCardPlay();
+		if (location.pileType == PileType.Discard)
+			location.pileType = NagatoLoadingPile.PileType;
+		return location;
 	}
 
 	protected override void OnUpgrade() => DynamicVars["Hits"].UpgradeValueBy(1m);

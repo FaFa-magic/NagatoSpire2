@@ -48,6 +48,7 @@ public static class MainFile
 
 		var actPatcher = RitsuLibFramework.CreatePatcher(ModId, "nagato_fourth_act_patches");
 		actPatcher.RegisterPatch<InkStainedSteelSakuraRunPatch>();
+		actPatcher.RegisterPatch<InkStainedSteelSakuraUnlockEpochPatch>();
 		actPatcher.RegisterPatch<InkStainedSteelSakuraMapPatch>();
 		actPatcher.RegisterPatch<InkStainedSteelSakuraFloorCountPatch>();
 		actPatcher.RegisterPatch<InkStainedSteelSakuraMapRestorePatch>();

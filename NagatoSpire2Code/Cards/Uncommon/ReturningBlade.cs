@@ -13,7 +13,7 @@ namespace NagatoSpire2.NagatoSpire2Code.Cards.Uncommon;
 
 public sealed class ReturningBlade() : NagatoCardModel(0, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
 {
-	protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(4m, ValueProp.Move)];
+	protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(5m, ValueProp.Move)];
 	protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.FromPower<PlatingPower>()];
 
 	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
@@ -28,10 +28,10 @@ public sealed class ReturningBlade() : NagatoCardModel(0, CardType.Attack, CardR
 	{
 		if (amount <= 0m || power is not PlatingPower || power.Owner != Owner.Creature ||
 			Owner.PlayerCombatState is not { } state || Owner.Creature.IsDead || CombatManager.Instance.IsOverOrEnding ||
-			HasBeenRemovedFromState || Pile is not { IsCombatPile: true } pile || pile == state.Hand)
+			HasBeenRemovedFromState || Pile?.Type is not (PileType.Draw or PileType.Discard))
 			return;
 		await CardPileCmd.Add(this, state.Hand);
 	}
 
-	protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(2m);
+	protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(3m);
 }

@@ -14,6 +14,7 @@ using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.Core.Saves.Runs;
 using MegaCrit.Sts2.Core.Saves;
+using MegaCrit.Sts2.Core.Saves.Managers;
 using NagatoSpire2.NagatoSpire2Code.Acts;
 using NagatoSpire2.NagatoSpire2Code.Encounters;
 using STS2RitsuLib.Patching.Models;
@@ -30,6 +31,19 @@ public sealed class InkStainedSteelSakuraRunPatch : IPatchMethod
     [HarmonyPostfix]
     [HarmonyPriority(Priority.Last)]
     public static void Postfix(RunManager __instance) => InkStainedSteelSakuraRun.EnsureAct(__instance.DebugOnlyGetState());
+}
+
+public sealed class InkStainedSteelSakuraUnlockEpochPatch : IPatchMethod
+{
+    public static string PatchId => "nagato_fourth_act_unlock_epoch";
+    public static string Description => "Skip the nonexistent fourth-act character unlock while preserving native victory progress";
+    public static bool IsCritical => true;
+    public static ModPatchTarget[] GetTargets() =>
+        [new(typeof(ProgressSaveManager), "ObtainCharUnlockEpoch", [typeof(Player), typeof(int)])];
+
+    [HarmonyPrefix]
+    public static bool Prefix(Player localPlayer, int act) =>
+        act != 3 || localPlayer.RunState.Act is not InkStainedSteelSakura;
 }
 
 public sealed class InkStainedSteelSakuraMapPatch : IPatchMethod

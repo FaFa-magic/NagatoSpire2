@@ -11,7 +11,7 @@ namespace NagatoSpire2.NagatoSpire2Code.Cards.Uncommon;
 
 public sealed class OperationVictory() : NagatoCardModel(2, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
 {
-	protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(8m, ValueProp.Move)];
+	protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(12m, ValueProp.Move)];
 	protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.FromPower<WindupPower>()];
 
 	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
@@ -29,5 +29,5 @@ public sealed class OperationVictory() : NagatoCardModel(2, CardType.Attack, Car
 			await PowerCmd.Apply<WindupPower>(choiceContext, Owner.Creature, amount, Owner.Creature, this);
 	}
 
-	protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(3m);
+	protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(4m);
 }

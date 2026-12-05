@@ -65,7 +65,9 @@ public static class NagatoLoadingPile
 	public static int GetNextCost(Player player)
 	{
 		var last = GetCards(player).LastOrDefault();
-		return last == null ? 0 : (last.Capability<LoadingCardCapability>()?.EnergyValue ?? Math.Max(0, GetCurrentCost(last))) + 1;
+		if (last == null || !last.EnergyCost.CostsX && GetCurrentCost(last) < 0)
+			return 0;
+		return (last.Capability<LoadingCardCapability>()?.EnergyValue ?? Math.Max(0, GetCurrentCost(last))) + 1;
 	}
 
 	public static bool CanLoadManually(CardModel card)
@@ -103,6 +105,13 @@ public static class NagatoLoadingPile
 	internal static async Task FinishPlay(PlayerChoiceContext choiceContext, PlayEntry entry)
 	{
 		EndPlay(entry);
+		if (IsLoaded(entry.Card))
+		{
+			if (entry.Previous == null && CanResolve(entry.Card.Owner, entry.Combat) &&
+				entry.Card.Owner.Creature.GetPower<SoulWelcomingPower>() is { } soulWelcoming)
+				await soulWelcoming.AfterLoad(choiceContext);
+			return;
+		}
 		if (!entry.LoadAfterPlay || entry.Card.Affliction is Sealed { IsAutoplaying: true } ||
 			!CanResolve(entry.Card.Owner, entry.Combat))
 			return;
@@ -127,10 +136,7 @@ public static class NagatoLoadingPile
 		}
 		if (IsLoaded(card) || loading.Pending.Contains(card))
 			return;
-		loading.Sequence = Math.Max(loading.Sequence, GetCards(player).Select(model =>
-			model.Capability<LoadingCardCapability>()?.Sequence ?? 0).DefaultIfEmpty().Max()) + 1;
-		var capability = card.GetOrCreateCapability<LoadingCardCapability>();
-		capability.Set(loading.Sequence, Math.Max(0, GetCurrentCost(card)));
+		var capability = PrepareLoad(card);
 		loading.Pending.Add(card);
 		CardPileAddResult result;
 		try
@@ -150,34 +156,53 @@ public static class NagatoLoadingPile
 			await soulWelcoming.AfterLoad(choiceContext);
 	}
 
+	private static LoadingCardCapability PrepareLoad(CardModel card)
+	{
+		var loading = GetState(card.Owner);
+		loading.Sequence = Math.Max(loading.Sequence, GetCards(card.Owner).Select(model =>
+			model.Capability<LoadingCardCapability>()?.Sequence ?? 0).DefaultIfEmpty().Max()) + 1;
+		var capability = card.GetOrCreateCapability<LoadingCardCapability>();
+		capability.Set(loading.Sequence, Math.Max(0, GetCurrentCost(card)));
+		return capability;
+	}
+
 	internal static async Task PackAfterFlush(PlayerChoiceContext choiceContext, Player player)
 	{
 		if (player.PlayerCombatState is not { Phase: PlayerTurnPhase.End } state || !CanResolve(player, state))
 			return;
 		var loading = GetState(player);
-		if (loading.Resolving || loading.LastPackTurn == state.TurnNumber || loading.Pending.Count > 0)
-			return;
+		if (loading.LastPackTurn != state.TurnNumber && await Pack(choiceContext, player))
+			loading.LastPackTurn = state.TurnNumber;
+	}
+
+	public static async Task<bool> Pack(PlayerChoiceContext choiceContext, Player player)
+	{
+		if (player.PlayerCombatState is not { } state || !CanResolve(player, state))
+			return false;
+		var loading = GetState(player);
+		if (loading.Resolving || loading.Pending.Count > 0)
+			return false;
 		var batch = GetCards(player).Select(card => (Card: card,
 			Energy: card.Capability<LoadingCardCapability>()?.EnergyValue ?? Math.Max(0, GetCurrentCost(card)))).ToArray();
 		if (batch.Length == 0 || player.Creature.CombatState is not { } combat)
-			return;
+			return false;
 		loading.Resolving = true;
 		try
 		{
 			await NNagatoLoadingPile.PackAnimation(player);
 			if (!CanResolve(player, state))
-				return;
+				return false;
 			var shell = combat.CreateCard<Shell>(player);
 			shell.GetOrCreateCapability<PackedShellCapability>().Bind(batch);
 			try
 			{
 				await CardPileCmd.RemoveFromCombat(batch.Select(entry => entry.Card), skipVisuals: true);
 				if (!CanResolve(player, state))
-					return;
+					return false;
 				var result = await CardPileCmd.AddGeneratedCardToCombat(shell, PileType.Draw, player, CardPilePosition.Bottom);
 				if (!result.success)
 					throw new InvalidOperationException("Could not add packed Shell to the draw pile.");
-				loading.LastPackTurn = state.TurnNumber;
+				return true;
 			}
 			catch
 			{
@@ -241,7 +266,12 @@ public static class NagatoLoadingPile
 
 	public static void AfterCardChangedPiles(CardModel card)
 	{
-		if (!IsLoaded(card) && ModelCapabilities.TryGet(card, out var capabilities))
+		if (IsLoaded(card))
+		{
+			if (card.Capability<LoadingCardCapability>() is not { Sequence: > 0 })
+				PrepareLoad(card);
+		}
+		else if (ModelCapabilities.TryGet(card, out var capabilities))
 			capabilities.Get<LoadingCardCapability>()?.Clear();
 	}
 }
