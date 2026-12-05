@@ -15,7 +15,8 @@ public sealed class RollingBarrage() : NagatoCardModel(2, CardType.Attack, CardR
 	[
 		new CalculationBaseVar(12m),
 		new ExtraDamageVar(3m),
-		new CalculatedDamageVar(ValueProp.Move).WithMultiplier((card, _) => NagatoTemporaryPowers.Count(card.Owner.Creature))
+		new CalculatedDamageVar(ValueProp.Move).WithMultiplier((card, _) =>
+			NagatoTemporaryPowers.Count(card.Owner.Creature))
 	];
 
 	protected override IEnumerable<IHoverTip> AdditionalHoverTips => [NagatoHoverTips.TemporaryPower];
@@ -23,6 +24,7 @@ public sealed class RollingBarrage() : NagatoCardModel(2, CardType.Attack, CardR
 	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
 	{
 		ArgumentNullException.ThrowIfNull(cardPlay.Target, nameof(cardPlay.Target));
+
 		await DamageCmd.Attack(DynamicVars.CalculatedDamage)
 			.FromCard(this, cardPlay)
 			.Targeting(cardPlay.Target)

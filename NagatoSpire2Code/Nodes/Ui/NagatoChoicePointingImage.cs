@@ -20,8 +20,8 @@ public static class NagatoChoicePointingImage
         var texture = hand.GetNode<TextureRect>("TextureRect");
         Vector2 pivot = texture.Texture?.ResourcePath switch
         {
-            "res://NagatoSpire2/images/characters/hands/multiplayer_hand_nagato_point.png" => new(130.25f, 19f),
-            "res://NagatoSpire2/images/characters/feet/multiplayer_foot_nagato_point.png" => new(123.25f, 7.5f),
+            "res://NagatoSpire2/images/characters/hands/multiplayer_hand_nagato_point.png" => new(118.5f, 30f),
+            "res://NagatoSpire2/images/characters/feet/multiplayer_foot_nagato_point.png" => new(111.5f, 7.5f),
             _ => Vector2.Zero
         };
         if (pivot == Vector2.Zero)

@@ -10,11 +10,16 @@ namespace NagatoSpire2.NagatoSpire2Code.Cards.Token;
 public sealed class DivineWillPlating : NagatoChoiceOption
 {
 	protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<DivineWillPlatingPower>(3m)];
+
 	protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.FromPower<PlatingPower>()];
 
 	public override async Task OnChosen(PlayerChoiceContext choiceContext) =>
-		await PowerCmd.Apply<DivineWillPlatingPower>(choiceContext, Owner.Creature,
-			DynamicVars["DivineWillPlatingPower"].BaseValue, Owner.Creature, this);
+		await PowerCmd.Apply<DivineWillPlatingPower>(
+			choiceContext,
+			Owner.Creature,
+			DynamicVars["DivineWillPlatingPower"].BaseValue,
+			Owner.Creature,
+			this);
 
 	protected override void OnUpgrade() => DynamicVars["DivineWillPlatingPower"].UpgradeValueBy(1m);
 }

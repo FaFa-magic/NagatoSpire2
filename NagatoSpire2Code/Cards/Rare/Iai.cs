@@ -5,36 +5,60 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
-using NagatoSpire2.NagatoSpire2Code.Powers;
 using NagatoSpire2.NagatoSpire2Code.Nodes.Vfx;
+using NagatoSpire2.NagatoSpire2Code.Powers;
 
 namespace NagatoSpire2.NagatoSpire2Code.Cards.Rare;
 
 public sealed class Iai() : NagatoCardModel(0, CardType.Attack, CardRarity.Rare, TargetType.AllEnemies)
 {
-	protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(60m, ValueProp.Move), new CardsVar(1)];
+	protected override IEnumerable<DynamicVar> CanonicalVars =>
+	[
+		new DamageVar(60m, ValueProp.Move),
+		new CardsVar(1)
+	];
 
 	protected override IEnumerable<string> ExtraRunAssetPaths =>
-		[.. base.ExtraRunAssetPaths, NIaiSakuraVfx.ScenePath, NIaiSakuraVfx.CrescentTexturePath,
-			NIaiCinematicLayer.ReadyTexturePath, NIaiCinematicLayer.DrawTexturePath, NIaiCinematicLayer.ReleaseTexturePath,
-			NIaiCinematicLayer.EarlyDrawTexturePath, NIaiCinematicLayer.PoseBlendShaderPath,
-			NIaiCinematicLayer.VerseATexturePath, NIaiCinematicLayer.VerseBTexturePath, NIaiCinematicLayer.CaptionShaderPath,
-			"res://debug_audio/slash_attack.mp3"];
+	[
+		.. base.ExtraRunAssetPaths,
+		NIaiSakuraVfx.ScenePath,
+		NIaiSakuraVfx.CrescentTexturePath,
+		NIaiCinematicLayer.ReadyTexturePath,
+		NIaiCinematicLayer.DrawTexturePath,
+		NIaiCinematicLayer.ReleaseTexturePath,
+		NIaiCinematicLayer.EarlyDrawTexturePath,
+		NIaiCinematicLayer.PoseBlendShaderPath,
+		NIaiCinematicLayer.VerseATexturePath,
+		NIaiCinematicLayer.VerseBTexturePath,
+		NIaiCinematicLayer.CaptionShaderPath,
+		"res://debug_audio/slash_attack.mp3"
+	];
 
 	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
 	{
-		if (Owner.PlayerCombatState is not { } state || CombatManager.Instance.IsOverOrEnding || Owner.Creature.IsDead)
+		if (Owner.PlayerCombatState is not { } state ||
+			CombatManager.Instance.IsOverOrEnding ||
+			Owner.Creature.IsDead)
 			return;
 
 		await CardPileCmd.Add(this, PileType.Draw, CardPilePosition.Random);
+
 		if (!CombatManager.Instance.IsOverOrEnding && !Owner.Creature.IsDead && Owner.PlayerCombatState == state)
-			await PowerCmd.Apply<DrawCardsAtTurnEndPower>(choiceContext, Owner.Creature, DynamicVars.Cards.BaseValue, Owner.Creature, this);
+			await PowerCmd.Apply<DrawCardsAtTurnEndPower>(
+				choiceContext,
+				Owner.Creature,
+				DynamicVars.Cards.BaseValue,
+				Owner.Creature,
+				this);
 	}
 
 	public override async Task AfterCardDrawn(PlayerChoiceContext choiceContext, CardModel card, bool fromHandDraw)
 	{
-		if (card != this || Owner.PlayerCombatState?.Phase is not (PlayerTurnPhase.AutoPostPlay or PlayerTurnPhase.End) ||
-			CombatState is not { } combatState || CombatManager.Instance.IsOverOrEnding || Owner.Creature.IsDead)
+		if (card != this ||
+			Owner.PlayerCombatState?.Phase is not (PlayerTurnPhase.AutoPostPlay or PlayerTurnPhase.End) ||
+			CombatState is not { } combatState ||
+			CombatManager.Instance.IsOverOrEnding ||
+			Owner.Creature.IsDead)
 			return;
 
 		NIaiSakuraVfx? vfx = NagatoIaiVfx.Create(Owner.Creature, combatState.GetOpponentsOf(Owner.Creature));
@@ -42,6 +66,7 @@ public sealed class Iai() : NagatoCardModel(0, CardType.Attack, CardRarity.Rare,
 		{
 			if (vfx is not null && !await vfx.WaitForCutAsync())
 				return;
+
 			if (CombatManager.Instance.IsOverOrEnding || Owner.Creature.IsDead || CombatState != combatState)
 				return;
 

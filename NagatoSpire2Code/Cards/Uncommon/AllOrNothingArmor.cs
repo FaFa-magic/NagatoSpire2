@@ -18,7 +18,13 @@ public sealed class AllOrNothingArmor() : NagatoCardModel(2, CardType.Skill, Car
 
 	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
 	{
-		await PowerCmd.Apply<PlatingPower>(choiceContext, Owner.Creature, DynamicVars["PlatingPower"].BaseValue, Owner.Creature, this);
+		await PowerCmd.Apply<PlatingPower>(
+			choiceContext,
+			Owner.Creature,
+			DynamicVars["PlatingPower"].BaseValue,
+			Owner.Creature,
+			this);
+
 		await NagatoPlatingCmd.TriggerAll(choiceContext, Owner);
 	}
 

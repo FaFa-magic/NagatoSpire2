@@ -21,17 +21,25 @@ public sealed class MoveAsThunder() : NagatoCardModel(3, CardType.Attack, CardRa
 	];
 
 	protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
-		[HoverTipFactory.FromPower<PlatingPower>(), HoverTipFactory.FromPower<WindupPower>()];
+	[
+		HoverTipFactory.FromPower<PlatingPower>(),
+		HoverTipFactory.FromPower<WindupPower>()
+	];
 
 	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
 	{
 		if (CombatState is not { } combat)
 			return;
+
 		await NagatoPlatingCmd.TriggerAll(choiceContext, Owner);
 		await WindupPower.TriggerAll(choiceContext, Owner.Creature);
+
 		if (!CombatManager.Instance.IsOverOrEnding && !Owner.Creature.IsDead && CombatState == combat)
-			await DamageCmd.Attack(DynamicVars.CalculatedDamage).FromCard(this, cardPlay).TargetingAllOpponents(combat)
-				.WithHitFx("vfx/vfx_attack_blunt").Execute(choiceContext);
+			await DamageCmd.Attack(DynamicVars.CalculatedDamage)
+				.FromCard(this, cardPlay)
+				.TargetingAllOpponents(combat)
+				.WithHitFx("vfx/vfx_attack_blunt")
+				.Execute(choiceContext);
 	}
 
 	protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);

@@ -10,7 +10,11 @@ namespace NagatoSpire2.NagatoSpire2Code.Cards.Uncommon;
 
 public sealed class SustainedFire() : NagatoCardModel(1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
 {
-	protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(7m, ValueProp.Move), new CardsVar(5)];
+	protected override IEnumerable<DynamicVar> CanonicalVars =>
+	[
+		new DamageVar(7m, ValueProp.Move),
+		new CardsVar(5)
+	];
 
 	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
 	{
@@ -18,9 +22,15 @@ public sealed class SustainedFire() : NagatoCardModel(1, CardType.Attack, CardRa
 		if (Owner.PlayerCombatState is not { } state || Owner.Creature.IsDead || CombatManager.Instance.IsOverOrEnding)
 			return;
 
-		await DamageCmd.Attack(DynamicVars.Damage.BaseValue).FromCard(this, cardPlay).Targeting(cardPlay.Target)
-			.WithHitFx("vfx/vfx_attack_blunt").Execute(choiceContext);
-		while (Owner.PlayerCombatState == state && !Owner.Creature.IsDead && !CombatManager.Instance.IsOverOrEnding &&
+		await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
+			.FromCard(this, cardPlay)
+			.Targeting(cardPlay.Target)
+			.WithHitFx("vfx/vfx_attack_blunt")
+			.Execute(choiceContext);
+
+		while (Owner.PlayerCombatState == state &&
+			!Owner.Creature.IsDead &&
+			!CombatManager.Instance.IsOverOrEnding &&
 			state.Hand.Cards.Count < Math.Min(DynamicVars.Cards.IntValue, RitsuLibFramework.GetMaxHandSize(Owner)))
 		{
 			if (await CardPileCmd.Draw(choiceContext, Owner) == null)

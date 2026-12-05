@@ -9,16 +9,18 @@ using STS2RitsuLib.Interop.AutoRegistration;
 namespace NagatoSpire2.NagatoSpire2Code.Cards;
 
 [RegisterCard(typeof(TokenCardPool), Inherit = true)]
-public abstract class NagatoChoiceOption() : NagatoCardModel(-1, CardType.Skill, CardRarity.Token, TargetType.None, false)
+public abstract class NagatoChoiceOption()
+	: NagatoCardModel(-1, CardType.Skill, CardRarity.Token, TargetType.None, false)
 {
+	public override CardPoolModel VisualCardPool => ModelDb.CardPool<NagatoCardPool>();
+
 	public override bool CanBeGeneratedInCombat => false;
 
 	protected override IEnumerable<string> ExtraRunAssetPaths =>
 	[
-		.. base.ExtraRunAssetPaths, .. NagatoChoiceCmd.AssetPaths
+		.. base.ExtraRunAssetPaths,
+		.. NagatoChoiceCmd.AssetPaths
 	];
-
-	public override CardPoolModel VisualCardPool => ModelDb.CardPool<NagatoCardPool>();
 
 	public abstract Task OnChosen(PlayerChoiceContext choiceContext);
 }

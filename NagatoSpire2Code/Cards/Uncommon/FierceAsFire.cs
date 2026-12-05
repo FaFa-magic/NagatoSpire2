@@ -10,17 +10,32 @@ namespace NagatoSpire2.NagatoSpire2Code.Cards.Uncommon;
 
 public sealed class FierceAsFire() : NagatoCardModel(2, CardType.Attack, CardRarity.Uncommon, TargetType.AllEnemies)
 {
-	protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(11m, ValueProp.Move), new EnergyVar(1)];
+	protected override IEnumerable<DynamicVar> CanonicalVars =>
+	[
+		new DamageVar(11m, ValueProp.Move),
+		new EnergyVar(1)
+	];
+
 	protected override IEnumerable<IHoverTip> AdditionalHoverTips => [EnergyHoverTip];
 
 	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
 	{
 		if (CombatState == null)
 			return;
-		var attack = await DamageCmd.Attack(DynamicVars.Damage.BaseValue).FromCard(this, cardPlay).TargetingAllOpponents(CombatState)
-			.WithHitFx("vfx/vfx_attack_blunt").Execute(choiceContext);
-		int count = attack.Results.SelectMany(results => results).Select(result => result.Receiver)
-			.Where(creature => creature.Side == CombatSide.Enemy).Distinct().Count();
+
+		var attack = await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
+			.FromCard(this, cardPlay)
+			.TargetingAllOpponents(CombatState)
+			.WithHitFx("vfx/vfx_attack_blunt")
+			.Execute(choiceContext);
+
+		int count = attack.Results
+			.SelectMany(results => results)
+			.Select(result => result.Receiver)
+			.Where(creature => creature.Side == CombatSide.Enemy)
+			.Distinct()
+			.Count();
+
 		for (int i = 0; i < count && !CombatManager.Instance.IsOverOrEnding && !Owner.Creature.IsDead; i++)
 			await PlayerCmd.GainEnergy(DynamicVars.Energy.BaseValue, Owner);
 	}

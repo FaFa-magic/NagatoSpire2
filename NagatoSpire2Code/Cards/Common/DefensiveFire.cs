@@ -21,16 +21,27 @@ public sealed class DefensiveFire() : NagatoCardModel(1, CardType.Skill, CardRar
 
 	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
 	{
-		if (Owner.PlayerCombatState is not { } state || CombatManager.Instance.IsOverOrEnding || Owner.Creature.IsDead)
+		if (Owner.PlayerCombatState is not { } state ||
+			CombatManager.Instance.IsOverOrEnding ||
+			Owner.Creature.IsDead)
 			return;
 
 		await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, cardPlay);
 		if (CombatManager.Instance.IsOverOrEnding || Owner.Creature.IsDead || Owner.PlayerCombatState != state)
 			return;
-		var selected = (await CardSelectCmd.FromHand(choiceContext, Owner,
-			new CardSelectorPrefs(SelectionScreenPrompt, 1), filter: null, source: this)).FirstOrDefault();
-		if (!CombatManager.Instance.IsOverOrEnding && !Owner.Creature.IsDead && Owner.PlayerCombatState == state &&
-			selected?.Owner == Owner && selected.Pile == state.Hand)
+
+		var selected = (await CardSelectCmd.FromHand(
+			choiceContext,
+			Owner,
+			new CardSelectorPrefs(SelectionScreenPrompt, 1),
+			filter: null,
+			source: this)).FirstOrDefault();
+
+		if (!CombatManager.Instance.IsOverOrEnding &&
+			!Owner.Creature.IsDead &&
+			Owner.PlayerCombatState == state &&
+			selected?.Owner == Owner &&
+			selected.Pile == state.Hand)
 			await NagatoLoadingPile.Load(choiceContext, selected);
 	}
 

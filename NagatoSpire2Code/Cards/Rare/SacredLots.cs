@@ -15,12 +15,24 @@ public sealed class SacredLots() : NagatoCardModel(2, CardType.Power, CardRarity
 	protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(2)];
 
 	protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
-		[NagatoHoverTips.Loading, .. HoverTipFactory.FromAffliction<Sealed>()];
+	[
+		NagatoHoverTips.Loading,
+		.. HoverTipFactory.FromAffliction<Sealed>()
+	];
 
-	protected override IEnumerable<string> ExtraRunAssetPaths => [.. base.ExtraRunAssetPaths, NSealedCardVfx.ScenePath];
+	protected override IEnumerable<string> ExtraRunAssetPaths =>
+	[
+		.. base.ExtraRunAssetPaths,
+		NSealedCardVfx.ScenePath
+	];
 
 	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay) =>
-		await PowerCmd.Apply<SacredLotsPower>(choiceContext, Owner.Creature, DynamicVars.Cards.BaseValue, Owner.Creature, this);
+		await PowerCmd.Apply<SacredLotsPower>(
+			choiceContext,
+			Owner.Creature,
+			DynamicVars.Cards.BaseValue,
+			Owner.Creature,
+			this);
 
 	protected override void OnUpgrade() => DynamicVars.Cards.UpgradeValueBy(1m);
 }

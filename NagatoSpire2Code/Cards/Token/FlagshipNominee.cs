@@ -8,6 +8,8 @@ public sealed class FlagshipNominee : NagatoChoiceOption
 {
 	[SavedProperty]
 	public ulong PlayerNetId { get; set; }
+
 	public Player Candidate => Owner.RunState.Players.Single(player => player.NetId == PlayerNetId);
+
 	public override Task OnChosen(PlayerChoiceContext choiceContext) => Task.CompletedTask;
 }

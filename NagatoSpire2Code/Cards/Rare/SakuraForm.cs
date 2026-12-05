@@ -13,11 +13,16 @@ public sealed class SakuraForm() : NagatoCardModel(3, CardType.Power, CardRarity
 	public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Ethereal];
 
 	protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<SakuraFormPower>(3m)];
+
 	protected override IEnumerable<IHoverTip> AdditionalHoverTips => [NagatoHoverTips.Loading];
 
 	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay) =>
-		await PowerCmd.Apply<SakuraFormPower>(choiceContext, Owner.Creature,
-			DynamicVars["SakuraFormPower"].BaseValue, Owner.Creature, this);
+		await PowerCmd.Apply<SakuraFormPower>(
+			choiceContext,
+			Owner.Creature,
+			DynamicVars["SakuraFormPower"].BaseValue,
+			Owner.Creature,
+			this);
 
 	protected override void OnUpgrade() { }
 }

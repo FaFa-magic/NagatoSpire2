@@ -7,5 +7,6 @@ namespace NagatoSpire2.NagatoSpire2Code.Cards;
 public abstract class NagatoFleetChoiceOption : NagatoChoiceOption
 {
 	public sealed override Task OnChosen(PlayerChoiceContext choiceContext) => ApplyTo(choiceContext, Owner, null);
+
 	public abstract Task ApplyTo(PlayerChoiceContext choiceContext, Player player, CardModel? source);
 }

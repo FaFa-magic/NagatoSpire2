@@ -12,12 +12,16 @@ public sealed class EveningCalm() : NagatoCardModel(1, CardType.Skill, CardRarit
 	{
 		if (Owner.PlayerCombatState is not { } state || CombatManager.Instance.IsOverOrEnding || Owner.Creature.IsDead)
 			return;
+
 		var cards = state.Hand.Cards.Reverse().ToArray();
 		if (cards.Length == 0)
 			return;
+
 		var moved = await CardPileCmd.Add(cards, state.DrawPile, CardPilePosition.Top);
 		int count = moved.Count(result => result.success);
-		if (count > 0 && Owner.PlayerCombatState == state && !CombatManager.Instance.IsOverOrEnding && !Owner.Creature.IsDead)
+
+		if (count > 0 && Owner.PlayerCombatState == state &&
+			!CombatManager.Instance.IsOverOrEnding && !Owner.Creature.IsDead)
 			await PowerCmd.Apply<DrawCardsAtTurnEndPower>(choiceContext, Owner.Creature, count, Owner.Creature, this);
 	}
 

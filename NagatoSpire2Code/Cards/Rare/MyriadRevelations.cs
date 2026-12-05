@@ -9,7 +9,8 @@ namespace NagatoSpire2.NagatoSpire2Code.Cards.Rare;
 
 public sealed class MyriadRevelations() : NagatoCardModel(1, CardType.Power, CardRarity.Rare, TargetType.Self)
 {
-	protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.FromKeyword(NagatoKeywords.Choice)];
+	protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
+		[HoverTipFactory.FromKeyword(NagatoKeywords.Choice)];
 
 	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay) =>
 		await PowerCmd.Apply<MyriadRevelationsPower>(choiceContext, Owner.Creature, 1m, Owner.Creature, this);

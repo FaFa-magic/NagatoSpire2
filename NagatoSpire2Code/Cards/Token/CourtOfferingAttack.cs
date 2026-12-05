@@ -10,15 +10,21 @@ namespace NagatoSpire2.NagatoSpire2Code.Cards.Token;
 public sealed class CourtOfferingAttack : NagatoChoiceOption
 {
 	public CardModel SourceCard { get; set; } = null!;
+
 	public CardPlay SourcePlay { get; set; } = null!;
+
 	protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(6m, ValueProp.Move)];
 
 	public override async Task OnChosen(PlayerChoiceContext choiceContext)
 	{
 		if (SourcePlay.Target is not { IsHittable: true } target)
 			return;
-		await DamageCmd.Attack(DynamicVars.Damage.BaseValue).FromCard(SourceCard, SourcePlay).Targeting(target)
-			.WithHitFx("vfx/vfx_attack_slash").Execute(choiceContext);
+
+		await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
+			.FromCard(SourceCard, SourcePlay)
+			.Targeting(target)
+			.WithHitFx("vfx/vfx_attack_slash")
+			.Execute(choiceContext);
 	}
 
 	protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(2m);

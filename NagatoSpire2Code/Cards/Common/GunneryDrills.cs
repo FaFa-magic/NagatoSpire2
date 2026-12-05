@@ -12,7 +12,8 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace NagatoSpire2.NagatoSpire2Code.Cards.Common;
 
-public sealed class GunneryDrills() : NagatoSalvageCardModel(2, CardType.Attack, CardRarity.Common, TargetType.RandomEnemy, 3)
+public sealed class GunneryDrills()
+	: NagatoSalvageCardModel(2, CardType.Attack, CardRarity.Common, TargetType.RandomEnemy, 3)
 {
 	private bool _hasFatalThisCombat;
 
@@ -28,9 +29,30 @@ public sealed class GunneryDrills() : NagatoSalvageCardModel(2, CardType.Attack,
 	}
 
 	public override int MaxUpgradeLevel => int.MaxValue;
+
 	protected override bool ShouldExtendSalvage => HasFatalThisCombat;
-	protected override IEnumerable<DynamicVar> CanonicalVars => [.. base.CanonicalVars, new DamageVar(3m, ValueProp.Move), new IntVar("Hits", 3)];
+
+	protected override IEnumerable<DynamicVar> CanonicalVars =>
+	[
+		.. base.CanonicalVars,
+		new DamageVar(3m, ValueProp.Move),
+		new IntVar("Hits", 3)
+	];
+
 	protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.Static(StaticHoverTip.Fatal)];
+
+	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+	{
+		if (CombatState is not { } combat)
+			return;
+
+		await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
+			.WithHitCount(DynamicVars["Hits"].IntValue)
+			.FromCard(this, cardPlay)
+			.TargetingRandomOpponents(combat)
+			.WithHitFx("vfx/vfx_attack_blunt")
+			.Execute(choiceContext);
+	}
 
 	public override Task BeforeCombatStart()
 	{
@@ -44,26 +66,26 @@ public sealed class GunneryDrills() : NagatoSalvageCardModel(2, CardType.Attack,
 		HasFatalThisCombat = false;
 	}
 
-	public override Task AfterDamageGiven(PlayerChoiceContext choiceContext, Creature? dealer, DamageResult result,
-		ValueProp props, Creature target, CardModel? cardSource)
+	public override Task AfterDamageGiven(
+		PlayerChoiceContext choiceContext,
+		Creature? dealer,
+		DamageResult result,
+		ValueProp props,
+		Creature target,
+		CardModel? cardSource)
 	{
-		if (cardSource == this && dealer == Owner.Creature && target.Side == CombatSide.Enemy &&
-			result.WasTargetKilled && target.Powers.All(power => power.ShouldOwnerDeathTriggerFatal()))
+		if (cardSource == this &&
+			dealer == Owner.Creature &&
+			target.Side == CombatSide.Enemy &&
+			result.WasTargetKilled &&
+			target.Powers.All(power => power.ShouldOwnerDeathTriggerFatal()))
 		{
 			HasFatalThisCombat = true;
 			if (DeckVersion is GunneryDrills { HasBeenRemovedFromState: false, Pile.Type: PileType.Deck } deckCard)
 				deckCard.HasFatalThisCombat = true;
 		}
-		return Task.CompletedTask;
-	}
 
-	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
-	{
-		if (CombatState is not { } combat)
-			return;
-		await DamageCmd.Attack(DynamicVars.Damage.BaseValue).WithHitCount(DynamicVars["Hits"].IntValue)
-			.FromCard(this, cardPlay).TargetingRandomOpponents(combat)
-			.WithHitFx("vfx/vfx_attack_blunt").Execute(choiceContext);
+		return Task.CompletedTask;
 	}
 
 	protected override void OnUpgrade()

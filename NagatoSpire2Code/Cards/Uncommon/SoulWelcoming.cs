@@ -19,8 +19,12 @@ public sealed class SoulWelcoming() : NagatoCardModel(1, CardType.Power, CardRar
 	];
 
 	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay) =>
-		await PowerCmd.Apply<SoulWelcomingPower>(choiceContext, Owner.Creature,
-			DynamicVars["SoulWelcomingPower"].BaseValue, Owner.Creature, this);
+		await PowerCmd.Apply<SoulWelcomingPower>(
+			choiceContext,
+			Owner.Creature,
+			DynamicVars["SoulWelcomingPower"].BaseValue,
+			Owner.Creature,
+			this);
 
 	protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);
 }

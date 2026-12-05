@@ -14,10 +14,11 @@ public sealed class TurningFire() : NagatoCardModel(1, CardType.Attack, CardRari
 
 	protected override IEnumerable<DynamicVar> CanonicalVars =>
 	[
-		new BlockVar(3m, ValueProp.Move),
-		new DamageVar(5m, ValueProp.Move),
+		new BlockVar(4m, ValueProp.Move),
+		new DamageVar(4m, ValueProp.Move),
 		new EnergyVar(1)
 	];
+
 	protected override IEnumerable<IHoverTip> AdditionalHoverTips => [EnergyHoverTip];
 
 	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
@@ -30,13 +31,19 @@ public sealed class TurningFire() : NagatoCardModel(1, CardType.Attack, CardRari
 		bool alreadyTargeted = CombatManager.Instance.History.CardPlaysStarted.Any(entry =>
 			entry.CardPlay != cardPlay && entry.CardPlay.Card == this &&
 			entry.CardPlay.Target == cardPlay.Target && entry.HappenedThisTurn(combatState));
+
 		await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, cardPlay);
 		if (CombatManager.Instance.IsOverOrEnding || Owner.Creature.IsDead || Owner.PlayerCombatState != state)
 			return;
-		await DamageCmd.Attack(DynamicVars.Damage.BaseValue).FromCard(this, cardPlay).Targeting(cardPlay.Target)
-			.WithHitFx("vfx/vfx_attack_blunt").Execute(choiceContext);
+
+		await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
+			.FromCard(this, cardPlay)
+			.Targeting(cardPlay.Target)
+			.WithHitFx("vfx/vfx_attack_blunt")
+			.Execute(choiceContext);
 		if (CombatManager.Instance.IsOverOrEnding || Owner.Creature.IsDead || Owner.PlayerCombatState != state)
 			return;
+
 		EnergyCost.AddThisCombat(alreadyTargeted ? DynamicVars.Energy.IntValue : -DynamicVars.Energy.IntValue);
 		InvokeEnergyCostChanged();
 	}
@@ -51,7 +58,7 @@ public sealed class TurningFire() : NagatoCardModel(1, CardType.Attack, CardRari
 
 	protected override void OnUpgrade()
 	{
-		DynamicVars.Block.UpgradeValueBy(1m);
+		DynamicVars.Block.UpgradeValueBy(2m);
 		DynamicVars.Damage.UpgradeValueBy(2m);
 	}
 }

@@ -23,11 +23,16 @@ public sealed class SoulbindingTorii() : NagatoCardModel(2, CardType.Attack, Car
 	protected override IEnumerable<IHoverTip> AdditionalHoverTips => HoverTipFactory.FromAffliction<Sealed>();
 
 	protected override IEnumerable<string> ExtraRunAssetPaths =>
-		[.. base.ExtraRunAssetPaths, NSealedCardVfx.ScenePath, .. NagatoSoulbindingToriiVfx.AssetPaths];
+	[
+		.. base.ExtraRunAssetPaths,
+		NSealedCardVfx.ScenePath,
+		.. NagatoSoulbindingToriiVfx.AssetPaths
+	];
 
 	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
 	{
 		ArgumentNullException.ThrowIfNull(cardPlay.Target, nameof(cardPlay.Target));
+
 		if (CombatState is not { } combatState || Owner.PlayerCombatState is not { } state ||
 			CombatManager.Instance.IsOverOrEnding || Owner.Creature.IsDead)
 			return;
@@ -37,30 +42,37 @@ public sealed class SoulbindingTorii() : NagatoCardModel(2, CardType.Attack, Car
 			if (CombatManager.Instance.IsOverOrEnding || Owner.Creature.IsDead ||
 				Owner.PlayerCombatState != state || CombatState != combatState)
 				return;
+
 			if (card == this || card.Pile != state.Hand || card.Affliction is Sealed)
 				continue;
+
 			if (card.Affliction != null)
 				CardCmd.ClearAffliction(card);
+
 			await CardCmd.Afflict<Sealed>(card, 1m);
 		}
 
 		if (CombatManager.Instance.IsOverOrEnding || Owner.Creature.IsDead ||
 			Owner.PlayerCombatState != state || CombatState != combatState)
 			return;
+
 		await DamageCmd.Attack(DynamicVars.CalculatedDamage)
 			.FromCard(this, cardPlay)
 			.Targeting(cardPlay.Target)
-			.BeforeDamage(() => NagatoSoulbindingToriiVfx.Play(Owner.Creature, cardPlay.Target, CountSealedCards(this)))
+			.BeforeDamage(() =>
+				NagatoSoulbindingToriiVfx.Play(Owner.Creature, cardPlay.Target, CountSealedCards(this)))
 			.Execute(choiceContext);
 	}
+
+	protected override void OnUpgrade() => DynamicVars.ExtraDamage.UpgradeValueBy(2m);
 
 	private static int CountSealedCards(CardModel source)
 	{
 		if (source.Owner.PlayerCombatState is not { } state)
 			return 0;
-		return state.AllCards.Count(card => card.Affliction is Sealed ||
+
+		return state.AllCards.Count(card =>
+			card.Affliction is Sealed ||
 			source.Pile == state.Hand && card.Pile == state.Hand && card != source);
 	}
-
-	protected override void OnUpgrade() => DynamicVars.ExtraDamage.UpgradeValueBy(2m);
 }

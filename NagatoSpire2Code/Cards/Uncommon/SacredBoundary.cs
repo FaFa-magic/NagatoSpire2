@@ -14,11 +14,16 @@ namespace NagatoSpire2.NagatoSpire2Code.Cards.Uncommon;
 public sealed class SacredBoundary() : NagatoCardModel(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
 	public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
+
 	protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(2)];
 
 	protected override IEnumerable<IHoverTip> AdditionalHoverTips => HoverTipFactory.FromAffliction<Sealed>();
 
-	protected override IEnumerable<string> ExtraRunAssetPaths => [.. base.ExtraRunAssetPaths, NSealedCardVfx.ScenePath];
+	protected override IEnumerable<string> ExtraRunAssetPaths =>
+	[
+		.. base.ExtraRunAssetPaths,
+		NSealedCardVfx.ScenePath
+	];
 
 	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
 	{
@@ -26,12 +31,17 @@ public sealed class SacredBoundary() : NagatoCardModel(1, CardType.Skill, CardRa
 			return;
 
 		var affliction = ModelDb.Affliction<Sealed>();
-		var selected = (await CardSelectCmd.FromCombatPile(choiceContext, state.DrawPile, Owner,
+		var selected = (await CardSelectCmd.FromCombatPile(
+			choiceContext,
+			state.DrawPile,
+			Owner,
 			new CardSelectorPrefs(SelectionScreenPrompt, 0, DynamicVars.Cards.IntValue)
 			{
 				RequireManualConfirmation = true,
 				Cancelable = false
-			}, affliction.CanAfflict)).ToArray();
+			},
+			affliction.CanAfflict)).ToArray();
+
 		foreach (var card in selected)
 		{
 			if (CombatManager.Instance.IsOverOrEnding || Owner.Creature.IsDead || Owner.PlayerCombatState != state)
@@ -41,8 +51,5 @@ public sealed class SacredBoundary() : NagatoCardModel(1, CardType.Skill, CardRa
 		}
 	}
 
-	protected override void OnUpgrade()
-	{
-		RemoveKeyword(CardKeyword.Exhaust);
-	}
+	protected override void OnUpgrade() => RemoveKeyword(CardKeyword.Exhaust);
 }

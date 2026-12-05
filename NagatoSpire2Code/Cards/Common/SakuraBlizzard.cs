@@ -8,9 +8,18 @@ namespace NagatoSpire2.NagatoSpire2Code.Cards.Common;
 
 public sealed class SakuraBlizzard() : NagatoAmbushCardModel(1, CardType.Attack, CardRarity.Common, TargetType.Self)
 {
-	public override IEnumerable<CardKeyword> CanonicalKeywords => [.. base.CanonicalKeywords, CardKeyword.Retain];
+	public override IEnumerable<CardKeyword> CanonicalKeywords =>
+	[
+		.. base.CanonicalKeywords,
+		CardKeyword.Retain
+	];
 
-	protected override IEnumerable<DynamicVar> CanonicalVars => [.. base.CanonicalVars, new DamageVar(7m, ValueProp.Move), new CardsVar(1)];
+	protected override IEnumerable<DynamicVar> CanonicalVars =>
+	[
+		.. base.CanonicalVars,
+		new DamageVar(7m, ValueProp.Move),
+		new CardsVar(1)
+	];
 
 	protected override async Task OnPlayBeforeAmbush(PlayerChoiceContext choiceContext, CardPlay cardPlay) =>
 		await CardPileCmd.Draw(choiceContext, DynamicVars.Cards.IntValue, Owner);

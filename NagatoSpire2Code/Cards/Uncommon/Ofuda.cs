@@ -17,7 +17,11 @@ public sealed class Ofuda() : NagatoCardModel(1, CardType.Skill, CardRarity.Unco
 
 	protected override IEnumerable<IHoverTip> AdditionalHoverTips => HoverTipFactory.FromAffliction<Sealed>();
 
-	protected override IEnumerable<string> ExtraRunAssetPaths => [.. base.ExtraRunAssetPaths, NSealedCardVfx.ScenePath];
+	protected override IEnumerable<string> ExtraRunAssetPaths =>
+	[
+		.. base.ExtraRunAssetPaths,
+		NSealedCardVfx.ScenePath
+	];
 
 	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
 	{
@@ -29,10 +33,15 @@ public sealed class Ofuda() : NagatoCardModel(1, CardType.Skill, CardRarity.Unco
 			return;
 
 		var affliction = ModelDb.Affliction<Sealed>();
-		var selected = (await CardSelectCmd.FromHand(choiceContext, Owner,
-			new CardSelectorPrefs(SelectionScreenPrompt, 1), affliction.CanAfflict, this)).FirstOrDefault();
+		var selected = (await CardSelectCmd.FromHand(
+			choiceContext,
+			Owner,
+			new CardSelectorPrefs(SelectionScreenPrompt, 1),
+			affliction.CanAfflict,
+			this)).FirstOrDefault();
 		if (CombatManager.Instance.IsOverOrEnding || Owner.Creature.IsDead || Owner.PlayerCombatState != state)
 			return;
+
 		if (selected?.Owner == Owner && selected.Pile == state.Hand && affliction.CanAfflict(selected))
 			await CardCmd.Afflict<Sealed>(selected, 1m);
 	}

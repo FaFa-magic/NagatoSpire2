@@ -13,7 +13,11 @@ namespace NagatoSpire2.NagatoSpire2Code.Cards.Rare;
 
 public sealed class DivineDecree() : NagatoCardModel(0, CardType.Skill, CardRarity.Rare, TargetType.Self)
 {
-	public override IEnumerable<CardKeyword> CanonicalKeywords => [NagatoKeywords.Choice, CardKeyword.Exhaust];
+	public override IEnumerable<CardKeyword> CanonicalKeywords =>
+	[
+		NagatoKeywords.Choice,
+		CardKeyword.Exhaust
+	];
 
 	protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
 	[
@@ -23,8 +27,10 @@ public sealed class DivineDecree() : NagatoCardModel(0, CardType.Skill, CardRari
 
 	protected override IEnumerable<string> ExtraRunAssetPaths =>
 	[
-		.. base.ExtraRunAssetPaths, .. NagatoChoiceCmd.AssetPaths,
-		.. ModelDb.Card<DivineDecreeWrath>().RunAssetPaths, .. ModelDb.Card<DivineDecreeGuard>().RunAssetPaths
+		.. base.ExtraRunAssetPaths,
+		.. NagatoChoiceCmd.AssetPaths,
+		.. ModelDb.Card<DivineDecreeWrath>().RunAssetPaths,
+		.. ModelDb.Card<DivineDecreeGuard>().RunAssetPaths
 	];
 
 	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)

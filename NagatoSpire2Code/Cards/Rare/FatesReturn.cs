@@ -9,7 +9,11 @@ namespace NagatoSpire2.NagatoSpire2Code.Cards.Rare;
 
 public sealed class FatesReturn() : NagatoCardModel(1, CardType.Skill, CardRarity.Rare, TargetType.Self)
 {
-	public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Retain, CardKeyword.Exhaust];
+	public override IEnumerable<CardKeyword> CanonicalKeywords =>
+	[
+		CardKeyword.Retain,
+		CardKeyword.Exhaust
+	];
 
 	protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(1)];
 
@@ -25,11 +29,13 @@ public sealed class FatesReturn() : NagatoCardModel(1, CardType.Skill, CardRarit
 			Owner,
 			new CardSelectorPrefs(SelectionScreenPrompt, 1),
 			card => card.Id != Id)).FirstOrDefault();
+
 		if (CombatManager.Instance.IsOverOrEnding || Owner.Creature.IsDead || Owner.PlayerCombatState != state)
 			return;
 
 		if (selected?.Pile == exhaust)
 			await CardPileCmd.Add(selected, PileType.Draw, CardPilePosition.Top);
+
 		if (!CombatManager.Instance.IsOverOrEnding && !Owner.Creature.IsDead)
 			await CardPileCmd.Draw(choiceContext, DynamicVars.Cards.BaseValue, Owner);
 	}

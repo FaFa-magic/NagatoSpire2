@@ -9,12 +9,16 @@ namespace NagatoSpire2.NagatoSpire2Code.Cards.Token;
 public sealed class DivineWillLoading : NagatoChoiceOption
 {
 	protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
-		[NagatoHoverTips.Loading, HoverTipFactory.FromCard<Warhead>(IsUpgraded)];
+	[
+		NagatoHoverTips.Loading,
+		HoverTipFactory.FromCard<Warhead>(IsUpgraded)
+	];
 
 	public override async Task OnChosen(PlayerChoiceContext choiceContext)
 	{
 		int before = Owner.Creature.GetPowerAmount<DivineWillPower>();
 		var power = await PowerCmd.Apply<DivineWillPower>(choiceContext, Owner.Creature, 1m, Owner.Creature, this);
+
 		if (IsUpgraded && power != null)
 			power.UpgradedWarheads += Math.Max(power.Amount - before, 0);
 	}

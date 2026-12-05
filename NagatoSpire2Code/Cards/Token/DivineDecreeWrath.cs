@@ -7,7 +7,8 @@ namespace NagatoSpire2.NagatoSpire2Code.Cards.Token;
 
 public sealed class DivineDecreeWrath : NagatoChoiceOption
 {
-	protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.FromPower<DivineDecreeWrathPower>()];
+	protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
+		[HoverTipFactory.FromPower<DivineDecreeWrathPower>()];
 
 	public override async Task OnChosen(PlayerChoiceContext choiceContext) =>
 		await PowerCmd.Apply<DivineDecreeWrathPower>(choiceContext, Owner.Creature, 1m, Owner.Creature, this);

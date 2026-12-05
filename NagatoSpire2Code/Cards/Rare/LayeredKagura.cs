@@ -12,7 +12,10 @@ public sealed class LayeredKagura() : NagatoCardModel(3, CardType.Power, CardRar
 	protected override IEnumerable<DynamicVar> CanonicalVars => [new EnergyVar(1)];
 
 	protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
-		[EnergyHoverTip, HoverTipFactory.Static(StaticHoverTip.ReplayStatic)];
+	[
+		EnergyHoverTip,
+		HoverTipFactory.Static(StaticHoverTip.ReplayStatic)
+	];
 
 	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay) =>
 		await PowerCmd.Apply<LayeredKaguraPower>(choiceContext, Owner.Creature, 1m, Owner.Creature, this);

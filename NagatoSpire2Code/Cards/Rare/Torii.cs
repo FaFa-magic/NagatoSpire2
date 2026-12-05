@@ -14,8 +14,12 @@ public sealed class Torii() : NagatoCardModel(1, CardType.Skill, CardRarity.Rare
 	protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.FromPower<ToriiPower>()];
 
 	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay) =>
-		await PowerCmd.Apply<ToriiPower>(choiceContext, Owner.Creature,
-			DynamicVars["ToriiPower"].BaseValue, Owner.Creature, this);
+		await PowerCmd.Apply<ToriiPower>(
+			choiceContext,
+			Owner.Creature,
+			DynamicVars["ToriiPower"].BaseValue,
+			Owner.Creature,
+			this);
 
 	protected override void OnUpgrade() => DynamicVars["ToriiPower"].UpgradeValueBy(2m);
 }

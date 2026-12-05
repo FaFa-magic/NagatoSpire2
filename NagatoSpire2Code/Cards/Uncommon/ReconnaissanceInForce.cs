@@ -14,9 +14,17 @@ namespace NagatoSpire2.NagatoSpire2Code.Cards.Uncommon;
 
 public sealed class ReconnaissanceInForce() : NagatoCardModel(0, CardType.Attack, CardRarity.Uncommon, TargetType.AllEnemies)
 {
-	public override IEnumerable<CardKeyword> CanonicalKeywords => [NagatoKeywords.Choice, CardKeyword.Exhaust];
+	public override IEnumerable<CardKeyword> CanonicalKeywords =>
+	[
+		NagatoKeywords.Choice,
+		CardKeyword.Exhaust
+	];
 
-	protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(5m, ValueProp.Move), new CardsVar(1)];
+	protected override IEnumerable<DynamicVar> CanonicalVars =>
+	[
+		new DamageVar(5m, ValueProp.Move),
+		new CardsVar(1)
+	];
 
 	protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
 	[

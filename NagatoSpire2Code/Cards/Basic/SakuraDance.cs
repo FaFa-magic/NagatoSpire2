@@ -13,27 +13,47 @@ using STS2RitsuLib.Interop.AutoRegistration;
 namespace NagatoSpire2.NagatoSpire2Code.Cards.Basic;
 
 [RegisterCharacterStarterCard(typeof(NagatoCharacter), 1, Order = 2)]
-public sealed class SakuraDance() : NagatoAmbushCardModel(1, CardType.Attack, CardRarity.Basic, TargetType.AnyEnemy)
+public sealed class SakuraDance() : NagatoCardModel(2, CardType.Attack, CardRarity.Basic, TargetType.AnyEnemy)
 {
-	protected override IEnumerable<DynamicVar> CanonicalVars => [.. base.CanonicalVars, new DamageVar(5m, ValueProp.Move)];
-	protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.FromCard<Warhead>(IsUpgraded)];
-	protected override IEnumerable<string> ExtraRunAssetPaths => [.. base.ExtraRunAssetPaths, .. ModelDb.Card<Warhead>().RunAssetPaths];
+	protected override IEnumerable<DynamicVar> CanonicalVars =>
+	[
+		new DamageVar(7m, ValueProp.Move),
+		new IntVar("Hits", 2)
+	];
 
-	protected override async Task OnPlayBeforeAmbush(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+	protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.FromCard<Warhead>(IsUpgraded)];
+
+	protected override IEnumerable<string> ExtraRunAssetPaths =>
+	[
+		.. base.ExtraRunAssetPaths,
+		.. ModelDb.Card<Warhead>().RunAssetPaths
+	];
+
+	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
 	{
 		ArgumentNullException.ThrowIfNull(cardPlay.Target, nameof(cardPlay.Target));
-		await DamageCmd.Attack(DynamicVars.Damage.BaseValue).FromCard(this, cardPlay).Targeting(cardPlay.Target)
-			.WithHitFx("vfx/vfx_attack_blunt").Execute(choiceContext);
+
+		await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
+			.WithHitCount(DynamicVars["Hits"].IntValue)
+			.FromCard(this, cardPlay)
+			.Targeting(cardPlay.Target)
+			.WithHitFx("vfx/vfx_attack_blunt")
+			.Execute(choiceContext);
 	}
 
-	protected override async Task OnAmbush(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+	public override async Task AfterCardDrawn(PlayerChoiceContext choiceContext, CardModel card, bool fromHandDraw)
 	{
-		if (CombatState is not { } combat || Owner.Creature.IsDead || CombatManager.Instance.IsOverOrEnding)
+		if (card != this
+			|| CombatState is not { } combat
+			|| Owner.Creature.IsDead
+			|| CombatManager.Instance.IsOverOrEnding)
 			return;
-		var shell = combat.CreateCard<Warhead>(Owner);
+
+		var warhead = combat.CreateCard<Warhead>(Owner);
 		if (IsUpgraded)
-			CardCmd.Upgrade(shell);
-		await CardPileCmd.AddGeneratedCardToCombat(shell, PileType.Hand, Owner);
+			CardCmd.Upgrade(warhead);
+
+		await CardPileCmd.AddGeneratedCardToCombat(warhead, PileType.Hand, Owner);
 	}
 
 	protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(2m);

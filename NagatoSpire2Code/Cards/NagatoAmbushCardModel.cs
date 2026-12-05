@@ -8,7 +8,11 @@ using NagatoSpire2.NagatoSpire2Code.Keywords;
 
 namespace NagatoSpire2.NagatoSpire2Code.Cards;
 
-public abstract class NagatoAmbushCardModel(int energyCost, CardType type, CardRarity rarity, TargetType targetType)
+public abstract class NagatoAmbushCardModel(
+	int energyCost,
+	CardType type,
+	CardRarity rarity,
+	TargetType targetType)
 	: NagatoCardModel(energyCost, type, rarity, targetType)
 {
 	private int _ambushCount;
@@ -26,19 +30,14 @@ public abstract class NagatoAmbushCardModel(int energyCost, CardType type, CardR
 	}
 
 	public override IEnumerable<CardKeyword> CanonicalKeywords => [NagatoKeywords.Ambush];
-	protected override IEnumerable<DynamicVar> CanonicalVars => [new IntVar("Ambush", AmbushCount)];
 
-	public sealed override Task AfterCardDrawnEarly(PlayerChoiceContext choiceContext, CardModel card, bool fromHandDraw)
-	{
-		if (card == this && Owner.PlayerCombatState != null && !Owner.Creature.IsDead && !CombatManager.Instance.IsOverOrEnding)
-			AmbushCount++;
-		return Task.CompletedTask;
-	}
+	protected override IEnumerable<DynamicVar> CanonicalVars => [new IntVar("Ambush", AmbushCount)];
 
 	protected sealed override Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
 	{
 		int count = AmbushCount;
 		AmbushCount = 0;
+
 		return OnPlayWithAmbush(choiceContext, cardPlay, count);
 	}
 
@@ -46,14 +45,35 @@ public abstract class NagatoAmbushCardModel(int energyCost, CardType type, CardR
 	{
 		var state = Owner.PlayerCombatState;
 		await OnPlayBeforeAmbush(choiceContext, cardPlay);
+
 		for (int i = 0; i < count; i++)
 		{
-			if (state == null || Owner.PlayerCombatState != state || Owner.Creature.IsDead || CombatManager.Instance.IsOverOrEnding)
+			if (state == null
+				|| Owner.PlayerCombatState != state
+				|| Owner.Creature.IsDead
+				|| CombatManager.Instance.IsOverOrEnding)
 				break;
+
 			await OnAmbush(choiceContext, cardPlay);
 		}
 	}
 
-	protected virtual Task OnPlayBeforeAmbush(PlayerChoiceContext choiceContext, CardPlay cardPlay) => Task.CompletedTask;
+	protected virtual Task OnPlayBeforeAmbush(PlayerChoiceContext choiceContext, CardPlay cardPlay) =>
+		Task.CompletedTask;
+
 	protected virtual Task OnAmbush(PlayerChoiceContext choiceContext, CardPlay cardPlay) => Task.CompletedTask;
+
+	public sealed override Task AfterCardDrawnEarly(
+		PlayerChoiceContext choiceContext,
+		CardModel card,
+		bool fromHandDraw)
+	{
+		if (card == this
+			&& Owner.PlayerCombatState != null
+			&& !Owner.Creature.IsDead
+			&& !CombatManager.Instance.IsOverOrEnding)
+			AmbushCount++;
+
+		return Task.CompletedTask;
+	}
 }

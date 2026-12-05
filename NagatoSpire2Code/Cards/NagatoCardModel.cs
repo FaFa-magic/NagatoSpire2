@@ -13,6 +13,7 @@ public abstract class NagatoCardModel : ModCardTemplate
 {
 	private const string PortraitBorderPathPrefix =
 		"res://NagatoSpire2/images/card_frames/nagato_portrait_border_";
+
 	internal static readonly Material UnfilteredChromeMaterial = new CanvasItemMaterial
 	{
 		LightMode = CanvasItemMaterial.LightModeEnum.Unshaded
@@ -26,18 +27,6 @@ public abstract class NagatoCardModel : ModCardTemplate
 		bool shouldShowInCardLibrary = true)
 		: base(energyCost, type, rarity, targetType, shouldShowInCardLibrary)
 	{
-	}
-
-	public override void AfterCreated()
-	{
-		base.AfterCreated();
-		this.Capability<CardOrbCapability>()?.ApplyInnateAffliction();
-	}
-
-	protected override void AfterDeserialized()
-	{
-		base.AfterDeserialized();
-		this.Capability<CardOrbCapability>()?.ApplyInnateAffliction();
 	}
 
 	public override CardAssetProfile AssetProfile => new(
@@ -57,6 +46,18 @@ public abstract class NagatoCardModel : ModCardTemplate
 			_ => ""
 		}
 	);
+
+	public override void AfterCreated()
+	{
+		base.AfterCreated();
+		this.Capability<CardOrbCapability>()?.ApplyInnateAffliction();
+	}
+
+	protected override void AfterDeserialized()
+	{
+		base.AfterDeserialized();
+		this.Capability<CardOrbCapability>()?.ApplyInnateAffliction();
+	}
 
 	private string ResolveBannerTexturePath() => Rarity switch
 	{

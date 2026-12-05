@@ -14,18 +14,28 @@ namespace NagatoSpire2.NagatoSpire2Code.Cards.Rare;
 public sealed class UndyingEmbers() : NagatoCardModel(0, CardType.Attack, CardRarity.Rare, TargetType.AllEnemies)
 {
 	public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
+
 	protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(9m, ValueProp.Move)];
+
 	protected override IEnumerable<IHoverTip> AdditionalHoverTips => [NagatoHoverTips.Loading];
 
 	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
 	{
 		if (CombatState is not { } combat || Owner.Creature.IsDead || CombatManager.Instance.IsOverOrEnding)
 			return;
-		await DamageCmd.Attack(DynamicVars.Damage.BaseValue).FromCard(this, cardPlay)
-			.TargetingAllOpponents(combat).WithHitFx("vfx/vfx_attack_slash").Execute(choiceContext);
+
+		await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
+			.FromCard(this, cardPlay)
+			.TargetingAllOpponents(combat)
+			.WithHitFx("vfx/vfx_attack_slash")
+			.Execute(choiceContext);
+
 		if (CombatManager.Instance.IsOverOrEnding || Owner.Creature.IsDead || CombatState != combat)
 			return;
-		CardCmd.PreviewCardPileAdd(await CardPileCmd.AddGeneratedCardToCombat(CreateClone(), PileType.Discard, Owner), 2.2f);
+
+		CardCmd.PreviewCardPileAdd(
+			await CardPileCmd.AddGeneratedCardToCombat(CreateClone(), PileType.Discard, Owner),
+			2.2f);
 	}
 
 	public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)

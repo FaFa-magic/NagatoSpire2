@@ -5,7 +5,7 @@ using STS2RitsuLib.Keywords;
 
 namespace NagatoSpire2.NagatoSpire2Code.Keywords;
 
-[RegisterOwnedCardKeyword(nameof(Choice), CardDescriptionPlacement = ModKeywordCardDescriptionPlacement.BeforeCardDescription)]
+[RegisterOwnedCardKeyword(nameof(Choice), CardDescriptionPlacement = ModKeywordCardDescriptionPlacement.None)]
 [RegisterOwnedCardKeyword(nameof(Ambush))]
 [RegisterOwnedCardKeyword(nameof(Salvage))]
 public sealed class NagatoKeywords

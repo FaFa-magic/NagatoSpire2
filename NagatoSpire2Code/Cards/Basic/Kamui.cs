@@ -6,58 +6,70 @@ using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
+using MegaCrit.Sts2.Core.ValueProps;
 using NagatoSpire2.NagatoSpire2Code.Cards.Token;
 using NagatoSpire2.NagatoSpire2Code.Characters;
 using NagatoSpire2.NagatoSpire2Code.Commands;
 using NagatoSpire2.NagatoSpire2Code.Keywords;
-using NagatoSpire2.NagatoSpire2Code.Powers;
 using STS2RitsuLib.Interop.AutoRegistration;
 
 namespace NagatoSpire2.NagatoSpire2Code.Cards.Basic;
 
 [RegisterCharacterStarterCard(typeof(NagatoCharacter), 1, Order = 3)]
-public sealed class Kamui() : NagatoCardModel(0, CardType.Skill, CardRarity.Basic, TargetType.AnyEnemy)
+public sealed class Kamui() : NagatoCardModel(0, CardType.Skill, CardRarity.Basic, TargetType.Self)
 {
-	internal const int DebuffAmount = 1;
-	internal const int BuffAmount = 2;
-	internal const int BuffUpgrade = 2;
+	internal const decimal VigorAmount = 5m;
+	internal const decimal BlockAmount = 5m;
+	internal const decimal UpgradeAmount = 3m;
 
-	public override IEnumerable<CardKeyword> CanonicalKeywords => [NagatoKeywords.Choice, CardKeyword.Exhaust];
+	public override bool GainsBlock => true;
+
+	public override IEnumerable<CardKeyword> CanonicalKeywords =>
+	[
+		NagatoKeywords.Choice,
+		CardKeyword.Retain
+	];
+
 	protected override IEnumerable<DynamicVar> CanonicalVars =>
 	[
-		new PowerVar<WeakPower>(DebuffAmount), new PowerVar<PlatingPower>(BuffAmount),
-		new PowerVar<VulnerablePower>(DebuffAmount), new PowerVar<WindupPower>(BuffAmount)
+		new PowerVar<VigorPower>(VigorAmount),
+		new BlockVar(BlockAmount, ValueProp.Move)
 	];
 
-	protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
-	[
-		HoverTipFactory.FromPower<WeakPower>(), HoverTipFactory.FromPower<PlatingPower>(),
-		HoverTipFactory.FromPower<VulnerablePower>(), HoverTipFactory.FromPower<WindupPower>()
-	];
+	protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.FromPower<VigorPower>()];
 
 	protected override IEnumerable<string> ExtraRunAssetPaths =>
-		[.. base.ExtraRunAssetPaths, .. ModelDb.Card<KamuiGuard>().RunAssetPaths, .. ModelDb.Card<KamuiOffense>().RunAssetPaths];
+	[
+		.. base.ExtraRunAssetPaths,
+		.. ModelDb.Card<KamuiOffense>().RunAssetPaths,
+		.. ModelDb.Card<KamuiGuard>().RunAssetPaths
+	];
 
 	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
 	{
-		ArgumentNullException.ThrowIfNull(cardPlay.Target, nameof(cardPlay.Target));
 		if (CombatState is not { } combat || Owner.Creature.IsDead || CombatManager.Instance.IsOverOrEnding)
 			return;
 
-		KamuiChoiceOption[] options = [combat.CreateCard<KamuiGuard>(Owner), combat.CreateCard<KamuiOffense>(Owner)];
+		KamuiChoiceOption[] options =
+		[
+			combat.CreateCard<KamuiOffense>(Owner),
+			combat.CreateCard<KamuiGuard>(Owner)
+		];
+
 		foreach (var option in options)
 		{
 			option.SourceCard = this;
-			option.Target = cardPlay.Target;
+			option.SourcePlay = cardPlay;
 			if (IsUpgraded)
 				CardCmd.Upgrade(option);
 		}
+
 		await NagatoChoiceCmd.Choose(choiceContext, Owner, options);
 	}
 
 	protected override void OnUpgrade()
 	{
-		DynamicVars["PlatingPower"].UpgradeValueBy(BuffUpgrade);
-		DynamicVars["WindupPower"].UpgradeValueBy(BuffUpgrade);
+		DynamicVars["VigorPower"].UpgradeValueBy(UpgradeAmount);
+		DynamicVars.Block.UpgradeValueBy(UpgradeAmount);
 	}
 }

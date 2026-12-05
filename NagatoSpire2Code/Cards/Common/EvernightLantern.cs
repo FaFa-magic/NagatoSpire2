@@ -12,18 +12,32 @@ namespace NagatoSpire2.NagatoSpire2Code.Cards.Common;
 public sealed class EvernightLantern() : NagatoCardModel(1, CardType.Skill, CardRarity.Common, TargetType.Self)
 {
 	protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<IntangiblePower>(1m)];
+
 	protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
-		[HoverTipFactory.FromPower<IntangiblePower>(), HoverTipFactory.Static(StaticHoverTip.Transform)];
+	[
+		HoverTipFactory.FromPower<IntangiblePower>(),
+		HoverTipFactory.Static(StaticHoverTip.Transform)
+	];
 
 	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay) =>
-		await PowerCmd.Apply<IntangiblePower>(choiceContext, Owner.Creature,
-			DynamicVars["IntangiblePower"].BaseValue, Owner.Creature, this);
+		await PowerCmd.Apply<IntangiblePower>(
+			choiceContext,
+			Owner.Creature,
+			DynamicVars["IntangiblePower"].BaseValue,
+			Owner.Creature,
+			this);
 
 	public override async Task AfterCardDrawn(PlayerChoiceContext choiceContext, CardModel card, bool fromHandDraw)
 	{
-		if (card != this || Owner.PlayerCombatState is not { } state || Pile != state.Hand ||
-			HasBeenRemovedFromState || !IsTransformable || Owner.Creature.IsDead || CombatManager.Instance.IsOverOrEnding)
+		if (card != this ||
+			Owner.PlayerCombatState is not { } state ||
+			Pile != state.Hand ||
+			HasBeenRemovedFromState ||
+			!IsTransformable ||
+			Owner.Creature.IsDead ||
+			CombatManager.Instance.IsOverOrEnding)
 			return;
+
 		var result = await CardCmd.TransformToRandom(this, Owner.RunState.Rng.CombatCardGeneration);
 		if (IsUpgraded && result.success)
 			CardCmd.Upgrade(result.cardAdded);

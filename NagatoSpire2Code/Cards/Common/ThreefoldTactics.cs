@@ -34,8 +34,10 @@ public sealed class ThreefoldTactics() : NagatoCardModel(2, CardType.Attack, Car
 	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
 	{
 		ArgumentNullException.ThrowIfNull(cardPlay.Target, nameof(cardPlay.Target));
-		if (CombatState is not { } combatState || Owner.PlayerCombatState is not { } state ||
-			CombatManager.Instance.IsOverOrEnding || Owner.Creature.IsDead)
+		if (CombatState is not { } combatState ||
+			Owner.PlayerCombatState is not { } state ||
+			CombatManager.Instance.IsOverOrEnding ||
+			Owner.Creature.IsDead)
 			return;
 
 		var attack = combatState.CreateCard<ThreefoldTacticsAttack>(Owner);
@@ -43,6 +45,7 @@ public sealed class ThreefoldTactics() : NagatoCardModel(2, CardType.Attack, Car
 		attack.SourcePlay = cardPlay;
 		var block = combatState.CreateCard<ThreefoldTacticsBlock>(Owner);
 		block.SourcePlay = cardPlay;
+
 		CardModel[] options = [attack, block];
 		if (IsUpgraded)
 			foreach (var option in options)
@@ -50,8 +53,11 @@ public sealed class ThreefoldTactics() : NagatoCardModel(2, CardType.Attack, Car
 
 		for (int i = 0; i < DynamicVars.Repeat.IntValue; i++)
 		{
-			if (CombatManager.Instance.IsOverOrEnding || Owner.Creature.IsDead || Owner.PlayerCombatState != state)
+			if (CombatManager.Instance.IsOverOrEnding ||
+				Owner.Creature.IsDead ||
+				Owner.PlayerCombatState != state)
 				break;
+
 			await NagatoChoiceCmd.Choose(choiceContext, Owner, options);
 		}
 	}

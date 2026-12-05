@@ -12,18 +12,32 @@ namespace NagatoSpire2.NagatoSpire2Code.Cards.Multiplay;
 public sealed class FlagshipCommand() : NagatoCardModel(1, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy)
 {
 	public override CardMultiplayerConstraint MultiplayerConstraint => CardMultiplayerConstraint.MultiplayerOnly;
+
 	public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
-	protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(7m, ValueProp.Move), new MaxHpVar(3m)];
-	protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.FromPower<FlagshipCommandPower>()];
+
+	protected override IEnumerable<DynamicVar> CanonicalVars =>
+	[
+		new DamageVar(7m, ValueProp.Move),
+		new MaxHpVar(3m)
+	];
+
+	protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
+		[HoverTipFactory.FromPower<FlagshipCommandPower>()];
 
 	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
 	{
 		ArgumentNullException.ThrowIfNull(cardPlay.Target, nameof(cardPlay.Target));
+
 		await PowerCmd.Apply<FlagshipCommandPower>(choiceContext, cardPlay.Target, 1m, Owner.Creature, this);
+
 		if (CombatManager.Instance.IsOverOrEnding || !cardPlay.Target.IsHittable)
 			return;
-		await DamageCmd.Attack(DynamicVars.Damage.BaseValue).FromCard(this, cardPlay).Targeting(cardPlay.Target)
-			.WithHitFx("vfx/vfx_attack_blunt").Execute(choiceContext);
+
+		await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
+			.FromCard(this, cardPlay)
+			.Targeting(cardPlay.Target)
+			.WithHitFx("vfx/vfx_attack_blunt")
+			.Execute(choiceContext);
 	}
 
 	protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(3m);

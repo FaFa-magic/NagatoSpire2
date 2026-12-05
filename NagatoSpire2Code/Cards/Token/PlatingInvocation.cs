@@ -9,5 +9,6 @@ public sealed class PlatingInvocation : NagatoChoiceOption
 {
 	protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.FromPower<PlatingPower>()];
 
-	public override Task OnChosen(PlayerChoiceContext choiceContext) => NagatoPlatingCmd.Trigger(choiceContext, Owner);
+	public override Task OnChosen(PlayerChoiceContext choiceContext) =>
+		NagatoPlatingCmd.Trigger(choiceContext, Owner);
 }

@@ -1,9 +1,12 @@
+using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.CardPools;
+using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.ValueProps;
 using NagatoSpire2.NagatoSpire2Code.Characters;
 using STS2RitsuLib.Interop.AutoRegistration;
@@ -14,14 +17,42 @@ namespace NagatoSpire2.NagatoSpire2Code.Cards.Token;
 public sealed class Warhead() : NagatoCardModel(0, CardType.Status, CardRarity.Status, TargetType.AllEnemies)
 {
 	public override CardPoolModel VisualCardPool => ModelDb.CardPool<NagatoCardPool>();
+
 	public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
-	protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(4m, ValueProp.Move)];
+
+	protected override IEnumerable<DynamicVar> CanonicalVars =>
+	[
+		new DamageVar(3m, ValueProp.Move),
+		new PowerVar<VulnerablePower>(1m)
+	];
+
+	protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.FromPower<VulnerablePower>()];
 
 	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
 	{
-		if (CombatState is { } combat)
-			await DamageCmd.Attack(DynamicVars.Damage.BaseValue).FromCard(this, cardPlay).TargetingAllOpponents(combat)
-				.WithHitFx("vfx/vfx_attack_blunt").Execute(choiceContext);
+		if (CombatState is not { } combat)
+			return;
+
+		await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
+			.FromCard(this, cardPlay)
+			.TargetingAllOpponents(combat)
+			.WithHitFx("vfx/vfx_attack_blunt")
+			.Execute(choiceContext);
+
+		if (CombatManager.Instance.IsOverOrEnding || Owner.Creature.IsDead || CombatState != combat)
+			return;
+
+		var enemies = combat.GetOpponentsOf(Owner.Creature)
+			.Where(creature => creature.IsAlive)
+			.ToArray();
+
+		if (enemies.Length > 0)
+			await PowerCmd.Apply<VulnerablePower>(
+				choiceContext,
+				enemies,
+				DynamicVars["VulnerablePower"].BaseValue,
+				Owner.Creature,
+				this);
 	}
 
 	protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(2m);

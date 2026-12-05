@@ -12,18 +12,25 @@ namespace NagatoSpire2.NagatoSpire2Code.Cards.Uncommon;
 public sealed class OperationVictory() : NagatoCardModel(2, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
 {
 	protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(12m, ValueProp.Move)];
+
 	protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.FromPower<WindupPower>()];
 
 	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
 	{
 		ArgumentNullException.ThrowIfNull(cardPlay.Target, nameof(cardPlay.Target));
+
 		var state = Owner.PlayerCombatState;
-		var attack = await DamageCmd.Attack(DynamicVars.Damage.BaseValue).FromCard(this, cardPlay).Targeting(cardPlay.Target)
-			.WithHitFx("vfx/vfx_attack_blunt").Execute(choiceContext);
-		if (state == null || Owner.PlayerCombatState != state || Owner.Creature.IsDead || CombatManager.Instance.IsOverOrEnding)
+		var attack = await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
+			.FromCard(this, cardPlay)
+			.Targeting(cardPlay.Target)
+			.WithHitFx("vfx/vfx_attack_blunt")
+			.Execute(choiceContext);
+		if (state == null || Owner.PlayerCombatState != state ||
+			Owner.Creature.IsDead || CombatManager.Instance.IsOverOrEnding)
 			return;
 
-		int amount = attack.Results.SelectMany(results => results)
+		int amount = attack.Results
+			.SelectMany(results => results)
 			.Sum(result => result.TotalDamage + result.OverkillDamage) / 2;
 		if (amount > 0)
 			await PowerCmd.Apply<WindupPower>(choiceContext, Owner.Creature, amount, Owner.Creature, this);

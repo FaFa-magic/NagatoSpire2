@@ -19,7 +19,7 @@ public sealed class WindupPower : NagatoPowerModel
 	protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.FromPower<VigorPower>()];
 
 	public override Task BeforeSideTurnEndEarly(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants) =>
-		participants.Contains(Owner) ? Trigger(choiceContext) : Task.CompletedTask;
+		participants.Contains(Owner) ? Trigger(choiceContext, deferExpiration: true) : Task.CompletedTask;
 
 	internal static async Task TriggerAll(PlayerChoiceContext choiceContext, Creature creature)
 	{
@@ -28,13 +28,13 @@ public sealed class WindupPower : NagatoPowerModel
 			creature.GetPower<WindupPower>() is { Amount: > 0 } windup)
 		{
 			int amount = windup.Amount;
-			await windup.Trigger(choiceContext);
+			await windup.Trigger(choiceContext, deferExpiration: false);
 			if (creature.GetPower<WindupPower>() is { } remaining && remaining.Amount >= amount)
 				break;
 		}
 	}
 
-	private async Task Trigger(PlayerChoiceContext choiceContext)
+	private async Task Trigger(PlayerChoiceContext choiceContext, bool deferExpiration)
 	{
 		if (CombatManager.Instance.IsOverOrEnding || Owner.IsDead || Amount <= 0 || Owner.CombatState is not { } combat)
 			return;
@@ -42,7 +42,10 @@ public sealed class WindupPower : NagatoPowerModel
 		for (int i = 0; i < repeats && CanTrigger(); i++)
 		{
 			Flash();
-			await PowerCmd.Apply<VigorPower>(choiceContext, Owner, Amount, Owner, null);
+			if (deferExpiration)
+				await TemporaryVigorPower.ApplyDeferred(choiceContext, Owner, Amount, Owner, null);
+			else
+				await PowerCmd.Apply<TemporaryVigorPower>(choiceContext, Owner, Amount, Owner, null);
 			if (!CanTrigger())
 				break;
 			await PowerCmd.ModifyAmount(choiceContext, this, -1m, null, null);

@@ -15,10 +15,13 @@ public sealed class ReincarnationsEnd() : NagatoCardModel(1, CardType.Skill, Car
 	{
 		if (Owner.PlayerCombatState is not { } state)
 			return;
+
 		int count = Math.Max(0, RitsuLibFramework.GetMaxHandSize(Owner) - state.Hand.Cards.Count);
 		await CardPileCmd.Draw(choiceContext, count, Owner);
+
 		if (Owner.PlayerCombatState != state || Owner.Creature.IsDead || CombatManager.Instance.IsOverOrEnding)
 			return;
+
 		await PowerCmd.Apply<ExhaustHandAtTurnEndPower>(choiceContext, Owner.Creature, 1m, Owner.Creature, this);
 	}
 

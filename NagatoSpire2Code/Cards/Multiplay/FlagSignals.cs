@@ -15,9 +15,17 @@ public sealed class FlagSignals() : NagatoCardModel(1, CardType.Skill, CardRarit
 {
 	public override CardMultiplayerConstraint MultiplayerConstraint => CardMultiplayerConstraint.MultiplayerOnly;
 
-	public override IEnumerable<CardKeyword> CanonicalKeywords => [NagatoKeywords.Choice, CardKeyword.Exhaust];
+	public override IEnumerable<CardKeyword> CanonicalKeywords =>
+	[
+		NagatoKeywords.Choice,
+		CardKeyword.Exhaust
+	];
 
-	protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(3), new EnergyVar(2)];
+	protected override IEnumerable<DynamicVar> CanonicalVars =>
+	[
+		new CardsVar(3),
+		new EnergyVar(2)
+	];
 
 	protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
 	[
@@ -26,12 +34,17 @@ public sealed class FlagSignals() : NagatoCardModel(1, CardType.Skill, CardRarit
 	];
 
 	protected override IEnumerable<string> ExtraRunAssetPaths =>
-		[.. base.ExtraRunAssetPaths, .. NNagatoFleetVoteScreen.AssetPaths];
+	[
+		.. base.ExtraRunAssetPaths,
+		.. NNagatoFleetVoteScreen.AssetPaths
+	];
 
 	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
 	{
-		if (CombatState is not { } combatState || Owner.PlayerCombatState == null ||
-			CombatManager.Instance.IsOverOrEnding || Owner.Creature.IsDead)
+		if (CombatState is not { } combatState
+			|| Owner.PlayerCombatState == null
+			|| CombatManager.Instance.IsOverOrEnding
+			|| Owner.Creature.IsDead)
 			return;
 
 		NagatoFleetChoiceOption[] options =
@@ -39,6 +52,7 @@ public sealed class FlagSignals() : NagatoCardModel(1, CardType.Skill, CardRarit
 			(NagatoFleetChoiceOption)combatState.CreateCard<FlagSignalsDraw>(Owner),
 			(NagatoFleetChoiceOption)combatState.CreateCard<FlagSignalsEnergy>(Owner)
 		];
+
 		if (IsUpgraded)
 			foreach (var option in options)
 				CardCmd.Upgrade(option);

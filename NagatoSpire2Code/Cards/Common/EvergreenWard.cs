@@ -15,14 +15,24 @@ public sealed class EvergreenWard() : NagatoCardModel(0, CardType.Skill, CardRar
 
 	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
 	{
-		if (Owner.PlayerCombatState is not { } state || CombatManager.Instance.IsOverOrEnding || Owner.Creature.IsDead)
+		if (Owner.PlayerCombatState is not { } state ||
+			CombatManager.Instance.IsOverOrEnding ||
+			Owner.Creature.IsDead)
 			return;
-		var selected = (await CardSelectCmd.FromHand(choiceContext, Owner,
-			new CardSelectorPrefs(SelectionScreenPrompt, 1), filter: null, source: this)).FirstOrDefault();
+
+		var selected = (await CardSelectCmd.FromHand(
+			choiceContext,
+			Owner,
+			new CardSelectorPrefs(SelectionScreenPrompt, 1),
+			filter: null,
+			source: this)).FirstOrDefault();
+
 		if (CombatManager.Instance.IsOverOrEnding || Owner.Creature.IsDead || Owner.PlayerCombatState != state)
 			return;
+
 		if (selected?.Owner == Owner && selected.Pile == state.Hand)
 			await NagatoLoadingPile.Load(choiceContext, selected);
+
 		if (Owner.PlayerCombatState == state)
 			await NagatoLoadingPile.Pack(choiceContext, Owner);
 	}

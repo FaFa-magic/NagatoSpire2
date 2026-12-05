@@ -13,12 +13,18 @@ public sealed class NavyHoliday() : NagatoCardModel(1, CardType.Power, CardRarit
 	protected override IEnumerable<DynamicVar> CanonicalVars => [new RepeatVar(1)];
 
 	protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
-		[HoverTipFactory.FromPower<PlatingPower>(), HoverTipFactory.FromPower<WindupPower>()];
+	[
+		HoverTipFactory.FromPower<PlatingPower>(),
+		HoverTipFactory.FromPower<WindupPower>()
+	];
 
-	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
-	{
-		await PowerCmd.Apply<NavyHolidayPower>(choiceContext, Owner.Creature, DynamicVars.Repeat.BaseValue, Owner.Creature, this);
-	}
+	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay) =>
+		await PowerCmd.Apply<NavyHolidayPower>(
+			choiceContext,
+			Owner.Creature,
+			DynamicVars.Repeat.BaseValue,
+			Owner.Creature,
+			this);
 
 	protected override void OnUpgrade() => DynamicVars.Repeat.UpgradeValueBy(1m);
 }

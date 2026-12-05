@@ -7,7 +7,8 @@ namespace NagatoSpire2.NagatoSpire2Code.Cards.Token;
 
 public sealed class DivineDecreeGuard : NagatoChoiceOption
 {
-	protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.FromPower<DivineDecreeGuardPower>()];
+	protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
+		[HoverTipFactory.FromPower<DivineDecreeGuardPower>()];
 
 	public override async Task OnChosen(PlayerChoiceContext choiceContext) =>
 		await PowerCmd.Apply<DivineDecreeGuardPower>(choiceContext, Owner.Creature, 1m, Owner.Creature, this);

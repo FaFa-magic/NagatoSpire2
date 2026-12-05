@@ -10,11 +10,17 @@ public sealed class ReconnaissanceInForceSearch : NagatoChoiceOption
 {
 	public override async Task OnChosen(PlayerChoiceContext choiceContext)
 	{
-		if (Owner.PlayerCombatState is not { } state || CombatManager.Instance.IsOverOrEnding || Owner.Creature.IsDead)
+		if (Owner.PlayerCombatState is not { } state ||
+			CombatManager.Instance.IsOverOrEnding ||
+			Owner.Creature.IsDead)
 			return;
 
-		var selected = (await CardSelectCmd.FromCombatPile(choiceContext, state.DrawPile, Owner,
+		var selected = (await CardSelectCmd.FromCombatPile(
+			choiceContext,
+			state.DrawPile,
+			Owner,
 			new CardSelectorPrefs(SelectionScreenPrompt, 1))).FirstOrDefault();
+
 		if (CombatManager.Instance.IsOverOrEnding || Owner.Creature.IsDead || Owner.PlayerCombatState != state)
 			return;
 

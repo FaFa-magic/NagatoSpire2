@@ -107,9 +107,8 @@ public static class NagatoLoadingPile
 		EndPlay(entry);
 		if (IsLoaded(entry.Card))
 		{
-			if (entry.Previous == null && CanResolve(entry.Card.Owner, entry.Combat) &&
-				entry.Card.Owner.Creature.GetPower<SoulWelcomingPower>() is { } soulWelcoming)
-				await soulWelcoming.AfterLoad(choiceContext);
+			if (entry.Previous == null)
+				await NotifyLoaded(choiceContext, entry.Card.Owner, entry.Combat);
 			return;
 		}
 		if (!entry.LoadAfterPlay || entry.Card.Affliction is Sealed { IsAutoplaying: true } ||
@@ -151,9 +150,16 @@ public static class NagatoLoadingPile
 			if (!IsLoaded(card))
 				capability.Clear();
 		}
-		if (result.success && card.Owner == player && IsLoaded(card) && CanResolve(player, state) &&
-			player.Creature.GetPower<SoulWelcomingPower>() is { } soulWelcoming)
+		if (result.success && card.Owner == player && IsLoaded(card))
+			await NotifyLoaded(choiceContext, player, state);
+	}
+
+	private static async Task NotifyLoaded(PlayerChoiceContext choiceContext, Player player, PlayerCombatState state)
+	{
+		if (CanResolve(player, state) && player.Creature.GetPower<SoulWelcomingPower>() is { } soulWelcoming)
 			await soulWelcoming.AfterLoad(choiceContext);
+		if (CanResolve(player, state) && player.Creature.GetPower<SalvoFirePower>() is { } salvoFire)
+			await salvoFire.AfterLoad(choiceContext);
 	}
 
 	private static LoadingCardCapability PrepareLoad(CardModel card)

@@ -52,7 +52,7 @@ public sealed class TideExchangePower : NagatoPowerModel, ITemporaryPower
 			var card = (await CardSelectCmd.FromHand(choiceContext, player,
 				new CardSelectorPrefs(SelectionScreenPrompt, 1), filter: null, source: this)).FirstOrDefault();
 			if (CanResolve() && card?.Owner == player && card.Pile == state.Hand && !card.HasBeenRemovedFromState)
-				await CardPileCmd.Add(card, state.DrawPile, CardPilePosition.Top);
+				await CardPileCmd.Add(card, state.DrawPile, CardPilePosition.Random);
 		}
 	}
 

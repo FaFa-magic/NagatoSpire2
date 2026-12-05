@@ -5,14 +5,15 @@ using MegaCrit.Sts2.Core.Models.CardPools;
 using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.Saves.Runs;
 using NagatoSpire2.NagatoSpire2Code.Characters;
-using NagatoSpire2.NagatoSpire2Code.Rewards;
 using NagatoSpire2.NagatoSpire2Code.Commands;
+using NagatoSpire2.NagatoSpire2Code.Rewards;
 using STS2RitsuLib.Interop.AutoRegistration;
 
 namespace NagatoSpire2.NagatoSpire2Code.Cards.Event;
 
 [RegisterCard(typeof(EventCardPool))]
-public sealed class BloomElsewhere() : NagatoSalvageCardModel(0, CardType.Skill, CardRarity.Event, TargetType.Self, 2)
+public sealed class BloomElsewhere()
+	: NagatoSalvageCardModel(0, CardType.Skill, CardRarity.Event, TargetType.Self, 2)
 {
 	private bool _salvageUpgradeHandled;
 
@@ -29,12 +30,17 @@ public sealed class BloomElsewhere() : NagatoSalvageCardModel(0, CardType.Skill,
 		}
 	}
 
-	public override IEnumerable<CardKeyword> CanonicalKeywords => [.. base.CanonicalKeywords, CardKeyword.Exhaust];
+	public override IEnumerable<CardKeyword> CanonicalKeywords =>
+	[
+		.. base.CanonicalKeywords,
+		CardKeyword.Exhaust
+	];
 
 	protected override Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
 	{
 		if (Owner.RunState.CurrentRoom is CombatRoom room)
 			room.AddExtraReward(Owner, new CardUpgradeReward(Owner));
+
 		return Task.CompletedTask;
 	}
 
@@ -42,6 +48,7 @@ public sealed class BloomElsewhere() : NagatoSalvageCardModel(0, CardType.Skill,
 	{
 		if (SalvageUpgradeHandled)
 			return;
+
 		SalvageUpgradeHandled = true;
 		NagatoSalvageCmd.Upgrade(this, this);
 	}
