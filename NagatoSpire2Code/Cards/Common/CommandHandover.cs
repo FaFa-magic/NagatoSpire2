@@ -8,6 +8,7 @@ using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.Saves.Runs;
 using MegaCrit.Sts2.Core.ValueProps;
+using NagatoSpire2.NagatoSpire2Code.Keywords;
 
 namespace NagatoSpire2.NagatoSpire2Code.Cards.Common;
 
@@ -28,7 +29,11 @@ public sealed class CommandHandover() : NagatoCardModel(3, CardType.Skill, CardR
 
 	public override bool GainsBlock => true;
 
-	public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Retain];
+	public override IEnumerable<CardKeyword> CanonicalKeywords =>
+	[
+		CardKeyword.Retain,
+		NagatoKeywords.Readiness
+	];
 
 	protected override IEnumerable<DynamicVar> CanonicalVars =>
 	[

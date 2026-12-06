@@ -126,7 +126,7 @@
   "NAGATO_SPIRE2_CARD_THE_PATH_IS_SET.title": "定められし道",
   "NAGATO_SPIRE2_CARD_THE_PATH_IS_SET.description": "{Damage:diff()}ダメージを{CalculationBase:diff()}回与える。\nこの戦闘で[gold]選択[/gold]した回数だけ攻撃回数が増える。{InCombat:\n（合計{CalculatedHits}回）|}",
   "NAGATO_SPIRE2_CARD_TIDE_EXCHANGE.title": "潮替え",
-  "NAGATO_SPIRE2_CARD_TIDE_EXCHANGE.description": "このターン、カードをプレイするたび、カードを1枚引く。\nその後、手札を1枚選び、山札に混ぜる。",
+  "NAGATO_SPIRE2_CARD_TIDE_EXCHANGE.description": "[gold]手札[/gold]のカードすべてに[gold]戦備[/gold]を付与する。",
   "NAGATO_SPIRE2_CARD_TURNING_FIRE.title": "転舵砲撃",
   "NAGATO_SPIRE2_CARD_TURNING_FIRE.description": "{Block:diff()}[gold]ブロック[/gold]を得る。\n{Damage:diff()}ダメージを与える。\nこのターン、このカードで初めて対象にした敵なら、この戦闘中のコストを{Energy:energyIcons()}減らし、それ以外なら{Energy:energyIcons()}増やす。\nこのカードを手札に戻す。",
   "NAGATO_SPIRE2_CARD_TWIN_MOUNT_STRIKE.title": "連装打撃",

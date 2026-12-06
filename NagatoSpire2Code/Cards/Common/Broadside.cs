@@ -14,7 +14,7 @@ public sealed class Broadside() : NagatoCardModel(0, CardType.Attack, CardRarity
 	protected override IEnumerable<DynamicVar> CanonicalVars =>
 	[
 		new DamageVar(8m, ValueProp.Move),
-		new CardsVar(1),
+		new CardsVar(2),
 		new EnergyVar(1)
 	];
 

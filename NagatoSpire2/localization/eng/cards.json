@@ -126,7 +126,7 @@
   "NAGATO_SPIRE2_CARD_THE_PATH_IS_SET.title": "The Path Is Set",
   "NAGATO_SPIRE2_CARD_THE_PATH_IS_SET.description": "Deal {Damage:diff()} damage {CalculationBase:diff()} times.\nHit 1 additional time for each [gold]Choice[/gold] you have made this combat.{InCombat:\n(Hit {CalculatedHits} times.)|}",
   "NAGATO_SPIRE2_CARD_TIDE_EXCHANGE.title": "Tide Exchange",
-  "NAGATO_SPIRE2_CARD_TIDE_EXCHANGE.description": "This turn, whenever you play a card, draw 1 card.\nThen choose a card in your hand and shuffle it into your draw pile.",
+  "NAGATO_SPIRE2_CARD_TIDE_EXCHANGE.description": "Add [gold]Readiness[/gold] to all cards in your [gold]hand[/gold].",
   "NAGATO_SPIRE2_CARD_TURNING_FIRE.title": "Turning Fire",
   "NAGATO_SPIRE2_CARD_TURNING_FIRE.description": "Gain {Block:diff()} [gold]Block[/gold].\nDeal {Damage:diff()} damage.\nThis combat, reduce this card's cost by {Energy:energyIcons()} if it hasn't targeted that enemy this turn; otherwise, increase it by {Energy:energyIcons()}.\nReturn this card to your hand.",
   "NAGATO_SPIRE2_CARD_TWIN_MOUNT_STRIKE.title": "Twin-Mount Strike",

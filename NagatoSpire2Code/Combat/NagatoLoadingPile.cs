@@ -9,6 +9,7 @@ using NagatoSpire2.NagatoSpire2Code.Afflictions;
 using NagatoSpire2.NagatoSpire2Code.Capabilities;
 using NagatoSpire2.NagatoSpire2Code.Cards.Token;
 using NagatoSpire2.NagatoSpire2Code.Characters;
+using NagatoSpire2.NagatoSpire2Code.Keywords;
 using NagatoSpire2.NagatoSpire2Code.Nodes.Ui;
 using NagatoSpire2.NagatoSpire2Code.Powers;
 using STS2RitsuLib.CardPiles;
@@ -108,7 +109,7 @@ public static class NagatoLoadingPile
 		if (IsLoaded(entry.Card))
 		{
 			if (entry.Previous == null)
-				await NotifyLoaded(choiceContext, entry.Card.Owner, entry.Combat);
+				await NotifyLoaded(choiceContext, entry.Card.Owner, entry.Combat, entry.Card);
 			return;
 		}
 		if (!entry.LoadAfterPlay || entry.Card.Affliction is Sealed { IsAutoplaying: true } ||
@@ -151,11 +152,17 @@ public static class NagatoLoadingPile
 				capability.Clear();
 		}
 		if (result.success && card.Owner == player && IsLoaded(card))
-			await NotifyLoaded(choiceContext, player, state);
+			await NotifyLoaded(choiceContext, player, state, card);
 	}
 
-	private static async Task NotifyLoaded(PlayerChoiceContext choiceContext, Player player, PlayerCombatState state)
+	private static async Task NotifyLoaded(
+		PlayerChoiceContext choiceContext,
+		Player player,
+		PlayerCombatState state,
+		CardModel card)
 	{
+		if (CanResolve(player, state) && card.Keywords.Contains(NagatoKeywords.Readiness))
+			await CardPileCmd.Draw(choiceContext, 1m, player);
 		if (CanResolve(player, state) && player.Creature.GetPower<SoulWelcomingPower>() is { } soulWelcoming)
 			await soulWelcoming.AfterLoad(choiceContext);
 		if (CanResolve(player, state) && player.Creature.GetPower<SalvoFirePower>() is { } salvoFire)

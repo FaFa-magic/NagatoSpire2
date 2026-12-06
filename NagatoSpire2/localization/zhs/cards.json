@@ -126,7 +126,7 @@
   "NAGATO_SPIRE2_CARD_THE_PATH_IS_SET.title": "前路已定",
   "NAGATO_SPIRE2_CARD_THE_PATH_IS_SET.description": "造成{Damage:diff()}点伤害{CalculationBase:diff()}次。\n本场战斗中每[gold]抉择[/gold]过1次，额外造成1次伤害。{InCombat:\n（共造成{CalculatedHits}次伤害）|}",
   "NAGATO_SPIRE2_CARD_TIDE_EXCHANGE.title": "换潮",
-  "NAGATO_SPIRE2_CARD_TIDE_EXCHANGE.description": "本回合，每当你打出1张牌，抽1张牌。\n然后选择一张牌放回抽牌堆。",
+  "NAGATO_SPIRE2_CARD_TIDE_EXCHANGE.description": "为所有[gold]手牌[/gold]添加[gold]战备[/gold]。",
   "NAGATO_SPIRE2_CARD_TURNING_FIRE.title": "转舵炮击",
   "NAGATO_SPIRE2_CARD_TURNING_FIRE.description": "获得{Block:diff()}点[gold]格挡[/gold]。\n造成{Damage:diff()}点伤害。\n若此牌本回合尚未指向过目标，本场战斗中耗能减少{Energy:energyIcons()}，否则增加{Energy:energyIcons()}。\n将此牌返回手牌。",
   "NAGATO_SPIRE2_CARD_TWIN_MOUNT_STRIKE.title": "连装打击",

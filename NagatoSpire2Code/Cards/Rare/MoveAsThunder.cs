@@ -13,6 +13,8 @@ namespace NagatoSpire2.NagatoSpire2Code.Cards.Rare;
 
 public sealed class MoveAsThunder() : NagatoCardModel(3, CardType.Attack, CardRarity.Rare, TargetType.AllEnemies)
 {
+	public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
+
 	protected override IEnumerable<DynamicVar> CanonicalVars =>
 	[
 		new CalculationBaseVar(0m),

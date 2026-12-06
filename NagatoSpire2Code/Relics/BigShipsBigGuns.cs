@@ -5,4 +5,9 @@ namespace NagatoSpire2.NagatoSpire2Code.Relics;
 
 [RegisterCharacterStarterRelic(typeof(NagatoCharacter))]
 [RegisterTouchOfOrobasRefinement(typeof(BigShipsBigGunsDivineMight))]
-public sealed class BigShipsBigGuns : SakuraBarrageRelicModel;
+public sealed class BigShipsBigGuns : SakuraBarrageRelicModel
+{
+	protected override decimal LargeShellDamage => 2m;
+
+	protected override decimal SmallShellDamage => 1m;
+}

@@ -5,6 +5,7 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
+using NagatoSpire2.NagatoSpire2Code.Cards.Rare;
 
 namespace NagatoSpire2.NagatoSpire2Code.Cards.Token;
 
@@ -38,10 +39,13 @@ public sealed class BloodSakuraDanceRepeat : NagatoChoiceOption
 			!CombatManager.Instance.IsOverOrEnding &&
 			!SourceCard.HasBeenRemovedFromState &&
 			SourceCard.Pile is { IsCombatPile: true, Type: not PileType.Exhaust })
-			await CardCmd.AutoPlay(
-				choiceContext,
-				SourceCard,
-				SourcePlay.Target is { IsHittable: true } target ? target : null);
+		{
+			var target = SourcePlay.Target is { IsHittable: true } hittable ? hittable : null;
+			if (SourceCard is BloodSakuraDance dance)
+				dance.QueueRepeat(target);
+			else
+				await CardCmd.AutoPlay(choiceContext, SourceCard, target);
+		}
 	}
 
 	protected override void OnUpgrade() { }

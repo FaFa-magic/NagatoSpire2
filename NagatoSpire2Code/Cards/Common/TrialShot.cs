@@ -4,12 +4,15 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.ValueProps;
+using NagatoSpire2.NagatoSpire2Code.Keywords;
 using NagatoSpire2.NagatoSpire2Code.Powers;
 
 namespace NagatoSpire2.NagatoSpire2Code.Cards.Common;
 
 public sealed class TrialShot() : NagatoCardModel(0, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
 {
+	public override IEnumerable<CardKeyword> CanonicalKeywords => [NagatoKeywords.Readiness];
+
 	protected override IEnumerable<DynamicVar> CanonicalVars =>
 	[
 		new DamageVar(5m, ValueProp.Move),

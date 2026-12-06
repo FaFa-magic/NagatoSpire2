@@ -8,6 +8,7 @@ using MegaCrit.Sts2.Core.Hooks;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Nodes.Combat;
 using NagatoSpire2.NagatoSpire2Code.Afflictions;
+using NagatoSpire2.NagatoSpire2Code.Cards.Rare;
 using NagatoSpire2.NagatoSpire2Code.Combat;
 using NagatoSpire2.NagatoSpire2Code.Nodes.Ui;
 using STS2RitsuLib.Patching.Models;
@@ -40,9 +41,16 @@ public static class NagatoLoadingPatches
 
 		private static async Task Complete(Task original, PlayerChoiceContext context, NagatoLoadingPile.PlayEntry entry)
 		{
-			try { await original; }
+			try
+			{
+				await original;
+				if (entry.Card is BloodSakuraDance bloodSakuraDance)
+					await bloodSakuraDance.ResolvePendingRepeats(context);
+			}
 			catch
 			{
+				if (entry.Card is BloodSakuraDance failedBloodSakuraDance)
+					failedBloodSakuraDance.ClearPendingRepeats();
 				NagatoLoadingPile.EndPlay(entry);
 				throw;
 			}

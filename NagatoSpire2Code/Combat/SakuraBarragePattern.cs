@@ -6,8 +6,6 @@ public static class SakuraBarragePattern
 {
 	public const int Width = 1920;
 	public const int Height = 1080;
-	public const int LargeDamage = 5;
-	public const int SmallDamage = 2;
 	public const float Step = 1f / 30f;
 	public const float WorldToPixels = Height / 40f;
 	public const float GroundProjection = 0.5f;

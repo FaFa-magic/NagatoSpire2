@@ -3,12 +3,17 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
+using NagatoSpire2.NagatoSpire2Code.Keywords;
 
 namespace NagatoSpire2.NagatoSpire2Code.Cards.Uncommon;
 
 public sealed class CourtOffering() : NagatoCardModel(3, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
-	public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Ethereal];
+	public override IEnumerable<CardKeyword> CanonicalKeywords =>
+	[
+		CardKeyword.Ethereal,
+		NagatoKeywords.Readiness
+	];
 
 	protected override IEnumerable<DynamicVar> CanonicalVars => [new EnergyVar(1)];
 
