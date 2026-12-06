@@ -1,6 +1,9 @@
 using Godot;
 using HarmonyLib;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Nodes.CommonUi;
+using MegaCrit.Sts2.Core.Nodes.HoverTips;
+using MegaCrit.Sts2.Core.Nodes.Rewards;
 using MegaCrit.Sts2.Core.Nodes.Screens;
 using NagatoSpire2.NagatoSpire2Code.Nodes.Ui;
 using STS2RitsuLib.Patching.Models;
@@ -43,6 +46,45 @@ public sealed class NagatoBattleRewardsProceedPatch : IPatchMethod
         if (__instance.GetParent() is not NRewardsScreen screen ||
             NNagatoBattleRewards.Find(screen) is not { } presentation) return true;
         __result = presentation.ProceedPosition(__originalMethod.Name == "get_HidePos");
+        return false;
+    }
+}
+
+public sealed class NagatoBattleRewardsHoverTipPatch : IPatchMethod
+{
+    public static string PatchId => "nagato_battle_rewards_hover_tip";
+    public static string Description => "Display reward button hovertips on the right side in Nagato's custom battle rewards screen";
+    public static bool IsCritical => false;
+    public static ModPatchTarget[] GetTargets() =>
+    [
+        new(typeof(NHoverTipSet), nameof(NHoverTipSet.SetAlignment),
+            [typeof(Control), typeof(HoverTipAlignment)])
+    ];
+
+    [HarmonyPrefix]
+    public static bool Prefix(NHoverTipSet __instance, Control node, HoverTipAlignment alignment)
+    {
+        if (alignment != HoverTipAlignment.Left ||
+            node is not NRewardButton button ||
+            !IsInNagatoRewards(button))
+            return true;
+
+        var rect = button.GetGlobalRect();
+        float pad = 48f * Mathf.Max(0.5f, button.GetGlobalTransform().Scale.X);
+        __instance.SetAlignment(
+            new Rect2(rect.Position, new Vector2(rect.Size.X + pad, rect.Size.Y)),
+            HoverTipAlignment.Right);
+        return false;
+    }
+
+    private static bool IsInNagatoRewards(Node node)
+    {
+        for (Node? current = node.GetParent(); current != null; current = current.GetParent())
+        {
+            if (current is NRewardsScreen screen)
+                return NNagatoBattleRewards.Find(screen) != null;
+        }
+
         return false;
     }
 }

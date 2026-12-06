@@ -2,6 +2,7 @@ using Godot;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using NagatoSpire2.NagatoSpire2Code.Capabilities;
 using NagatoSpire2.NagatoSpire2Code.Characters;
+using NagatoSpire2.NagatoSpire2Code.Configs;
 using STS2RitsuLib.Interop.AutoRegistration;
 using STS2RitsuLib.Models.Capabilities;
 using STS2RitsuLib.Scaffolding.Content;
@@ -19,6 +20,9 @@ public abstract class NagatoCardModel : ModCardTemplate
 		LightMode = CanvasItemMaterial.LightModeEnum.Unshaded
 	};
 
+	internal static bool IsToriiFrameMode =>
+		NagatoConfigPage.CardFrameBinding.Read() == NagatoCardFrameMode.卡框一;
+
 	protected NagatoCardModel(
 		int energyCost,
 		CardType type,
@@ -29,23 +33,49 @@ public abstract class NagatoCardModel : ModCardTemplate
 	{
 	}
 
-	public override CardAssetProfile AssetProfile => new(
-		PortraitPath: $"res://NagatoSpire2/images/cards/{GetType().Name}.png",
-		BannerTexturePath: ResolveBannerTexturePath(),
-		BannerMaterial: UnfilteredChromeMaterial,
-		PortraitBorderPath: ResolvePortraitBorderPath(),
-		PortraitBorderMaterial: UnfilteredChromeMaterial,
-		AncientBannerPath: "res://NagatoSpire2/images/card_frames/nagato_ancient_Banner.png",
-		AncientBorderPath: "res://NagatoSpire2/images/card_frames/nagato_ancient.png",
-		AncientBorderMaterialPath: "res://NagatoSpire2/materials/cards/nagato_ancient_border_opaque.tres",
-		FramePath: Type switch
+	public override CardAssetProfile AssetProfile
+	{
+		get
 		{
-			CardType.Attack => "res://NagatoSpire2/images/card_frames/nagato_attack.png",
-			CardType.Skill => "res://NagatoSpire2/images/card_frames/nagato_skill.png",
-			CardType.Power => "res://NagatoSpire2/images/card_frames/nagato_power.png",
-			_ => ""
+			var frameMode = NagatoConfigPage.CardFrameBinding.Read();
+			if (frameMode == NagatoCardFrameMode.卡框一)
+			{
+				return new(
+					PortraitPath: $"res://NagatoSpire2/images/cards/{GetType().Name}.png",
+					BannerTexturePath: ResolveBannerTexturePath(),
+					BannerMaterial: UnfilteredChromeMaterial,
+					PortraitBorderPath: ResolvePortraitBorderPath(),
+					PortraitBorderMaterial: UnfilteredChromeMaterial,
+					AncientBannerPath: "res://NagatoSpire2/images/card_frames/nagato_ancient_Banner.png",
+					AncientBorderPath: "res://NagatoSpire2/images/card_frames/nagato_ancient.png",
+					AncientBorderMaterialPath: "res://NagatoSpire2/materials/cards/nagato_ancient_border_opaque.tres",
+					FramePath: Type switch
+					{
+						CardType.Attack => "res://NagatoSpire2/images/card_frames/nagato_attack.png",
+						CardType.Skill => "res://NagatoSpire2/images/card_frames/nagato_skill.png",
+						CardType.Power => "res://NagatoSpire2/images/card_frames/nagato_power.png",
+						_ => ""
+					}
+				);
+			}
+
+			string suffix = frameMode == NagatoCardFrameMode.卡框二 ? "2" : "3";
+			return new(
+				PortraitPath: $"res://NagatoSpire2/images/cards/{GetType().Name}.png",
+				BannerTexturePath: "res://NagatoSpire2/images/card_frames/nagato_ancient_Banner.png",
+				AncientBannerPath: "res://NagatoSpire2/images/card_frames/nagato_ancient_Banner.png",
+				AncientBorderPath: "res://NagatoSpire2/images/card_frames/nagato_ancient.png",
+				AncientBorderMaterialPath: "res://NagatoSpire2/materials/cards/nagato_ancient_border_opaque.tres",
+				FramePath: Type switch
+				{
+					CardType.Attack => $"res://NagatoSpire2/images/card_frames/nagato_attack_{suffix}.png",
+					CardType.Skill => $"res://NagatoSpire2/images/card_frames/nagato_skill_{suffix}.png",
+					CardType.Power => $"res://NagatoSpire2/images/card_frames/nagato_power_{suffix}.png",
+					_ => ""
+				}
+			);
 		}
-	);
+	}
 
 	public override void AfterCreated()
 	{

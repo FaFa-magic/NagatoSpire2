@@ -10,8 +10,7 @@ using NagatoSpire2.NagatoSpire2Code.Nodes.Vfx;
 
 namespace NagatoSpire2.NagatoSpire2Code.Cards.Rare;
 
-public sealed class FallingPetals()
-	: NagatoAmbushCardModel(0, CardType.Attack, CardRarity.Rare, TargetType.RandomEnemy, initialAmbushCount: 1)
+public sealed class FallingPetals() : NagatoAmbushCardModel(0, CardType.Attack, CardRarity.Rare, TargetType.RandomEnemy, initialAmbushCount: 1)
 {
 	protected override bool HasEnergyCostX => true;
 

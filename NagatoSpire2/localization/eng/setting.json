@@ -7,6 +7,10 @@
   "config.modelMode.label": "Multiplayer model",
   "config.modelMode.hand": "Hand model",
   "config.modelMode.legs": "Leg model",
+  "config.cardFrame.label": "Custom card frame",
+  "config.cardFrame.first": "Frame 1 (Torii)",
+  "config.cardFrame.second": "Frame 2 (Sakura Moon)",
+  "config.cardFrame.third": "Frame 3 (Sakura Crest)",
   "config.fourthAct.label": "Enter Act IV: Ink-Stained Steel Sakura",
   "config.fourthAct.description": "Applies to new runs containing Nagato. Multiplayer uses the host's setting. Saved runs retain their original route."
 }

@@ -85,6 +85,7 @@ public static class MainFile
 		cardVisualPatcher.RegisterPatch<NagatoBattleRewardsShownPatch>();
 		cardVisualPatcher.RegisterPatch<NagatoBattleRewardsHiddenPatch>();
 		cardVisualPatcher.RegisterPatch<NagatoBattleRewardsProceedPatch>();
+		cardVisualPatcher.RegisterPatch<NagatoBattleRewardsHoverTipPatch>();
 		if (!cardVisualPatcher.PatchAll())
 			Logger.ErrorNoTrace("Nagato card visual patches failed to apply.");
 

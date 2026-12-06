@@ -1,9 +1,12 @@
+using System.Reflection;
 using System.Runtime.CompilerServices;
 using Godot;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Nodes.Cards;
 using NagatoSpire2.NagatoSpire2Code.Cards;
+using NagatoSpire2.NagatoSpire2Code.Configs;
 using STS2RitsuLib.Patching.Models;
 
 namespace NagatoSpire2.NagatoSpire2Code.Patches;
@@ -14,6 +17,7 @@ namespace NagatoSpire2.NagatoSpire2Code.Patches;
 /// CardModel.BannerMaterial to these nodes, so corrections run after visual refreshes.
 /// Aligns the outer frame, portrait rails and overhanging banner as one ordinary torii frame.
 /// Leaves highlight sizing and animations entirely to the base game.
+/// Only active for Frame 1 (Torii); Frames 2 and 3 use standard Janus-style asset replacement.
 /// </summary>
 [HarmonyAfter("com.ritsukage.sts2-RitsuLib.framework-content-assets")]
 internal sealed class NagatoCardChromePatch : IPatchMethod
@@ -21,8 +25,13 @@ internal sealed class NagatoCardChromePatch : IPatchMethod
 	private const string PlaquePathPrefix =
 		"res://NagatoSpire2/images/card_frames/nagato_type_plaque_";
 
-	private static readonly ConditionalWeakTable<NinePatchRect, OriginalPlaqueTexture> OriginalPlaques = new();
+	private static readonly ConditionalWeakTable<NinePatchRect, OriginalPlaqueState> OriginalPlaques = new();
 	private static readonly ConditionalWeakTable<TextureRect, OriginalTextureLayout> OriginalLayouts = new();
+	private static readonly ConditionalWeakTable<NCard, AppliedFrameMode> AppliedModes = new();
+	private static readonly Action<NCard>? RefreshCardPortrait =
+		AccessTools.Method(typeof(NCard), "UpdatePortrait") is { } method
+			? AccessTools.MethodDelegate<Action<NCard>>(method)
+			: null;
 	// Fit chrome around the unchanged official 250x190 portrait, not vice versa.
 	private const float ToriiAttackPortraitBorderWidthScale = 1.040f;
 	private const float ToriiSkillPortraitBorderWidthScale = 1.045f;
@@ -50,53 +59,79 @@ internal sealed class NagatoCardChromePatch : IPatchMethod
 	];
 
 	[HarmonyPostfix]
-	private static void Postfix(NCard __instance)
+	private static void Postfix(NCard __instance, MethodBase __originalMethod)
 	{
-		UpdateToriiLayout(__instance);
-
-		NinePatchRect? typePlaque = __instance.GetNodeOrNull<NinePatchRect>("%TypePlaque");
-
-		if (__instance.Model is not NagatoCardModel model)
+		if (__instance.Model is NagatoCardModel nagatoModel)
 		{
-			RestorePlaqueIfNeeded(typePlaque);
+			var currentMode = NagatoConfigPage.CardFrameBinding.Read();
+			if (__originalMethod.Name == "UpdateVisuals")
+			{
+				if (__instance.IsNodeReady() &&
+					RefreshCardPortrait != null &&
+					AppliedModes.TryGetValue(__instance, out AppliedFrameMode? applied) &&
+					applied.Mode != currentMode)
+				{
+					applied.Mode = currentMode;
+					RefreshCardPortrait(__instance);
+					return;
+				}
+			}
+			else
+			{
+				AppliedModes.GetValue(__instance, _ => new AppliedFrameMode(currentMode)).Mode = currentMode;
+			}
+
+			bool useToriiChrome = currentMode == NagatoCardFrameMode.卡框一;
+			UpdateToriiLayout(__instance, useToriiChrome);
+
+			NinePatchRect? typePlaque = __instance.GetNodeOrNull<NinePatchRect>("%TypePlaque");
+			if (!useToriiChrome)
+			{
+				RestoreChromeIfNeeded(__instance, nagatoModel, typePlaque);
+				return;
+			}
+
+			// Ancient cards have separate border/banner nodes; only their type plaque
+			// is customized here. Leave the established Ancient frame binding intact.
+			if (nagatoModel.Rarity != CardRarity.Ancient)
+			{
+				TextureRect? portraitBorder = __instance.GetNodeOrNull<TextureRect>("%PortraitBorder");
+				TextureRect? titleBanner = __instance.GetNodeOrNull<TextureRect>("%TitleBanner");
+
+				if (portraitBorder != null)
+				{
+					portraitBorder.UseParentMaterial = false;
+					portraitBorder.Material = NagatoCardModel.UnfilteredChromeMaterial;
+				}
+
+				if (titleBanner != null)
+				{
+					titleBanner.UseParentMaterial = false;
+					titleBanner.Material = NagatoCardModel.UnfilteredChromeMaterial;
+				}
+			}
+
+			if (typePlaque == null)
+				return;
+
+			OriginalPlaques.GetValue(typePlaque, static plaque => new OriginalPlaqueState(plaque));
+			Texture2D? texture = LoadPlaque(nagatoModel.Rarity);
+			if (texture != null)
+				typePlaque.Texture = texture;
+
+			typePlaque.UseParentMaterial = false;
+			typePlaque.Material = NagatoCardModel.UnfilteredChromeMaterial;
 			return;
 		}
 
-		// Ancient cards have separate border/banner nodes; only their type plaque
-		// is customized here. Leave the established Ancient frame binding intact.
-		if (model.Rarity != CardRarity.Ancient)
-		{
-			TextureRect? portraitBorder = __instance.GetNodeOrNull<TextureRect>("%PortraitBorder");
-			TextureRect? titleBanner = __instance.GetNodeOrNull<TextureRect>("%TitleBanner");
-
-			if (portraitBorder != null)
-			{
-				portraitBorder.UseParentMaterial = false;
-				portraitBorder.Material = NagatoCardModel.UnfilteredChromeMaterial;
-			}
-
-			if (titleBanner != null)
-			{
-				titleBanner.UseParentMaterial = false;
-				titleBanner.Material = NagatoCardModel.UnfilteredChromeMaterial;
-			}
-		}
-
-		if (typePlaque == null)
-			return;
-
-		OriginalPlaques.GetValue(typePlaque, static plaque => new OriginalPlaqueTexture(plaque.Texture));
-		Texture2D? texture = LoadPlaque(model.Rarity);
-		if (texture != null)
-			typePlaque.Texture = texture;
-
-		typePlaque.UseParentMaterial = false;
-		typePlaque.Material = NagatoCardModel.UnfilteredChromeMaterial;
+		AppliedModes.Remove(__instance);
+		UpdateToriiLayout(__instance, useToriiChrome: false);
+		RestoreChromeIfNeeded(__instance, __instance.Model, __instance.GetNodeOrNull<NinePatchRect>("%TypePlaque"));
 	}
 
-	private static void UpdateToriiLayout(NCard card)
+	private static void UpdateToriiLayout(NCard card, bool useToriiChrome)
 	{
-		bool useToriiLayout = card.Model is NagatoCardModel model && model.Rarity != CardRarity.Ancient &&
+		bool useToriiLayout = useToriiChrome && card.Model is NagatoCardModel model && model.Rarity != CardRarity.Ancient &&
 			model.Type is CardType.Attack or CardType.Skill or CardType.Power;
 		float portraitBorderWidthScale = card.Model?.Type switch
 		{
@@ -168,21 +203,48 @@ internal sealed class NagatoCardChromePatch : IPatchMethod
 		return texture;
 	}
 
-	private static void RestorePlaqueIfNeeded(NinePatchRect? typePlaque)
+	private static void RestoreChromeIfNeeded(NCard card, CardModel? model, NinePatchRect? typePlaque)
 	{
-		if (typePlaque == null ||
-			!OriginalPlaques.TryGetValue(typePlaque, out OriginalPlaqueTexture? original) ||
-			typePlaque.Texture?.ResourcePath.StartsWith(PlaquePathPrefix, StringComparison.Ordinal) != true)
-		{
-			return;
-		}
+		Material? bannerMaterial = model?.BannerMaterial;
+		RestoreUnfilteredMaterial(card.GetNodeOrNull<TextureRect>("%PortraitBorder"), bannerMaterial);
+		RestoreUnfilteredMaterial(card.GetNodeOrNull<TextureRect>("%TitleBanner"), bannerMaterial);
 
-		typePlaque.Texture = original.Value;
+		if (typePlaque == null)
+			return;
+
+		if (OriginalPlaques.TryGetValue(typePlaque, out OriginalPlaqueState? original))
+		{
+			if (typePlaque.Texture?.ResourcePath.StartsWith(PlaquePathPrefix, StringComparison.Ordinal) == true)
+				typePlaque.Texture = original.Texture;
+
+			if (typePlaque.Material == NagatoCardModel.UnfilteredChromeMaterial)
+			{
+				typePlaque.UseParentMaterial = original.UseParentMaterial;
+				typePlaque.Material = bannerMaterial ?? original.Material;
+			}
+		}
+		else if (typePlaque.Material == NagatoCardModel.UnfilteredChromeMaterial)
+		{
+			typePlaque.Material = bannerMaterial;
+		}
 	}
 
-	private sealed class OriginalPlaqueTexture(Texture2D? value)
+	private static void RestoreUnfilteredMaterial(CanvasItem? node, Material? fallbackMaterial)
 	{
-		public Texture2D? Value { get; } = value;
+		if (node != null && node.Material == NagatoCardModel.UnfilteredChromeMaterial)
+			node.Material = fallbackMaterial;
+	}
+
+	private sealed class AppliedFrameMode(NagatoCardFrameMode mode)
+	{
+		public NagatoCardFrameMode Mode { get; set; } = mode;
+	}
+
+	private sealed class OriginalPlaqueState(NinePatchRect plaque)
+	{
+		public Texture2D? Texture { get; } = plaque.Texture;
+		public Material? Material { get; } = plaque.Material;
+		public bool UseParentMaterial { get; } = plaque.UseParentMaterial;
 	}
 
 	private sealed class OriginalTextureLayout(TextureRect node)
@@ -206,5 +268,4 @@ internal sealed class NagatoCardChromePatch : IPatchMethod
 			node.OffsetBottom = _bottom + shift.Y;
 		}
 	}
-
 }

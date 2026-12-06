@@ -13,9 +13,17 @@ public enum NagatoModelMode
     腿部模型
 }
 
+public enum NagatoCardFrameMode
+{
+    卡框一,
+    卡框二,
+    卡框三
+}
+
 public sealed class NagatoConfig
 {
     public NagatoModelMode 多人模式使用哪种模型 { get; set; } = NagatoModelMode.手部模型;
+    public NagatoCardFrameMode 选用哪种卡框 { get; set; } = NagatoCardFrameMode.卡框一;
     public bool 进入第四幕 { get; set; } = true;
     public bool CustomBattleRewards { get; set; } = true;
     public NagatoSkin LastPlayedSkin { get; set; } = NagatoSkin.Default;
@@ -33,6 +41,11 @@ public static class NagatoConfigPage
         MainFile.ModId, DataKey, SaveScope.Profile,
         static s => s.多人模式使用哪种模型,
         static (s, v) => s.多人模式使用哪种模型 = v);
+
+    public static readonly ModSettingsValueBinding<NagatoConfig, NagatoCardFrameMode> CardFrameBinding = new(
+        MainFile.ModId, DataKey, SaveScope.Profile,
+        static s => s.选用哪种卡框,
+        static (s, v) => s.选用哪种卡框 = v);
 
     public static readonly ModSettingsValueBinding<NagatoConfig, bool> FourthActBinding = new(
         MainFile.ModId, DataKey, SaveScope.Profile,
@@ -70,6 +83,14 @@ public static class NagatoConfigPage
                     [
                         new(NagatoModelMode.手部模型, Text("config.modelMode.hand", "Hand model")),
                         new(NagatoModelMode.腿部模型, Text("config.modelMode.legs", "Leg model"))
+                    ],
+                    presentation: ModSettingsChoicePresentation.Dropdown)
+                .AddChoice("card_frame_mode", Text("config.cardFrame.label", "Custom card frame"),
+                    CardFrameBinding,
+                    [
+                        new(NagatoCardFrameMode.卡框一, Text("config.cardFrame.first", "Frame 1 (Torii)")),
+                        new(NagatoCardFrameMode.卡框二, Text("config.cardFrame.second", "Frame 2 (Sakura Moon)")),
+                        new(NagatoCardFrameMode.卡框三, Text("config.cardFrame.third", "Frame 3 (Sakura Crest)"))
                     ],
                     presentation: ModSettingsChoicePresentation.Dropdown)
                 .AddToggle("fourth_act", Text("config.fourthAct.label", "Enter the fourth act"),
