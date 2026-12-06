@@ -1,48 +1,63 @@
+using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
-using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
-using MegaCrit.Sts2.Core.Models.Powers;
+using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
 
 namespace NagatoSpire2.NagatoSpire2Code.Cards.Common;
 
 public sealed class SacredGroveStrike()
-	: NagatoAmbushCardModel(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
+	: NagatoCardModel(1, CardType.Attack, CardRarity.Common, TargetType.RandomEnemy)
 {
 	protected override HashSet<CardTag> CanonicalTags => [CardTag.Strike];
 
 	protected override IEnumerable<DynamicVar> CanonicalVars =>
 	[
-		.. base.CanonicalVars,
-		new DamageVar(7m, ValueProp.Move),
-		new PowerVar<WeakPower>(1m)
+		new DamageVar(2m, ValueProp.Move),
+		new CalculationBaseVar(0m),
+		new CalculationExtraVar(1m),
+		new CalculatedHitCountVar("CalculatedHits").WithMultiplier((card, _) => CountUpgradableHandCards(card))
 	];
 
-	protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.FromPower<WeakPower>()];
-
-	protected override async Task OnPlayBeforeAmbush(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
 	{
-		ArgumentNullException.ThrowIfNull(cardPlay.Target, nameof(cardPlay.Target));
+		if (CombatState is not { } combatState || Owner.PlayerCombatState is not { } state)
+			return;
+
+		int upgraded = 0;
+		foreach (var card in state.Hand.Cards.ToArray())
+		{
+			if (card == this || card.Pile != state.Hand || !card.IsUpgradable)
+				continue;
+
+			CardCmd.Upgrade(card);
+			upgraded++;
+		}
+
+		if (upgraded <= 0
+			|| Owner.PlayerCombatState != state
+			|| CombatState != combatState
+			|| Owner.Creature.IsDead
+			|| CombatManager.Instance.IsOverOrEnding)
+			return;
 
 		await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
+			.WithHitCount(upgraded)
 			.FromCard(this, cardPlay)
-			.Targeting(cardPlay.Target)
+			.TargetingRandomOpponents(combatState)
 			.WithHitFx("vfx/vfx_attack_slash")
 			.Execute(choiceContext);
 	}
 
-	protected override async Task OnAmbush(PlayerChoiceContext choiceContext, CardPlay cardPlay)
-	{
-		if (cardPlay.Target is { IsHittable: true } target)
-			await PowerCmd.Apply<WeakPower>(
-				choiceContext,
-				target,
-				DynamicVars.Weak.BaseValue,
-				Owner.Creature,
-				this);
-	}
+	protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(1m);
 
-	protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(2m);
+	private static int CountUpgradableHandCards(CardModel source)
+	{
+		if (source.Owner?.PlayerCombatState is not { } state)
+			return 0;
+
+		return state.Hand.Cards.Count(card => card != source && card.IsUpgradable);
+	}
 }

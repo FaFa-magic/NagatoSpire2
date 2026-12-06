@@ -17,6 +17,7 @@ public sealed class SteadfastGuardPower : NagatoPowerModel
 
 	public override PowerType Type => PowerType.Buff;
 	public override PowerStackType StackType => PowerStackType.Counter;
+	protected override bool UsesPackedIcon => true;
 	protected override object InitInternalData() => new Data();
 	protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.Static(StaticHoverTip.Block)];
 

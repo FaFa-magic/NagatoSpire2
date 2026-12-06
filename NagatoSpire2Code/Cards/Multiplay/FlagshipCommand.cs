@@ -28,7 +28,14 @@ public sealed class FlagshipCommand() : NagatoCardModel(1, CardType.Attack, Card
 	{
 		ArgumentNullException.ThrowIfNull(cardPlay.Target, nameof(cardPlay.Target));
 
-		await PowerCmd.Apply<FlagshipCommandPower>(choiceContext, cardPlay.Target, 1m, Owner.Creature, this);
+		int before = cardPlay.Target.GetPowerAmount<FlagshipCommandPower>();
+		var power = await PowerCmd.Apply<FlagshipCommandPower>(choiceContext, cardPlay.Target, 1m, Owner.Creature, this);
+		if (power != null)
+		{
+			int added = Math.Max(power.Amount - before, 0);
+			if (added > 0)
+				power.MaxHpBonus += added * DynamicVars.MaxHp.IntValue;
+		}
 
 		if (CombatManager.Instance.IsOverOrEnding || !cardPlay.Target.IsHittable)
 			return;
@@ -40,5 +47,9 @@ public sealed class FlagshipCommand() : NagatoCardModel(1, CardType.Attack, Card
 			.Execute(choiceContext);
 	}
 
-	protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(3m);
+	protected override void OnUpgrade()
+	{
+		DynamicVars.Damage.UpgradeValueBy(3m);
+		DynamicVars.MaxHp.UpgradeValueBy(1m);
+	}
 }

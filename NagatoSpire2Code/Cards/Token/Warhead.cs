@@ -14,7 +14,7 @@ using STS2RitsuLib.Interop.AutoRegistration;
 namespace NagatoSpire2.NagatoSpire2Code.Cards.Token;
 
 [RegisterCard(typeof(TokenCardPool))]
-public sealed class Warhead() : NagatoCardModel(0, CardType.Status, CardRarity.Status, TargetType.AllEnemies)
+public sealed class Warhead() : NagatoCardModel(0, CardType.Attack, CardRarity.Token, TargetType.AllEnemies)
 {
 	public override CardPoolModel VisualCardPool => ModelDb.CardPool<NagatoCardPool>();
 

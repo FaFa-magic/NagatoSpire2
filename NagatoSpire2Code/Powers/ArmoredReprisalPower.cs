@@ -14,6 +14,8 @@ public sealed class ArmoredReprisalPower : NagatoPowerModel
 
 	public override PowerStackType StackType => PowerStackType.Counter;
 
+	protected override bool UsesPackedIcon => true;
+
 	protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.FromPower<PlatingPower>()];
 
 	public async Task AfterPlatingTriggered(PlayerChoiceContext choiceContext, int platingAmount)

@@ -1,16 +1,17 @@
+using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
-using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
 using NagatoSpire2.NagatoSpire2Code.Nodes.Vfx;
 
 namespace NagatoSpire2.NagatoSpire2Code.Cards.Rare;
 
-public sealed class FallingPetals() : NagatoAmbushCardModel(0, CardType.Attack, CardRarity.Rare, TargetType.RandomEnemy)
+public sealed class FallingPetals()
+	: NagatoAmbushCardModel(0, CardType.Attack, CardRarity.Rare, TargetType.RandomEnemy, initialAmbushCount: 1)
 {
 	protected override bool HasEnergyCostX => true;
 
@@ -37,9 +38,45 @@ public sealed class FallingPetals() : NagatoAmbushCardModel(0, CardType.Attack, 
 		NagatoFallingPetalsVfx.ImpactSoundPath
 	];
 
-	protected override async Task OnPlayBeforeAmbush(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+	protected override async Task OnPlayWithAmbush(PlayerChoiceContext choiceContext, CardPlay cardPlay, int count)
 	{
-		if (CombatState is not { } combatState)
+		var state = Owner.PlayerCombatState;
+		int ambushEnergy = 0;
+
+		for (int i = 0; i < count; i++)
+		{
+			if (state == null
+				|| Owner.PlayerCombatState != state
+				|| Owner.Creature.IsDead
+				|| CombatManager.Instance.IsOverOrEnding)
+				break;
+
+			int beforeEnergy = state.Energy;
+			await OnAmbush(choiceContext, cardPlay);
+			if (Owner.PlayerCombatState == state)
+				ambushEnergy += Math.Max(0, state.Energy - beforeEnergy);
+
+			await NotifyAmbushTriggered(choiceContext, state);
+		}
+
+		if (state == null
+			|| CombatState is not { } combatState
+			|| Owner.PlayerCombatState != state
+			|| Owner.Creature.IsDead
+			|| CombatManager.Instance.IsOverOrEnding)
+			return;
+
+		int extraEnergy = Math.Min(ambushEnergy, state.Energy);
+		if (extraEnergy > 0)
+		{
+			await PlayerCmd.LoseEnergy(extraEnergy, Owner);
+			EnergyCost.CapturedXValue += extraEnergy;
+		}
+
+		if (Owner.PlayerCombatState != state
+			|| CombatState != combatState
+			|| Owner.Creature.IsDead
+			|| CombatManager.Instance.IsOverOrEnding)
 			return;
 
 		int x = ResolveEnergyXValue();

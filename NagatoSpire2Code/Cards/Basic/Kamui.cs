@@ -18,9 +18,9 @@ namespace NagatoSpire2.NagatoSpire2Code.Cards.Basic;
 [RegisterCharacterStarterCard(typeof(NagatoCharacter), 1, Order = 3)]
 public sealed class Kamui() : NagatoCardModel(0, CardType.Skill, CardRarity.Basic, TargetType.Self)
 {
-	internal const decimal VigorAmount = 5m;
-	internal const decimal BlockAmount = 5m;
-	internal const decimal UpgradeAmount = 3m;
+	internal const decimal VigorAmount = 4m;
+	internal const decimal BlockAmount = 4m;
+	internal const decimal UpgradeAmount = 2m;
 
 	public override bool GainsBlock => true;
 

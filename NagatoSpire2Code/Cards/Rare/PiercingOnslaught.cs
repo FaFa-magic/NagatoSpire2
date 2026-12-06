@@ -6,22 +6,35 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace NagatoSpire2.NagatoSpire2Code.Cards.Rare;
 
-public sealed class PiercingOnslaught() : NagatoCardModel(3, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy)
+public sealed class PiercingOnslaught()
+	: NagatoAmbushCardModel(3, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy, initialAmbushCount: 2)
 {
-	protected override IEnumerable<DynamicVar> CanonicalVars =>
+	public override IEnumerable<CardKeyword> CanonicalKeywords =>
 	[
-		new DamageVar(8m, ValueProp.Move),
-		new IntVar("Hits", 2)
+		.. base.CanonicalKeywords,
+		CardKeyword.Exhaust
 	];
 
-	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+	protected override IEnumerable<DynamicVar> CanonicalVars =>
+	[
+		.. base.CanonicalVars,
+		new DamageVar(8m, ValueProp.Move)
+	];
+
+	protected override Task OnPlayBeforeAmbush(PlayerChoiceContext choiceContext, CardPlay cardPlay)
 	{
 		ArgumentNullException.ThrowIfNull(cardPlay.Target, nameof(cardPlay.Target));
+		return Task.CompletedTask;
+	}
+
+	protected override async Task OnAmbush(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+	{
+		if (cardPlay.Target is not { IsHittable: true } target)
+			return;
 
 		await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
-			.WithHitCount(DynamicVars["Hits"].IntValue)
 			.FromCard(this, cardPlay)
-			.Targeting(cardPlay.Target)
+			.Targeting(target)
 			.WithHitFx("vfx/vfx_attack_blunt")
 			.Execute(choiceContext);
 	}
@@ -30,5 +43,5 @@ public sealed class PiercingOnslaught() : NagatoCardModel(3, CardType.Attack, Ca
 		? CardCmd.AutoPlay(new BlockingPlayerChoiceContext(), this, null)
 		: Task.CompletedTask;
 
-	protected override void OnUpgrade() => DynamicVars["Hits"].UpgradeValueBy(1m);
+	protected override void OnUpgrade() => DynamicVars["Ambush"].UpgradeValueBy(1m);
 }

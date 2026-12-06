@@ -10,5 +10,7 @@ public sealed class MyriadRevelationsPower : NagatoPowerModel
 
 	public override PowerStackType StackType => PowerStackType.Single;
 
+	protected override bool UsesPackedIcon => true;
+
 	protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.FromKeyword(NagatoKeywords.Choice)];
 }

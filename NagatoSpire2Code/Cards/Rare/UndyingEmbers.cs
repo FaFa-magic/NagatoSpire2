@@ -29,13 +29,6 @@ public sealed class UndyingEmbers() : NagatoCardModel(0, CardType.Attack, CardRa
 			.TargetingAllOpponents(combat)
 			.WithHitFx("vfx/vfx_attack_slash")
 			.Execute(choiceContext);
-
-		if (CombatManager.Instance.IsOverOrEnding || Owner.Creature.IsDead || CombatState != combat)
-			return;
-
-		CardCmd.PreviewCardPileAdd(
-			await CardPileCmd.AddGeneratedCardToCombat(CreateClone(), PileType.Discard, Owner),
-			2.2f);
 	}
 
 	public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)

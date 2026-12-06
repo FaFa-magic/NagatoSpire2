@@ -1,96 +1,68 @@
-using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
-using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
-using MegaCrit.Sts2.Core.Rooms;
-using MegaCrit.Sts2.Core.Saves.Runs;
 using MegaCrit.Sts2.Core.ValueProps;
+using NagatoSpire2.NagatoSpire2Code.Cards.Token;
+using NagatoSpire2.NagatoSpire2Code.Commands;
+using NagatoSpire2.NagatoSpire2Code.Keywords;
 
 namespace NagatoSpire2.NagatoSpire2Code.Cards.Common;
 
 public sealed class GunneryDrills()
-	: NagatoSalvageCardModel(2, CardType.Attack, CardRarity.Common, TargetType.RandomEnemy, 3)
+	: NagatoAmbushCardModel(2, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy, initialAmbushCount: 0)
 {
-	private bool _hasFatalThisCombat;
-
-	[SavedProperty]
-	public bool HasFatalThisCombat
-	{
-		get => _hasFatalThisCombat;
-		set
-		{
-			AssertMutable();
-			_hasFatalThisCombat = value;
-		}
-	}
-
-	public override int MaxUpgradeLevel => int.MaxValue;
-
-	protected override bool ShouldExtendSalvage => HasFatalThisCombat;
+	public override IEnumerable<CardKeyword> CanonicalKeywords =>
+	[
+		.. base.CanonicalKeywords,
+		NagatoKeywords.Choice
+	];
 
 	protected override IEnumerable<DynamicVar> CanonicalVars =>
 	[
 		.. base.CanonicalVars,
-		new DamageVar(3m, ValueProp.Move),
-		new IntVar("Hits", 3)
+		new DamageVar(4m, ValueProp.Move),
+		new IntVar("Hits", 4)
 	];
 
-	protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.Static(StaticHoverTip.Fatal)];
+	protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
+	[
+		HoverTipFactory.FromCard<GunneryDrillsDamage>(),
+		HoverTipFactory.FromCard<GunneryDrillsHits>()
+	];
 
-	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+	protected override async Task OnPlayBeforeAmbush(PlayerChoiceContext choiceContext, CardPlay cardPlay)
 	{
-		if (CombatState is not { } combat)
-			return;
+		ArgumentNullException.ThrowIfNull(cardPlay.Target, nameof(cardPlay.Target));
 
 		await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
 			.WithHitCount(DynamicVars["Hits"].IntValue)
 			.FromCard(this, cardPlay)
-			.TargetingRandomOpponents(combat)
+			.Targeting(cardPlay.Target)
 			.WithHitFx("vfx/vfx_attack_blunt")
 			.Execute(choiceContext);
 	}
 
-	public override Task BeforeCombatStart()
+	protected override async Task OnAmbush(PlayerChoiceContext choiceContext, CardPlay cardPlay)
 	{
-		HasFatalThisCombat = false;
-		return Task.CompletedTask;
+		if (CombatState is not { } combat)
+			return;
+
+		var damageOption = combat.CreateCard<GunneryDrillsDamage>(Owner);
+		damageOption.SourceCard = this;
+		var hitsOption = combat.CreateCard<GunneryDrillsHits>(Owner);
+		hitsOption.SourceCard = this;
+
+		CardModel[] options =
+		[
+			damageOption,
+			hitsOption
+		];
+
+		await NagatoChoiceCmd.Choose(choiceContext, Owner, options);
 	}
 
-	public override async Task AfterCombatEnd(CombatRoom room)
-	{
-		await base.AfterCombatEnd(room);
-		HasFatalThisCombat = false;
-	}
-
-	public override Task AfterDamageGiven(
-		PlayerChoiceContext choiceContext,
-		Creature? dealer,
-		DamageResult result,
-		ValueProp props,
-		Creature target,
-		CardModel? cardSource)
-	{
-		if (cardSource == this &&
-			dealer == Owner.Creature &&
-			target.Side == CombatSide.Enemy &&
-			result.WasTargetKilled &&
-			target.Powers.All(power => power.ShouldOwnerDeathTriggerFatal()))
-		{
-			HasFatalThisCombat = true;
-			if (DeckVersion is GunneryDrills { HasBeenRemovedFromState: false, Pile.Type: PileType.Deck } deckCard)
-				deckCard.HasFatalThisCombat = true;
-		}
-
-		return Task.CompletedTask;
-	}
-
-	protected override void OnUpgrade()
-	{
-		DynamicVars.Damage.UpgradeValueBy(1m);
-		DynamicVars["Hits"].UpgradeValueBy(1m);
-	}
+	protected override void OnUpgrade() => DynamicVars["Ambush"].UpgradeValueBy(1m);
 }

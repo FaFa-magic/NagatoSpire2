@@ -19,6 +19,7 @@ public sealed class TideExchangePower : NagatoPowerModel, ITemporaryPower
 
 	public override PowerType Type => PowerType.Buff;
 	public override PowerStackType StackType => PowerStackType.Counter;
+	protected override bool UsesPackedIcon => true;
 	public AbstractModel OriginModel => ModelDb.Card<TideExchange>();
 	public PowerModel InternallyAppliedPower => ModelDb.Power<TideExchangePower>();
 

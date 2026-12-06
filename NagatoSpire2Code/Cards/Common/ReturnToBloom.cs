@@ -1,41 +1,38 @@
+using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Combat;
-using MegaCrit.Sts2.Core.Combat.History.Entries;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
-using MegaCrit.Sts2.Core.Localization.DynamicVars;
-using MegaCrit.Sts2.Core.ValueProps;
+using NagatoSpire2.NagatoSpire2Code.Afflictions;
 
 namespace NagatoSpire2.NagatoSpire2Code.Cards.Common;
 
 public sealed class ReturnToBloom() : NagatoCardModel(0, CardType.Skill, CardRarity.Common, TargetType.Self)
 {
-	public override bool GainsBlock => true;
+	public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 
-	protected override IEnumerable<DynamicVar> CanonicalVars =>
-	[
-		new BlockVar(3m, ValueProp.Move),
-		new CardsVar(1)
-	];
-
-	protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
-		[HoverTipFactory.FromKeyword(CardKeyword.Exhaust)];
+	protected override IEnumerable<IHoverTip> AdditionalHoverTips => HoverTipFactory.FromAffliction<Sealed>();
 
 	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
 	{
-		if (CombatState is not { } combat || Owner.PlayerCombatState is not { } state)
+		if (Owner.PlayerCombatState is not { } state || CombatManager.Instance.IsOverOrEnding)
 			return;
 
-		await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, cardPlay);
+		CardPile exhaust = state.ExhaustPile;
+		var selected = (await CardSelectCmd.FromCombatPile(
+			choiceContext,
+			exhaust,
+			Owner,
+			new CardSelectorPrefs(SelectionScreenPrompt, 1),
+			card => card.Affliction is Sealed)).FirstOrDefault();
 
-		if (!CombatManager.Instance.IsOverOrEnding &&
-			!Owner.Creature.IsDead &&
-			Owner.PlayerCombatState == state &&
-			CombatManager.Instance.History.Entries.OfType<CardExhaustedEntry>().Any(entry =>
-				entry.Actor == Owner.Creature && entry.HappenedThisTurn(combat)))
-			await CardPileCmd.Draw(choiceContext, DynamicVars.Cards.BaseValue, Owner);
+		if (CombatManager.Instance.IsOverOrEnding || Owner.Creature.IsDead || Owner.PlayerCombatState != state)
+			return;
+
+		if (selected?.Pile == exhaust)
+			await CardPileCmd.Add(selected, PileType.Draw, CardPilePosition.Top);
 	}
 
-	protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(2m);
+	protected override void OnUpgrade() => AddKeyword(CardKeyword.Retain);
 }

@@ -1,37 +1,42 @@
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
-using MegaCrit.Sts2.Core.Saves.Runs;
 using NagatoSpire2.NagatoSpire2Code.Keywords;
+using NagatoSpire2.NagatoSpire2Code.Powers;
 
 namespace NagatoSpire2.NagatoSpire2Code.Cards;
 
-public abstract class NagatoAmbushCardModel(
-	int energyCost,
-	CardType type,
-	CardRarity rarity,
-	TargetType targetType)
-	: NagatoCardModel(energyCost, type, rarity, targetType)
+public abstract class NagatoAmbushCardModel : NagatoCardModel
 {
-	private int _ambushCount;
+	private readonly int _initialAmbushCount;
 
-	[SavedProperty]
+	protected NagatoAmbushCardModel(
+		int energyCost,
+		CardType type,
+		CardRarity rarity,
+		TargetType targetType,
+		int initialAmbushCount = 0)
+		: base(energyCost, type, rarity, targetType)
+	{
+		_initialAmbushCount = Math.Clamp(initialAmbushCount, 0, 999999999);
+	}
+
 	public int AmbushCount
 	{
-		get => _ambushCount;
+		get => DynamicVars["Ambush"].IntValue;
 		set
 		{
 			AssertMutable();
-			_ambushCount = Math.Clamp(value, 0, 999999999);
-			DynamicVars["Ambush"].BaseValue = _ambushCount;
+			DynamicVars["Ambush"].BaseValue = Math.Clamp(value, 0, 999999999);
 		}
 	}
 
 	public override IEnumerable<CardKeyword> CanonicalKeywords => [NagatoKeywords.Ambush];
 
-	protected override IEnumerable<DynamicVar> CanonicalVars => [new IntVar("Ambush", AmbushCount)];
+	protected override IEnumerable<DynamicVar> CanonicalVars => [new IntVar("Ambush", _initialAmbushCount)];
 
 	protected sealed override Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
 	{
@@ -55,7 +60,17 @@ public abstract class NagatoAmbushCardModel(
 				break;
 
 			await OnAmbush(choiceContext, cardPlay);
+			await NotifyAmbushTriggered(choiceContext, state);
 		}
+	}
+
+	protected async Task NotifyAmbushTriggered(PlayerChoiceContext choiceContext, PlayerCombatState state)
+	{
+		if (Owner.PlayerCombatState == state
+			&& !Owner.Creature.IsDead
+			&& !CombatManager.Instance.IsOverOrEnding
+			&& Owner.Creature.GetPower<ThousandfoldLitanyPower>() is { } litany)
+			await litany.AfterAmbush(choiceContext);
 	}
 
 	protected virtual Task OnPlayBeforeAmbush(PlayerChoiceContext choiceContext, CardPlay cardPlay) =>

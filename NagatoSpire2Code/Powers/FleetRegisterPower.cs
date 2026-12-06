@@ -10,6 +10,7 @@ public sealed class FleetRegisterPower : NagatoPowerModel
 {
 	public override PowerType Type => PowerType.Buff;
 	public override PowerStackType StackType => PowerStackType.Counter;
+	protected override bool UsesPackedIcon => true;
 
 	public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
 	{

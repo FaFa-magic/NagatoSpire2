@@ -4,6 +4,7 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models.Powers;
+using NagatoSpire2.NagatoSpire2Code.HoverTips;
 using NagatoSpire2.NagatoSpire2Code.Keywords;
 using NagatoSpire2.NagatoSpire2Code.Powers;
 
@@ -11,11 +12,13 @@ namespace NagatoSpire2.NagatoSpire2Code.Cards.Rare;
 
 public sealed class ThousandfoldLitany() : NagatoCardModel(2, CardType.Power, CardRarity.Rare, TargetType.Self)
 {
-	protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<ThousandfoldLitanyPower>(1m)];
+	protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<ThousandfoldLitanyPower>(2m)];
 
 	protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
 	[
 		HoverTipFactory.FromKeyword(NagatoKeywords.Choice),
+		NagatoHoverTips.Loading,
+		HoverTipFactory.FromKeyword(NagatoKeywords.Ambush),
 		HoverTipFactory.FromPower<PlatingPower>()
 	];
 
@@ -27,5 +30,5 @@ public sealed class ThousandfoldLitany() : NagatoCardModel(2, CardType.Power, Ca
 			Owner.Creature,
 			this);
 
-	protected override void OnUpgrade() => DynamicVars["ThousandfoldLitanyPower"].UpgradeValueBy(1m);
+	protected override void OnUpgrade() => AddKeyword(CardKeyword.Innate);
 }

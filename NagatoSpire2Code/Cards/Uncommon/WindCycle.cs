@@ -11,7 +11,11 @@ namespace NagatoSpire2.NagatoSpire2Code.Cards.Uncommon;
 
 public sealed class WindCycle() : NagatoCardModel(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
-	public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
+	public override IEnumerable<CardKeyword> CanonicalKeywords =>
+	[
+		CardKeyword.Retain,
+		CardKeyword.Exhaust
+	];
 
 	protected override IEnumerable<DynamicVar> CanonicalVars =>
 	[

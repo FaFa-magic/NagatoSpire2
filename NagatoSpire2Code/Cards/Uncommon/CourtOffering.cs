@@ -1,69 +1,64 @@
-using MegaCrit.Sts2.Core.Combat;
-using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
-using MegaCrit.Sts2.Core.Models.Powers;
-using MegaCrit.Sts2.Core.ValueProps;
-using NagatoSpire2.NagatoSpire2Code.Cards.Token;
-using NagatoSpire2.NagatoSpire2Code.Commands;
-using NagatoSpire2.NagatoSpire2Code.Keywords;
 
 namespace NagatoSpire2.NagatoSpire2Code.Cards.Uncommon;
 
-public sealed class CourtOffering() : NagatoAmbushCardModel(1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
+public sealed class CourtOffering() : NagatoCardModel(3, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
-	public override IEnumerable<CardKeyword> CanonicalKeywords =>
-	[
-		.. base.CanonicalKeywords,
-		NagatoKeywords.Choice
-	];
+	public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Ethereal];
 
-	protected override IEnumerable<DynamicVar> CanonicalVars =>
-	[
-		.. base.CanonicalVars,
-		new DamageVar(6m, ValueProp.Move)
-	];
+	protected override IEnumerable<DynamicVar> CanonicalVars => [new EnergyVar(1)];
 
-	protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
-	[
-		HoverTipFactory.FromPower<PlatingPower>(),
-		HoverTipFactory.FromCard<CourtOfferingAttack>(IsUpgraded),
-		HoverTipFactory.FromCard<PlatingInvocation>()
-	];
+	protected override IEnumerable<IHoverTip> AdditionalHoverTips => [EnergyHoverTip];
 
-	protected override async Task OnPlayBeforeAmbush(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+	protected override Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay) => Task.CompletedTask;
+
+	public override bool TryModifyEnergyCostInCombat(CardModel card, decimal originalCost, out decimal modifiedCost)
 	{
-		ArgumentNullException.ThrowIfNull(cardPlay.Target, nameof(cardPlay.Target));
+		modifiedCost = originalCost;
+		if (card == this
+			|| card.EnergyCost.CostsX
+			|| card.EnergyCost.Canonical < 0
+			|| Owner?.PlayerCombatState is not { } state
+			|| Pile != state.Hand
+			|| card.Owner != Owner
+			|| card.Pile != state.Hand)
+			return false;
 
-		await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
-			.FromCard(this, cardPlay)
-			.Targeting(cardPlay.Target)
-			.WithHitFx("vfx/vfx_attack_slash")
-			.Execute(choiceContext);
+		var hand = state.Hand.Cards;
+		int selfIndex = -1;
+		int targetIndex = -1;
+		for (int i = 0; i < hand.Count; i++)
+		{
+			if (hand[i] == this)
+				selfIndex = i;
+			else if (hand[i] == card)
+				targetIndex = i;
+		}
+
+		if (selfIndex < 0 || targetIndex < 0)
+			return false;
+
+		decimal delta = DynamicVars.Energy.BaseValue;
+		modifiedCost = targetIndex < selfIndex
+			? originalCost - delta
+			: originalCost + delta;
+		return true;
 	}
 
-	protected override async Task OnAmbush(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+	public override Task AfterCardChangedPiles(CardModel card, PileType oldPileType, AbstractModel? clonedBy)
 	{
-		if (CombatState is not { } combat)
-			return;
+		if (Owner?.PlayerCombatState is { } state
+			&& (card == this || card.Owner == Owner)
+			&& (Pile == state.Hand || oldPileType == PileType.Hand || card.Pile == state.Hand))
+			foreach (var handCard in state.Hand.Cards)
+				handCard.InvokeEnergyCostChanged();
 
-		var attack = combat.CreateCard<CourtOfferingAttack>(Owner);
-		attack.SourceCard = this;
-		attack.SourcePlay = cardPlay;
-		if (IsUpgraded)
-			CardCmd.Upgrade(attack);
-
-		CardModel[] options =
-		[
-			attack,
-			combat.CreateCard<PlatingInvocation>(Owner)
-		];
-
-		await NagatoChoiceCmd.Choose(choiceContext, Owner, options);
+		return Task.CompletedTask;
 	}
 
-	protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(2m);
+	protected override void OnUpgrade() => RemoveKeyword(CardKeyword.Ethereal);
 }

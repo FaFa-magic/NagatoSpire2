@@ -14,6 +14,7 @@ public sealed class LayeredKaguraPower : NagatoPowerModel
 {
 	public override PowerType Type => PowerType.Buff;
 	public override PowerStackType StackType => PowerStackType.Counter;
+	protected override bool UsesPackedIcon => true;
 	protected override IEnumerable<DynamicVar> CanonicalVars => [new EnergyVar(1)];
 	protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.Static(StaticHoverTip.ReplayStatic)];
 

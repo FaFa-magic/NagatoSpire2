@@ -1,12 +1,10 @@
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
-using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using NagatoSpire2.NagatoSpire2Code.Commands;
 using NagatoSpire2.NagatoSpire2Code.Keywords;
 using NagatoSpire2.NagatoSpire2Code.Nodes.Screens;
-using NagatoSpire2.NagatoSpire2Code.Powers;
 
 namespace NagatoSpire2.NagatoSpire2Code.Cards.Multiplay;
 
@@ -21,8 +19,6 @@ public sealed class CombinedFleet() : NagatoCardModel(2, CardType.Power, CardRar
 		new EnergyVar(1),
 		new CardsVar(2)
 	];
-
-	protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.FromPower<FlagshipPower>()];
 
 	protected override IEnumerable<string> ExtraRunAssetPaths =>
 	[

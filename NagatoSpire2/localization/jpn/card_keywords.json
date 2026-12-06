@@ -3,7 +3,5 @@
   "NAGATO_SPIRE2_KEYWORD_AMBUSH.description": "このカードを引くたび、カウントが1増える。\n使用時にカウントを0にし、その数だけ[gold]急襲[/gold]効果を発動する。",
   "NAGATO_SPIRE2_KEYWORD_CHOICE.title": "選択",
   "NAGATO_SPIRE2_KEYWORD_CHOICE.selectionScreenPrompt": "選択肢を1つ選ぶ",
-  "NAGATO_SPIRE2_KEYWORD_CHOICE.description": "表示された選択肢から[blue]1[/blue]つを選び、その効果を実行する。",
-  "NAGATO_SPIRE2_KEYWORD_SALVAGE.title": "回天",
-  "NAGATO_SPIRE2_KEYWORD_SALVAGE.description": "戦闘終了ごとにカウントが1減り、0になると[gold]デッキ[/gold]から取り除く。\n指定された条件を満たすと、カウントが1増える。"
+  "NAGATO_SPIRE2_KEYWORD_CHOICE.description": "表示された選択肢から[blue]1[/blue]つを選び、その効果を実行する。"
 }

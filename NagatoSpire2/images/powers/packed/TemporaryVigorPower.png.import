@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dyarahesbxa5n"
-path="res://.godot/imported/ForgeKaguraPower.png-2c99e8ec906ab4573e0b4f9acd1709ea.ctex"
+uid="uid://jb4sfibc6jwd"
+path="res://.godot/imported/TemporaryVigorPower.png-f7d29a9e503beb34362ab21bb8ce3f11.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://NagatoSpire2/images/powers/big/ForgeKaguraPower.png"
-dest_files=["res://.godot/imported/ForgeKaguraPower.png-2c99e8ec906ab4573e0b4f9acd1709ea.ctex"]
+source_file="res://NagatoSpire2/images/powers/packed/TemporaryVigorPower.png"
+dest_files=["res://.godot/imported/TemporaryVigorPower.png-f7d29a9e503beb34362ab21bb8ce3f11.ctex"]
 
 [params]
 

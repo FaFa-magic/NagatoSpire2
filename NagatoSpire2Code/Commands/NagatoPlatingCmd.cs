@@ -7,7 +7,6 @@ using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.ValueProps;
 using NagatoSpire2.NagatoSpire2Code.Powers;
-using NagatoSpire2.NagatoSpire2Code.Combat;
 
 namespace NagatoSpire2.NagatoSpire2Code.Commands;
 
@@ -50,8 +49,6 @@ public static class NagatoPlatingCmd
 				plating.Amount <= 0 || !owner.Powers.Contains(plating))
 				break;
 			int amount = plating.Amount;
-			if (owner.Player is { } player)
-				NagatoPlatingHistory.Record(player);
 			FlashPower(plating);
 			await CreatureCmd.GainBlock(owner, amount, ValueProp.Unpowered, null);
 			if (owner.GetPower<ArmoredReprisalPower>() is { } reprisal)
@@ -60,9 +57,6 @@ public static class NagatoPlatingCmd
 				!owner.Powers.Contains(plating))
 				break;
 			await PowerCmd.ModifyAmount(choiceContext, plating, -1m, null, null);
-			if (!CombatManager.Instance.IsOverOrEnding && !owner.IsDead && owner.CombatState == combatState &&
-				owner.GetPower<ForgeKaguraPower>() is { } forge)
-				forge.AfterPlatingTriggered();
 		}
 	}
 }

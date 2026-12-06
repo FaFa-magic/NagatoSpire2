@@ -3,7 +3,5 @@
   "NAGATO_SPIRE2_KEYWORD_AMBUSH.description": "When drawn, increase this card's counter by 1.\nWhen played, clear the counter and trigger its [gold]Ambush[/gold] effect once per count.",
   "NAGATO_SPIRE2_KEYWORD_CHOICE.title": "Choice",
   "NAGATO_SPIRE2_KEYWORD_CHOICE.selectionScreenPrompt": "Choose an option",
-  "NAGATO_SPIRE2_KEYWORD_CHOICE.description": "Choose [blue]1[/blue] of the displayed options and perform its effect.",
-  "NAGATO_SPIRE2_KEYWORD_SALVAGE.title": "Kaiten",
-  "NAGATO_SPIRE2_KEYWORD_SALVAGE.description": "After each combat, decrease the counter by 1.\nWhen it reaches 0, remove this card from your [gold]Deck[/gold].\nMeeting the specified condition increases the counter by 1."
+  "NAGATO_SPIRE2_KEYWORD_CHOICE.description": "Choose [blue]1[/blue] of the displayed options and perform its effect."
 }

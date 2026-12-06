@@ -4,13 +4,12 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models.Powers;
+using NagatoSpire2.NagatoSpire2Code.Powers;
 
 namespace NagatoSpire2.NagatoSpire2Code.Cards.Rare;
 
 public sealed class NoRetreat() : NagatoCardModel(0, CardType.Skill, CardRarity.Rare, TargetType.Self)
 {
-	public override bool CanBeGeneratedInCombat => false;
-
 	protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<PlatingPower>(8m)];
 
 	protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.FromPower<PlatingPower>()];
@@ -24,7 +23,7 @@ public sealed class NoRetreat() : NagatoCardModel(0, CardType.Skill, CardRarity.
 			Owner.Creature,
 			this);
 
-		await PowerCmd.Apply<TheGambitPower>(choiceContext, Owner.Creature, 1m, Owner.Creature, this);
+		await PowerCmd.Apply<NoRetreatPower>(choiceContext, Owner.Creature, 1m, Owner.Creature, this);
 	}
 
 	protected override void OnUpgrade() => DynamicVars["PlatingPower"].UpgradeValueBy(3m);

@@ -1,71 +1,34 @@
 using MegaCrit.Sts2.Core.Combat;
-using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
-using MegaCrit.Sts2.Core.Localization.DynamicVars;
-using MegaCrit.Sts2.Core.Models;
-using MegaCrit.Sts2.Core.Models.Powers;
-using NagatoSpire2.NagatoSpire2Code.Cards.Token;
 using NagatoSpire2.NagatoSpire2Code.Combat;
-using NagatoSpire2.NagatoSpire2Code.Commands;
-using NagatoSpire2.NagatoSpire2Code.Keywords;
+using NagatoSpire2.NagatoSpire2Code.HoverTips;
 
 namespace NagatoSpire2.NagatoSpire2Code.Cards.Uncommon;
 
-public sealed class EightfoldKagura() : NagatoCardModel(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+public sealed class EightfoldKagura() : NagatoCardModel(3, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
-	public override IEnumerable<CardKeyword> CanonicalKeywords =>
-	[
-		CardKeyword.Exhaust,
-		NagatoKeywords.Choice
-	];
+	public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 
-	protected override IEnumerable<DynamicVar> CanonicalVars =>
-	[
-		new PowerVar<PlatingPower>(3m),
-		new IntVar("TriggerThreshold", 3),
-		new CalculationBaseVar(1m),
-		new CalculationExtraVar(1m),
-		new CalculatedVar("CalculatedRepeat").WithMultiplier((card, _) =>
-			card.Owner?.PlayerCombatState == null
-				? 0
-				: NagatoPlatingHistory.GetTotal(card.Owner) / 3)
-	];
-
-	protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
-	[
-		HoverTipFactory.FromPower<PlatingPower>(),
-		HoverTipFactory.FromCard<PlatingOffering>(IsUpgraded),
-		HoverTipFactory.FromCard<PlatingInvocation>()
-	];
+	protected override IEnumerable<IHoverTip> AdditionalHoverTips => [NagatoHoverTips.Loading];
 
 	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
 	{
-		if (CombatState is not { } combat || Owner.PlayerCombatState is not { } state ||
-			Owner.Creature.IsDead || CombatManager.Instance.IsOverOrEnding)
+		if (Owner.PlayerCombatState is not { } state || Owner.Creature.IsDead || CombatManager.Instance.IsOverOrEnding)
 			return;
 
-		int repeats = 1 + NagatoPlatingHistory.GetTotal(Owner) / DynamicVars["TriggerThreshold"].IntValue;
-		var plating = combat.CreateCard<PlatingOffering>(Owner);
-		plating.SourceCard = this;
-		if (IsUpgraded)
-			CardCmd.Upgrade(plating);
-
-		CardModel[] options =
-		[
-			plating,
-			combat.CreateCard<PlatingInvocation>(Owner)
-		];
-
-		for (int i = 0; i < repeats; i++)
+		foreach (var card in state.Hand.Cards.ToArray())
 		{
 			if (Owner.PlayerCombatState != state || Owner.Creature.IsDead || CombatManager.Instance.IsOverOrEnding)
 				break;
 
-			await NagatoChoiceCmd.Choose(choiceContext, Owner, options);
+			if (card == this || card.Pile != state.Hand || card.HasBeenRemovedFromState)
+				continue;
+
+			await NagatoLoadingPile.Load(choiceContext, card);
 		}
 	}
 
-	protected override void OnUpgrade() => DynamicVars["PlatingPower"].UpgradeValueBy(1m);
+	protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);
 }

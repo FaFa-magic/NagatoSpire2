@@ -16,6 +16,7 @@ public sealed class SacredLotsPower : NagatoPowerModel
 {
 	public override PowerType Type => PowerType.Buff;
 	public override PowerStackType StackType => PowerStackType.Counter;
+	protected override bool UsesPackedIcon => true;
 	public override PowerInstanceType InstanceType => PowerInstanceType.Instanced;
 	protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
 		[NagatoHoverTips.Loading, .. HoverTipFactory.FromAffliction<Sealed>()];

@@ -4,21 +4,21 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
-using MegaCrit.Sts2.Core.Models.Powers;
+using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
-using NagatoSpire2.NagatoSpire2Code.Powers;
 
 namespace NagatoSpire2.NagatoSpire2Code.Cards.Common;
 
-public sealed class Broadside() : NagatoCardModel(2, CardType.Attack, CardRarity.Common, TargetType.AllEnemies)
+public sealed class Broadside() : NagatoCardModel(0, CardType.Attack, CardRarity.Common, TargetType.AllEnemies)
 {
 	protected override IEnumerable<DynamicVar> CanonicalVars =>
 	[
-		new DamageVar(7m, ValueProp.Move),
-		new PowerVar<TemporaryPlatingPower>(3m)
+		new DamageVar(8m, ValueProp.Move),
+		new CardsVar(1),
+		new EnergyVar(1)
 	];
 
-	protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.FromPower<PlatingPower>()];
+	protected override IEnumerable<IHoverTip> AdditionalHoverTips => [EnergyHoverTip];
 
 	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
 	{
@@ -32,17 +32,23 @@ public sealed class Broadside() : NagatoCardModel(2, CardType.Attack, CardRarity
 			.Execute(choiceContext);
 
 		if (!CombatManager.Instance.IsOverOrEnding && !Owner.Creature.IsDead && Owner.PlayerCombatState == state)
-			await PowerCmd.Apply<TemporaryPlatingPower>(
-				choiceContext,
-				Owner.Creature,
-				DynamicVars["TemporaryPlatingPower"].BaseValue,
-				Owner.Creature,
-				this);
+			await CardPileCmd.Draw(choiceContext, DynamicVars.Cards.BaseValue, Owner);
 	}
 
-	protected override void OnUpgrade()
+	public override bool TryModifyEnergyCostInCombat(CardModel card, decimal originalCost, out decimal modifiedCost)
 	{
-		DynamicVars.Damage.UpgradeValueBy(2m);
-		DynamicVars["TemporaryPlatingPower"].UpgradeValueBy(1m);
+		modifiedCost = originalCost;
+		if (card != this || CombatState is not { } combat || Owner?.PlayerCombatState == null)
+			return false;
+
+		int playedThisTurn = CombatManager.Instance.History.CardPlaysFinished.Count(entry =>
+			entry.CardPlay.Player == Owner && entry.HappenedThisTurn(combat));
+		if (playedThisTurn <= 0)
+			return false;
+
+		modifiedCost += playedThisTurn * DynamicVars.Energy.BaseValue;
+		return true;
 	}
+
+	protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(3m);
 }
