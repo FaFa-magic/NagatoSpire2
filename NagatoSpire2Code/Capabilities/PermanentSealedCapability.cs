@@ -27,14 +27,14 @@ public sealed class PermanentSealedCapability : CardCapability, ICardDescription
 	}
 
 	public IEnumerable<CardDescriptionFragment> GetDescriptionFragments(CardDescriptionContext context) =>
-		context.Card.Affliction is Sealed ? [] :
+		context.Card.CombatState != null || context.Card.Affliction is Sealed ? [] :
 		[new CardDescriptionFragment(new LocString("afflictions", $"{ModelDb.Affliction<Sealed>().Id.Entry}.cardText"))];
 
 	public IEnumerable<IHoverTip> GetHoverTips(CardModel card) =>
-		card.Affliction is Sealed ? [] : HoverTipFactory.FromAffliction<Sealed>();
+		card.CombatState != null || card.Affliction is Sealed ? [] : HoverTipFactory.FromAffliction<Sealed>();
 
 	public IEnumerable<CardOverlayContribution> GetCardOverlays(CardOverlayContext context) =>
-		context.Card.Affliction is Sealed ? [] :
+		context.Card.CombatState != null || context.Card.Affliction is Sealed ? [] :
 		[CardOverlayContribution.FromScenePath("permanent_sealed", NSealedCardVfx.ScenePath)];
 
 	public IEnumerable<string> GetCardOverlayAssetPaths(CardModel card) => [NSealedCardVfx.ScenePath];

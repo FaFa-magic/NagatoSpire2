@@ -14,7 +14,7 @@ public sealed class RollingBarrage() : NagatoCardModel(2, CardType.Attack, CardR
 	protected override IEnumerable<DynamicVar> CanonicalVars =>
 	[
 		new CalculationBaseVar(12m),
-		new ExtraDamageVar(3m),
+		new ExtraDamageVar(1m),
 		new CalculatedDamageVar(ValueProp.Move).WithMultiplier((card, _) =>
 			NagatoTemporaryPowers.Count(card.Owner.Creature))
 	];

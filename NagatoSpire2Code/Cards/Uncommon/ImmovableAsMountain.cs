@@ -1,10 +1,13 @@
+using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
-using NagatoSpire2.NagatoSpire2Code.Commands;
+using MegaCrit.Sts2.Core.ValueProps;
 
 namespace NagatoSpire2.NagatoSpire2Code.Cards.Uncommon;
 
@@ -12,17 +15,40 @@ public sealed class ImmovableAsMountain() : NagatoCardModel(1, CardType.Skill, C
 {
 	public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 
-	protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<PlatingPower>(6m)];
+	protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<PlatingPower>(4m)];
 
 	protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.FromPower<PlatingPower>()];
 
-	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+	public override async Task AfterCardExhausted(PlayerChoiceContext choiceContext, CardModel card, bool causedByEthereal)
 	{
-		decimal missing = DynamicVars["PlatingPower"].BaseValue - Owner.Creature.GetPowerAmount<PlatingPower>();
-		if (missing > 0m)
-			await PowerCmd.Apply<PlatingPower>(choiceContext, Owner.Creature, missing, Owner.Creature, this);
+		if (card != this || Owner.Creature.IsDead || CombatManager.Instance.IsOverOrEnding)
+			return;
 
-		await NagatoPlatingCmd.Trigger(choiceContext, Owner);
+		await PowerCmd.Apply<PlatingPower>(
+			choiceContext,
+			Owner.Creature,
+			DynamicVars["PlatingPower"].BaseValue,
+			Owner.Creature,
+			this);
+	}
+
+	public override async Task AfterDamageReceived(
+		PlayerChoiceContext choiceContext,
+		Creature target,
+		DamageResult result,
+		ValueProp props,
+		Creature? dealer,
+		CardModel? cardSource)
+	{
+		if (target != Owner.Creature
+			|| result.UnblockedDamage <= 0
+			|| Owner.Creature.IsDead
+			|| CombatManager.Instance.IsOverOrEnding
+			|| HasBeenRemovedFromState
+			|| Pile is not { Type: not PileType.Exhaust and not PileType.Play })
+			return;
+
+		await CardCmd.Exhaust(choiceContext, this);
 	}
 
 	protected override void OnUpgrade() => DynamicVars["PlatingPower"].UpgradeValueBy(2m);

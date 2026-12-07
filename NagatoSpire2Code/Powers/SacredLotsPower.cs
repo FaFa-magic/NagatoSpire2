@@ -37,7 +37,8 @@ public sealed class SacredLotsPower : NagatoPowerModel
 		if (Owner.IsDead || CombatManager.Instance.IsOverOrEnding || player.PlayerCombatState != state)
 			return;
 		if (selected != null && cards.Contains(selected))
-			await CardPileCmd.AddGeneratedCardToCombat(selected, PileType.Draw, player, CardPilePosition.Random);
+			CardCmd.PreviewCardPileAdd(
+				await CardPileCmd.AddGeneratedCardToCombat(selected, PileType.Draw, player, CardPilePosition.Random));
 		foreach (var card in cards.Where(card => card != selected))
 		{
 			if (Owner.IsDead || CombatManager.Instance.IsOverOrEnding || player.PlayerCombatState != state)

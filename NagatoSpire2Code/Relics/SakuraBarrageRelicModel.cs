@@ -3,6 +3,7 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
+using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.Saves.Runs;
 using NagatoSpire2.NagatoSpire2Code.Cards.Token;
@@ -20,7 +21,12 @@ public abstract class SakuraBarrageRelicModel : NagatoRelicModel
 
 	protected abstract decimal SmallShellDamage { get; }
 
-	protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.FromCard<Shell>()];
+	protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
+	[
+		HoverTipFactory.Static(StaticHoverTip.Block),
+		HoverTipFactory.FromPower<PlatingPower>(),
+		HoverTipFactory.FromCard<Shell>()
+	];
 
 	[SavedProperty]
 	public bool Triggered
@@ -30,7 +36,6 @@ public abstract class SakuraBarrageRelicModel : NagatoRelicModel
 		{
 			AssertMutable();
 			_triggered = value;
-			Status = value ? RelicStatus.Disabled : RelicStatus.Normal;
 		}
 	}
 

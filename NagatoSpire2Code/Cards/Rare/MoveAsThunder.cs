@@ -17,6 +17,7 @@ public sealed class MoveAsThunder() : NagatoCardModel(3, CardType.Attack, CardRa
 
 	protected override IEnumerable<DynamicVar> CanonicalVars =>
 	[
+		new RepeatVar(7),
 		new CalculationBaseVar(0m),
 		new ExtraDamageVar(1m),
 		new CalculatedDamageVar(ValueProp.Move).WithMultiplier((card, _) => card.Owner.Creature.Block)
@@ -33,8 +34,9 @@ public sealed class MoveAsThunder() : NagatoCardModel(3, CardType.Attack, CardRa
 		if (CombatState is not { } combat)
 			return;
 
-		await NagatoPlatingCmd.TriggerAll(choiceContext, Owner);
-		await WindupPower.TriggerAll(choiceContext, Owner.Creature);
+		int triggers = DynamicVars.Repeat.IntValue;
+		await NagatoPlatingCmd.Trigger(choiceContext, Owner, triggers);
+		await WindupPower.Trigger(choiceContext, Owner.Creature, triggers);
 
 		if (!CombatManager.Instance.IsOverOrEnding && !Owner.Creature.IsDead && CombatState == combat)
 			await DamageCmd.Attack(DynamicVars.CalculatedDamage)

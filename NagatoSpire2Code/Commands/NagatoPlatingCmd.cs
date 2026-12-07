@@ -15,34 +15,22 @@ public static class NagatoPlatingCmd
 	private static readonly Action<PowerModel> FlashPower = AccessTools.MethodDelegate<Action<PowerModel>>(
 		AccessTools.DeclaredMethod(typeof(PowerModel), "Flash"));
 
-	public static async Task Trigger(PlayerChoiceContext choiceContext, Player player)
+	public static async Task Trigger(PlayerChoiceContext choiceContext, Player player, int count = 1)
 	{
-		if (CombatManager.Instance.IsOverOrEnding || player.Creature.IsDead ||
+		if (count <= 0 || CombatManager.Instance.IsOverOrEnding || player.Creature.IsDead ||
 			player.Creature.GetPower<PlatingPower>() is not { Amount: > 0 } plating)
 			return;
 
-		await Trigger(choiceContext, plating);
+		await Trigger(choiceContext, plating, count);
 	}
 
-	public static async Task TriggerAll(PlayerChoiceContext choiceContext, Player player)
+	internal static async Task Trigger(PlayerChoiceContext choiceContext, PlatingPower plating, int count = 1)
 	{
-		var creature = player.Creature;
-		var combat = creature.CombatState;
-		while (combat != null && creature.CombatState == combat && !CombatManager.Instance.IsOverOrEnding && !creature.IsDead &&
-			creature.GetPower<PlatingPower>() is { Amount: > 0 } plating)
-		{
-			int amount = plating.Amount;
-			await Trigger(choiceContext, plating);
-			if (creature.GetPower<PlatingPower>() is { } remaining && remaining.Amount >= amount)
-				break;
-		}
-	}
-
-	internal static async Task Trigger(PlayerChoiceContext choiceContext, PlatingPower plating)
-	{
+		if (count <= 0)
+			return;
 		var owner = plating.Owner;
 		var combatState = owner.CombatState;
-		int repeats = NavyHolidayPower.GetTriggerCount(owner, plating.Amount);
+		int repeats = NavyHolidayPower.GetTriggerCount(owner, plating.Amount, count);
 		for (int i = 0; i < repeats; i++)
 		{
 			if (CombatManager.Instance.IsOverOrEnding || owner.IsDead || owner.CombatState != combatState ||

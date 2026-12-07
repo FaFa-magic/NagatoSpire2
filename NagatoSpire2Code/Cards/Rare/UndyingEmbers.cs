@@ -8,6 +8,7 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.ValueProps;
 using NagatoSpire2.NagatoSpire2Code.Combat;
 using NagatoSpire2.NagatoSpire2Code.HoverTips;
+using NagatoSpire2.NagatoSpire2Code.Keywords;
 
 namespace NagatoSpire2.NagatoSpire2Code.Cards.Rare;
 
@@ -38,5 +39,5 @@ public sealed class UndyingEmbers() : NagatoCardModel(0, CardType.Attack, CardRa
 			await NagatoLoadingPile.Load(choiceContext, this);
 	}
 
-	protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(3m);
+	protected override void OnUpgrade() => AddKeyword(NagatoKeywords.Readiness);
 }

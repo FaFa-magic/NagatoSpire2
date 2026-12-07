@@ -40,13 +40,17 @@ public sealed class SacredBoundary() : NagatoCardModel(1, CardType.Skill, CardRa
 				RequireManualConfirmation = true,
 				Cancelable = false
 			},
-			affliction.CanAfflict)).ToArray();
+			card => card.Affliction is Sealed || affliction.CanAfflict(card))).ToArray();
 
 		foreach (var card in selected)
 		{
 			if (CombatManager.Instance.IsOverOrEnding || Owner.Creature.IsDead || Owner.PlayerCombatState != state)
 				break;
-			if (card.Pile == state.DrawPile && affliction.CanAfflict(card))
+			if (card.Pile != state.DrawPile)
+				continue;
+			if (card.Affliction is Sealed)
+				CardCmd.ClearAffliction(card);
+			else if (affliction.CanAfflict(card))
 				await CardCmd.Afflict<Sealed>(card, 1m);
 		}
 	}

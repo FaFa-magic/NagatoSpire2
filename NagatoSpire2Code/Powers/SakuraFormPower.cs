@@ -5,19 +5,32 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Models;
 using NagatoSpire2.NagatoSpire2Code.Afflictions;
 
 namespace NagatoSpire2.NagatoSpire2Code.Powers;
 
 public sealed class SakuraFormPower : NagatoPowerModel
 {
+	private CardModel? _doubledCard;
+
 	protected override bool UsesPackedIcon => true;
 
 	public override PowerType Type => PowerType.Buff;
 
 	public override PowerStackType StackType => PowerStackType.Counter;
 
-	public override async Task BeforeSideTurnEnd(
+	public override int ModifyCardPlayCount(CardModel card, Creature? target, int playCount) =>
+		card == _doubledCard ? playCount + 1 : playCount;
+
+	public override Task AfterModifyingCardPlayCount(CardModel card)
+	{
+		if (card == _doubledCard)
+			_doubledCard = null;
+		return Task.CompletedTask;
+	}
+
+	public override async Task AfterSideTurnEndLate(
 		PlayerChoiceContext choiceContext,
 		CombatSide side,
 		IEnumerable<Creature> participants)
@@ -30,9 +43,10 @@ public sealed class SakuraFormPower : NagatoPowerModel
 			|| Amount <= 0)
 			return;
 
-		int repeats = Amount;
-		for (int i = 0; i < repeats; i++)
+		int triggered = 0;
+		while (triggered < Amount)
 		{
+			triggered++;
 			if (Owner.IsDead
 				|| CombatManager.Instance.IsOverOrEnding
 				|| player.PlayerCombatState != state
@@ -59,10 +73,25 @@ public sealed class SakuraFormPower : NagatoPowerModel
 				|| player.PlayerCombatState != state)
 				continue;
 
-			if (selected.Affliction is Sealed seal)
-				await seal.Play(choiceContext);
-			else
-				await CardCmd.AutoPlay(choiceContext, selected, null);
+			_doubledCard = selected;
+			try
+			{
+				if (selected.Affliction is Sealed seal)
+					await seal.Play(choiceContext);
+				else
+					await CardCmd.AutoPlay(choiceContext, selected, null);
+			}
+			finally
+			{
+				if (_doubledCard == selected)
+					_doubledCard = null;
+			}
 		}
+	}
+
+	protected override void AfterCloned()
+	{
+		base.AfterCloned();
+		_doubledCard = null;
 	}
 }

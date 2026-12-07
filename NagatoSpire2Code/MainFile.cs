@@ -148,7 +148,7 @@ public static class MainFile
 		platingPatcher.RegisterPatch<NagatoPlatingTriggerPatch>();
 		platingPatcher.RegisterPatch<NagatoPlatingTurnStartPatch>();
 		platingPatcher.RegisterPatch<NagatoTemporaryPlatingRemovalPatch>();
-		platingPatcher.RegisterPatch<NagatoDexterityPlatingPatch>();
+		platingPatcher.RegisterPatch<NagatoCardBlockToPlatingPatch>();
 		if (!platingPatcher.PatchAll())
 			throw new InvalidOperationException("Critical Nagato Plating patches failed.");
 

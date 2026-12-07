@@ -217,6 +217,7 @@ public static class NagatoLoadingPile
 				var result = await CardPileCmd.AddGeneratedCardToCombat(shell, PileType.Draw, player, CardPilePosition.Bottom);
 				if (!result.success)
 					throw new InvalidOperationException("Could not add packed Shell to the draw pile.");
+				shell.Pile?.InvokeCardAddFinished();
 				return true;
 			}
 			catch
@@ -254,6 +255,8 @@ public static class NagatoLoadingPile
 				if (loading.Playing.ContainsKey(card))
 					continue;
 				card.HasBeenRemovedFromState = false;
+				if (player.Creature.CombatState is { } combat && !combat.ContainsCard(card))
+					combat.AddCard(card, player);
 				if (card.Owner != player)
 					await CardPileCmd.GiveToAnotherPlayer(card, player, PileType.Play);
 				else

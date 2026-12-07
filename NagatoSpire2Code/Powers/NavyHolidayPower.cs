@@ -15,12 +15,13 @@ public sealed class NavyHolidayPower : NagatoPowerModel
 	protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
 		[HoverTipFactory.FromPower<PlatingPower>(), HoverTipFactory.FromPower<WindupPower>()];
 
-	internal static int GetTriggerCount(Creature creature, int available)
+	internal static int GetTriggerCount(Creature creature, int available, int baseCount = 1)
 	{
-		if (available <= 1 || creature.GetPower<NavyHolidayPower>() is not { Amount: > 0 } holiday)
-			return 1;
+		int actualBase = Math.Min(baseCount, available);
+		if (available <= actualBase || creature.GetPower<NavyHolidayPower>() is not { Amount: > 0 } holiday)
+			return actualBase;
 
 		holiday.Flash();
-		return 1 + Math.Min(holiday.Amount, available - 1);
+		return actualBase + Math.Min(holiday.Amount, available - actualBase);
 	}
 }

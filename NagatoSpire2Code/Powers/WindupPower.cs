@@ -21,24 +21,20 @@ public sealed class WindupPower : NagatoPowerModel
 	public override Task BeforeSideTurnEndEarly(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants) =>
 		participants.Contains(Owner) ? Trigger(choiceContext, deferExpiration: true) : Task.CompletedTask;
 
-	internal static async Task TriggerAll(PlayerChoiceContext choiceContext, Creature creature)
+	internal static async Task Trigger(PlayerChoiceContext choiceContext, Creature creature, int count = 1)
 	{
-		var combat = creature.CombatState;
-		while (combat != null && creature.CombatState == combat && !CombatManager.Instance.IsOverOrEnding && !creature.IsDead &&
-			creature.GetPower<WindupPower>() is { Amount: > 0 } windup)
-		{
-			int amount = windup.Amount;
-			await windup.Trigger(choiceContext, deferExpiration: false);
-			if (creature.GetPower<WindupPower>() is { } remaining && remaining.Amount >= amount)
-				break;
-		}
+		if (count <= 0 || CombatManager.Instance.IsOverOrEnding || creature.IsDead ||
+			creature.GetPower<WindupPower>() is not { Amount: > 0 } windup)
+			return;
+
+		await windup.Trigger(choiceContext, deferExpiration: false, count: count);
 	}
 
-	private async Task Trigger(PlayerChoiceContext choiceContext, bool deferExpiration)
+	private async Task Trigger(PlayerChoiceContext choiceContext, bool deferExpiration, int count = 1)
 	{
-		if (CombatManager.Instance.IsOverOrEnding || Owner.IsDead || Amount <= 0 || Owner.CombatState is not { } combat)
+		if (count <= 0 || CombatManager.Instance.IsOverOrEnding || Owner.IsDead || Amount <= 0 || Owner.CombatState is not { } combat)
 			return;
-		int repeats = NavyHolidayPower.GetTriggerCount(Owner, Amount);
+		int repeats = NavyHolidayPower.GetTriggerCount(Owner, Amount, count);
 		for (int i = 0; i < repeats && CanTrigger(); i++)
 		{
 			Flash();
