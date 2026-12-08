@@ -10,7 +10,7 @@ namespace NagatoSpire2.NagatoSpire2Code.Cards.Rare;
 
 public sealed class NoRetreat() : NagatoCardModel(0, CardType.Skill, CardRarity.Rare, TargetType.Self)
 {
-	protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<PlatingPower>(8m)];
+	protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<PlatingPower>(9m)];
 
 	protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.FromPower<PlatingPower>()];
 

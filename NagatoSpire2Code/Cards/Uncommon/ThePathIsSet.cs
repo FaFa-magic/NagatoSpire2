@@ -13,7 +13,7 @@ public sealed class ThePathIsSet() : NagatoCardModel(2, CardType.Attack, CardRar
 {
 	protected override IEnumerable<DynamicVar> CanonicalVars =>
 	[
-		new DamageVar(8m, ValueProp.Move),
+		new DamageVar(7m, ValueProp.Move),
 		new CalculationBaseVar(2m),
 		new CalculationExtraVar(1m),
 		new CalculatedVar("CalculatedHits").WithMultiplier((card, _) =>

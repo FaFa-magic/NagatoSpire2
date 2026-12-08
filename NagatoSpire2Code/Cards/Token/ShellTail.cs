@@ -7,6 +7,7 @@ using MegaCrit.Sts2.Core.Models.CardPools;
 using NagatoSpire2.NagatoSpire2Code.Characters;
 using NagatoSpire2.NagatoSpire2Code.Powers;
 using STS2RitsuLib.Interop.AutoRegistration;
+using STS2RitsuLib.Scaffolding.Content;
 
 namespace NagatoSpire2.NagatoSpire2Code.Cards.Token;
 
@@ -14,6 +15,12 @@ namespace NagatoSpire2.NagatoSpire2Code.Cards.Token;
 public sealed class ShellTail() : NagatoCardModel(2, CardType.Power, CardRarity.Token, TargetType.Self)
 {
 	public override CardPoolModel VisualCardPool => ModelDb.CardPool<NagatoCardPool>();
+
+	internal override bool UsesDedicatedCardChrome => true;
+
+	internal override string CustomTypePlaquePath => "res://NagatoSpire2/images/card_frames/ordnance_type_plaque.png";
+
+	public override CardAssetProfile AssetProfile => CreateOrdnanceAssetProfile("power");
 
 	protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<ShellTailPower>(50m)];
 

@@ -17,7 +17,7 @@ public sealed class SakuraDance() : NagatoCardModel(2, CardType.Attack, CardRari
 {
 	protected override IEnumerable<DynamicVar> CanonicalVars =>
 	[
-		new DamageVar(6m, ValueProp.Move),
+		new DamageVar(5m, ValueProp.Move),
 		new IntVar("Hits", 2)
 	];
 

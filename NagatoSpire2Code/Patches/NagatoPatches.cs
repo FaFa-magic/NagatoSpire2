@@ -22,12 +22,15 @@ namespace NagatoSpire2.NagatoSpire2Code.Patches;
 [HarmonyAfter("com.ritsukage.sts2-RitsuLib.framework-content-assets")]
 internal sealed class NagatoCardChromePatch : IPatchMethod
 {
+	private const string CardFramesPathPrefix =
+		"res://NagatoSpire2/images/card_frames/";
 	private const string PlaquePathPrefix =
 		"res://NagatoSpire2/images/card_frames/nagato_type_plaque_";
 
 	private static readonly ConditionalWeakTable<NinePatchRect, OriginalPlaqueState> OriginalPlaques = new();
 	private static readonly ConditionalWeakTable<TextureRect, OriginalTextureLayout> OriginalLayouts = new();
 	private static readonly ConditionalWeakTable<NCard, AppliedFrameMode> AppliedModes = new();
+	private static readonly Dictionary<string, Texture2D?> CustomPlaqueCache = new(StringComparer.Ordinal);
 	private static readonly Action<NCard>? RefreshCardPortrait =
 		AccessTools.Method(typeof(NCard), "UpdatePortrait") is { } method
 			? AccessTools.MethodDelegate<Action<NCard>>(method)
@@ -63,6 +66,14 @@ internal sealed class NagatoCardChromePatch : IPatchMethod
 	{
 		if (__instance.Model is NagatoCardModel nagatoModel)
 		{
+			if (nagatoModel.UsesDedicatedCardChrome)
+			{
+				AppliedModes.Remove(__instance);
+				UpdateToriiLayout(__instance, useToriiChrome: false);
+				ApplyDedicatedChrome(__instance, nagatoModel);
+				return;
+			}
+
 			var currentMode = NagatoConfigPage.CardFrameBinding.Read();
 			if (__originalMethod.Name == "UpdateVisuals")
 			{
@@ -90,6 +101,8 @@ internal sealed class NagatoCardChromePatch : IPatchMethod
 				RestoreChromeIfNeeded(__instance, nagatoModel, typePlaque);
 				return;
 			}
+
+			RestoreUnfilteredMaterial(__instance.GetNodeOrNull<TextureRect>("%Frame"), nagatoModel.FrameMaterial);
 
 			// Ancient cards have separate border/banner nodes; only their type plaque
 			// is customized here. Leave the established Ancient frame binding intact.
@@ -203,8 +216,57 @@ internal sealed class NagatoCardChromePatch : IPatchMethod
 		return texture;
 	}
 
+	private static void ApplyDedicatedChrome(NCard card, NagatoCardModel model)
+	{
+		ApplyUnfilteredMaterial(card.GetNodeOrNull<TextureRect>("%Frame"));
+		ApplyUnfilteredMaterial(card.GetNodeOrNull<TextureRect>("%PortraitBorder"));
+		ApplyUnfilteredMaterial(card.GetNodeOrNull<TextureRect>("%TitleBanner"));
+
+		NinePatchRect? typePlaque = card.GetNodeOrNull<NinePatchRect>("%TypePlaque");
+		if (typePlaque == null)
+			return;
+
+		if (model.CustomTypePlaquePath is { Length: > 0 } plaquePath)
+		{
+			OriginalPlaques.GetValue(typePlaque, static plaque => new OriginalPlaqueState(plaque));
+			Texture2D? texture = LoadCachedTexture(plaquePath);
+			if (texture != null)
+				typePlaque.Texture = texture;
+
+			ApplyUnfilteredMaterial(typePlaque);
+		}
+		else
+		{
+			RestoreChromeIfNeeded(card, model, typePlaque);
+		}
+	}
+
+	private static void ApplyUnfilteredMaterial(CanvasItem? node)
+	{
+		if (node == null)
+			return;
+
+		node.UseParentMaterial = false;
+		node.Material = NagatoCardModel.UnfilteredChromeMaterial;
+	}
+
+	private static Texture2D? LoadCachedTexture(string path)
+	{
+		if (CustomPlaqueCache.TryGetValue(path, out Texture2D? cached) &&
+			cached != null && GodotObject.IsInstanceValid(cached))
+			return cached;
+
+		Texture2D? loaded = ResourceLoader.Load<Texture2D>(
+			path,
+			null,
+			ResourceLoader.CacheMode.Reuse);
+		CustomPlaqueCache[path] = loaded;
+		return loaded;
+	}
+
 	private static void RestoreChromeIfNeeded(NCard card, CardModel? model, NinePatchRect? typePlaque)
 	{
+		RestoreUnfilteredMaterial(card.GetNodeOrNull<TextureRect>("%Frame"), model?.FrameMaterial);
 		Material? bannerMaterial = model?.BannerMaterial;
 		RestoreUnfilteredMaterial(card.GetNodeOrNull<TextureRect>("%PortraitBorder"), bannerMaterial);
 		RestoreUnfilteredMaterial(card.GetNodeOrNull<TextureRect>("%TitleBanner"), bannerMaterial);
@@ -214,7 +276,7 @@ internal sealed class NagatoCardChromePatch : IPatchMethod
 
 		if (OriginalPlaques.TryGetValue(typePlaque, out OriginalPlaqueState? original))
 		{
-			if (typePlaque.Texture?.ResourcePath.StartsWith(PlaquePathPrefix, StringComparison.Ordinal) == true)
+			if (typePlaque.Texture?.ResourcePath.StartsWith(CardFramesPathPrefix, StringComparison.Ordinal) == true)
 				typePlaque.Texture = original.Texture;
 
 			if (typePlaque.Material == NagatoCardModel.UnfilteredChromeMaterial)

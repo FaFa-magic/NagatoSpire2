@@ -9,6 +9,7 @@ using NagatoSpire2.NagatoSpire2Code.Characters;
 using NagatoSpire2.NagatoSpire2Code.Combat;
 using STS2RitsuLib.Interop.AutoRegistration;
 using STS2RitsuLib.Models.Capabilities;
+using STS2RitsuLib.Scaffolding.Content;
 
 namespace NagatoSpire2.NagatoSpire2Code.Cards.Token;
 
@@ -20,6 +21,19 @@ public sealed class Shell() : NagatoCardModel(0, CardType.Status, CardRarity.Sta
 	public override bool CanBeGeneratedInCombat => false;
 
 	public override int MaxUpgradeLevel => 0;
+
+	internal override bool UsesDedicatedCardChrome => true;
+
+	internal override string CustomTypePlaquePath => "res://NagatoSpire2/images/card_frames/shell_type_plaque.png";
+
+	public override CardAssetProfile AssetProfile => new(
+		PortraitPath: "res://NagatoSpire2/images/cards/Shell.png",
+		FramePath: "res://NagatoSpire2/images/card_frames/shell_frame.png",
+		FrameMaterial: UnfilteredChromeMaterial,
+		BannerTexturePath: "res://NagatoSpire2/images/card_frames/shell_banner.png",
+		BannerMaterial: UnfilteredChromeMaterial,
+		PortraitBorderPath: "res://NagatoSpire2/images/card_frames/shell_portrait_border.png",
+		PortraitBorderMaterial: UnfilteredChromeMaterial);
 
 	internal IReadOnlyList<PackedShellCapability.Entry> Contents =>
 		this.Capability<PackedShellCapability>()?.Entries ?? [];

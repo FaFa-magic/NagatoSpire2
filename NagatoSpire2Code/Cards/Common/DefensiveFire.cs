@@ -45,5 +45,5 @@ public sealed class DefensiveFire() : NagatoCardModel(1, CardType.Skill, CardRar
 			await NagatoLoadingPile.Load(choiceContext, selected);
 	}
 
-	protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(2m);
+	protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(3m);
 }

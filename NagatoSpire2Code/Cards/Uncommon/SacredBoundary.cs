@@ -15,7 +15,7 @@ public sealed class SacredBoundary() : NagatoCardModel(1, CardType.Skill, CardRa
 {
 	public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 
-	protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(2)];
+	protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(3)];
 
 	protected override IEnumerable<IHoverTip> AdditionalHoverTips => HoverTipFactory.FromAffliction<Sealed>();
 

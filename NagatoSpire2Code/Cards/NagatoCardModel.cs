@@ -23,6 +23,19 @@ public abstract class NagatoCardModel : ModCardTemplate
 	internal static bool IsToriiFrameMode =>
 		NagatoConfigPage.CardFrameBinding.Read() == NagatoCardFrameMode.卡框一;
 
+	internal virtual bool UsesDedicatedCardChrome => false;
+
+	internal virtual string? CustomTypePlaquePath => null;
+
+	protected CardAssetProfile CreateOrdnanceAssetProfile(string typeSuffix) => new(
+		PortraitPath: $"res://NagatoSpire2/images/cards/{GetType().Name}.png",
+		FramePath: $"res://NagatoSpire2/images/card_frames/ordnance_{typeSuffix}.png",
+		FrameMaterial: UnfilteredChromeMaterial,
+		BannerTexturePath: "res://NagatoSpire2/images/card_frames/ordnance_banner.png",
+		BannerMaterial: UnfilteredChromeMaterial,
+		PortraitBorderPath: $"res://NagatoSpire2/images/card_frames/ordnance_portrait_border_{typeSuffix}.png",
+		PortraitBorderMaterial: UnfilteredChromeMaterial);
+
 	protected NagatoCardModel(
 		int energyCost,
 		CardType type,
