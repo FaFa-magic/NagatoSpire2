@@ -34,24 +34,18 @@ public sealed class CourtOffering() : NagatoCardModel(3, CardType.Skill, CardRar
 			return false;
 
 		var hand = state.Hand.Cards;
-		int selfIndex = -1;
-		int targetIndex = -1;
 		for (int i = 0; i < hand.Count; i++)
 		{
-			if (hand[i] == this)
-				selfIndex = i;
-			else if (hand[i] == card)
-				targetIndex = i;
+			if (hand[i] != this)
+				continue;
+
+			if (i > 0 && hand[i - 1] == card)
+				modifiedCost -= DynamicVars.Energy.BaseValue;
+			else if (i + 1 < hand.Count && hand[i + 1] == card)
+				modifiedCost += DynamicVars.Energy.BaseValue;
+			return modifiedCost != originalCost;
 		}
-
-		if (selfIndex < 0 || targetIndex < 0)
-			return false;
-
-		decimal delta = DynamicVars.Energy.BaseValue;
-		modifiedCost = targetIndex < selfIndex
-			? originalCost - delta
-			: originalCost + delta;
-		return true;
+		return false;
 	}
 
 	public override Task AfterCardChangedPiles(CardModel card, PileType oldPileType, AbstractModel? clonedBy)

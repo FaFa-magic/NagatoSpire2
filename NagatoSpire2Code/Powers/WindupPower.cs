@@ -18,19 +18,13 @@ public sealed class WindupPower : NagatoPowerModel
 		BigIconPath: "res://images/powers/prep_time_power.png");
 	protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.FromPower<VigorPower>()];
 
-	public override Task BeforeSideTurnEndEarly(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants) =>
-		participants.Contains(Owner) ? Trigger(choiceContext, deferExpiration: true) : Task.CompletedTask;
+	public override Task AfterSideTurnEndLate(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants) =>
+		participants.Contains(Owner) ? Trigger(choiceContext, 1) : Task.CompletedTask;
 
-	internal static async Task Trigger(PlayerChoiceContext choiceContext, Creature creature, int count = 1)
-	{
-		if (count <= 0 || CombatManager.Instance.IsOverOrEnding || creature.IsDead ||
-			creature.GetPower<WindupPower>() is not { Amount: > 0 } windup)
-			return;
+	internal static Task Trigger(PlayerChoiceContext choiceContext, Creature creature, int count = 1) =>
+		creature.GetPower<WindupPower>()?.Trigger(choiceContext, count) ?? Task.CompletedTask;
 
-		await windup.Trigger(choiceContext, deferExpiration: false, count: count);
-	}
-
-	private async Task Trigger(PlayerChoiceContext choiceContext, bool deferExpiration, int count = 1)
+	private async Task Trigger(PlayerChoiceContext choiceContext, int count)
 	{
 		if (count <= 0 || CombatManager.Instance.IsOverOrEnding || Owner.IsDead || Amount <= 0 || Owner.CombatState is not { } combat)
 			return;
@@ -38,10 +32,7 @@ public sealed class WindupPower : NagatoPowerModel
 		for (int i = 0; i < repeats && CanTrigger(); i++)
 		{
 			Flash();
-			if (deferExpiration)
-				await TemporaryVigorPower.ApplyDeferred(choiceContext, Owner, Amount, Owner, null);
-			else
-				await PowerCmd.Apply<TemporaryVigorPower>(choiceContext, Owner, Amount, Owner, null);
+			await PowerCmd.Apply<TemporaryVigorPower>(choiceContext, Owner, Amount, Owner, null);
 			if (!CanTrigger())
 				break;
 			await PowerCmd.ModifyAmount(choiceContext, this, -1m, null, null);

@@ -21,6 +21,8 @@ public abstract class SakuraBarrageRelicModel : NagatoRelicModel
 
 	protected abstract decimal SmallShellDamage { get; }
 
+	protected virtual int ShellsRequired => 1;
+
 	protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
 	[
 		HoverTipFactory.Static(StaticHoverTip.Block),
@@ -52,6 +54,10 @@ public abstract class SakuraBarrageRelicModel : NagatoRelicModel
 			|| cardPlay.Card is not Shell
 			|| Owner.Creature.IsDead
 			|| CombatManager.Instance.IsOverOrEnding)
+			return;
+
+		if (ShellsRequired > 1 && CombatManager.Instance.History.CardPlaysFinished.Count(entry =>
+			entry.CardPlay.Player == Owner && entry.CardPlay.Card is Shell) < ShellsRequired)
 			return;
 
 		Triggered = true;

@@ -31,8 +31,11 @@ public sealed class LayeredKaguraPower : NagatoPowerModel
 				state.Hand.Cards.Count == 0)
 				break;
 			Flash();
-			var card = (await CardSelectCmd.FromHand(choiceContext, player,
-				new CardSelectorPrefs(SelectionScreenPrompt, 1), filter: null, source: this)).FirstOrDefault();
+			var prefs = new CardSelectorPrefs(SelectionScreenPrompt, 1)
+			{
+				RequireManualConfirmation = state.Hand.Cards.Count > 1
+			};
+			var card = (await CardSelectCmd.FromSimpleGrid(choiceContext, state.Hand.Cards, player, prefs)).FirstOrDefault();
 			if (Owner.IsDead || CombatManager.Instance.IsOverOrEnding || player.PlayerCombatState != state)
 				break;
 			if (card?.Owner != player || card.HasBeenRemovedFromState || card.Pile != state.Hand)

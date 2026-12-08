@@ -12,11 +12,6 @@ namespace NagatoSpire2.NagatoSpire2Code.Powers;
 
 public sealed class TemporaryVigorPower : NagatoTempPowerModel<VigorPower, VigorPower>
 {
-	private sealed class Data
-	{
-		public int DeferredAmount;
-	}
-
 	private int _internalChanges;
 
 	public override PowerAssetProfile AssetProfile => new(
@@ -27,28 +22,6 @@ public sealed class TemporaryVigorPower : NagatoTempPowerModel<VigorPower, Vigor
 	public override LocString Title => new("powers", Id.Entry + ".title");
 
 	protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.FromPower<VigorPower>()];
-
-	protected override object InitInternalData() => new Data();
-
-	internal static async Task ApplyDeferred(
-		PlayerChoiceContext choiceContext,
-		Creature target,
-		decimal amount,
-		Creature? applier,
-		CardModel? cardSource)
-	{
-		var power = await PowerCmd.Apply<TemporaryVigorPower>(choiceContext, target, amount, applier, cardSource);
-		if (power != null && target.Powers.Contains(power))
-			power.DeferForNextTurn((int)amount);
-	}
-
-	private void DeferForNextTurn(int amount)
-	{
-		if (amount <= 0)
-			return;
-		var data = GetInternalData<Data>();
-		data.DeferredAmount = Math.Min(Amount, data.DeferredAmount + amount);
-	}
 
 	public override async Task AfterPowerAmountChanged(
 		PlayerChoiceContext choiceContext,
@@ -84,11 +57,6 @@ public sealed class TemporaryVigorPower : NagatoTempPowerModel<VigorPower, Vigor
 			return Task.CompletedTask;
 
 		int deducted = Math.Min(amount, Amount);
-		var data = GetInternalData<Data>();
-		int remaining = Amount - deducted;
-		if (data.DeferredAmount > remaining)
-			data.DeferredAmount = remaining;
-
 		IgnoreNextInstance();
 		return PowerCmd.ModifyAmount(choiceContext, this, -deducted, null, null, true);
 	}
@@ -101,34 +69,8 @@ public sealed class TemporaryVigorPower : NagatoTempPowerModel<VigorPower, Vigor
 		if (!participants.Contains(Owner) || !Owner.Powers.Contains(this))
 			return;
 
-		var data = GetInternalData<Data>();
-		int deferred = Math.Min(data.DeferredAmount, Amount);
-		int expiring = Amount - deferred;
-		data.DeferredAmount = 0;
-
-		if (expiring <= 0)
-			return;
-
 		Flash();
-		if (expiring >= Amount)
-		{
-			await PowerCmd.Remove(this);
-			return;
-		}
-
-		await Consume(choiceContext, expiring);
-		if (Owner.GetPower<VigorPower>() is { Amount: > 0 } vigor)
-		{
-			_internalChanges++;
-			try
-			{
-				await PowerCmd.ModifyAmount(choiceContext, vigor, -Math.Min(expiring, vigor.Amount), null, null);
-			}
-			finally
-			{
-				_internalChanges--;
-			}
-		}
+		await PowerCmd.Remove(this);
 	}
 
 	public override async Task AfterRemoved(Creature oldOwner)

@@ -20,7 +20,8 @@ public sealed class DivineDecreeWrathPower : NagatoPowerModel, ITemporaryPower
 
 	public override decimal ModifyDamageMultiplicative(Creature? target, decimal amount, ValueProp props,
 		Creature? dealer, CardModel? cardSource, CardPlay? cardPlay) =>
-		dealer == Owner || dealer != null && Owner.Pets.Contains(dealer) ? 2m : 1m;
+		props.IsPoweredAttack() && cardSource?.Type == CardType.Attack &&
+		(dealer == Owner || dealer != null && Owner.Pets.Contains(dealer)) ? 2m : 1m;
 
 	public override Task AfterSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants) =>
 		participants.Contains(Owner) ? PowerCmd.Remove(this) : Task.CompletedTask;
