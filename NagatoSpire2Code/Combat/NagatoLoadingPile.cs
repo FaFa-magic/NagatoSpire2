@@ -12,6 +12,7 @@ using NagatoSpire2.NagatoSpire2Code.Characters;
 using NagatoSpire2.NagatoSpire2Code.Keywords;
 using NagatoSpire2.NagatoSpire2Code.Nodes.Ui;
 using NagatoSpire2.NagatoSpire2Code.Powers;
+using NagatoSpire2.NagatoSpire2Code.Relics;
 using STS2RitsuLib.CardPiles;
 using STS2RitsuLib.Models.Capabilities;
 
@@ -25,6 +26,7 @@ public static class NagatoLoadingPile
 
 	private sealed class LoadingState
 	{
+		public bool HasLoaded;
 		public bool Resolving;
 		public int LastPackTurn;
 		public int Sequence;
@@ -46,15 +48,23 @@ public static class NagatoLoadingPile
 		{
 			Style = ModCardPileUiStyle.Headless,
 			IconPath = "res://NagatoSpire2/images/ui/loading/loading_shell_icon.tres",
-			VisibleWhen = context => context.Player is { PlayerCombatState: not null } player &&
-				!player.Creature.IsDead && !CombatManager.Instance.IsOverOrEnding &&
-				(player.Character is NagatoCharacter || context.Pile is { Cards.Count: > 0 }),
+			VisibleWhen = context => context.Player is { } player && HasLoadingPile(player) &&
+				!player.Creature.IsDead && !CombatManager.Instance.IsOverOrEnding,
 			View = new ModCardPileViewSpec { EnableCardInspect = true },
 			OnOpen = NNagatoLoadingPile.Open,
 			FlightTargetPositionResolver = NNagatoLoadingPile.GetFlightTarget
 		});
 
 	private static LoadingState GetState(Player player) => States.GetOrCreateValue(player.PlayerCombatState!);
+
+	internal static bool HasLoadingPile(Player player) => player.PlayerCombatState is { } state &&
+		(player.Character is NagatoCharacter || States.TryGetValue(state, out var loading) && loading.HasLoaded);
+
+	internal static void OnCardAdded(CardPile pile, CardModel card)
+	{
+		if (pile.Type == PileType && card.Owner?.PlayerCombatState is { } state)
+			States.GetOrCreateValue(state).HasLoaded = true;
+	}
 
 	public static IReadOnlyList<CardModel> GetCards(Player player) => player.PlayerCombatState == null ? [] :
 		PileType.GetPile(player).Cards.Where(card => !card.HasBeenRemovedFromState)
@@ -73,8 +83,8 @@ public static class NagatoLoadingPile
 
 	public static bool CanLoadManually(CardModel card)
 	{
-		if (card.Owner is not { Character: NagatoCharacter, PlayerCombatState: { Phase: PlayerTurnPhase.Play } state } player ||
-			!CanResolve(player, state) || !player.IsActiveForHooks || card.Pile != state.Hand)
+		if (card.Owner is not { PlayerCombatState: { Phase: PlayerTurnPhase.Play } state } player ||
+			!HasLoadingPile(player) || !CanResolve(player, state) || !player.IsActiveForHooks || card.Pile != state.Hand)
 			return false;
 
 		int cost = GetCurrentCost(card);
@@ -163,6 +173,8 @@ public static class NagatoLoadingPile
 	{
 		if (CanResolve(player, state) && card.Keywords.Contains(NagatoKeywords.Readiness))
 			await CardPileCmd.Draw(choiceContext, 1m, player);
+		if (card.Type == CardType.Power && CanResolve(player, state) && player.GetRelic<LoadingBell>() is { IsMelted: false } bell)
+			await bell.AfterPowerLoaded(choiceContext);
 		if (CanResolve(player, state) && player.Creature.GetPower<SoulWelcomingPower>() is { } soulWelcoming)
 			await soulWelcoming.AfterLoad(choiceContext);
 		if (CanResolve(player, state) && player.Creature.GetPower<SalvoFirePower>() is { } salvoFire)

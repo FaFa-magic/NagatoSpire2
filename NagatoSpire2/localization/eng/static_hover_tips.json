@@ -2,7 +2,7 @@
   "NAGATO_SPIRE2_DIAMOND.title": "Diamonds",
   "NAGATO_SPIRE2_DIAMOND.description": "Nagato's currency.\nGain 1 after each Boss victory.\nPersists across runs within this profile, shared between singleplayer and multiplayer.",
   "NAGATO_SPIRE2_LOADING.title": "Load",
-  "NAGATO_SPIRE2_LOADING.description": "Right-click a card in your hand to Load it, starting at 0 cost. Each next card must cost 1 more than the last card's recorded cost.\nAfter your turn ends, pack loaded cards into a [gold]Shell[/gold] and put it on the bottom of your draw pile.",
+  "NAGATO_SPIRE2_LOADING.description": "Click Nagato holding a shell above a card in your hand to Load it. Start at 0 cost. Each next card must cost 1 more than the last card cost when loaded.\nAfter your turn ends, pack loaded cards into a [gold]Shell[/gold] and put it on the bottom of your draw pile.",
   "NAGATO_SPIRE2_CARDPILE_LOADING_PILE.title": "Loading Area",
   "NAGATO_SPIRE2_CARDPILE_LOADING_PILE.description": "Cards are listed in loading order.\nAt turn end they are packed into a Shell, which plays them in order.",
   "NAGATO_SPIRE2_CARDPILE_LOADING_PILE.empty": "The Loading area is empty.",

@@ -53,7 +53,7 @@
   "NAGATO_SPIRE2_POWER_LAYERED_KAGURA_POWER.selectionScreenPrompt": "[gold]リプレイ[/gold]を付与するカードを選ぶ。",
   "NAGATO_SPIRE2_POWER_LAYERED_KAGURA_POWER.smartDescription": "自分のターン開始時、[gold]手札[/gold]のカード1枚に[gold]リプレイ[/gold]を付与する。\nそのコストは{Energy:energyIcons()}増加する。\nこの効果は[blue]{Amount}[/blue]回発動する。",
   "NAGATO_SPIRE2_POWER_LAYERED_KAGURA_POWER.title": "重ね神楽",
-  "NAGATO_SPIRE2_POWER_MARTIAL_BEARING_POWER.description": "自分のターン開始時、[gold]溜め[/gold][blue]{Amount}[/blue]を得る。",
+  "NAGATO_SPIRE2_POWER_MARTIAL_BEARING_POWER.description": "自分の[gold]プレート[/gold]が発動するたび、[gold]溜め[/gold]を[blue]{Amount}[/blue]得る。",
   "NAGATO_SPIRE2_POWER_MARTIAL_BEARING_POWER.title": "武者の構え",
   "NAGATO_SPIRE2_POWER_MYRIAD_REVELATIONS_POWER.description": "個人で[gold]選択[/gold]する時、複数の選択肢を選べる。",
   "NAGATO_SPIRE2_POWER_MYRIAD_REVELATIONS_POWER.selectionScreenPrompt": "選択肢を1つ以上、{MaxCount}個まで選ぶ",

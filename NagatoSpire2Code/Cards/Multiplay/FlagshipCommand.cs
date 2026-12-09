@@ -2,7 +2,6 @@ using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
-using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.ValueProps;
 using NagatoSpire2.NagatoSpire2Code.Powers;
@@ -20,9 +19,6 @@ public sealed class FlagshipCommand() : NagatoCardModel(1, CardType.Attack, Card
 		new DamageVar(7m, ValueProp.Move),
 		new MaxHpVar(3m)
 	];
-
-	protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
-		[HoverTipFactory.FromPower<FlagshipCommandPower>()];
 
 	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
 	{

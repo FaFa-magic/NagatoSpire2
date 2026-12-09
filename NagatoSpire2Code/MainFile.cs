@@ -132,6 +132,8 @@ public static class MainFile
 		orbPatcher.RegisterPatch<NagatoLoadingPatches.DrawPatch>();
 		orbPatcher.RegisterPatch<NagatoLoadingPatches.PlayPatch>();
 		orbPatcher.RegisterPatch<NagatoLoadingPatches.ReadyPatch>();
+		orbPatcher.RegisterPatch<NagatoLoadingPatches.EntryPatch>();
+		orbPatcher.RegisterPatch<NagatoLoadingPatches.HandHolderPatch>();
 		if (!orbPatcher.PatchAll())
 			throw new InvalidOperationException("Critical Nagato orb patches failed.");
 

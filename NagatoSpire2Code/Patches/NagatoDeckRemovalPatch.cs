@@ -19,7 +19,7 @@ public sealed class NagatoDeckRemovalPatch : IPatchMethod
 	[HarmonyPrefix]
 	public static void Prefix(IReadOnlyList<CardModel> cards, out Removal[] __state) =>
 		__state = cards.Where(card => card.Pile?.Type == PileType.Deck && !card.HasBeenRemovedFromState)
-			.SelectMany(card => card.Owner.Relics.OfType<LongevityCharm>().Select(relic => new Removal(card, relic))).ToArray();
+			.SelectMany(card => card.Owner.Relics.OfType<LongevityCharm>().Where(relic => !relic.IsMelted).Select(relic => new Removal(card, relic))).ToArray();
 
 	[HarmonyPostfix]
 	public static void Postfix(ref Task __result, Removal[] __state)

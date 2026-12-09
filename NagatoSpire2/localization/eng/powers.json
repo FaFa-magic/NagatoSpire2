@@ -53,7 +53,7 @@
   "NAGATO_SPIRE2_POWER_LAYERED_KAGURA_POWER.selectionScreenPrompt": "Choose a card to add [gold]Replay[/gold] to.",
   "NAGATO_SPIRE2_POWER_LAYERED_KAGURA_POWER.smartDescription": "At the start of your turn, add [gold]Replay[/gold] to a card in your [gold]Hand[/gold].\nIt costs an extra {Energy:energyIcons()}.\nThis effect triggers [blue]{Amount}[/blue] {Amount:plural:time|times}.",
   "NAGATO_SPIRE2_POWER_LAYERED_KAGURA_POWER.title": "Layered Kagura",
-  "NAGATO_SPIRE2_POWER_MARTIAL_BEARING_POWER.description": "At the start of your turn, gain [blue]{Amount}[/blue] [gold]Windup[/gold].",
+  "NAGATO_SPIRE2_POWER_MARTIAL_BEARING_POWER.description": "Whenever your [gold]Plating[/gold] triggers, gain [blue]{Amount}[/blue] [gold]Windup[/gold].",
   "NAGATO_SPIRE2_POWER_MARTIAL_BEARING_POWER.title": "Martial Bearing",
   "NAGATO_SPIRE2_POWER_MYRIAD_REVELATIONS_POWER.description": "When making an individual [gold]Choice[/gold], you may choose multiple options.",
   "NAGATO_SPIRE2_POWER_MYRIAD_REVELATIONS_POWER.selectionScreenPrompt": "Choose at least 1 option, up to {MaxCount}",

@@ -40,6 +40,8 @@ public static class NagatoPlatingCmd
 			int amount = plating.Amount;
 			FlashPower(plating);
 			await CreatureCmd.GainBlock(owner, amount, ValueProp.Unpowered, null);
+			if (owner.GetPower<MartialBearingPower>() is { } bearing)
+				await bearing.AfterPlatingTriggered(choiceContext);
 			if (owner.GetPower<ArmoredReprisalPower>() is { } reprisal)
 				await reprisal.AfterPlatingTriggered(choiceContext, amount);
 			if (CombatManager.Instance.IsOverOrEnding || owner.IsDead || owner.CombatState != combatState ||

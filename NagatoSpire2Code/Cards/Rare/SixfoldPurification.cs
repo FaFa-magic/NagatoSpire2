@@ -6,7 +6,7 @@ using NagatoSpire2.NagatoSpire2Code.Powers;
 
 namespace NagatoSpire2.NagatoSpire2Code.Cards.Rare;
 
-public sealed class SixfoldPurification() : NagatoCardModel(1, CardType.Power, CardRarity.Rare, TargetType.Self)
+public sealed class SixfoldPurification() : NagatoCardModel(2, CardType.Power, CardRarity.Rare, TargetType.Self)
 {
 	protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.FromKeyword(CardKeyword.Exhaust)];
 

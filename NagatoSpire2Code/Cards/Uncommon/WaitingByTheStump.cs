@@ -8,10 +8,13 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.ValueProps;
+using NagatoSpire2.NagatoSpire2Code.Characters;
+using STS2RitsuLib.Interop.AutoRegistration;
 
 namespace NagatoSpire2.NagatoSpire2Code.Cards.Uncommon;
 
-public sealed class ImmovableAsMountain() : NagatoCardModel(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+[RegisterCard(typeof(NagatoCardPool), StableEntryStem = "ImmovableAsMountain")]
+public sealed class WaitingByTheStump() : NagatoCardModel(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
 	public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 

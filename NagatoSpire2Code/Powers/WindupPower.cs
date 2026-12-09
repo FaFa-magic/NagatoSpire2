@@ -5,7 +5,6 @@ using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Models.Powers;
-using STS2RitsuLib.Scaffolding.Content;
 
 namespace NagatoSpire2.NagatoSpire2Code.Powers;
 
@@ -13,9 +12,7 @@ public sealed class WindupPower : NagatoPowerModel
 {
 	public override PowerType Type => PowerType.Buff;
 	public override PowerStackType StackType => PowerStackType.Counter;
-	public override PowerAssetProfile AssetProfile => new(
-		IconPath: "res://images/atlases/power_atlas.sprites/prep_time_power.tres",
-		BigIconPath: "res://images/powers/prep_time_power.png");
+	protected override bool UsesPackedIcon => true;
 	protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.FromPower<VigorPower>()];
 
 	public override Task AfterSideTurnEndLate(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants) =>

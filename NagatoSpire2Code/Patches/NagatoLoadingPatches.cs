@@ -6,6 +6,7 @@ using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Hooks;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Nodes.Cards.Holders;
 using MegaCrit.Sts2.Core.Nodes.Combat;
 using NagatoSpire2.NagatoSpire2Code.Afflictions;
 using NagatoSpire2.NagatoSpire2Code.Cards.Rare;
@@ -17,6 +18,27 @@ namespace NagatoSpire2.NagatoSpire2Code.Patches;
 
 public static class NagatoLoadingPatches
 {
+	public sealed class EntryPatch : IPatchMethod
+	{
+		public static string PatchId => "nagato_loading_first_entry";
+		public static string Description => "Unlock the loading pile on its first actual card entry";
+		public static bool IsCritical => true;
+		public static ModPatchTarget[] GetTargets() =>
+			[new(typeof(CardPile), nameof(CardPile.AddInternal), [typeof(CardModel), typeof(int), typeof(bool)])];
+		[HarmonyPostfix]
+		public static void Postfix(CardPile __instance, CardModel card) => NagatoLoadingPile.OnCardAdded(__instance, card);
+	}
+
+	public sealed class HandHolderPatch : IPatchMethod
+	{
+		public static string PatchId => "nagato_loading_mascot";
+		public static string Description => "Attach the manual loading button to combat hand cards";
+		public static bool IsCritical => true;
+		public static ModPatchTarget[] GetTargets() => [new(typeof(NHandCardHolder), nameof(NHandCardHolder._Ready), [])];
+		[HarmonyPostfix]
+		public static void Postfix(NHandCardHolder __instance) => NNagatoLoadingButton.Attach(__instance);
+	}
+
 	public sealed class PlayPatch : IPatchMethod
 	{
 		public static string PatchId => "nagato_loading_play";

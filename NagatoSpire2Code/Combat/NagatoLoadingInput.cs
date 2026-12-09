@@ -6,10 +6,7 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Multiplayer.Game;
 using MegaCrit.Sts2.Core.Multiplayer.Serialization;
-using MegaCrit.Sts2.Core.Nodes;
-using MegaCrit.Sts2.Core.Nodes.Combat;
 using MegaCrit.Sts2.Core.Runs;
-using STS2RitsuLib.Interactions.RightClick;
 using STS2RitsuLib.Networking.ManagedActions;
 
 namespace NagatoSpire2.NagatoSpire2Code.Combat;
@@ -19,7 +16,6 @@ public static class NagatoLoadingInput
 	private readonly record struct LoadRequest(uint CombatCardId, int TurnNumber);
 	private static readonly RitsuLibManagedNetActionDescriptor<LoadRequest> Descriptor = new(
 		MainFile.ModId, "manual_load_card_v1", Serialize, Deserialize, Execute, GameActionType.CombatPlayPhaseOnly);
-	private static readonly LoadingRightClickHandler Handler = new();
 	private static int _registered;
 
 	public static void Register()
@@ -27,7 +23,6 @@ public static class NagatoLoadingInput
 		if (Interlocked.Exchange(ref _registered, 1) != 0)
 			return;
 		RitsuLibManagedNetActions.Register(Descriptor);
-		ModRightClickRegistry.Register(Handler);
 	}
 
 	private static bool CanAct(Player player, int turnNumber) => CombatManager.Instance.IsInProgress &&
@@ -63,23 +58,16 @@ public static class NagatoLoadingInput
 		await NagatoLoadingPile.Load(context.PlayerChoiceContext, card, manual: true);
 	}
 
-	private sealed class LoadingRightClickHandler : IModRightClickHandler
-	{
-		public int Priority => 100;
+	internal static bool CanRequest(CardModel card) =>
+		card.IsMutable && card.Owner is { PlayerCombatState: { } state } player &&
+		LocalContext.IsMe(player) && !CombatManager.Instance.PlayerActionsDisabled &&
+		CanAct(player, state.TurnNumber) && NagatoLoadingPile.CanLoadManually(card);
 
-		public bool TryHandle(ModRightClickContext context)
-		{
-			if (!LocalContext.IsMe(context.Player) || context.Trigger.Source != ModRightClickSource.HandCard ||
-				context.Model is not CardModel { IsMutable: true } card || card.Owner != context.Player ||
-				context.Player.PlayerCombatState is not { } state || !CanAct(context.Player, state.TurnNumber) ||
-				CombatManager.Instance.PlayerActionsDisabled || !NagatoLoadingPile.CanLoadManually(card) ||
-				NPlayerHand.Instance is not { CurrentMode: NPlayerHand.Mode.Play, InCardPlay: false, IsInCardSelection: false } ||
-				NRun.Instance?.GlobalUi is not { } ui || ui.Overlays.ScreenCount != 0 || ui.MapScreen.IsOpen ||
-				ui.TargetManager.IsInSelection || ui.CapstoneContainer.InUse ||
-				!NetCombatCardDb.Instance.TryGetCardId(card, out uint cardId))
-				return false;
-			return RitsuLibManagedNetActions.Request(RunManager.Instance, Descriptor,
-				new LoadRequest(cardId, state.TurnNumber), context.Player.NetId);
-		}
+	internal static bool TryRequest(CardModel card)
+	{
+		if (!CanRequest(card) || !NetCombatCardDb.Instance.TryGetCardId(card, out uint cardId))
+			return false;
+		return RitsuLibManagedNetActions.Request(RunManager.Instance, Descriptor,
+			new LoadRequest(cardId, card.Owner.PlayerCombatState!.TurnNumber), card.Owner.NetId);
 	}
 }

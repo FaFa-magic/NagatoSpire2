@@ -9,8 +9,7 @@ using NagatoSpire2.NagatoSpire2Code.Powers;
 
 namespace NagatoSpire2.NagatoSpire2Code.Cards.Multiplay;
 
-public sealed class CircularFormation()
-	: NagatoCardModel(2, CardType.Power, CardRarity.Uncommon, TargetType.AllAllies)
+public sealed class CircularFormation(): NagatoCardModel(2, CardType.Power, CardRarity.Uncommon, TargetType.AllAllies)
 {
 	public override CardMultiplayerConstraint MultiplayerConstraint => CardMultiplayerConstraint.MultiplayerOnly;
 

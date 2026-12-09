@@ -15,7 +15,7 @@ public sealed class ZFlag : NagatoRelicModel
 {
 	private bool _triggered;
 	public override RelicRarity Rarity => RelicRarity.Uncommon;
-	protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<StrengthPower>(1m), new PowerVar<DexterityPower>(1m)];
+	protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<StrengthPower>(2m), new PowerVar<DexterityPower>(2m)];
 	protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
 		[HoverTipFactory.FromCard<Shell>(), HoverTipFactory.FromPower<StrengthPower>(), HoverTipFactory.FromPower<DexterityPower>()];
 

@@ -10,7 +10,7 @@ using NagatoSpire2.NagatoSpire2Code.Powers;
 
 namespace NagatoSpire2.NagatoSpire2Code.Cards.Rare;
 
-public sealed class SacredLots() : NagatoCardModel(2, CardType.Power, CardRarity.Rare, TargetType.Self)
+public sealed class SacredLots() : NagatoCardModel(1, CardType.Power, CardRarity.Rare, TargetType.Self)
 {
 	protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(2)];
 

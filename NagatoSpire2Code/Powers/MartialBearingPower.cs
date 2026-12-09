@@ -1,9 +1,8 @@
-using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
-using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
+using MegaCrit.Sts2.Core.Models.Powers;
 
 namespace NagatoSpire2.NagatoSpire2Code.Powers;
 
@@ -11,12 +10,10 @@ public sealed class MartialBearingPower : NagatoPowerModel
 {
 	public override PowerType Type => PowerType.Buff;
 	public override PowerStackType StackType => PowerStackType.Counter;
-	protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.FromPower<WindupPower>()];
+	protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.FromPower<PlatingPower>(), HoverTipFactory.FromPower<WindupPower>()];
 
-	public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
+	internal async Task AfterPlatingTriggered(PlayerChoiceContext choiceContext)
 	{
-		if (player != Owner.Player || player.PlayerCombatState == null || Owner.IsDead || CombatManager.Instance.IsOverOrEnding)
-			return;
 		Flash();
 		await PowerCmd.Apply<WindupPower>(choiceContext, Owner, Amount, Owner, null);
 	}

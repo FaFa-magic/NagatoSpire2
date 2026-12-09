@@ -15,6 +15,7 @@ using NagatoSpire2.NagatoSpire2Code.Combat;
 using NagatoSpire2.NagatoSpire2Code.Networking;
 using NagatoSpire2.NagatoSpire2Code.Nodes.Ui;
 using NagatoSpire2.NagatoSpire2Code.Powers;
+using NagatoSpire2.NagatoSpire2Code.Relics;
 
 namespace NagatoSpire2.NagatoSpire2Code.Commands;
 
@@ -55,7 +56,8 @@ public static class NagatoChoiceCmd
 		if (player.PlayerCombatState is not { } state || player.Creature.IsDead || CombatManager.Instance.IsOverOrEnding)
 			return;
 
-		bool multiple = player.Creature.GetPower<MyriadRevelationsPower>() != null;
+		bool firstChoice = player.GetRelic<TwinLots>()?.UseForChoice() == true;
+		bool multiple = firstChoice || player.Creature.GetPower<MyriadRevelationsPower>() != null;
 		bool useGrid = multiple || options.Count > 3;
 		int maxCount = multiple ? options.Count : 1;
 		async Task<CardModel[]> SelectFromScreen(PlayerChoiceContext context)

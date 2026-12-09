@@ -58,11 +58,9 @@ public partial class NNagatoLoadingPile : Control
 			if (_combatState != null)
 				_button.Initialize(_player);
 		}
-		// The registered button retains native pile inspection, controller and hover behavior.
-		// Replace only its built-in deck icon and count with our layered shell.
 		foreach (var child in _button.GetChildren().OfType<CanvasItem>())
 			if (child != _art) child.Hide();
-		if (_combatState == null || _player.Creature.IsDead || CombatManager.Instance.IsOverOrEnding)
+		if (_combatState == null || !NagatoLoadingPile.HasLoadingPile(_player) || _player.Creature.IsDead || CombatManager.Instance.IsOverOrEnding)
 		{
 			_button.Hide();
 			return;
