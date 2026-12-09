@@ -14,8 +14,8 @@ public sealed class AllOrNothingArmor() : NagatoCardModel(2, CardType.Skill, Car
 
 	protected override IEnumerable<DynamicVar> CanonicalVars =>
 	[
-		new PowerVar<PlatingPower>(5m),
-		new RepeatVar(5)
+		new PowerVar<PlatingPower>(6m),
+		new RepeatVar(3)
 	];
 
 	protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.FromPower<PlatingPower>()];

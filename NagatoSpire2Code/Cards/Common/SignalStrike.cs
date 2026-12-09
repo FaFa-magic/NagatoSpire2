@@ -10,23 +10,17 @@ using NagatoSpire2.NagatoSpire2Code.Keywords;
 namespace NagatoSpire2.NagatoSpire2Code.Cards.Common;
 
 public sealed class SignalStrike()
-	: NagatoAmbushCardModel(2, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy, initialAmbushCount: 2)
+	: NagatoAmbushCardModel(2, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy, initialAmbushCount: 1)
 {
 	protected override HashSet<CardTag> CanonicalTags => [CardTag.Strike];
 
 	protected override IEnumerable<DynamicVar> CanonicalVars =>
 	[
 		.. base.CanonicalVars,
-		new CalculationBaseVar(5m),
-		new ExtraDamageVar(2m),
+		new CalculationBaseVar(7m),
+		new ExtraDamageVar(4m),
 		new CalculatedDamageVar(ValueProp.Move).WithMultiplier((card, _) => CountAmbushCards(card))
 	];
-
-	protected override Task OnPlayBeforeAmbush(PlayerChoiceContext choiceContext, CardPlay cardPlay)
-	{
-		ArgumentNullException.ThrowIfNull(cardPlay.Target, nameof(cardPlay.Target));
-		return Task.CompletedTask;
-	}
 
 	protected override async Task OnAmbush(PlayerChoiceContext choiceContext, CardPlay cardPlay)
 	{
@@ -40,7 +34,7 @@ public sealed class SignalStrike()
 			.Execute(choiceContext);
 	}
 
-	protected override void OnUpgrade() => DynamicVars.ExtraDamage.UpgradeValueBy(1m);
+	protected override void OnUpgrade() => DynamicVars.ExtraDamage.UpgradeValueBy(2m);
 
 	private static int CountAmbushCards(CardModel source)
 	{

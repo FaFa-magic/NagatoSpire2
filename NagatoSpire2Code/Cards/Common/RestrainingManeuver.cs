@@ -7,9 +7,9 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models.Powers;
 using NagatoSpire2.NagatoSpire2Code.Powers;
 
-namespace NagatoSpire2.NagatoSpire2Code.Cards.Uncommon;
+namespace NagatoSpire2.NagatoSpire2Code.Cards.Common;
 
-public sealed class RestrainingManeuver() : NagatoCardModel(1, CardType.Skill, CardRarity.Uncommon, TargetType.AllEnemies)
+public sealed class RestrainingManeuver() : NagatoCardModel(1, CardType.Skill, CardRarity.Common, TargetType.AllEnemies)
 {
 	public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 

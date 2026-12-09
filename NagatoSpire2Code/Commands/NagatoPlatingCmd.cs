@@ -6,6 +6,7 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.ValueProps;
+using NagatoSpire2.NagatoSpire2Code.Cards.Uncommon;
 using NagatoSpire2.NagatoSpire2Code.Powers;
 
 namespace NagatoSpire2.NagatoSpire2Code.Commands;
@@ -45,6 +46,12 @@ public static class NagatoPlatingCmd
 				!owner.Powers.Contains(plating))
 				break;
 			await PowerCmd.ModifyAmount(choiceContext, plating, -1m, null, null);
+			if (owner.Player is { IsActiveForHooks: true, PlayerCombatState: { } state } && !state.DrawPile.IsEmpty)
+			{
+				var blades = state.AllCards.OfType<ReturningBlade>().Where(card => card.Pile != state.DrawPile).ToArray();
+				foreach (var blade in blades)
+					await blade.AfterPlatingTriggered(choiceContext);
+			}
 		}
 	}
 }

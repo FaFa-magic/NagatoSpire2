@@ -8,11 +8,11 @@ using NagatoSpire2.NagatoSpire2Code.Nodes.Screens;
 
 namespace NagatoSpire2.NagatoSpire2Code.Cards.Multiplay;
 
-public sealed class CombinedFleet() : NagatoCardModel(2, CardType.Power, CardRarity.Rare, TargetType.AllAllies)
+public sealed class CombinedFleet() : NagatoCardModel(2, CardType.Skill, CardRarity.Rare, TargetType.AllAllies)
 {
 	public override CardMultiplayerConstraint MultiplayerConstraint => CardMultiplayerConstraint.MultiplayerOnly;
 
-	public override IEnumerable<CardKeyword> CanonicalKeywords => [NagatoKeywords.Choice];
+	public override IEnumerable<CardKeyword> CanonicalKeywords => [NagatoKeywords.Choice, CardKeyword.Exhaust];
 
 	protected override IEnumerable<DynamicVar> CanonicalVars =>
 	[
