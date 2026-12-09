@@ -21,7 +21,7 @@ public partial class NIaiSakuraVfx : Node2D
     private static readonly Color Sakura = new(1f, 0.62f, 0.76f);
     private static readonly Color Ivory = new(1f, 0.95f, 0.84f);
     private static readonly Color Gold = new(1f, 0.76f, 0.35f);
-    private readonly TaskCompletionSource<bool> _cutFinished = new();
+    private readonly TaskCompletionSource _cutFinished = new();
     private Node2D? _light;
     private Node2D? _crescent;
     private NIaiCinematicLayer? _cinematic;
@@ -57,7 +57,7 @@ public partial class NIaiSakuraVfx : Node2D
 
     public void UpdateTargets(IEnumerable<Vector2> targets) => _targets = targets.Select(ToLocal).ToArray();
 
-    public Task<bool> WaitForCutAsync() => _cutFinished.Task;
+    public Task WaitForCutAsync() => _cutFinished.Task;
 
     public void CommitImpact()
     {
@@ -105,8 +105,8 @@ public partial class NIaiSakuraVfx : Node2D
             return;
         if (!_impactCommitted && IsCombatActive?.Invoke() == false)
         {
-            _cutFinished.TrySetResult(false);
             QueueFree();
+            _cutFinished.TrySetResult();
             return;
         }
         _age += (float)delta * _speed;
@@ -123,7 +123,7 @@ public partial class NIaiSakuraVfx : Node2D
             // The visible blade finishes first. Damage is released from this same animation clock,
             // not from a separate timer that can drift under low frame rate or fast mode.
             _age = DamageTime;
-            _cutFinished.TrySetResult(true);
+            _cutFinished.TrySetResult();
         }
         if (_impactCommitted && _age >= DamageTime + AfterglowDuration)
         {
@@ -136,11 +136,7 @@ public partial class NIaiSakuraVfx : Node2D
         _crescent?.QueueRedraw();
     }
 
-    public override void _ExitTree()
-    {
-        // Leaving combat while awaiting the cut must release the card coroutine without damage.
-        _cutFinished.TrySetResult(false);
-    }
+    public override void _ExitTree() => _cutFinished.TrySetResult();
 
     public override void _Draw()
     {

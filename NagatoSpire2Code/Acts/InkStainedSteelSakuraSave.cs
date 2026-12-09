@@ -16,10 +16,7 @@ public static class InkStainedSteelSakuraSave
         if (save.CurrentActIndex >= 0 && save.CurrentActIndex < save.Acts.Count
             && save.Acts[save.CurrentActIndex].Id == ModelDb.GetId<InkStainedSteelSakura>()
             && save.PreFinishedRoom is { } room && room.EncounterId == ModelDb.GetId<QueenBoss>())
-        {
             room.EncounterId = InkStainedSteelSakura.Boss.Id;
-            room.EncounterState.Clear();
-        }
     }
 
     public static void NormalizeRoomLists(SerializableActModel save)

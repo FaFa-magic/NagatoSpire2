@@ -10,6 +10,7 @@ internal sealed class NagatoDiamondOwnerMessage
 {
 	public string RunId { get; set; } = "";
 	public string Session { get; set; } = "";
+	public string Challenge { get; set; } = "";
 	public NagatoDiamondPlayerData? Snapshot { get; set; }
 }
 
@@ -26,6 +27,7 @@ internal sealed class NagatoDiamondStateMessage
 	public string Session { get; set; } = "";
 	public ulong AckPlayer { get; set; }
 	public string AckSession { get; set; } = "";
+	public string AckChallenge { get; set; } = "";
 	public List<NagatoDiamondPeerState> Players { get; set; } = [];
 	public List<NagatoDiamondBossReward> Rewards { get; set; } = [];
 }
@@ -33,7 +35,7 @@ internal sealed class NagatoDiamondStateMessage
 internal static class NagatoDiamondSync
 {
 	private static readonly RitsuLibSidecarSyncMessageDescriptor<NagatoDiamondOwnerMessage> Owner = new(
-		MainFile.ModId, "diamond-owner-v1", Serialize, Deserialize<NagatoDiamondOwnerMessage>, context =>
+		MainFile.ModId, "diamond-owner-v2", Serialize, Deserialize<NagatoDiamondOwnerMessage>, context =>
 		{
 			if (context.NetService != null)
 				NagatoDiamonds.ReceiveOwner(context.NetService, context.SenderNetId, context.Message);
@@ -43,7 +45,7 @@ internal static class NagatoDiamondSync
 		DispatchLocalOnBroadcast: false);
 
 	private static readonly RitsuLibSidecarSyncMessageDescriptor<NagatoDiamondStateMessage> State = new(
-		MainFile.ModId, "diamond-state-v1", Serialize, Deserialize<NagatoDiamondStateMessage>, context =>
+		MainFile.ModId, "diamond-state-v2", Serialize, Deserialize<NagatoDiamondStateMessage>, context =>
 		{
 			if (context.NetService != null)
 				NagatoDiamonds.ReceiveState(context.NetService, context.SenderNetId, context.Message);

@@ -247,6 +247,7 @@ public static class NagatoLoadingPile
 			return;
 		try
 		{
+			shell.Capability<PackedShellCapability>()?.RestoreForCombat(player);
 			foreach (var entry in shell.Contents)
 			{
 				if (!CanResolve(player, state))
@@ -284,6 +285,8 @@ public static class NagatoLoadingPile
 
 	public static void AfterCardChangedPiles(CardModel card)
 	{
+		if (card is Shell && card.Pile?.IsCombatPile == true)
+			card.Capability<PackedShellCapability>()?.RestoreForCombat(card.Owner);
 		if (IsLoaded(card))
 		{
 			if (card.Capability<LoadingCardCapability>() is not { Sequence: > 0 })

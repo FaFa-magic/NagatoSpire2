@@ -116,15 +116,21 @@ public static class SakuraBarragePattern
 	{
 		List<int> result = [1, targets.Count];
 		foreach (var box in targets)
-			result.AddRange([unchecked((int)box.CreatureId), (int)MathF.Round(box.Left * 100f),
-				(int)MathF.Round(box.Top * 100f), (int)MathF.Round(box.Right * 100f), (int)MathF.Round(box.Bottom * 100f)]);
+		{
+			int left = Quantize(box.Left, -Width * 200, Width * 300 - 1);
+			int top = Quantize(box.Top, -Height * 200, Height * 300 - 1);
+			result.AddRange([unchecked((int)box.CreatureId), left, top,
+				Quantize(box.Right, left + 1, Width * 300), Quantize(box.Bottom, top + 1, Height * 300)]);
+		}
 		return result;
 	}
 
+	private static int Quantize(float value, int min, int max) =>
+		float.IsNaN(value) ? max : (int)Math.Clamp(MathF.Round(value * 100f), min, max);
+
 	public static Bounds[] Decode(IReadOnlyList<int> data, IReadOnlyCollection<uint> expectedIds)
 	{
-		if (data.Count < 2 || data[0] != 1 || data[1] < 0 || data[1] > 64 || data.Count != 2 + data[1] * 5 ||
-			data[1] != expectedIds.Count)
+		if (data.Count < 2 || data[0] != 1 || data[1] != expectedIds.Count || data.Count != 2L + data[1] * 5L)
 			throw new InvalidDataException("Invalid BIG SEVEN barrage bounds.");
 		var boxes = new List<Bounds>(data[1]);
 		var ids = new HashSet<uint>();
@@ -161,7 +167,7 @@ public static class SakuraBarragePattern
 
 	public static Plan DecodePlan(IReadOnlyList<int> data, IReadOnlyCollection<uint> expectedIds)
 	{
-		if (data.Count < 3 || data[0] != 2 || data[1] <= 0 || data[1] > 64)
+		if (data.Count < 3 || data[0] != 2 || data[1] <= 0 || data[1] != expectedIds.Count || 2L + data[1] * 5L >= data.Count)
 			throw new InvalidDataException("Invalid BIG SEVEN barrage plan.");
 		int header = 2 + data[1] * 5;
 		if (data.Count <= header || data[header] < 0 || data[header] > data[1] * 60 || data.Count != header + 1 + data[header] * 5)

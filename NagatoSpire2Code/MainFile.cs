@@ -40,6 +40,7 @@ public static class MainFile
 		NagatoAudio.Register();
 		NagatoCombatStartVoice.Register();
 		NagatoFleetVoteSync.Register();
+		NagatoHostChoiceSync.Register();
 		InkStainedSteelSakuraRun.Register();
 		CardUpgradeReward.Register();
 		CardSealReward.Register();
@@ -55,6 +56,7 @@ public static class MainFile
 		actPatcher.RegisterPatch<InkStainedSteelSakuraActLoadPatch>();
 		actPatcher.RegisterPatch<InkStainedSteelSakuraActSerializePatch>();
 		actPatcher.RegisterPatch<InkStainedSteelSakuraBossSavePatch>();
+		actPatcher.RegisterPatch<NagatoMultiplayerSavePatch>();
 		actPatcher.RegisterPatch<InkStainedSteelSakuraMultiplayerScalingPatch>();
 		actPatcher.RegisterPatch<InkStainedSteelSakuraTreasureRoomPatch>();
 		actPatcher.RegisterPatch<InkStainedSteelSakuraRestSiteActIndexPatch>();

@@ -81,6 +81,7 @@ public static class NagatoFleetVoteCmd
 			var synchronizer = RunManager.Instance.PlayerChoiceSynchronizer;
 			uint id = synchronizer.ReserveChoiceId(source.Owner);
 			bool replay = RunManager.Instance.NetService.Type == NetGameType.Replay;
+			var lobby = NagatoHostChoiceSync.IsAuthority ? RunManager.Instance.RunLobby : null;
 			var ballot = replay ? null : NagatoFleetVoteSync.Begin(source.Owner.NetId, id,
 				players.Select(player => player.NetId).ToArray(), options.Count);
 			NNagatoFleetVoteScreen? screen = null;
@@ -90,7 +91,13 @@ public static class NagatoFleetVoteCmd
 				ballot.Changed += RefreshVotes;
 			try
 			{
-				await choiceContext.SignalPlayerChoiceBegun(source.Owner, PlayerChoiceOptions.None);
+				if (lobby != null && ballot != null)
+				{
+					lobby.RemotePlayerDisconnected += ballot.SkipDisconnected;
+					foreach (var voter in players.Where(player => !lobby.PlayerIds.Contains(player.NetId)))
+						ballot.SkipDisconnected(voter.NetId);
+				}
+				await NagatoHostChoiceSync.Begin(choiceContext, source.Owner);
 				begun = true;
 				var local = players.FirstOrDefault(LocalContext.IsMe);
 				var failed = new TaskCompletionSource<int[]>();
@@ -122,37 +129,43 @@ public static class NagatoFleetVoteCmd
 				}
 				async Task<int[]> Finish()
 				{
-					if (!replay && LocalContext.IsMe(source.Owner))
+					var result = await NagatoHostChoiceSync.Resolve(source.Owner, id, async () =>
 					{
-						var result = await ballot!.Completed;
+						var final = await ballot!.Completed;
 						ballot.Lock();
-						synchronizer.SyncLocalChoice(source.Owner, id, PlayerChoiceResult.FromIndexes(result.ToList()));
-						return result;
-					}
-					return (await synchronizer.WaitForRemoteChoice(source.Owner, id)).AsIndexes().ToArray();
+						return final.ToList();
+					});
+					return result.ToArray();
 				}
 				var finishing = Task.WhenAny(Finish(), failed.Task);
 				var finished = screen == null ? await finishing : await finishing.WaitAsync(screen.Lifetime);
 				votes = await finished;
-				if (votes.Length != players.Length || votes.Any(vote => vote < 0 || vote >= options.Count))
+				if (votes.Length != players.Length || votes.Any(vote => vote < -1 || vote >= options.Count))
 					throw new InvalidOperationException("Invalid finalized fleet ballot.");
 				ballot?.Lock();
+				begun = false;
+				await NagatoHostChoiceSync.Resume(choiceContext);
+				if (CombatManager.Instance.IsOverOrEnding || source.Owner.Creature.IsDead || source.CombatState != combatState ||
+					votes.All(vote => vote < 0))
+					return -1;
 				int[] candidates = GetWinningOptions(votes, options.Count);
 				winner = SelectWinner(candidates, source);
 				if (screen != null)
 					await screen.AnimateResult(votes, candidates, winner,
-						source.Owner.RunState.Rng.Seed + (ulong)source.Owner.RunState.ActFloor).WaitAsync(screen.Lifetime);
+						source.Owner.RunState.Rng.Seed + (ulong)source.Owner.RunState.ActFloor);
 			}
 			finally
 			{
 				if (ballot != null)
 				{
+					if (lobby != null)
+						lobby.RemotePlayerDisconnected -= ballot.SkipDisconnected;
 					ballot.Changed -= RefreshVotes;
 					NagatoFleetVoteSync.End(source.Owner.NetId, id);
 				}
 				screen?.Close();
 				if (begun)
-					await choiceContext.SignalPlayerChoiceEnded();
+					await NagatoHostChoiceSync.Resume(choiceContext);
 			}
 		}
 		if (CombatManager.Instance.IsOverOrEnding || source.Owner.Creature.IsDead || source.CombatState != combatState)
@@ -170,6 +183,8 @@ public static class NagatoFleetVoteCmd
 		int[] counts = new int[optionCount];
 		foreach (int vote in votes)
 		{
+			if (vote == -1)
+				continue;
 			if (vote < 0 || vote >= optionCount)
 				throw new InvalidOperationException("Invalid fleet vote index.");
 			counts[vote]++;

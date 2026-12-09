@@ -1,13 +1,11 @@
 using Godot;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
-using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Helpers;
-using MegaCrit.Sts2.Core.Multiplayer.Game;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
 using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.Core.Saves;
@@ -15,6 +13,7 @@ using MegaCrit.Sts2.Core.Settings;
 using MegaCrit.Sts2.Core.TestSupport;
 using MegaCrit.Sts2.Core.ValueProps;
 using NagatoSpire2.NagatoSpire2Code.Combat;
+using NagatoSpire2.NagatoSpire2Code.Networking;
 using NagatoSpire2.NagatoSpire2Code.Nodes.Vfx;
 
 namespace NagatoSpire2.NagatoSpire2Code.Commands;
@@ -83,18 +82,12 @@ public static class NagatoSakuraBarrageCmd
 	private static async Task<SakuraBarragePattern.Plan> SynchronizePlan(Player player, Creature[] targets)
 	{
 		var ids = targets.Select(target => target.CombatId!.Value).ToArray();
-		if (TestMode.IsOn)
+		if (TestMode.IsOn && RunManager.Instance.PlayerChoiceSynchronizer == null)
 			return SakuraBarragePattern.DecodePlan(SakuraBarragePattern.EncodePlan(CaptureBounds(targets)), ids);
 		var synchronizer = RunManager.Instance.PlayerChoiceSynchronizer;
 		uint choiceId = synchronizer.ReserveChoiceId(player);
-		List<int> data;
-		if (LocalContext.IsMe(player) && RunManager.Instance.NetService.Type != NetGameType.Replay)
-		{
-			data = SakuraBarragePattern.EncodePlan(CaptureBounds(targets));
-			synchronizer.SyncLocalChoice(player, choiceId, PlayerChoiceResult.FromIndexes(data));
-		}
-		else
-			data = (await synchronizer.WaitForRemoteChoice(player, choiceId)).AsIndexes();
+		var data = await NagatoHostChoiceSync.Resolve(player, choiceId,
+			() => Task.FromResult(SakuraBarragePattern.EncodePlan(CaptureBounds(targets))));
 		return SakuraBarragePattern.DecodePlan(data, ids);
 	}
 

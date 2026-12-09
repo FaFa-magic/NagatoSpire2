@@ -64,8 +64,8 @@ public sealed class Iai() : NagatoCardModel(0, CardType.Attack, CardRarity.Rare,
 		NIaiSakuraVfx? vfx = NagatoIaiVfx.Create(Owner.Creature, combatState.GetOpponentsOf(Owner.Creature));
 		try
 		{
-			if (vfx is not null && !await vfx.WaitForCutAsync())
-				return;
+			if (vfx is not null)
+				await vfx.WaitForCutAsync();
 
 			if (CombatManager.Instance.IsOverOrEnding || Owner.Creature.IsDead || CombatState != combatState)
 				return;

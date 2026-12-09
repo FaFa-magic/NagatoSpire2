@@ -95,12 +95,9 @@ public sealed class NagatoBoss : ModMonsterTemplate
     private async Task ReviveMove(IReadOnlyList<Creature> targets)
     {
         AssertMutable();
-        if (Creature.GetCreatureNode() is { } node)
-        {
-            if (node.DeathAnimationTask is { } deathAnimation)
-                await deathAnimation;
-            node.Visuals.GetNode<NNagatoKamuiAuraVfx>(AuraName).Ignite();
-        }
+        if (Creature.GetCreatureNode()?.DeathAnimationTask is { } deathAnimation)
+            await deathAnimation;
+        Creature.GetCreatureNode()?.Visuals.GetNodeOrNull<NNagatoKamuiAuraVfx>(AuraName)?.Ignite();
         await Cmd.Wait(0.8f);
         _isKamui = true;
         decimal hp = Creature.ScaleHpForMultiplayer(PhaseHp, CombatState.Encounter, CombatState.Players.Count, CombatState.RunState.CurrentActIndex);

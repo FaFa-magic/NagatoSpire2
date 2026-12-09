@@ -1,12 +1,18 @@
 using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Context;
+using MegaCrit.Sts2.Core.Entities.Multiplayer;
 using MegaCrit.Sts2.Core.Entities.Players;
+using MegaCrit.Sts2.Core.GameActions;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Multiplayer.Game;
+using MegaCrit.Sts2.Core.Runs;
 using NagatoSpire2.NagatoSpire2Code.Cards;
 using NagatoSpire2.NagatoSpire2Code.Combat;
+using NagatoSpire2.NagatoSpire2Code.Networking;
 using NagatoSpire2.NagatoSpire2Code.Nodes.Ui;
 using NagatoSpire2.NagatoSpire2Code.Powers;
 
@@ -52,9 +58,14 @@ public static class NagatoChoiceCmd
 		bool multiple = player.Creature.GetPower<MyriadRevelationsPower>() != null;
 		bool useGrid = multiple || options.Count > 3;
 		int maxCount = multiple ? options.Count : 1;
-		CardModel[] selected;
-		if (useGrid)
-			selected = (await CardSelectCmd.FromSimpleGrid(choiceContext, options, player,
+		async Task<CardModel[]> SelectFromScreen(PlayerChoiceContext context)
+		{
+			if (!useGrid)
+			{
+				var option = await CardSelectCmd.FromChooseACardScreen(context, options, player);
+				return option == null ? [] : [option];
+			}
+			return (await CardSelectCmd.FromSimpleGrid(context, options, player,
 				new CardSelectorPrefs(multiple
 					? new LocString("powers", "NAGATO_SPIRE2_POWER_MYRIAD_REVELATIONS_POWER.selectionScreenPrompt")
 					: new LocString("card_keywords", "NAGATO_SPIRE2_KEYWORD_CHOICE.selectionScreenPrompt"), 1, maxCount)
@@ -62,10 +73,39 @@ public static class NagatoChoiceCmd
 					RequireManualConfirmation = multiple,
 					Cancelable = false
 				})).ToArray();
+		}
+		var run = RunManager.Instance;
+		var selectors = run.CardSelectorStack;
+		CardModel[] selected;
+		if (run.NetService?.Type.IsMultiplayer() != true || selectors.GetSelector(player) != null)
+			selected = await SelectFromScreen(choiceContext);
+		else if (LocalContext.IsMe(player) && selectors.LocalSelector == null)
+			selected = await SelectFromScreen(new NetworkChoiceContext(choiceContext));
 		else
 		{
-			var option = await CardSelectCmd.FromChooseACardScreen(choiceContext, options, player);
-			selected = option == null ? [] : [option];
+			if (CombatManager.Instance.IsPlayerReadyToEndTurn(player) && player.Creature.CombatState?.CurrentSide == CombatSide.Player)
+				CombatManager.Instance.TryUndoReadyToEndTurn(player);
+			uint id = run.PlayerChoiceSynchronizer.ReserveChoiceId(player);
+			await NagatoHostChoiceSync.Begin(choiceContext, player);
+			try
+			{
+				if (LocalContext.IsMe(player))
+				{
+					selected = (await selectors.LocalSelector!.GetSelectedCards(options, useGrid ? 1 : 0, maxCount)).ToArray();
+					var optionList = options.ToList();
+					var indexes = selected.Select(card => optionList.IndexOf(card)).ToList();
+					run.PlayerChoiceSynchronizer.SyncLocalChoice(player, id, PlayerChoiceResult.FromIndexes(indexes));
+				}
+				else
+				{
+					var result = await NagatoHostChoiceSync.WaitForPlayer(player, id, () => PlayerChoiceResult.FromIndex(0));
+					selected = result.AsIndexes().Where(index => index >= 0).Select(index => options[index]).ToArray();
+				}
+			}
+			finally
+			{
+				await NagatoHostChoiceSync.Resume(choiceContext);
+			}
 		}
 		if (CombatManager.Instance.IsOverOrEnding || player.Creature.IsDead || player.PlayerCombatState != state)
 			return;
@@ -82,6 +122,15 @@ public static class NagatoChoiceCmd
 
 			await Resolve(choiceContext, player, () => onChosen(choice));
 		}
+	}
+
+	private sealed class NetworkChoiceContext(PlayerChoiceContext original) : PlayerChoiceContext
+	{
+		public override ulong? OwnerId => original.OwnerId;
+		public override GameActionType? GameActionType => original.GameActionType;
+		public override Task SignalPlayerChoiceBegun(Player chooser, PlayerChoiceOptions options) =>
+			NagatoHostChoiceSync.Begin(original, chooser);
+		public override Task SignalPlayerChoiceEnded() => NagatoHostChoiceSync.Resume(original);
 	}
 
 	public static async Task Resolve(PlayerChoiceContext choiceContext, Player player, Func<Task> apply)

@@ -156,7 +156,7 @@ public partial class NNagatoFleetVoteScreen : Control, IOverlayScreen
 
 	public void RefreshVotes()
 	{
-		if (_resolving)
+		if (_resolving || Lifetime.IsCancellationRequested)
 			return;
 		_table.GetNode<Label>("Design/Instruction").Text = new LocString("gameplay_ui",
 			_votes.ContainsKey(_local.NetId) ? "NAGATO_FLEET_VOTE.waiting" :
@@ -178,6 +178,8 @@ public partial class NNagatoFleetVoteScreen : Control, IOverlayScreen
 
 	public async Task AnimateResult(IReadOnlyList<int> votes, IReadOnlyList<int> candidates, int winner, ulong seed)
 	{
+		if (Lifetime.IsCancellationRequested)
+			return;
 		_votes = _players.Select((player, index) => (player.NetId, Vote: votes[index]))
 			.ToDictionary(entry => entry.NetId, entry => entry.Vote);
 		RefreshVotes();
@@ -227,7 +229,7 @@ public partial class NNagatoFleetVoteScreen : Control, IOverlayScreen
 		_voteContainers[winner].BouncePlayers();
 		var hold = CreateTween();
 		hold.TweenInterval(0.5);
-		await hold.AwaitFinished(this);
+		await hold.AwaitFinished(this, Lifetime);
 	}
 
 	private void Layout()

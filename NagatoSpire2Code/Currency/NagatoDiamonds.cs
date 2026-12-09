@@ -23,9 +23,11 @@ public static class NagatoDiamonds
 		public readonly int ProfileId = profileId;
 		public readonly string Id = Guid.NewGuid().ToString("N");
 		public readonly NagatoDiamondReplica Replica = new();
+		public readonly Dictionary<ulong, (string Session, string Challenge)> OwnerChallenges = [];
 		public readonly int InitialRewardCount = RunData.Get(run).Rewards.Count;
 		public NagatoDiamondPlayerData? LocalSnapshot;
 		public string? HostSession;
+		public string OwnerChallenge = "";
 		public int RewardStartIndex;
 		public bool WalletReady;
 		public bool NeedsSync = true;
@@ -110,6 +112,16 @@ public static class NagatoDiamonds
 			|| !Guid.TryParseExact(message.Session, "N", out _)
 			|| !session.Run.Players.Any(player => player.NetId == sender))
 			return;
+		if (!session.OwnerChallenges.TryGetValue(sender, out var expected) || expected.Session != message.Session)
+		{
+			expected = (message.Session, Guid.NewGuid().ToString("N"));
+			session.OwnerChallenges[sender] = expected;
+		}
+		if (message.Challenge != expected.Challenge)
+		{
+			BroadcastState(session, sender, message.Session);
+			return;
+		}
 		if (message.Snapshot != null)
 		{
 			if (!IsNagato(session.Run, sender)
@@ -137,6 +149,10 @@ public static class NagatoDiamonds
 		}
 		if (session.HostSession != message.Session)
 			return;
+		bool replyToChallenge = addressedToMe && Guid.TryParseExact(message.AckChallenge, "N", out _)
+			&& message.AckChallenge != session.OwnerChallenge;
+		if (replyToChallenge)
+			session.OwnerChallenge = message.AckChallenge;
 		if (addressedToMe && !IsNagato(session.Run, netService.NetId))
 			session.NeedsSync = false;
 		var eligible = session.Run.Players.Where(player => player.Character is NagatoCharacter)
@@ -159,6 +175,8 @@ public static class NagatoDiamonds
 				session.NeedsSync = !local.Matches(entry.Snapshot);
 		}
 		ProcessRewards(session);
+		if (replyToChallenge)
+			PublishLocal(session);
 	}
 
 	private static void StageLobby(RunSavedDataLobbyStagingEvent evt)
@@ -296,6 +314,7 @@ public static class NagatoDiamonds
 			{
 				RunId = RunData.Get(session.Run).RunId,
 				Session = session.Id,
+				Challenge = session.OwnerChallenge,
 				Snapshot = snapshot
 			});
 	}
@@ -308,6 +327,7 @@ public static class NagatoDiamonds
 			Session = session.Id,
 			AckPlayer = ackPlayer,
 			AckSession = ackSession,
+			AckChallenge = session.OwnerChallenges.TryGetValue(ackPlayer, out var owner) ? owner.Challenge : "",
 			Players = session.Replica.Players.Select(pair => new NagatoDiamondPeerState
 			{
 				Player = pair.Key,

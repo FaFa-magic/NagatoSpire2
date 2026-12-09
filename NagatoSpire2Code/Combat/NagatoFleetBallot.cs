@@ -4,6 +4,7 @@ internal sealed class NagatoFleetBallot(IReadOnlyList<ulong> players, int option
 {
 	private readonly Dictionary<ulong, int> _votes = [];
 	private readonly Dictionary<ulong, uint> _revisions = [];
+	private readonly HashSet<ulong> _awaiting = players.ToHashSet();
 	private readonly TaskCompletionSource<int[]> _completed = new();
 	public IReadOnlyDictionary<ulong, int> Votes => _votes;
 	public Task<int[]> Completed => _completed.Task;
@@ -17,10 +18,22 @@ internal sealed class NagatoFleetBallot(IReadOnlyList<ulong> players, int option
 			return false;
 		_revisions[player] = revision;
 		_votes[player] = option;
+		_awaiting.Remove(player);
 		Changed?.Invoke();
-		if (_votes.Count == players.Count)
-			_completed.TrySetResult(players.Select(id => _votes[id]).ToArray());
+		FinishIfReady();
 		return true;
+	}
+
+	public void SkipDisconnected(ulong player)
+	{
+		if (_awaiting.Remove(player))
+			FinishIfReady();
+	}
+
+	private void FinishIfReady()
+	{
+		if (_awaiting.Count == 0 && !IsLocked)
+			_completed.TrySetResult(players.Select(id => _votes.GetValueOrDefault(id, -1)).ToArray());
 	}
 
 	public void Lock()

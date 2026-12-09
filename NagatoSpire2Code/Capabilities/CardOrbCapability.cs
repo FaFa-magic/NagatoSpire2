@@ -1,4 +1,5 @@
 using System.Text.Json.Nodes;
+using HarmonyLib;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -7,6 +8,7 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.Orbs;
 using MegaCrit.Sts2.Core.Models.Powers;
 using NagatoSpire2.NagatoSpire2Code.Afflictions;
 using NagatoSpire2.NagatoSpire2Code.HoverTips;
@@ -22,6 +24,8 @@ public sealed class CardOrbCapability : CardCapability, ICardDescriptionContribu
 	ICardOverlayAssetPathContributor, ICardOverlayContributor, ICardEnergyCostContributor
 {
 	public const int MaxOrbs = 3;
+	private static readonly AccessTools.FieldRef<DarkOrb, decimal> DarkCharge =
+		AccessTools.FieldRefAccess<DarkOrb, decimal>("_evokeVal");
 	private IReadOnlyList<OrbModel> _orbs = [];
 	private int _handFocus;
 	private Player? _focusOwner;
@@ -81,7 +85,9 @@ public sealed class CardOrbCapability : CardCapability, ICardDescriptionContribu
 
 	protected override JsonNode? SaveAdditionalState() => _orbs.Count == 0 && _shadowDiscount == 0 && _handFocus == 0 ? null : new JsonObject
 	{
-		["orbs"] = new JsonArray(_orbs.Select(orb => (JsonNode?)JsonValue.Create(orb.Id.ToString())).ToArray()),
+		["orbs"] = new JsonArray(_orbs.Select(orb => orb is DarkOrb dark
+			? (JsonNode)new JsonObject { ["id"] = dark.Id.ToString(), ["charge"] = dark.EvokeVal }
+			: JsonValue.Create(orb.Id.ToString())).ToArray()),
 		["handFocus"] = _handFocus,
 		["shadowDiscount"] = _shadowDiscount
 	};
@@ -89,12 +95,21 @@ public sealed class CardOrbCapability : CardCapability, ICardDescriptionContribu
 	protected override void LoadAdditionalState(JsonNode? state, int schemaVersion)
 	{
 		SetOrbs(state?["orbs"] is JsonArray orbs
-			? orbs.Select(node => ModelDb.GetById<OrbModel>(ModelId.Deserialize(node!.GetValue<string>())).ToMutable()).ToArray()
+			? orbs.Select(node => RestoreOrb(node!)).ToArray()
 			: state?["orb"]?.GetValue<string>() is { } id
 				? [ModelDb.GetById<OrbModel>(ModelId.Deserialize(id)).ToMutable()] : []);
 		_handFocus = state?["handFocus"]?.GetValue<int>() ?? 0;
 		_focusOwner = null;
 		_shadowDiscount = Math.Max(0, state?["shadowDiscount"]?.GetValue<int>() ?? _orbs.Count(orb => orb is ShadowOrb));
+	}
+
+	private static OrbModel RestoreOrb(JsonNode state)
+	{
+		string id = state is JsonObject ? (string)state["id"]! : (string)state!;
+		var orb = ModelDb.GetById<OrbModel>(ModelId.Deserialize(id)).ToMutable();
+		if (orb is DarkOrb dark && state is JsonObject && state["charge"] is JsonValue charge)
+			DarkCharge(dark) = charge.GetValue<decimal>();
+		return orb;
 	}
 
 	internal void ApplyInnateAffliction()

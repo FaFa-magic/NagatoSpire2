@@ -13,6 +13,7 @@ using MegaCrit.Sts2.Core.Nodes.Combat;
 using MegaCrit.Sts2.Core.Nodes.Screens.Overlays;
 using MegaCrit.Sts2.Core.Runs;
 using NagatoSpire2.NagatoSpire2Code.Combat;
+using NagatoSpire2.NagatoSpire2Code.Networking;
 using NagatoSpire2.NagatoSpire2Code.Nodes;
 using NagatoSpire2.NagatoSpire2Code.Nodes.Ui;
 
@@ -49,7 +50,7 @@ public static class NagatoCardOrderCmd
 			CombatManager.Instance.TryUndoReadyToEndTurn(player);
 		var synchronizer = RunManager.Instance.PlayerChoiceSynchronizer;
 		uint choiceId = synchronizer.ReserveChoiceId(player);
-		await choiceContext.SignalPlayerChoiceBegun(player, PlayerChoiceOptions.None);
+		await NagatoHostChoiceSync.Begin(choiceContext, player);
 		try
 		{
 			if (LocalContext.IsMe(player) && RunManager.Instance.NetService.Type != NetGameType.Replay)
@@ -69,14 +70,16 @@ public static class NagatoCardOrderCmd
 				return ordered;
 			}
 
-			CardModel[] remote = (await synchronizer.WaitForRemoteChoice(player, choiceId)).AsCombatCards().ToArray();
+			var result = await NagatoHostChoiceSync.WaitForPlayer(player, choiceId,
+				() => PlayerChoiceResult.FromMutableCombatCards(original));
+			CardModel[] remote = result.AsCombatCards().ToArray();
 			if (remote.Length != original.Length)
 				throw new InvalidOperationException("Synchronized card order must include every draw-pile card.");
 			return NagatoCardOrder.Complete(original, remote);
 		}
 		finally
 		{
-			await choiceContext.SignalPlayerChoiceEnded();
+			await NagatoHostChoiceSync.Resume(choiceContext);
 		}
 	}
 }
