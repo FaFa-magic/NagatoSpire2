@@ -12,19 +12,14 @@ using NagatoSpire2.NagatoSpire2Code.Keywords;
 namespace NagatoSpire2.NagatoSpire2Code.Cards.Common;
 
 public sealed class GunneryDrills()
-	: NagatoAmbushCardModel(2, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy, initialAmbushCount: 0)
+	: NagatoCardModel(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
 {
-	public override IEnumerable<CardKeyword> CanonicalKeywords =>
-	[
-		.. base.CanonicalKeywords,
-		NagatoKeywords.Choice
-	];
+	public override IEnumerable<CardKeyword> CanonicalKeywords => [NagatoKeywords.Choice];
 
 	protected override IEnumerable<DynamicVar> CanonicalVars =>
 	[
-		.. base.CanonicalVars,
-		new DamageVar(4m, ValueProp.Move),
-		new IntVar("Hits", 4)
+		new DamageVar(3m, ValueProp.Move),
+		new IntVar("Hits", 3)
 	];
 
 	protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
@@ -33,7 +28,7 @@ public sealed class GunneryDrills()
 		HoverTipFactory.FromCard<GunneryDrillsHits>()
 	];
 
-	protected override async Task OnPlayBeforeAmbush(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
 	{
 		ArgumentNullException.ThrowIfNull(cardPlay.Target, nameof(cardPlay.Target));
 
@@ -45,9 +40,9 @@ public sealed class GunneryDrills()
 			.Execute(choiceContext);
 	}
 
-	protected override async Task OnAmbush(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+	public override async Task AfterCardDrawn(PlayerChoiceContext choiceContext, CardModel card, bool fromHandDraw)
 	{
-		if (CombatState is not { } combat)
+		if (card != this || CombatState is not { } combat)
 			return;
 
 		var damageOption = combat.CreateCard<GunneryDrillsDamage>(Owner);
@@ -64,5 +59,5 @@ public sealed class GunneryDrills()
 		await NagatoChoiceCmd.Choose(choiceContext, Owner, options);
 	}
 
-	protected override void OnUpgrade() => DynamicVars["Ambush"].UpgradeValueBy(1m);
+	protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(1m);
 }

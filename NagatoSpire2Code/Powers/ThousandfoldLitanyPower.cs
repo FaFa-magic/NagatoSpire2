@@ -20,15 +20,12 @@ public sealed class ThousandfoldLitanyPower : NagatoPowerModel, INagatoChoiceLis
 	[
 		HoverTipFactory.FromKeyword(NagatoKeywords.Choice),
 		NagatoHoverTips.Loading,
-		HoverTipFactory.FromKeyword(NagatoKeywords.Ambush),
 		HoverTipFactory.FromPower<PlatingPower>()
 	];
 
 	public Task AfterNagatoChoice(PlayerChoiceContext choiceContext) => GrantTemporaryPlating(choiceContext);
 
 	internal Task AfterLoad(PlayerChoiceContext choiceContext) => GrantTemporaryPlating(choiceContext);
-
-	internal Task AfterAmbush(PlayerChoiceContext choiceContext) => GrantTemporaryPlating(choiceContext);
 
 	private async Task GrantTemporaryPlating(PlayerChoiceContext choiceContext)
 	{

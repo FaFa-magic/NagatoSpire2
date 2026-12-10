@@ -1,6 +1,4 @@
 {
-  "NAGATO_SPIRE2_KEYWORD_AMBUSH.title": "Ambush",
-  "NAGATO_SPIRE2_KEYWORD_AMBUSH.description": "When drawn, increase this card's counter by 1.\nWhen played, clear the counter and trigger its [gold]Ambush[/gold] effect once per count.",
   "NAGATO_SPIRE2_KEYWORD_CHOICE.title": "Choice",
   "NAGATO_SPIRE2_KEYWORD_CHOICE.selectionScreenPrompt": "Choose an option",
   "NAGATO_SPIRE2_KEYWORD_CHOICE.description": "Choose [blue]1[/blue] of the displayed options and perform its effect.",

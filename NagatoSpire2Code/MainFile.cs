@@ -44,6 +44,7 @@ public static class MainFile
 		InkStainedSteelSakuraRun.Register();
 		CardUpgradeReward.Register();
 		CardSealReward.Register();
+		OffertoryReward.Register();
 		ModHelper.SubscribeForCombatStateHooks("nagato_card_bound_orbs", state =>
 			state.Players.Where(player => player.IsActiveForHooks).SelectMany(NagatoCardOrbs.GetAll));
 

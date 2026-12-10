@@ -1,0 +1,9 @@
+{
+  "NAGATO_SPIRE2_POTION_ARSENAL_FLASK.title": "弾薬整備液",
+  "NAGATO_SPIRE2_POTION_ARSENAL_FLASK.description": "[gold]エセリアル[/gold]を持つ[gold]弾頭[/gold]・[gold]弾身[/gold]・[gold]弾尾[/gold]を1枚ずつ手札に加える。",
+  "NAGATO_SPIRE2_POTION_ORACLE_DRAUGHT.title": "神託の雫",
+  "NAGATO_SPIRE2_POTION_ORACLE_DRAUGHT.description": "山札からカードを1枚選んでプレイする。",
+  "NAGATO_SPIRE2_POTION_ORACLE_DRAUGHT.selectionScreenPrompt": "プレイするカードを1枚選択",
+  "NAGATO_SPIRE2_POTION_TWIN_TIDE_TONIC.title": "双潮の露",
+  "NAGATO_SPIRE2_POTION_TWIN_TIDE_TONIC.description": "[gold]選択[/gold]：[gold]プレート[/gold][blue]{PlatingPower}[/blue]か[gold]溜め[/gold][blue]{WindupPower}[/blue]を得る。"
+}

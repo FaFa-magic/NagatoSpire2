@@ -5,7 +5,7 @@ using NagatoSpire2.NagatoSpire2Code.Powers;
 
 namespace NagatoSpire2.NagatoSpire2Code.Cards.Uncommon;
 
-public sealed class FleetRegister() : NagatoCardModel(2, CardType.Power, CardRarity.Uncommon, TargetType.Self)
+public sealed class FleetRegister() : NagatoCardModel(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
 {
 	public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Innate];
 

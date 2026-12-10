@@ -18,7 +18,6 @@ public sealed class ThousandfoldLitany() : NagatoCardModel(1, CardType.Power, Ca
 	[
 		HoverTipFactory.FromKeyword(NagatoKeywords.Choice),
 		NagatoHoverTips.Loading,
-		HoverTipFactory.FromKeyword(NagatoKeywords.Ambush),
 		HoverTipFactory.FromPower<PlatingPower>()
 	];
 

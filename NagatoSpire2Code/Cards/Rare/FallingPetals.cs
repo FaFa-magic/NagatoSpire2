@@ -1,28 +1,23 @@
-using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
 using NagatoSpire2.NagatoSpire2Code.Nodes.Vfx;
 
 namespace NagatoSpire2.NagatoSpire2Code.Cards.Rare;
 
-public sealed class FallingPetals() : NagatoAmbushCardModel(0, CardType.Attack, CardRarity.Rare, TargetType.RandomEnemy, initialAmbushCount: 1)
+public sealed class FallingPetals() : NagatoCardModel(0, CardType.Attack, CardRarity.Rare, TargetType.RandomEnemy)
 {
 	protected override bool HasEnergyCostX => true;
 
-	public override IEnumerable<CardKeyword> CanonicalKeywords =>
-	[
-		.. base.CanonicalKeywords,
-		CardKeyword.Retain
-	];
+	public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Retain];
 
 	protected override IEnumerable<DynamicVar> CanonicalVars =>
 	[
-		.. base.CanonicalVars,
 		new DamageVar(1m, ValueProp.Move),
 		new IntVar("Hits", 1),
 		new EnergyVar(1)
@@ -37,45 +32,9 @@ public sealed class FallingPetals() : NagatoAmbushCardModel(0, CardType.Attack, 
 		NagatoFallingPetalsVfx.ImpactSoundPath
 	];
 
-	protected override async Task OnPlayWithAmbush(PlayerChoiceContext choiceContext, CardPlay cardPlay, int count)
+	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
 	{
-		var state = Owner.PlayerCombatState;
-		int ambushEnergy = 0;
-
-		for (int i = 0; i < count; i++)
-		{
-			if (state == null
-				|| Owner.PlayerCombatState != state
-				|| Owner.Creature.IsDead
-				|| CombatManager.Instance.IsOverOrEnding)
-				break;
-
-			int beforeEnergy = state.Energy;
-			await OnAmbush(choiceContext, cardPlay);
-			if (Owner.PlayerCombatState == state)
-				ambushEnergy += Math.Max(0, state.Energy - beforeEnergy);
-
-			await NotifyAmbushTriggered(choiceContext, state);
-		}
-
-		if (state == null
-			|| CombatState is not { } combatState
-			|| Owner.PlayerCombatState != state
-			|| Owner.Creature.IsDead
-			|| CombatManager.Instance.IsOverOrEnding)
-			return;
-
-		int extraEnergy = Math.Min(ambushEnergy, state.Energy);
-		if (extraEnergy > 0)
-		{
-			await PlayerCmd.LoseEnergy(extraEnergy, Owner);
-			EnergyCost.CapturedXValue += extraEnergy;
-		}
-
-		if (Owner.PlayerCombatState != state
-			|| CombatState != combatState
-			|| Owner.Creature.IsDead
-			|| CombatManager.Instance.IsOverOrEnding)
+		if (CombatState is not { } combatState)
 			return;
 
 		int x = ResolveEnergyXValue();
@@ -97,8 +56,11 @@ public sealed class FallingPetals() : NagatoAmbushCardModel(0, CardType.Attack, 
 			.Execute(choiceContext);
 	}
 
-	protected override Task OnAmbush(PlayerChoiceContext choiceContext, CardPlay cardPlay) =>
-		PlayerCmd.GainEnergy(DynamicVars.Energy.IntValue, Owner);
+	public override async Task AfterCardDrawn(PlayerChoiceContext choiceContext, CardModel card, bool fromHandDraw)
+	{
+		if (card == this)
+			await PlayerCmd.GainEnergy(DynamicVars.Energy.IntValue, Owner);
+	}
 
 	protected override void OnUpgrade()
 	{
