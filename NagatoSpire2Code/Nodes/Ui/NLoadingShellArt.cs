@@ -25,6 +25,7 @@ public partial class NLoadingShellArt : Control
 	{
 		MouseFilter = MouseFilterEnum.Ignore;
 		Size = new(144, 320);
+		AddChild(ResourceLoader.Load<PackedScene>("res://NagatoSpire2/scenes/ui/loading_shell_ground.tscn").Instantiate());
 		AddChild(Sprite(Texture(0)));
 		for (int i = 0; i < 6; i++)
 		{

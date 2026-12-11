@@ -4,6 +4,7 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using NagatoSpire2.NagatoSpire2Code.Afflictions;
 using NagatoSpire2.NagatoSpire2Code.Powers;
+using NagatoSpire2.NagatoSpire2Code.Rewards;
 
 namespace NagatoSpire2.NagatoSpire2Code.Cards.Ancient;
 
@@ -13,6 +14,7 @@ public sealed class NagatosEdict() : NagatoCardModel(2, CardType.Power, CardRari
 		await PowerCmd.Apply<NagatosEdictPower>(choiceContext, Owner.Creature, 1m, Owner.Creature, this);
 
 	protected override IEnumerable<IHoverTip> AdditionalHoverTips => HoverTipFactory.FromAffliction<Sealed>();
+	protected override IEnumerable<string> ExtraRunAssetPaths => [.. base.ExtraRunAssetPaths, CardSealReward.ImagePath];
 	
 	protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);
 }

@@ -11,6 +11,8 @@ namespace NagatoSpire2.NagatoSpire2Code.Cards.Common;
 
 public sealed class Broadside() : NagatoCardModel(0, CardType.Attack, CardRarity.Common, TargetType.AllEnemies)
 {
+	protected override bool ShouldGlowGoldInternal => EnergyCost.GetWithModifiers(CostModifiers.All) == 0;
+
 	protected override IEnumerable<DynamicVar> CanonicalVars =>
 	[
 		new DamageVar(8m, ValueProp.Move),

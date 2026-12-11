@@ -26,8 +26,8 @@ public partial class NNagatoLoadingButton : Control
 		holder.Hitbox.AddChild(new NNagatoLoadingButton
 		{
 			Name = NodeName, _holder = holder, Visible = false,
-			AnchorLeft = .32f, AnchorRight = .32f,
-			OffsetLeft = -39, OffsetRight = 39, OffsetTop = -91, OffsetBottom = 0,
+			AnchorLeft = .5f, AnchorRight = .5f,
+			OffsetLeft = -47, OffsetRight = 47, OffsetTop = -130, OffsetBottom = 0,
 			MouseFilter = MouseFilterEnum.Stop, MouseDefaultCursorShape = CursorShape.PointingHand,
 			FocusMode = FocusModeEnum.None
 		});
@@ -35,11 +35,13 @@ public partial class NNagatoLoadingButton : Control
 
 	public override void _Ready()
 	{
+		var spriteSize = new Vector2(Size.X, Size.Y - 10);
 		_mascot = new TextureRect
 		{
 			MouseFilter = MouseFilterEnum.Ignore, ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
 			StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
-			Size = new(78, 85), PivotOffset = new(39, 83), TextureFilter = TextureFilterEnum.Linear
+			Size = spriteSize, PivotOffset = new(spriteSize.X * .5f, spriteSize.Y),
+			TextureFilter = TextureFilterEnum.Linear, ZIndex = 1
 		};
 		AddChild(_mascot);
 		MouseEntered += () => _hovered = true;

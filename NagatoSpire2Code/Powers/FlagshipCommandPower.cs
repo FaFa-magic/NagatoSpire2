@@ -8,7 +8,6 @@ using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.Saves.Runs;
 using MegaCrit.Sts2.Core.ValueProps;
-using NagatoSpire2.NagatoSpire2Code.Rewards;
 
 namespace NagatoSpire2.NagatoSpire2Code.Powers;
 
@@ -61,8 +60,7 @@ public sealed class FlagshipCommandPower : NagatoPowerModel
 		await CreatureCmd.GainMaxHp(killer.Creature, maxHp);
 
 		if (Owner.CombatState?.RunState.CurrentRoom is CombatRoom room)
-			for (int i = 0; i < count; i++)
-				room.AddExtraReward(killer, new CardUpgradeReward(killer));
+			FlagshipCommendationPower.Grant(killer, room, count);
 	}
 
 	public override Task BeforeSideTurnStart(

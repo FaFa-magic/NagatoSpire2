@@ -5,6 +5,7 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.ValueProps;
 using NagatoSpire2.NagatoSpire2Code.Powers;
+using NagatoSpire2.NagatoSpire2Code.Rewards;
 
 namespace NagatoSpire2.NagatoSpire2Code.Cards.Multiplay;
 
@@ -13,6 +14,7 @@ public sealed class FlagshipCommand() : NagatoCardModel(1, CardType.Attack, Card
 	public override CardMultiplayerConstraint MultiplayerConstraint => CardMultiplayerConstraint.MultiplayerOnly;
 
 	public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
+	protected override IEnumerable<string> ExtraRunAssetPaths => [.. base.ExtraRunAssetPaths, CardUpgradeReward.FlagshipIconPath];
 
 	protected override IEnumerable<DynamicVar> CanonicalVars =>
 	[

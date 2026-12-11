@@ -1,0 +1,34 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Texture2D" path="res://NagatoSpire2/images/ui/loading/loading_sakura_petals.png" id="1_petals"]
+
+[sub_resource type="Gradient" id="Gradient_shadow"]
+offsets = PackedFloat32Array(0, 0.4, 0.72, 1)
+colors = PackedColorArray(0.10, 0.07, 0.09, 0.82, 0.10, 0.07, 0.09, 0.61, 0.10, 0.07, 0.09, 0.22, 0.10, 0.07, 0.09, 0)
+
+[sub_resource type="GradientTexture2D" id="Texture_shadow"]
+gradient = SubResource("Gradient_shadow")
+width = 160
+height = 40
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="Ground" type="Node2D"]
+position = Vector2(72, 312)
+
+[node name="CastShadow" type="Sprite2D" parent="."]
+position = Vector2(9, 1)
+rotation = -0.035
+scale = Vector2(1, 0.66)
+modulate = Color(1, 1, 1, 0.53)
+texture = SubResource("Texture_shadow")
+
+[node name="ContactShadow" type="Sprite2D" parent="."]
+scale = Vector2(0.62, 0.37)
+texture = SubResource("Texture_shadow")
+
+[node name="Petals" type="Sprite2D" parent="."]
+position = Vector2(-5, 6)
+scale = Vector2(0.40, 0.39)
+texture = ExtResource("1_petals")

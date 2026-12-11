@@ -6,16 +6,26 @@ using STS2RitsuLib.Combat.Rewards;
 
 namespace NagatoSpire2.NagatoSpire2Code.Rewards;
 
-public sealed class CardUpgradeReward(Player player) : ModCustomReward(player)
+public sealed class CardUpgradeReward(Player player, bool flagshipCommendation) : ModCustomReward(player)
 {
+	internal const string FlagshipIconPath = "res://NagatoSpire2/images/rewards/FlagshipUpgradeReward.png";
 	private static ModRewardDefinition? _definition;
+	private static ModRewardDefinition? _flagshipDefinition;
 
-	public static void Register() => _definition ??= ModRewardRegistry.For(MainFile.ModId)
-		.RegisterOwned("CardUpgrade", (_, owner, _) => new CardUpgradeReward(owner));
+	public CardUpgradeReward(Player player) : this(player, false) { }
 
-	public override RewardType ModRewardType => _definition!.RewardType;
+	internal bool IsFlagshipCommendation => flagshipCommendation;
+
+	public static void Register()
+	{
+		var registry = ModRewardRegistry.For(MainFile.ModId);
+		_definition ??= registry.RegisterOwned("CardUpgrade", (_, owner, _) => new CardUpgradeReward(owner));
+		_flagshipDefinition ??= registry.RegisterOwned("FlagshipUpgrade", (_, owner, _) => new CardUpgradeReward(owner, true));
+	}
+
+	public override RewardType ModRewardType => (flagshipCommendation ? _flagshipDefinition : _definition)!.RewardType;
 	protected override string DescriptionLocKey => "NAGATO_SPIRE2_REWARD_CARD_UPGRADE";
-	protected override string RewardIconPath => "res://images/ui/cards/upgrade_preview/upgrade_arrow.png";
+	protected override string RewardIconPath => flagshipCommendation ? FlagshipIconPath : "res://images/ui/cards/upgrade_preview/upgrade_arrow.png";
 
 	protected override async Task<bool> OnSelect()
 	{

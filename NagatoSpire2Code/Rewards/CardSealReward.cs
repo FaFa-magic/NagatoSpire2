@@ -14,6 +14,7 @@ namespace NagatoSpire2.NagatoSpire2Code.Rewards;
 
 public sealed class CardSealReward(Player player) : ModCustomReward(player)
 {
+	internal const string ImagePath = "res://NagatoSpire2/images/rewards/NagatosEdictReward.png";
 	private static ModRewardDefinition? _definition;
 
 	public static void Register() => _definition ??= ModRewardRegistry.For(MainFile.ModId)
@@ -21,7 +22,7 @@ public sealed class CardSealReward(Player player) : ModCustomReward(player)
 
 	public override RewardType ModRewardType => _definition!.RewardType;
 	protected override string DescriptionLocKey => "NAGATO_SPIRE2_REWARD_CARD_SEAL";
-	protected override string RewardIconPath => "res://NagatoSpire2/images/powers/big/NagatosEdictPower.png";
+	protected override string RewardIconPath => ImagePath;
 	protected override IEnumerable<IHoverTip> ExtraHoverTips => HoverTipFactory.FromAffliction<Sealed>();
 
 	protected override async Task<bool> OnSelect()
