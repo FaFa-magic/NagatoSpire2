@@ -9,7 +9,7 @@ using NagatoSpire2.NagatoSpire2Code.Cards.Rare;
 
 namespace NagatoSpire2.NagatoSpire2Code.Cards.Token;
 
-public sealed class BloodSakuraDanceRepeat : NagatoChoiceOption
+public sealed class BloodSakuraDanceRepeat() : NagatoChoiceOption(nameof(BloodSakuraDance))
 {
 	public CardModel SourceCard { get; set; } = null!;
 

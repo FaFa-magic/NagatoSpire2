@@ -4,10 +4,11 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
+using NagatoSpire2.NagatoSpire2Code.Cards.Common;
 
 namespace NagatoSpire2.NagatoSpire2Code.Cards.Token;
 
-public sealed class ThreefoldTacticsAttack : NagatoChoiceOption
+public sealed class ThreefoldTacticsAttack() : NagatoChoiceOption(nameof(ThreefoldTactics))
 {
 	public CardModel SourceCard { get; set; } = null!;
 

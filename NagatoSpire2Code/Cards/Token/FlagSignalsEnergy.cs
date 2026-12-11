@@ -4,10 +4,11 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
+using NagatoSpire2.NagatoSpire2Code.Cards.Multiplay;
 
 namespace NagatoSpire2.NagatoSpire2Code.Cards.Token;
 
-public sealed class FlagSignalsEnergy : NagatoFleetChoiceOption
+public sealed class FlagSignalsEnergy() : NagatoFleetChoiceOption(nameof(FlagSignals))
 {
 	protected override IEnumerable<DynamicVar> CanonicalVars => [new EnergyVar(2)];
 

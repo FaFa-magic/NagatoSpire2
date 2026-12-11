@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://k5445j12pkft"
-path="res://.godot/imported/nagato_iai_draw_early.png-b8a6902de21900517bc6b2097eae55a4.ctex"
+uid="uid://i7dt2kkeg64q"
+path="res://.godot/imported/SacredFurnace.png-05f5863236bf6dee5f502d5e480b6fd0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://NagatoSpire2/images/vfx/iai/nagato_iai_draw_early.png"
-dest_files=["res://.godot/imported/nagato_iai_draw_early.png-b8a6902de21900517bc6b2097eae55a4.ctex"]
+source_file="res://NagatoSpire2/images/relics/big/SacredFurnace.png"
+dest_files=["res://.godot/imported/SacredFurnace.png-05f5863236bf6dee5f502d5e480b6fd0.ctex"]
 
 [params]
 

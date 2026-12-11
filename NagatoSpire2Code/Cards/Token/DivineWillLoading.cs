@@ -3,10 +3,11 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using NagatoSpire2.NagatoSpire2Code.HoverTips;
 using NagatoSpire2.NagatoSpire2Code.Powers;
+using NagatoSpire2.NagatoSpire2Code.Cards.Uncommon;
 
 namespace NagatoSpire2.NagatoSpire2Code.Cards.Token;
 
-public sealed class DivineWillLoading : NagatoChoiceOption
+public sealed class DivineWillLoading() : NagatoChoiceOption(nameof(DivineWill))
 {
 	protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
 	[

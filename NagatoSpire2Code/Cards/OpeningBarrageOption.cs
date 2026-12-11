@@ -3,18 +3,13 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.ValueProps;
-using STS2RitsuLib.Scaffolding.Content;
+using NagatoSpire2.NagatoSpire2Code.Cards.Rare;
 
 namespace NagatoSpire2.NagatoSpire2Code.Cards;
 
-public abstract class OpeningBarrageOption(decimal damage, bool hitsAll) : NagatoChoiceOption
+public abstract class OpeningBarrageOption(decimal damage, bool hitsAll) : NagatoChoiceOption(nameof(PiercingOnslaught))
 {
 	private CardPlay _source = null!;
-
-	public override CardAssetProfile AssetProfile => base.AssetProfile with
-	{
-		PortraitPath = "res://NagatoSpire2/images/cards/PiercingOnslaught.png"
-	};
 
 	protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(damage, ValueProp.Move), new RepeatVar(2)];
 

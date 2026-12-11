@@ -4,7 +4,7 @@ using MegaCrit.Sts2.Core.Models;
 
 namespace NagatoSpire2.NagatoSpire2Code.Cards;
 
-public abstract class NagatoFleetChoiceOption : NagatoChoiceOption
+public abstract class NagatoFleetChoiceOption(string portraitName) : NagatoChoiceOption(portraitName)
 {
 	public sealed override Task OnChosen(PlayerChoiceContext choiceContext) => ApplyTo(choiceContext, Owner, null);
 

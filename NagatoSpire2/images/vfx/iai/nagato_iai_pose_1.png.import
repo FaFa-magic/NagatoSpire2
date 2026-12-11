@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bovf7kt5qpq5i"
-path="res://.godot/imported/nagato_iai_release.png-959df30f776ffe9b1a660de3d6eb5959.ctex"
+uid="uid://ujftmsnec73f"
+path="res://.godot/imported/nagato_iai_pose_1.png-883836ece377fef7cea54498cd6672a7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://NagatoSpire2/images/vfx/iai/nagato_iai_release.png"
-dest_files=["res://.godot/imported/nagato_iai_release.png-959df30f776ffe9b1a660de3d6eb5959.ctex"]
+source_file="res://NagatoSpire2/images/vfx/iai/nagato_iai_pose_1.png"
+dest_files=["res://.godot/imported/nagato_iai_pose_1.png-883836ece377fef7cea54498cd6672a7.ctex"]
 
 [params]
 

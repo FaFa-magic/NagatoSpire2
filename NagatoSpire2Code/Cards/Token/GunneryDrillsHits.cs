@@ -1,10 +1,11 @@
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
+using NagatoSpire2.NagatoSpire2Code.Cards.Common;
 
 namespace NagatoSpire2.NagatoSpire2Code.Cards.Token;
 
-public sealed class GunneryDrillsHits : NagatoChoiceOption
+public sealed class GunneryDrillsHits() : NagatoChoiceOption(nameof(GunneryDrills))
 {
 	public CardModel SourceCard { get; set; } = null!;
 

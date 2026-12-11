@@ -5,18 +5,12 @@ using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using NagatoSpire2.NagatoSpire2Code.Potions;
-using STS2RitsuLib.Scaffolding.Content;
 
 namespace NagatoSpire2.NagatoSpire2Code.Cards;
 
-public abstract class TwinTideOption<TPower>(string portrait) : NagatoChoiceOption where TPower : PowerModel
+public abstract class TwinTideOption<TPower>(string portrait) : NagatoChoiceOption(portrait) where TPower : PowerModel
 {
 	private Creature _applier = null!;
-
-	public override CardAssetProfile AssetProfile => base.AssetProfile with
-	{
-		PortraitPath = $"res://NagatoSpire2/images/cards/{portrait}.png"
-	};
 
 	protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<TPower>(4m)];
 	protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.FromPower<TPower>()];

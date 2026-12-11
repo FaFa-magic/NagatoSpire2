@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c7lvfvqyfogu2"
-path="res://.godot/imported/nagato_iai_ready.png-ab3b5dc4d17e970f66b0ee7f2fabcd06.ctex"
+uid="uid://1vwl04fnd2yb"
+path="res://.godot/imported/ThreefoldSeal.png-763ede8e0e1537bfe771b2a695ca4ac1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://NagatoSpire2/images/vfx/iai/nagato_iai_ready.png"
-dest_files=["res://.godot/imported/nagato_iai_ready.png-ab3b5dc4d17e970f66b0ee7f2fabcd06.ctex"]
+source_file="res://NagatoSpire2/images/relics/packed/ThreefoldSeal.png"
+dest_files=["res://.godot/imported/ThreefoldSeal.png-763ede8e0e1537bfe771b2a695ca4ac1.ctex"]
 
 [params]
 
