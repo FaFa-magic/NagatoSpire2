@@ -7,16 +7,54 @@ using NagatoSpire2.NagatoSpire2Code.Combat;
 
 namespace NagatoSpire2.NagatoSpire2Code.Nodes.Ui;
 
+/// <summary>
+/// Interactive Nagato Fumo (mochi plushie head) mounted atop loadable hand cards.
+/// Pops smoothly up from behind the card's top border when loadable, blinks &amp; breathes
+/// softly while idle, perks up with sparkling eyes on hover, and squishes tactually on click.
+/// </summary>
 public partial class NNagatoLoadingButton : Control
 {
-	private const string SpritePath = "res://NagatoSpire2/images/ui/loading/nagato_loading_mascot.png";
+	private const string IdleSpritePath = "res://NagatoSpire2/images/ui/loading/nagato_fumo_idle.png";
+	private const string BlinkSpritePath = "res://NagatoSpire2/images/ui/loading/nagato_fumo_blink.png";
+	private const string ExcitedSpritePath = "res://NagatoSpire2/images/ui/loading/nagato_fumo_excited.png";
 	private const string NodeName = "NagatoLoadingButton";
+
+	private const float ButtonWidth = 150f;
+	private const float TopOffset = 141f;
+	private const float BottomOverlap = 5f;
+	private const float ClipPadX = 44f;
+	private const float ClipPadTop = 38f;
+	private const float EmergeDuration = 0.28f;
+	private const float RetractDuration = 0.13f;
+	private const float BlinkDuration = 0.13f;
+
+	private static Texture2D? _idleTexture;
+	private static Texture2D? _blinkTexture;
+	private static Texture2D? _excitedTexture;
+
+	private static readonly Color GlowSakura = new(1.0f, 0.62f, 0.78f);
+	private static readonly Color GlowGold = new(1.0f, 0.88f, 0.48f);
+
 	private NHandCardHolder _holder = null!;
+	private Control _clipBox = null!;
+	private Node2D _auraNode = null!;
 	private TextureRect _mascot = null!;
+
+	private CardModel? _trackedCard;
 	private CardModel? _pressedCard;
 	private int _pressedTurn;
+	private bool _targetActive;
 	private bool _hovered;
+	private bool _pressing;
+
+	private float _emerge;
 	private float _phase;
+	private float _hoverBlend;
+	private float _hoverAge;
+	private float _pressBlend;
+	private float _clickPop;
+	private float _blinkCooldown;
+	private float _blinkRemaining;
 	private float _refreshIn;
 
 	internal static void Attach(NHandCardHolder holder)
@@ -25,35 +63,103 @@ public partial class NNagatoLoadingButton : Control
 			return;
 		holder.Hitbox.AddChild(new NNagatoLoadingButton
 		{
-			Name = NodeName, _holder = holder, Visible = false,
-			AnchorLeft = .5f, AnchorRight = .5f,
-			OffsetLeft = -47, OffsetRight = 47, OffsetTop = -130, OffsetBottom = 0,
-			MouseFilter = MouseFilterEnum.Stop, MouseDefaultCursorShape = CursorShape.PointingHand,
+			Name = NodeName,
+			_holder = holder,
+			Visible = false,
+			ZIndex = 1,
+			AnchorLeft = 0.5f,
+			AnchorRight = 0.5f,
+			OffsetLeft = -ButtonWidth * 0.5f,
+			OffsetRight = ButtonWidth * 0.5f,
+			OffsetTop = -TopOffset,
+			OffsetBottom = BottomOverlap,
+			MouseFilter = MouseFilterEnum.Ignore,
+			MouseDefaultCursorShape = CursorShape.PointingHand,
 			FocusMode = FocusModeEnum.None
 		});
 	}
 
 	public override void _Ready()
 	{
-		var spriteSize = new Vector2(Size.X, Size.Y - 10);
+		// Deterministic per-holder visual seed (never touches combat RNG) so hand cards don't blink in unison.
+		ulong id = GetInstanceId();
+		float seed = ((id * 2654435761UL) & 0xFFFFUL) / 65535f;
+		_phase = seed * Mathf.Tau;
+		_blinkCooldown = 1.6f + seed * 2.8f;
+
+		// Bottom of _clipBox aligns precisely with y = TopOffset (= card hitbox top edge y = 0),
+		// while top/left/right have generous padding so ear-bounce, tilt, and plush squish never clip!
+		_clipBox = new Control
+		{
+			Name = "CardEdgePeekClip",
+			ClipContents = true,
+			MouseFilter = MouseFilterEnum.Ignore,
+			Position = new Vector2(-ClipPadX, -ClipPadTop),
+			Size = new Vector2(ButtonWidth + ClipPadX * 2f, TopOffset + ClipPadTop)
+		};
+		AddChild(_clipBox);
+
+		_auraNode = new Node2D
+		{
+			Name = "FumoHoverAura",
+			Material = new CanvasItemMaterial { BlendMode = CanvasItemMaterial.BlendModeEnum.Add }
+		};
+		_auraNode.Draw += DrawHoverAura;
+		_clipBox.AddChild(_auraNode);
+
+		// Keep ZIndex = 0 inside _clipBox so Godot 4 ClipContents always clips cleanly at the card border!
+		Vector2 spriteSize = new(ButtonWidth, TopOffset);
 		_mascot = new TextureRect
 		{
-			MouseFilter = MouseFilterEnum.Ignore, ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
+			Name = "NagatoFumoSprite",
+			MouseFilter = MouseFilterEnum.Ignore,
+			ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
 			StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
-			Size = spriteSize, PivotOffset = new(spriteSize.X * .5f, spriteSize.Y),
-			TextureFilter = TextureFilterEnum.Linear, ZIndex = 1
+			Size = spriteSize,
+			PivotOffset = new Vector2(spriteSize.X * 0.5f, spriteSize.Y * 0.99f),
+			TextureFilter = TextureFilterEnum.Linear,
+			Position = new Vector2(ClipPadX, ClipPadTop + TopOffset + 12f)
 		};
-		AddChild(_mascot);
-		MouseEntered += () => _hovered = true;
-		MouseExited += () => _hovered = false;
+		_clipBox.AddChild(_mascot);
+
+		MouseEntered += () =>
+		{
+			if (_targetActive)
+			{
+				_hovered = true;
+				_hoverAge = 0f;
+			}
+		};
+		MouseExited += () =>
+		{
+			_hovered = false;
+			_pressing = false;
+		};
 		VisibilityChanged += () =>
 		{
 			if (!IsVisibleInTree())
-			{
-				_hovered = false;
-				_pressedCard = null;
-			}
+				ResetVisualState();
 		};
+	}
+
+	private void ResetVisualState()
+	{
+		_targetActive = false;
+		_hovered = false;
+		_pressing = false;
+		_pressedCard = null;
+		_emerge = 0f;
+		_hoverBlend = 0f;
+		_pressBlend = 0f;
+		_clickPop = 0f;
+		MouseFilter = MouseFilterEnum.Ignore;
+	}
+
+	private static void EnsureTexturesLoaded()
+	{
+		_idleTexture ??= GD.Load<Texture2D>(IdleSpritePath);
+		_blinkTexture ??= GD.Load<Texture2D>(BlinkSpritePath);
+		_excitedTexture ??= GD.Load<Texture2D>(ExcitedSpritePath);
 	}
 
 	private bool CanInteract(CardModel card) =>
@@ -64,39 +170,204 @@ public partial class NNagatoLoadingButton : Control
 
 	public override void _Process(double delta)
 	{
-		_refreshIn -= (float)delta;
-		if (_refreshIn <= 0)
+		float dt = (float)delta;
+		_refreshIn -= dt;
+		if (_refreshIn <= 0f)
 		{
-			_refreshIn = .065f;
-			Visible = _holder.CardModel is { } card && CanInteract(card);
+			_refreshIn = 0.055f;
+			CardModel? card = _holder.CardModel;
+			if (card != _trackedCard)
+			{
+				_trackedCard = card;
+				_emerge = 0f;
+				_hovered = false;
+				_pressing = false;
+				_pressedCard = null;
+			}
+			bool nextActive = card is not null && CanInteract(card);
+			if (nextActive && !_targetActive)
+			{
+				_targetActive = true;
+				Visible = true;
+			}
+			else if (!nextActive && _targetActive)
+			{
+				_targetActive = false;
+				_hovered = false;
+				_pressing = false;
+				_pressedCard = null;
+				MouseFilter = MouseFilterEnum.Ignore;
+			}
 		}
+
 		if (!Visible)
 			return;
-		_mascot.Texture ??= GD.Load<Texture2D>(SpritePath);
-		MouseFilter = NPlayerHand.Instance?.FocusedHolder == _holder ? MouseFilterEnum.Pass : MouseFilterEnum.Stop;
-		_phase = (_phase + (float)delta * 3.5f) % Mathf.Tau;
-		float lift = (1 - Mathf.Cos(_phase)) * .5f;
-		_mascot.Position = new(0, 5 - 4 * lift);
-		_mascot.Rotation = .025f * Mathf.Sin(_phase);
-		float target = _hovered ? 1.05f : 1f;
-		_mascot.Scale = _mascot.Scale.Lerp(Vector2.One * target, 1f - Mathf.Exp(-20f * (float)delta));
+
+		// Animate popping up from behind the card edge or swiftly ducking back behind it
+		if (_targetActive)
+		{
+			_emerge = Math.Min(1f, _emerge + dt / EmergeDuration);
+			MouseFilter = NPlayerHand.Instance?.FocusedHolder == _holder
+				? MouseFilterEnum.Pass
+				: MouseFilterEnum.Stop;
+		}
+		else
+		{
+			_emerge = Math.Max(0f, _emerge - dt / RetractDuration);
+			MouseFilter = MouseFilterEnum.Ignore;
+			if (_emerge <= 0.001f)
+			{
+				Visible = false;
+				return;
+			}
+		}
+
+		EnsureTexturesLoaded();
+
+		// Update blink timer (idle only; excited hover/press stays wide-eyed & sparkling!)
+		if (_hovered || _pressing || _clickPop > 0.05f)
+		{
+			_blinkRemaining = 0f;
+		}
+		else if (_blinkRemaining > 0f)
+		{
+			_blinkRemaining -= dt;
+		}
+		else
+		{
+			_blinkCooldown -= dt;
+			if (_blinkCooldown <= 0f)
+			{
+				_blinkRemaining = BlinkDuration;
+				float jitter = Mathf.Abs(Mathf.Sin(_phase * 7.31f + GetInstanceId() * 0.017f));
+				_blinkCooldown = 2.6f + jitter * 2.4f;
+			}
+		}
+
+		// Select active plushie expression frame
+		Texture2D? desiredTex = (_hovered || _pressing || _clickPop > 0.08f)
+			? (_excitedTexture ?? _idleTexture)
+			: (_blinkRemaining > 0f ? (_blinkTexture ?? _idleTexture) : _idleTexture);
+		if (_mascot.Texture != desiredTex)
+			_mascot.Texture = desiredTex;
+
+		// Smooth reactive blends
+		_phase = (_phase + dt * 3.1f) % Mathf.Tau;
+		if (_hovered)
+			_hoverAge += dt;
+		float exp20 = 1f - Mathf.Exp(-20f * dt);
+		float exp28 = 1f - Mathf.Exp(-28f * dt);
+		_hoverBlend = Mathf.Lerp(_hoverBlend, _hovered ? 1f : 0f, exp20);
+		_pressBlend = Mathf.Lerp(_pressBlend, _pressing ? 1f : 0f, exp28);
+		_clickPop = Math.Max(0f, _clickPop - dt * 4.5f);
+
+		// 1. Card-edge peeking vertical motion (EaseOutBack bouncy pop-up / EaseInQuad swift duck-down)
+		float peekCurve = _targetActive
+			? EaseOutBack(_emerge, 1.85f)
+			: EaseInQuad(_emerge);
+		float hiddenY = ClipPadTop + TopOffset + 14f;
+		float restedY = ClipPadTop + 3f; // Flat boxy chin rests dead-flush on the card's top border!
+		float baseY = Mathf.Lerp(hiddenY, restedY, peekCurve);
+
+		// 2. Alive plushie idle breathing + excited hover peek + tactile click press
+		float breathe = Mathf.Sin(_phase);
+		float idleBob = (1f - Mathf.Cos(_phase)) * -2.2f * _emerge;
+		float hoverPeek = -5.5f * _hoverBlend * (1f - _pressBlend);
+		float pressSink = 7.0f * _pressBlend;
+		float clickJump = -10f * Mathf.Sin(_clickPop * Mathf.Pi);
+
+		_mascot.Position = new Vector2(ClipPadX, baseY + idleBob + hoverPeek + pressSink + clickJump);
+
+		// 3. Volume-preserving mochi plushie squash & stretch!
+		// Emergence rubber bounce: stretches tall while popping out, squishes slightly on landing.
+		float emergeStretch = _targetActive && _emerge < 0.999f
+			? Mathf.Sin(_emerge * Mathf.Pi * 1.35f) * 0.13f * (1f - _emerge)
+			: 0f;
+		float breatheSquish = breathe * 0.022f;
+		float hoverScaleX = 1f + 0.06f * _hoverBlend;
+		float hoverScaleY = 1f + 0.095f * _hoverBlend;
+		float pressSquishX = 1f + 0.14f * _pressBlend;
+		float pressSquishY = 1f - 0.19f * _pressBlend;
+		float popStretch = Mathf.Sin(_clickPop * Mathf.Pi) * 0.16f;
+
+		float sx = (1f - emergeStretch * 0.85f + breatheSquish - popStretch * 0.65f) * hoverScaleX * pressSquishX;
+		float sy = (1f + emergeStretch - breatheSquish + popStretch) * hoverScaleY * pressSquishY;
+		_mascot.Scale = new Vector2(sx, sy);
+
+		// 4. Playful head tilt sway (gentle idle rock + delighted quick wiggle when hovered!)
+		float idleSway = 0.032f * Mathf.Sin(_phase * 0.68f) * _emerge;
+		float hoverWiggle = _hoverBlend * Mathf.Sin(_hoverAge * 13f) * 0.078f * Mathf.Exp(-_hoverAge * 2.4f);
+		float hoverTilt = _hoverBlend * 0.042f * Mathf.Sin(_phase * 1.4f);
+		_mascot.Rotation = (idleSway + hoverWiggle + hoverTilt) * (1f - _pressBlend * 0.7f);
+
+		_auraNode.QueueRedraw();
+	}
+
+	private void DrawHoverAura()
+	{
+		float strength = Math.Max(_hoverBlend * 0.85f, _clickPop);
+		if (strength <= 0.01f || _emerge <= 0.25f)
+			return;
+
+		Vector2 center = new(ClipPadX + ButtonWidth * 0.5f, ClipPadTop + TopOffset * 0.56f);
+		float radius = (66f + 15f * strength + 12f * _clickPop) * _emerge;
+		float pulse = 0.85f + 0.15f * Mathf.Sin(_phase * 2.4f);
+		float alpha = strength * pulse * 0.34f;
+
+		// Soft warm sakura-gold plush halo behind Nagato Fumo
+		const int segs = 24;
+		for (int i = 0; i < segs; i++)
+		{
+			float a0 = i * Mathf.Tau / segs;
+			float a1 = (i + 1) * Mathf.Tau / segs;
+			_auraNode.DrawPrimitive(
+				[center, center + Vector2.FromAngle(a0) * radius, center + Vector2.FromAngle(a1) * radius],
+				[new Color(GlowSakura, alpha), new Color(GlowGold, 0f), new Color(GlowGold, 0f)], []);
+		}
+
+		// Brief celebratory warm ring burst right on click!
+		if (_clickPop > 0.02f)
+		{
+			float p = 1f - _clickPop;
+			float ringR = 44f + p * 66f;
+			Vector2[] pts = new Vector2[33];
+			for (int i = 0; i < pts.Length; i++)
+				pts[i] = center + Vector2.FromAngle(i * Mathf.Tau / 32f) * ringR;
+			_auraNode.DrawPolyline(pts, new Color(GlowGold, _clickPop * 0.75f), 2.2f, true);
+		}
 	}
 
 	public override void _GuiInput(InputEvent input)
 	{
-		if (input is not InputEventMouseButton { ButtonIndex: MouseButton.Left } click)
+		if (!_targetActive || input is not InputEventMouseButton { ButtonIndex: MouseButton.Left } click)
 			return;
+
 		AcceptEvent();
 		if (click.Pressed)
 		{
+			_pressing = true;
 			_pressedCard = _holder.CardModel is { } card && CanInteract(card) ? card : null;
 			_pressedTurn = _pressedCard?.Owner.PlayerCombatState?.TurnNumber ?? -1;
 			return;
 		}
-		var pressed = _pressedCard;
+
+		_pressing = false;
+		CardModel? pressed = _pressedCard;
 		_pressedCard = null;
-		if (pressed != null && pressed == _holder.CardModel && pressed.Owner.PlayerCombatState?.TurnNumber == _pressedTurn &&
+		if (pressed != null && pressed == _holder.CardModel &&
+			pressed.Owner.PlayerCombatState?.TurnNumber == _pressedTurn &&
 			new Rect2(Vector2.Zero, Size).HasPoint(click.Position) && CanInteract(pressed))
+		{
+			_clickPop = 1f;
 			NagatoLoadingInput.TryRequest(pressed);
+		}
 	}
+
+	private static float EaseOutBack(float t, float overshoot)
+	{
+		float u = t - 1f;
+		return 1f + (overshoot + 1f) * u * u * u + overshoot * u * u;
+	}
+
+	private static float EaseInQuad(float t) => t * t;
 }

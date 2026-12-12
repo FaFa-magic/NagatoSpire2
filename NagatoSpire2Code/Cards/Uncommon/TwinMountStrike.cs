@@ -9,13 +9,13 @@ using NagatoSpire2.NagatoSpire2Code.HoverTips;
 
 namespace NagatoSpire2.NagatoSpire2Code.Cards.Uncommon;
 
-public sealed class TwinMountStrike() : NagatoCardModel(0, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
+public sealed class TwinMountStrike() : NagatoCardModel(0, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
 {
 	protected override HashSet<CardTag> CanonicalTags => [CardTag.Strike];
 
 	protected override IEnumerable<DynamicVar> CanonicalVars =>
 	[
-		new DamageVar(2m, ValueProp.Move),
+		new DamageVar(3m, ValueProp.Move),
 		new IntVar("Hits", 2)
 	];
 

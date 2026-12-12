@@ -16,7 +16,7 @@
   "NAGATO_SPIRE2_RELIC_CROSSFIRE_DIRECTOR.description": "Whenever you deal card damage to an enemy, deal [blue]{Damage}[/blue] damage to all other enemies.",
   "NAGATO_SPIRE2_RELIC_CROSSFIRE_DIRECTOR.flavor": "Crossing firing lines weave a barrage with nowhere left to hide.",
   "NAGATO_SPIRE2_RELIC_DAWN_WATCH.title": "Dawn Glasses",
-  "NAGATO_SPIRE2_RELIC_DAWN_WATCH.description": "",
+  "NAGATO_SPIRE2_RELIC_DAWN_WATCH.description": "Auto-played Attack cards deal [blue]{Damage}[/blue] additional damage.",
   "NAGATO_SPIRE2_RELIC_DAWN_WATCH.flavor": "Through these lenses the watch can make out a sail before the mist lifts.",
   "NAGATO_SPIRE2_RELIC_DRILL_MANUAL.title": "Drill Manual",
   "NAGATO_SPIRE2_RELIC_DRILL_MANUAL.description": "Your basic Strikes and Defends gain [gold]Readiness[/gold].",

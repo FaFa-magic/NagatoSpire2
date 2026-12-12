@@ -4,7 +4,6 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Models;
-using NagatoSpire2.NagatoSpire2Code.Cards.Rare;
 
 namespace NagatoSpire2.NagatoSpire2Code.Afflictions;
 
@@ -26,7 +25,7 @@ public sealed class Sealed : NagatoAfflictionModel
 
 	public override CardLocation ModifyCardPlayResultLocation(CardModel card, bool isAutoPlay, ResourceInfo resources,
 		CardLocation cardLocation) =>
-		HasCard && card == Card && isAutoPlay && _autoplaying && card is not BloodSakuraDance
+		HasCard && card == Card && isAutoPlay && _autoplaying
 			? cardLocation with { player = card.Owner, pileType = PileType.Exhaust, position = CardPilePosition.Bottom }
 			: cardLocation;
 

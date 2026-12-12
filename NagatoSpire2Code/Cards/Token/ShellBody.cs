@@ -23,7 +23,7 @@ public sealed class ShellBody() : NagatoCardModel(1, CardType.Skill, CardRarity.
 
 	public override CardAssetProfile AssetProfile => CreateOrdnanceAssetProfile("skill");
 
-	public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
+	public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust, CardKeyword.Ethereal];
 
 	protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<VigorPower>(4m)];
 

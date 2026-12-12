@@ -12,11 +12,11 @@ using NagatoSpire2.NagatoSpire2Code.Powers;
 namespace NagatoSpire2.NagatoSpire2Code.Cards.Common;
 
 public sealed class AntiAircraftBattery()
-	: NagatoCardModel(0, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
+	: NagatoCardModel(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
 {
 	protected override IEnumerable<DynamicVar> CanonicalVars =>
 	[
-		new DamageVar(1m, ValueProp.Move),
+		new DamageVar(2m, ValueProp.Move),
 		new IntVar("Hits", 3),
 		new PowerVar<StrengthPower>(1m)
 	];

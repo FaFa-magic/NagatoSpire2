@@ -15,7 +15,6 @@ public sealed class ArsenalFlask : NagatoPotionModel
 
 	protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
 	[
-		HoverTipFactory.FromKeyword(CardKeyword.Ethereal),
 		HoverTipFactory.FromCard<Warhead>(),
 		HoverTipFactory.FromCard<ShellBody>(),
 		HoverTipFactory.FromCard<ShellTail>()
@@ -33,8 +32,6 @@ public sealed class ArsenalFlask : NagatoPotionModel
 			combat.CreateCard<ShellBody>(player),
 			combat.CreateCard<ShellTail>(player)
 		];
-		foreach (var part in parts)
-			part.AddKeyword(CardKeyword.Ethereal);
 
 		await CardPileCmd.AddGeneratedCardsToCombat(parts, PileType.Hand, Owner);
 	}

@@ -1,6 +1,7 @@
 using Godot;
 using NagatoSpire2.NagatoSpire2Code.Audio;
 using NagatoSpire2.NagatoSpire2Code.Configs;
+using NagatoSpire2.NagatoSpire2Code.Nodes.Ui;
 using MegaCrit.Sts2.Core.Animation;
 using MegaCrit.Sts2.Core.Bindings.MegaSpine;
 using MegaCrit.Sts2.Core.Entities.Characters;
@@ -17,13 +18,13 @@ public class NagatoCharacter : ModCharacterTemplate<NagatoCardPool, NagatoRelicP
 {
 	public const string CharacterId = "Nagato";
 	public const string CharacterColor = "Nagato_sakura";
+	public const string SpeechBubbleTexturePath = "res://NagatoSpire2/images/vfx/nagato_speech_bubble.png";
 	public virtual NagatoSkin CurrentSkin => NagatoSkin.Default;
 	public NagatoSkinDefinition CurrentSkinDefinition => NagatoSkinManager.GetDefinition(CurrentSkin);
 
 	public override CharacterGender Gender => CharacterGender.Feminine;
 	public override int StartingHp => 80;
 	public override int StartingGold => 99;
-	public override int BaseOrbSlotCount => 0;
 
 	public override Color NameColor => new("#9A72A1");
 	public override Color EnergyLabelOutlineColor => new("#806018");
@@ -87,6 +88,13 @@ public class NagatoCharacter : ModCharacterTemplate<NagatoCardPool, NagatoRelicP
 				))
 			]
 		));
+
+	protected override IEnumerable<string> ExtraAssetPaths =>
+	[
+		.. base.ExtraAssetPaths,
+		SpeechBubbleTexturePath,
+		NNagatoLoadingPileFrame.CornerTexturePath
+	];
 
 	public override float AttackAnimDelay => 0f;
 	public override float CastAnimDelay => 0f;

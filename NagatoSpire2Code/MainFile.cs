@@ -45,8 +45,6 @@ public static class MainFile
 		CardUpgradeReward.Register();
 		CardSealReward.Register();
 		OffertoryReward.Register();
-		ModHelper.SubscribeForCombatStateHooks("nagato_card_bound_orbs", state =>
-			state.Players.Where(player => player.IsActiveForHooks).SelectMany(NagatoCardOrbs.GetAll));
 
 		var actPatcher = RitsuLibFramework.CreatePatcher(ModId, "nagato_fourth_act_patches");
 		actPatcher.RegisterPatch<InkStainedSteelSakuraRunPatch>();
@@ -82,13 +80,14 @@ public static class MainFile
 		var cardVisualPatcher = RitsuLibFramework.CreatePatcher(ModId, "card-visuals");
 		cardVisualPatcher.RegisterPatch<NagatoCardChromePatch>();
 		cardVisualPatcher.RegisterPatch<NagatoChoiceScreenPatch>();
-		cardVisualPatcher.RegisterPatch<NagatoCardOrbVisualPatch>();
 		cardVisualPatcher.RegisterPatch<NagatoWhiteLightVisualBootstrapPatch>();
 		cardVisualPatcher.RegisterPatch<NagatoBarrageHitTimingPatch>();
 		cardVisualPatcher.RegisterPatch<NagatoBattleRewardsShownPatch>();
 		cardVisualPatcher.RegisterPatch<NagatoBattleRewardsHiddenPatch>();
 		cardVisualPatcher.RegisterPatch<NagatoBattleRewardsProceedPatch>();
 		cardVisualPatcher.RegisterPatch<NagatoBattleRewardsHoverTipPatch>();
+		cardVisualPatcher.RegisterPatch<NagatoSpeechBubbleCreatePatch>();
+		cardVisualPatcher.RegisterPatch<NagatoSpeechBubbleStylePatch>();
 		if (!cardVisualPatcher.PatchAll())
 			Logger.ErrorNoTrace("Nagato card visual patches failed to apply.");
 
@@ -128,15 +127,14 @@ public static class MainFile
 		if (!spinePatcher.PatchAll())
 			throw new InvalidOperationException("Critical Nagato Spine patches failed.");
 
-		var orbPatcher = RitsuLibFramework.CreatePatcher(ModId, "nagato_orb_patches");
-		orbPatcher.RegisterPatch<NagatoCardOrbKeywordPatch>();
-		orbPatcher.RegisterPatch<NagatoLoadingPatches.DrawPatch>();
-		orbPatcher.RegisterPatch<NagatoLoadingPatches.PlayPatch>();
-		orbPatcher.RegisterPatch<NagatoLoadingPatches.ReadyPatch>();
-		orbPatcher.RegisterPatch<NagatoLoadingPatches.EntryPatch>();
-		orbPatcher.RegisterPatch<NagatoLoadingPatches.HandHolderPatch>();
-		if (!orbPatcher.PatchAll())
-			throw new InvalidOperationException("Critical Nagato orb patches failed.");
+		var loadingPatcher = RitsuLibFramework.CreatePatcher(ModId, "nagato_loading_patches");
+		loadingPatcher.RegisterPatch<NagatoLoadingPatches.DrawPatch>();
+		loadingPatcher.RegisterPatch<NagatoLoadingPatches.PlayPatch>();
+		loadingPatcher.RegisterPatch<NagatoLoadingPatches.ReadyPatch>();
+		loadingPatcher.RegisterPatch<NagatoLoadingPatches.EntryPatch>();
+		loadingPatcher.RegisterPatch<NagatoLoadingPatches.HandHolderPatch>();
+		if (!loadingPatcher.PatchAll())
+			throw new InvalidOperationException("Critical Nagato loading patches failed.");
 
 		var previewPatcher = RitsuLibFramework.CreatePatcher(ModId, "draw-pile-previews");
 		previewPatcher.RegisterPatch<NagatoDrawPilePreviewPatches.InitializePatch>();

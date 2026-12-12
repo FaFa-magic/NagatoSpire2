@@ -1,6 +1,6 @@
 {
   "NAGATO_SPIRE2_POTION_ARSENAL_FLASK.title": "Arsenal Flask",
-  "NAGATO_SPIRE2_POTION_ARSENAL_FLASK.description": "Add a [gold]Warhead[/gold], a [gold]Shell Body[/gold], and a [gold]Shell Tail[/gold] to your hand. They are [gold]Ethereal[/gold].",
+  "NAGATO_SPIRE2_POTION_ARSENAL_FLASK.description": "Add a [gold]Warhead[/gold], a [gold]Shell Body[/gold], and a [gold]Shell Tail[/gold] to your hand.",
   "NAGATO_SPIRE2_POTION_ORACLE_DRAUGHT.title": "Oracle Draught",
   "NAGATO_SPIRE2_POTION_ORACLE_DRAUGHT.description": "Choose a card in your draw pile and play it.",
   "NAGATO_SPIRE2_POTION_ORACLE_DRAUGHT.selectionScreenPrompt": "Choose a card to play",

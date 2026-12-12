@@ -52,7 +52,7 @@ public partial class NNagatoCardOrderScreen : Control, IOverlayScreen
 		_confirm = GetNode<NConfirmButton>("Confirm");
 		_peekButton = GetNode<NPeekButton>("PeekButton");
 		_table = GetNode<NagatoOrderTable>("Table");
-		_table.Configure(Text("guide"), _prompt.GetFormattedText() + "\n" + Text("detail"), Text("undo"), Text("reset"));
+		_table.Configure(_prompt.GetFormattedText() + "\n" + Text("detail"), Text("undo"), Text("reset"));
 		StyleConfirm();
 		_undo = NNagatoOrderActionButton.Create(_table.UndoVisual, _table.Design);
 		_reset = NNagatoOrderActionButton.Create(_table.ResetVisual, _table.Design);
@@ -60,8 +60,8 @@ public partial class NNagatoCardOrderScreen : Control, IOverlayScreen
 		_reset.Connect(NClickableControl.SignalName.Released, Callable.From<NButton>(OnReset));
 		_grid = ResourceLoader.Load<PackedScene>("res://NagatoSpire2/scenes/cards/card_order_grid.tscn").Instantiate<NNagatoCardOrderGrid>();
 		_grid.SetAnchorsAndOffsetsPreset(LayoutPreset.TopLeft);
-		_grid.Position = new Vector2(260, 180);
-		_grid.Size = new Vector2(1500, 610);
+		_grid.Position = new Vector2(230, 142);
+		_grid.Size = new Vector2(1490, 766);
 		_table.Design.AddChild(_grid);
 		_confirm.Connect(NClickableControl.SignalName.Released, Callable.From<NButton>(OnConfirm));
 		_peekButton.Connect(NPeekButton.SignalName.Toggled, Callable.From<NPeekButton>(OnPeekToggled));
@@ -110,11 +110,6 @@ public partial class NNagatoCardOrderScreen : Control, IOverlayScreen
 
 	private void UpdateStatus()
 	{
-		var message = new LocString("gameplay_ui", _grid.SelectedIndex.HasValue ? "NAGATO_ORDER.selected" : "NAGATO_ORDER.status");
-		message.Add("Count", _grid.OrderedCards.Count);
-		message.Add("Position", (_grid.SelectedIndex ?? 0) + 1);
-		message.Add("State", Text(_grid.IsOriginal ? "original" : "changed"));
-		_table.SetStatus(message.GetFormattedText());
 		_undo.SetEnabled(_grid.CanEdit && _grid.CanUndo);
 		_reset.SetEnabled(_grid.CanEdit && !_grid.IsOriginal);
 		Control first = _grid.DefaultFocusedControl ?? _confirm;

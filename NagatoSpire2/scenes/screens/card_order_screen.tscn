@@ -19,8 +19,8 @@ layout_mode = 1
 
 [node name="Confirm" parent="." instance=ExtResource("3")]
 layout_mode = 1
-offset_top = -150.0
-offset_bottom = -40.0
+offset_top = -134.0
+offset_bottom = -24.0
 
 [node name="PeekButton" parent="." instance=ExtResource("4")]
 layout_mode = 1

@@ -16,7 +16,6 @@ obj/
 /FMOD/Build/
 /FMOD/Logs/
 /FMOD/Assets/**/*.import
-/NagatoSpire2/sfx/tashkent_*.mp3.import
 
 # --- IDE ---
 .idea/

@@ -36,6 +36,9 @@ public sealed class OperationVictory() : NagatoCardModel(2, CardType.Attack, Car
 			.Sum(result => result.TotalDamage + result.OverkillDamage) / 2;
 		if (amount > 0)
 			await PowerCmd.Apply<WindupPower>(choiceContext, Owner.Creature, amount, Owner.Creature, this);
+
+		if (Owner.PlayerCombatState == state && !Owner.Creature.IsDead && !CombatManager.Instance.IsOverOrEnding)
+			await WindupPower.Trigger(choiceContext, Owner.Creature, 1);
 	}
 
 	protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(4m);

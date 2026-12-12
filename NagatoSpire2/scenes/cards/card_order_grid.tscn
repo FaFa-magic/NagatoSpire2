@@ -20,9 +20,17 @@ grow_horizontal = 2
 grow_vertical = 2
 horizontal_scroll_mode = 0
 
-[node name="Slots" type="GridContainer" parent="Scroll"]
+[node name="Content" type="MarginContainer" parent="Scroll"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/h_separation = 20
-theme_override_constants/v_separation = 20
+theme_override_constants/margin_left = 60
+theme_override_constants/margin_top = 64
+theme_override_constants/margin_right = 60
+theme_override_constants/margin_bottom = 64
+
+[node name="Slots" type="GridContainer" parent="Scroll/Content"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/h_separation = 26
+theme_override_constants/v_separation = 16
 columns = 5

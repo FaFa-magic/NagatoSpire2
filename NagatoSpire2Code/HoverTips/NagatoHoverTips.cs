@@ -6,7 +6,6 @@ namespace NagatoSpire2.NagatoSpire2Code.HoverTips;
 public static class NagatoHoverTips
 {
 	public static IHoverTip TemporaryPower => Create("TEMPORARY_POWER");
-	public static IHoverTip Residence => Create("RESIDENCE");
 	public static IHoverTip Loading => Create("LOADING");
 
 	private static IHoverTip Create(string name) => new HoverTip(

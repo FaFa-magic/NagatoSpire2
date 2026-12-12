@@ -1,6 +1,6 @@
 {
   "NAGATO_SPIRE2_POTION_ARSENAL_FLASK.title": "弹药整备剂",
-  "NAGATO_SPIRE2_POTION_ARSENAL_FLASK.description": "将带有[gold]虚无[/gold]的[gold]弹头[/gold]、[gold]弹身[/gold]、[gold]弹尾[/gold]各1张加入手牌。",
+  "NAGATO_SPIRE2_POTION_ARSENAL_FLASK.description": "将[gold]弹头[/gold]、[gold]弹身[/gold]、[gold]弹尾[/gold]各1张加入手牌。",
   "NAGATO_SPIRE2_POTION_ORACLE_DRAUGHT.title": "神谕之露",
   "NAGATO_SPIRE2_POTION_ORACLE_DRAUGHT.description": "选择抽牌堆中的1张牌打出。",
   "NAGATO_SPIRE2_POTION_ORACLE_DRAUGHT.selectionScreenPrompt": "选择1张牌打出",

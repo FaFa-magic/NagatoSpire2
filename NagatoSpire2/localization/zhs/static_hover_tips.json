@@ -2,12 +2,10 @@
   "NAGATO_SPIRE2_DIAMOND.title": "钻石",
   "NAGATO_SPIRE2_DIAMOND.description": "长门专属货币。\n每次赢得BOSS战斗后获得1枚。\n同一档案内跨局保存，单人与多人共用余额。",
   "NAGATO_SPIRE2_LOADING.title": "装填",
-  "NAGATO_SPIRE2_LOADING.description": "点击手牌上方举弹的长门即可装填。装填从0费开始，下一张须比上一张装入时的费用高1费。\n回合结束后，将装填的牌打包为[gold]炮弹[/gold]放入抽牌堆底。",
+  "NAGATO_SPIRE2_LOADING.description": "点击手牌上方探头的长门团子即可装填。装填从0费开始，下一张须比上一张装入时的费用高1费。\n回合结束后，将装填的牌打包为[gold]炮弹[/gold]放入抽牌堆底。",
   "NAGATO_SPIRE2_CARDPILE_LOADING_PILE.title": "装填区",
   "NAGATO_SPIRE2_CARDPILE_LOADING_PILE.description": "卡牌按装填先后顺序排列。\n回合结束时打包为炮弹，打出炮弹时依次打出其中的牌。",
   "NAGATO_SPIRE2_CARDPILE_LOADING_PILE.empty": "装填区为空。",
-  "NAGATO_SPIRE2_RESIDENCE.title": "寄宿",
-  "NAGATO_SPIRE2_RESIDENCE.description": "每张卡牌最多寄宿3个充能球并发挥其效果。已满时再寄宿，则[gold]激发[/gold]第1个充能球、\n被寄宿的卡牌[gold]消耗[/gold]时，依次[gold]激发[/gold]寄宿的充能球。",
   "NAGATO_SPIRE2_TEMPORARY_POWER.title": "临时能力",
   "NAGATO_SPIRE2_TEMPORARY_POWER.description": "回合结束时到期的临时增益与减益。"
 }

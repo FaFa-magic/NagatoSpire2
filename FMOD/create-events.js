@@ -14,10 +14,7 @@ var files = [
     ["death", "Nagato_deathsfx.mp3"],
     ["character_select", "Nagato_character_select.mp3"],
     ["character_transition", "Nagato_character_transition.mp3"],
-    ["combat_start", "Nagato_opensfx.mp3"],
-    ["orb_passive", "tashkent_PassiveSfx.mp3"],
-    ["orb_evoke", "tashkent_EvokeSfx.mp3"],
-    ["orb_channel", "tashkent_ChannelSfx.mp3"]
+    ["combat_start", "Nagato_opensfx.mp3"]
 ];
 for (var i = 0; i < files.length; ++i) {
     var sourceRoot = studio.project.filePath.replace(/[^\/\\]+$/, "") + "../NagatoSpire2/sfx/";

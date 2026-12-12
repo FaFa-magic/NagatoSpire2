@@ -27,15 +27,12 @@ public partial class NagatoOrderTable : Control
         UpdateLayout();
     }
 
-    public void Configure(string guide, string hint, string undo, string reset)
+    public void Configure(string hint, string undo, string reset)
     {
-        GetNode<Label>("Design/Guide").Text = guide;
         GetNode<Label>("Design/Hint").Text = hint;
         UndoVisual.GetNode<Label>("Text").Text = undo;
         ResetVisual.GetNode<Label>("Text").Text = reset;
     }
-
-    public void SetStatus(string status) => GetNode<Label>("Design/Status").Text = status;
 
     private static AtlasTexture CreateCommandPlate(Texture2D texture)
     {

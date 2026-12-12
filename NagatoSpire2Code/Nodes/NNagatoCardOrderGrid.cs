@@ -2,7 +2,6 @@ using Godot;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.UI;
 using MegaCrit.Sts2.Core.Helpers;
-using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Nodes;
 using MegaCrit.Sts2.Core.Nodes.Cards;
@@ -15,10 +14,12 @@ namespace NagatoSpire2.NagatoSpire2Code.Nodes;
 
 public partial class NNagatoCardOrderGrid : Control
 {
+	private const float CardScaleMultiplier = 0.90f;
+	private static readonly Vector2 SlotSize = new(248f, 308f);
 	private readonly List<CardModel> _cards = [];
 	private readonly List<NGridCardHolder> _holders = [];
-	private readonly List<Panel> _markers = [];
-	private readonly List<(Callable Focused, Callable Unfocused)> _markerSignals = [];
+	private readonly List<Control> _slotControls = [];
+	private readonly List<(Callable Focused, Callable Unfocused)> _focusSignals = [];
 	private readonly NagatoCardOrderHistory<CardModel> _history = new();
 	private ScrollContainer _scroll = null!;
 	private GridContainer _slots = null!;
@@ -42,7 +43,7 @@ public partial class NNagatoCardOrderGrid : Control
 	public override void _Ready()
 	{
 		_scroll = GetNode<ScrollContainer>("Scroll");
-		_slots = GetNode<GridContainer>("Scroll/Slots");
+		_slots = GetNode<GridContainer>("Scroll/Content/Slots");
 		_slots.Columns = 5;
 	}
 
@@ -80,45 +81,16 @@ public partial class NNagatoCardOrderGrid : Control
 		var slot = new Control
 		{
 			Name = $"Position{index + 1}",
-			CustomMinimumSize = new Vector2(280, 466),
+			CustomMinimumSize = SlotSize,
 			MouseFilter = MouseFilterEnum.Pass
 		};
 		_slots.AddChild(slot);
-		var marker = new Panel
-		{
-			Name = "DeploymentMarker",
-			Position = new Vector2(8, 10),
-			Size = new Vector2(264, 448),
-			MouseFilter = MouseFilterEnum.Ignore
-		};
-		var style = new StyleBoxFlat
-		{
-			BgColor = new Color(0.18f, 0.12f, 0.08f, 0.055f),
-			BorderColor = new Color("96764a88"),
-			CornerRadiusTopLeft = 5, CornerRadiusTopRight = 5,
-			CornerRadiusBottomLeft = 5, CornerRadiusBottomRight = 5
-		};
-		style.SetBorderWidthAll(1);
-		marker.AddThemeStyleboxOverride("panel", style);
-		slot.AddChild(marker);
-		_markers.Add(marker);
-		var ordinal = new Label
-		{
-			Name = "DrawOrder", Text = index == 0
-				? "01 · " + new LocString("gameplay_ui", "NAGATO_ORDER.first").GetFormattedText()
-				: (index + 1).ToString("00"),
-			Position = new Vector2(10, 430), Size = new Vector2(260, 28),
-			HorizontalAlignment = HorizontalAlignment.Center,
-			MouseFilter = MouseFilterEnum.Ignore
-		};
-		ordinal.AddThemeFontSizeOverride("font_size", 20);
-		ordinal.AddThemeColorOverride("font_color", new Color("654524"));
-		ordinal.AddThemeColorOverride("font_shadow_color", Colors.Transparent);
-		slot.AddChild(ordinal);
+		_slotControls.Add(slot);
 		var anchor = new Control
 		{
 			Name = "CardAnchor",
-			Position = new Vector2(140, NCard.defaultSize.Y * 0.5f),
+			Position = SlotSize * 0.5f,
+			Scale = Vector2.One * CardScaleMultiplier,
 			MouseFilter = MouseFilterEnum.Ignore
 		};
 		slot.AddChild(anchor);
@@ -131,19 +103,17 @@ public partial class NNagatoCardOrderGrid : Control
 		holder.Scale = holder.SmallScale;
 		holder.CardNode!.UpdateVisuals(PileType.Draw, CardPreviewMode.Normal);
 		Callable.From(() => ConfigureDrag(index, holder, slot)).CallDeferred();
-		var focused = Callable.From<NClickableControl>(_ => SetMarker(index, true));
-		var unfocused = Callable.From<NClickableControl>(_ => SetMarker(index, false));
+		var focused = Callable.From<NClickableControl>(_ => SetSlotHover(index, true));
+		var unfocused = Callable.From<NClickableControl>(_ => SetSlotHover(index, false));
 		holder.Hitbox.Connect(NClickableControl.SignalName.Focused, focused);
 		holder.Hitbox.Connect(NClickableControl.SignalName.Unfocused, unfocused);
-		_markerSignals.Add((focused, unfocused));
+		_focusSignals.Add((focused, unfocused));
 	}
 
-	private void SetMarker(int index, bool hovered)
+	private void SetSlotHover(int index, bool hovered)
 	{
-		var style = (StyleBoxFlat)_markers[index].GetThemeStylebox("panel");
-		style.BorderColor = _selected == index ? new Color("b14d32") : hovered ? new Color("bc914a") : new Color("96764a88");
-		style.BgColor = _selected == index ? new Color(0.66f, 0.22f, 0.12f, 0.09f) : new Color(0.18f, 0.12f, 0.08f, 0.055f);
-		style.SetBorderWidthAll(_selected == index || hovered ? 2 : 1);
+		if (index >= 0 && index < _slotControls.Count)
+			_slotControls[index].ZIndex = hovered ? 10 : 0;
 	}
 
 	private void ConfigureDrag(int index, NGridCardHolder holder, Control slot)
@@ -167,7 +137,7 @@ public partial class NNagatoCardOrderGrid : Control
 			return default;
 		NCard card = NCard.Create(_cards[index]) ?? throw new InvalidOperationException("Could not create the dragged card preview.");
 		var preview = new Control { MouseFilter = MouseFilterEnum.Ignore };
-		card.Scale = _holders[index].Scale;
+		card.Scale = _holders[index].GetGlobalTransformWithCanvas().Scale;
 		card.MouseFilter = MouseFilterEnum.Ignore;
 		preview.AddChild(card);
 		preview.TreeExiting += () =>
@@ -283,7 +253,7 @@ public partial class NNagatoCardOrderGrid : Control
 				highlight.AnimShow();
 			else
 				highlight.AnimHideInstantly();
-			SetMarker(i, _holders[i].Hitbox.HasFocus());
+			SetSlotHover(i, _holders[i].Hitbox.HasFocus());
 		}
 		OrderChanged?.Invoke();
 	}
@@ -309,8 +279,8 @@ public partial class NNagatoCardOrderGrid : Control
 	{
 		for (int i = 0; i < _holders.Count; i++)
 		{
-			_holders[i].Hitbox.Disconnect(NClickableControl.SignalName.Focused, _markerSignals[i].Focused);
-			_holders[i].Hitbox.Disconnect(NClickableControl.SignalName.Unfocused, _markerSignals[i].Unfocused);
+			_holders[i].Hitbox.Disconnect(NClickableControl.SignalName.Focused, _focusSignals[i].Focused);
+			_holders[i].Hitbox.Disconnect(NClickableControl.SignalName.Unfocused, _focusSignals[i].Unfocused);
 		}
 		foreach (NGridCardHolder holder in _holders)
 		{
@@ -320,7 +290,7 @@ public partial class NNagatoCardOrderGrid : Control
 			holder.QueueFreeSafely();
 		}
 		_holders.Clear();
-		_markerSignals.Clear();
-		_markers.Clear();
+		_focusSignals.Clear();
+		_slotControls.Clear();
 	}
 }

@@ -25,7 +25,7 @@ public sealed class Warhead() : NagatoCardModel(0, CardType.Attack, CardRarity.T
 
 	public override CardAssetProfile AssetProfile => CreateOrdnanceAssetProfile("attack");
 
-	public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
+	public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust, CardKeyword.Ethereal];
 
 	protected override IEnumerable<DynamicVar> CanonicalVars =>
 	[

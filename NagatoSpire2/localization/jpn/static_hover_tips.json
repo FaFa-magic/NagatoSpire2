@@ -2,12 +2,10 @@
   "NAGATO_SPIRE2_DIAMOND.title": "ダイヤ",
   "NAGATO_SPIRE2_DIAMOND.description": "長門専用の通貨。\nボス戦に勝利するたびに1個獲得する。\n同じプロフィール内で周回をまたいで保存され、ソロとマルチで共有する。",
   "NAGATO_SPIRE2_LOADING.title": "装填",
-  "NAGATO_SPIRE2_LOADING.description": "手札の上で砲弾を掲げる長門をクリックして装填する。0コストから始め、次は直前のカードの装填時よりコストが1高いカードを装填する。\nターン終了後、装填したカードを[gold]砲弾[/gold]にまとめて山札の一番下に置く。",
+  "NAGATO_SPIRE2_LOADING.description": "手札の上から顔を出す長門だんごをクリックして装填する。0コストから始め、次は直前のカードの装填時よりコストが1高いカードを装填する。\nターン終了後、装填したカードを[gold]砲弾[/gold]にまとめて山札の一番下に置く。",
   "NAGATO_SPIRE2_CARDPILE_LOADING_PILE.title": "装填エリア",
   "NAGATO_SPIRE2_CARDPILE_LOADING_PILE.description": "カードは装填順に並ぶ。\nターン終了時に砲弾へまとめ、砲弾をプレイすると中のカードを順にプレイする。",
   "NAGATO_SPIRE2_CARDPILE_LOADING_PILE.empty": "装填エリアは空。",
-  "NAGATO_SPIRE2_RESIDENCE.title": "寄宿",
-  "NAGATO_SPIRE2_RESIDENCE.description": "1枚のカードに最大3個のオーブが宿り、効果を発揮する。上限で追加すると、最初のオーブを[gold]解放[/gold]する。\nそのカードが[gold]廃棄[/gold]されると、宿ったオーブを順に[gold]解放[/gold]する。",
   "NAGATO_SPIRE2_TEMPORARY_POWER.title": "一時的な効果",
   "NAGATO_SPIRE2_TEMPORARY_POWER.description": "ターン終了時に消える一時的なバフとデバフ。"
 }

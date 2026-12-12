@@ -7,6 +7,8 @@ using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Nodes;
 using MegaCrit.Sts2.Core.Nodes.Combat;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
+using MegaCrit.Sts2.Core.Nodes.Screens;
+using MegaCrit.Sts2.Core.Nodes.Screens.Capstones;
 using NagatoSpire2.NagatoSpire2Code.Combat;
 using STS2RitsuLib.CardPiles;
 using STS2RitsuLib.CardPiles.Nodes;
@@ -86,7 +88,12 @@ public partial class NNagatoLoadingPile : Control
 		if (NRun.Instance?.GlobalUi is { } ui && ui.Overlays.ScreenCount == 0 && !ui.MapScreen.IsOpen &&
 			!ui.TargetManager.IsInSelection && !ui.CapstoneContainer.InUse &&
 			NPlayerHand.Instance is not { InCardPlay: true } and not { IsInCardSelection: true })
+		{
 			context.ShowDefaultPileScreen();
+			if (NCapstoneContainer.Instance?.CurrentCapstoneScreen is NCardPileScreen screen &&
+				screen.Pile.Type == NagatoLoadingPile.PileType)
+				NNagatoLoadingPileFrame.Attach(screen);
+		}
 	}
 
 	private static NNagatoLoadingPile? Find(Player player) =>

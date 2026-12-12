@@ -22,6 +22,8 @@ public sealed class ShellTail() : NagatoCardModel(2, CardType.Power, CardRarity.
 
 	public override CardAssetProfile AssetProfile => CreateOrdnanceAssetProfile("power");
 
+	public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Ethereal];
+
 	protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<ShellTailPower>(50m)];
 
 	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay) =>
