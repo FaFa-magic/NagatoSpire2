@@ -103,7 +103,8 @@ public sealed class InkStainedSteelSakuraMapMarkerPatch : IPatchMethod
     {
         __state = null;
         if (node is not NBossMapPoint || __instance.GetParent() is not CanvasItem parent
-            || RunManager.Instance.DebugOnlyGetState() is not { CurrentActIndex: 2 or 3 } runState
+            || RunManager.Instance.DebugOnlyGetState() is not { } runState
+            || (runState.Act is not InkStainedSteelSakura && runState.Act.Index != 2)
             || !InkStainedSteelSakuraRun.HasFourthAct(runState))
             return;
 

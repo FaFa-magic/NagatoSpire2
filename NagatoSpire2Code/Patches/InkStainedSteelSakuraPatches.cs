@@ -43,7 +43,7 @@ public sealed class InkStainedSteelSakuraUnlockEpochPatch : IPatchMethod
 
     [HarmonyPrefix]
     public static bool Prefix(Player localPlayer, int act) =>
-        act != 3 || localPlayer.RunState.Act is not InkStainedSteelSakura;
+        act < 3 && localPlayer.RunState.Act is not InkStainedSteelSakura && localPlayer.RunState.Act is not MirrorSea;
 }
 
 public sealed class InkStainedSteelSakuraMapPatch : IPatchMethod
@@ -132,8 +132,14 @@ public sealed class InkStainedSteelSakuraMultiplayerScalingPatch : IPatchMethod
     [HarmonyPrefix]
     public static void Prefix(EncounterModel? encounter, ref int actIndex)
     {
-        if (actIndex == 3 && (encounter is NagatoBossEncounter
-            || RunManager.Instance.DebugOnlyGetState()?.Act is InkStainedSteelSakura))
+        ActModel? currentAct = RunManager.Instance.DebugOnlyGetState()?.Act;
+        if (encounter is MirrorSeaBossEncounter || currentAct is MirrorSea)
+        {
+            actIndex = 1;
+            return;
+        }
+
+        if (actIndex >= 3)
             actIndex = 2;
     }
 }
@@ -173,10 +179,26 @@ public sealed class InkStainedSteelSakuraTreasureRoomPatch : IPatchMethod
     [HarmonyPrefix]
     public static bool Prefix(RunManager __instance, RoomType roomType, ref AbstractRoom __result)
     {
-        if (__instance.DebugOnlyGetState()?.Act is not InkStainedSteelSakura || roomType != RoomType.Treasure)
+        if (roomType != RoomType.Treasure)
             return true;
-        __result = new TreasureRoom(2);
-        return false;
+
+        RunState? state = __instance.DebugOnlyGetState();
+        if (state == null)
+            return true;
+
+        if (state.Act is MirrorSea)
+        {
+            __result = new TreasureRoom(1);
+            return false;
+        }
+
+        if (state.Act is InkStainedSteelSakura || state.CurrentActIndex >= 3)
+        {
+            __result = new TreasureRoom(2);
+            return false;
+        }
+
+        return true;
     }
 }
 
@@ -191,8 +213,15 @@ public sealed class InkStainedSteelSakuraRestSiteActIndexPatch : IPatchMethod
     [HarmonyPostfix]
     public static void Postfix(RunState __instance, ref int __result)
     {
-        if (__result == 3 && InkStainedSteelSakuraRestSiteContext.IsActive(__instance))
+        if (!InkStainedSteelSakuraRestSiteContext.IsActive(__instance))
+            return;
+
+        if (__instance.Act is InkStainedSteelSakura)
             __result = 0;
+        else if (__instance.Act is MirrorSea)
+            __result = 1;
+        else if (__result >= 3)
+            __result = 2;
     }
 }
 
@@ -252,7 +281,7 @@ public sealed class InkStainedSteelSakuraBossRewardsPatch : IPatchMethod
     public static bool Prefix(Player player, AbstractRoom room, ref Task<RewardsSet> __result)
     {
         if (room is not CombatRoom { RoomType: RoomType.Boss }
-            || player.RunState.CurrentActIndex != 2
+            || player.RunState.Act.Index != 2
             || !InkStainedSteelSakuraRun.HasFourthAct(player.RunState))
             return true;
         __result = GenerateEmptyRewards(player, room);

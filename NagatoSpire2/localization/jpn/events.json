@@ -1,4 +1,11 @@
 {
   "COLORFUL_PHILOSOPHERS.pages.INITIAL.options.NAGATO.title": "血桜色",
-  "COLORFUL_PHILOSOPHERS.pages.INITIAL.options.NAGATO.description": "長門のカードを[blue]{Cards}[/blue]枚獲得する。"
+  "COLORFUL_PHILOSOPHERS.pages.INITIAL.options.NAGATO.description": "長門のカードを[blue]{Cards}[/blue]枚獲得する。",
+  "NAGATO_SPIRE2_EVENT_MIRROR_SEA_RIFT_EVENT.title": "未知の鏡面裂隙",
+  "NAGATO_SPIRE2_EVENT_MIRROR_SEA_RIFT_EVENT.pages.INITIAL.description": "前方に未知の渦巻く時空裂隙が開いている。暗い海の奥で桃紫の歪みが渦を巻き、異界の海域へと誘っている。\n\nこの裂隙へ飛び込むか？",
+  "NAGATO_SPIRE2_EVENT_MIRROR_SEA_RIFT_EVENT.pages.INITIAL.options.ENTER_RIFT.title": "渦の裂隙へ飛び込む",
+  "NAGATO_SPIRE2_EVENT_MIRROR_SEA_RIFT_EVENT.pages.INITIAL.options.ENTER_RIFT.description": "エクストラ幕[purple]鏡面海域[/purple]へ進む。[red]一度入れば、二度と元の場所へは戻れない。[/red]",
+  "NAGATO_SPIRE2_EVENT_MIRROR_SEA_RIFT_EVENT.pages.INITIAL.options.CLAIM_RELIC.title": "裂隙の縁から回収する",
+  "NAGATO_SPIRE2_EVENT_MIRROR_SEA_RIFT_EVENT.pages.INITIAL.options.CLAIM_RELIC.description": "渦を避け、ランダムなレリックを[gold]1[/gold]つ獲得する。",
+  "NAGATO_SPIRE2_EVENT_MIRROR_SEA_RIFT_EVENT.pages.CLAIM_RELIC.description": "未知の渦には踏み込まず、激流の縁に漂っていたレリックを回収して先へ進んだ。"
 }

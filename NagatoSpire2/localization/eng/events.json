@@ -1,4 +1,11 @@
 {
   "COLORFUL_PHILOSOPHERS.pages.INITIAL.options.NAGATO.title": "Blood Sakura",
-  "COLORFUL_PHILOSOPHERS.pages.INITIAL.options.NAGATO.description": "Obtain [blue]{Cards}[/blue] Nagato cards."
+  "COLORFUL_PHILOSOPHERS.pages.INITIAL.options.NAGATO.description": "Obtain [blue]{Cards}[/blue] Nagato cards.",
+  "NAGATO_SPIRE2_EVENT_MIRROR_SEA_RIFT_EVENT.title": "Unknown Mirror Rift",
+  "NAGATO_SPIRE2_EVENT_MIRROR_SEA_RIFT_EVENT.pages.INITIAL.description": "An uncharted swirling vortex rift splits the horizon ahead. Violet-pink distortion currents spiral within its dark eye, beckoning toward another sea.\n\nWill you step inside?",
+  "NAGATO_SPIRE2_EVENT_MIRROR_SEA_RIFT_EVENT.pages.INITIAL.options.ENTER_RIFT.title": "Enter the Vortex Rift",
+  "NAGATO_SPIRE2_EVENT_MIRROR_SEA_RIFT_EVENT.pages.INITIAL.options.ENTER_RIFT.description": "Travel to the extra act [purple]Mirror Sea[/purple]. [red]Once you enter, there is no turning back.[/red]",
+  "NAGATO_SPIRE2_EVENT_MIRROR_SEA_RIFT_EVENT.pages.INITIAL.options.CLAIM_RELIC.title": "Salvage from the Rim",
+  "NAGATO_SPIRE2_EVENT_MIRROR_SEA_RIFT_EVENT.pages.INITIAL.options.CLAIM_RELIC.description": "Turn away and obtain [gold]1[/gold] random Relic.",
+  "NAGATO_SPIRE2_EVENT_MIRROR_SEA_RIFT_EVENT.pages.CLAIM_RELIC.description": "You resist the pull of the singularity, retrieve a drifting relic from its turbulent rim, and continue on your way."
 }

@@ -42,7 +42,7 @@ public static class InkStainedSteelSakuraRestSiteContext
 
     public static bool Enter(IRunState runState)
     {
-        if (runState.Act is not InkStainedSteelSakura)
+        if (runState.Act is not InkStainedSteelSakura && runState.Act is not MirrorSea && runState.CurrentActIndex < 3)
             return false;
         (_runs ??= new()).Push(runState);
         return true;

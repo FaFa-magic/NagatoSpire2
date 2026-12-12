@@ -1,0 +1,50 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Texture2D" path="res://NagatoSpire2/images/events/nagato_meta_ancient_bg.png" id="1_bg"]
+
+[sub_resource type="Gradient" id="Gradient_embers"]
+offsets = PackedFloat32Array(0, 0.25, 0.75, 1)
+colors = PackedColorArray(0.95, 0.35, 0.75, 0, 1, 0.62, 0.92, 0.85, 0.85, 0.22, 0.45, 0.65, 0.5, 0.1, 0.3, 0)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_add"]
+blend_mode = 1
+
+[node name="NagatoMetaAncientBg" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Backdrop" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = -330.0
+offset_top = -49.0
+offset_right = 2252.0
+offset_bottom = 1172.0
+mouse_filter = 2
+texture = ExtResource("1_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="MirrorEmbers" type="CPUParticles2D" parent="."]
+material = SubResource("CanvasItemMaterial_add")
+position = Vector2(960, 560)
+amount = 28
+lifetime = 6.5
+preprocess = 4.0
+local_coords = true
+emission_shape = 3
+emission_rect_extents = Vector2(1180, 580)
+direction = Vector2(-0.25, -1)
+spread = 32.0
+gravity = Vector2(0, -12)
+initial_velocity_min = 18.0
+initial_velocity_max = 46.0
+angular_velocity_min = -45.0
+angular_velocity_max = 45.0
+scale_amount_min = 3.0
+scale_amount_max = 7.5
+color_ramp = SubResource("Gradient_embers")

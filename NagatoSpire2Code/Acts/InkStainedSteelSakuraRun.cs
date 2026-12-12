@@ -39,13 +39,16 @@ public static class InkStainedSteelSakuraRun
 
     public static void EnsureAct(RunState? runState)
     {
-        if (runState == null || runState.Acts.Count != 3 || runState.CurrentActIndex > 2
+        if (runState == null || HasFourthAct(runState) || runState.Acts.Count < 3
             || runState.CurrentRoom?.IsVictoryRoom == true
             || !runState.Players.Any(player => player.Character is NagatoCharacter)
             || !Data.TryGet(runState, out var data) || !data.Enabled)
             return;
 
-        ActModel thirdAct = runState.Acts[2];
+        ActModel? thirdAct = runState.Acts.LastOrDefault(act => act.Index == 2);
+        if (thirdAct == null)
+            return;
+
         if (thirdAct.SecondBossEncounter == null)
         {
             EncounterModel[] bosses = thirdAct.AllBossEncounters
@@ -58,5 +61,5 @@ public static class InkStainedSteelSakuraRun
     }
 
     public static bool HasFourthAct(IRunState runState) =>
-        runState.Acts.Count == 4 && runState.Acts[3] is InkStainedSteelSakura;
+        runState.Acts.Count > 0 && runState.Acts[^1] is InkStainedSteelSakura;
 }

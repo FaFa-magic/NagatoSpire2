@@ -1,4 +1,11 @@
 {
   "COLORFUL_PHILOSOPHERS.pages.INITIAL.options.NAGATO.title": "血樱色",
-  "COLORFUL_PHILOSOPHERS.pages.INITIAL.options.NAGATO.description": "获得[blue]{Cards}[/blue]张长门的卡牌。"
+  "COLORFUL_PHILOSOPHERS.pages.INITIAL.options.NAGATO.description": "获得[blue]{Cards}[/blue]张长门的卡牌。",
+  "NAGATO_SPIRE2_EVENT_MIRROR_SEA_RIFT_EVENT.title": "未知的镜面裂隙",
+  "NAGATO_SPIRE2_EVENT_MIRROR_SEA_RIFT_EVENT.pages.INITIAL.description": "前方海面骤然撕裂，出现了一道未知的漩涡裂隙。幽暗的粉紫色流光在涡眼深处旋转，仿佛通往另一片不属于此世的海域。\n\n要进入这道裂隙吗？",
+  "NAGATO_SPIRE2_EVENT_MIRROR_SEA_RIFT_EVENT.pages.INITIAL.options.ENTER_RIFT.title": "踏入漩涡裂隙",
+  "NAGATO_SPIRE2_EVENT_MIRROR_SEA_RIFT_EVENT.pages.INITIAL.options.ENTER_RIFT.description": "进入额外幕[purple]镜面海域[/purple]。[red]一旦进入，你将不会再回来。[/red]",
+  "NAGATO_SPIRE2_EVENT_MIRROR_SEA_RIFT_EVENT.pages.INITIAL.options.CLAIM_RELIC.title": "打捞漂流遗物",
+  "NAGATO_SPIRE2_EVENT_MIRROR_SEA_RIFT_EVENT.pages.INITIAL.options.CLAIM_RELIC.description": "远离裂隙，获得[gold]1[/gold]件随机遗物。",
+  "NAGATO_SPIRE2_EVENT_MIRROR_SEA_RIFT_EVENT.pages.CLAIM_RELIC.description": "你克制住踏入漩涡的冲动，从激流边缘拾起一件残留的遗物，随后继续踏上原本的航路。"
 }

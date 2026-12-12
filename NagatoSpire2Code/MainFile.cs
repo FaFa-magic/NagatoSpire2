@@ -67,8 +67,32 @@ public static class MainFile
 		actPatcher.RegisterPatch<InkStainedSteelSakuraBossIconPatch>();
 		actPatcher.RegisterPatch<InkStainedSteelSakuraTopBarBossPatch>();
 		actPatcher.RegisterPatch<InkStainedSteelSakuraTopBarRoomPatch>();
+		actPatcher.RegisterPatch<MirrorSeaMapPatch>();
+		actPatcher.RegisterPatch<MirrorSeaFloorCountPatch>();
+		actPatcher.RegisterPatch<MirrorSeaMapRestorePatch>();
+		actPatcher.RegisterPatch<MirrorSeaMapTravelPatch>();
+		actPatcher.RegisterPatch<MirrorSeaActFloorPatch>();
+		actPatcher.RegisterPatch<MirrorSeaHistoryEntryPatch>();
+		actPatcher.RegisterPatch<MirrorSeaRoomTypeRollPatch>();
+		actPatcher.RegisterPatch<MirrorSeaPullEventPatch>();
+		actPatcher.RegisterPatch<MirrorSeaSaveNormalizePatch>();
+		actPatcher.RegisterPatch<MirrorSeaActLoadPatch>();
+		actPatcher.RegisterPatch<MirrorSeaActSerializePatch>();
+		actPatcher.RegisterPatch<MirrorSeaActBannerPatch>();
+		actPatcher.RegisterPatch<MirrorSeaMapLayoutPatch>();
+		actPatcher.RegisterPatch<MirrorSeaMapStateVisualPatch>();
+		actPatcher.RegisterPatch<MirrorSeaMapRowScrollPatch>();
+		actPatcher.RegisterPatch<MirrorSeaMapStartAnimPatch>();
+		actPatcher.RegisterPatch<MirrorSeaMapCanScrollPatch>();
+		actPatcher.RegisterPatch<MirrorSeaMapUpdateScrollPatch>();
+		actPatcher.RegisterPatch<MirrorSeaMapOpenPatch>();
+		actPatcher.RegisterPatch<MirrorSeaBossMapPointPatch>();
+		actPatcher.RegisterPatch<MirrorSeaAncientMapPointPatch>();
+		actPatcher.RegisterPatch<MirrorSeaNormalMapPointPatch>();
+		actPatcher.RegisterPatch<MirrorSeaTopBarBossPatch>();
+		actPatcher.RegisterPatch<MirrorSeaTopBarRoomPatch>();
 		if (!actPatcher.PatchAll())
-			throw new InvalidOperationException("Critical Nagato fourth-act patches failed.");
+			throw new InvalidOperationException("Critical Nagato act patches failed.");
 
 		var audioPatcher = RitsuLibFramework.CreatePatcher(ModId, "nagato_audio_patches");
 		audioPatcher.RegisterPatch<NagatoCharacterSelectVoicePatch>();
