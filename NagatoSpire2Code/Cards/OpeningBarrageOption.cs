@@ -11,15 +11,12 @@ public abstract class OpeningBarrageOption(decimal damage, bool hitsAll) : Nagat
 {
 	private CardPlay _source = null!;
 
-	protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(damage, ValueProp.Move), new RepeatVar(2)];
+	protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(damage, ValueProp.Move)];
 
 	internal void Bind(CardPlay source, decimal amount)
 	{
 		_source = source;
-		if (source.Card.IsUpgraded)
-			CardCmd.Upgrade(this);
 		DynamicVars.Damage.BaseValue = amount;
-		DynamicVars.Repeat.BaseValue = source.Card.DynamicVars.Repeat.BaseValue;
 	}
 
 	public override async Task OnChosen(PlayerChoiceContext choiceContext)
@@ -29,7 +26,6 @@ public abstract class OpeningBarrageOption(decimal damage, bool hitsAll) : Nagat
 
 		var attack = DamageCmd.Attack(DynamicVars.Damage.BaseValue)
 			.FromCard(_source.Card, _source)
-			.WithHitCount(DynamicVars.Repeat.IntValue)
 			.WithHitFx("vfx/vfx_attack_blunt");
 
 		if (hitsAll)
@@ -41,6 +37,4 @@ public abstract class OpeningBarrageOption(decimal damage, bool hitsAll) : Nagat
 
 		await attack.Execute(choiceContext);
 	}
-
-	protected override void OnUpgrade() => DynamicVars.Repeat.UpgradeValueBy(1m);
 }
