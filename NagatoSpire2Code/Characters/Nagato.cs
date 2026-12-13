@@ -93,6 +93,9 @@ public class NagatoCharacter : ModCharacterTemplate<NagatoCardPool, NagatoRelicP
 	[
 		.. base.ExtraAssetPaths,
 		SpeechBubbleTexturePath,
+		.. NNagatoLoadingButton.AssetPaths,
+		NLoadingShellArt.AtlasPath,
+		NLoadingShellArt.GroundPath,
 		NNagatoLoadingPileFrame.CornerTexturePath
 	];
 

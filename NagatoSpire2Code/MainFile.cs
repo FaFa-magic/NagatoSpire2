@@ -94,6 +94,11 @@ public static class MainFile
 		actPatcher.RegisterPatch<MirrorSeaNormalMapPointPatch>();
 		actPatcher.RegisterPatch<MirrorSeaTopBarBossPatch>();
 		actPatcher.RegisterPatch<MirrorSeaTopBarRoomPatch>();
+		actPatcher.RegisterPatch<MirrorSeaMerchantPricePatch>();
+		actPatcher.RegisterPatch<MirrorSeaMerchantAffordabilityPatch>();
+		actPatcher.RegisterPatch<MirrorSeaMerchantPaymentPatch>();
+		actPatcher.RegisterPatch<MirrorSeaMerchantInventoryPatch>();
+		actPatcher.RegisterPatch<MirrorSeaRemovalDescriptionPatch>();
 		if (!actPatcher.PatchAll())
 			throw new InvalidOperationException("Critical Nagato act patches failed.");
 

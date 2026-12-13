@@ -53,19 +53,20 @@ public static class NagatoLoadingInput
 	{
 		if (!CanAct(context.Player, context.Message.TurnNumber) ||
 			!NetCombatCardDb.Instance.TryGetCard(context.Message.CombatCardId, out var card) ||
-			card?.Owner != context.Player || !NagatoLoadingPile.CanLoadManually(card))
+			card?.Owner != context.Player)
 			return;
 		await NagatoLoadingPile.Load(context.PlayerChoiceContext, card, manual: true);
 	}
 
-	internal static bool CanRequest(CardModel card) =>
+	internal static bool IsInputEnabled(CardModel card) =>
 		card.IsMutable && card.Owner is { PlayerCombatState: { } state } player &&
-		LocalContext.IsMe(player) && !CombatManager.Instance.PlayerActionsDisabled &&
-		CanAct(player, state.TurnNumber) && NagatoLoadingPile.CanLoadManually(card);
+		LocalContext.IsMe(player) && NagatoLoadingPile.HasLoadingPile(player) && player.IsActiveForHooks &&
+		!CombatManager.Instance.PlayerActionsDisabled && CanAct(player, state.TurnNumber) && state.Hand.Cards.Contains(card);
 
 	internal static bool TryRequest(CardModel card)
 	{
-		if (!CanRequest(card) || !NetCombatCardDb.Instance.TryGetCardId(card, out uint cardId))
+		if (!IsInputEnabled(card) || !NagatoLoadingPile.CanLoadManually(card) ||
+			!NetCombatCardDb.Instance.TryGetCardId(card, out uint cardId))
 			return false;
 		return RitsuLibManagedNetActions.Request(RunManager.Instance, Descriptor,
 			new LoadRequest(cardId, card.Owner.PlayerCombatState!.TurnNumber), card.Owner.NetId);

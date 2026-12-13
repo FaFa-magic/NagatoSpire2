@@ -6,6 +6,7 @@ namespace NagatoSpire2.NagatoSpire2Code.Nodes.Ui;
 public partial class NLoadingShellArt : Control
 {
 	internal const string AtlasPath = "res://NagatoSpire2/images/ui/loading/loading_shell_atlas.png";
+	internal const string GroundPath = "res://NagatoSpire2/scenes/ui/loading_shell_ground.tscn";
 	private TextureRect _door = null!;
 	private Label _count = null!;
 	private Label _cost = null!;
@@ -25,7 +26,7 @@ public partial class NLoadingShellArt : Control
 	{
 		MouseFilter = MouseFilterEnum.Ignore;
 		Size = new(144, 320);
-		AddChild(ResourceLoader.Load<PackedScene>("res://NagatoSpire2/scenes/ui/loading_shell_ground.tscn").Instantiate());
+		AddChild(ResourceLoader.Load<PackedScene>(GroundPath).Instantiate());
 		AddChild(Sprite(Texture(0)));
 		for (int i = 0; i < 6; i++)
 		{
@@ -52,6 +53,7 @@ public partial class NLoadingShellArt : Control
 		_count = AddBadge("PileCount", new(96, 270),
 			"res://images/packed/combat_ui/pile_button_count.png");
 		SetValues(0, 0);
+		SetProcess(false);
 	}
 
 	internal void SetValues(int count, int nextCost)
@@ -62,10 +64,12 @@ public partial class NLoadingShellArt : Control
 			_charges[i].Visible = i < Math.Clamp(count, 0, 6);
 	}
 
-	internal void SetOpen(bool open, bool immediate = false)
+	internal void SetOpen(bool open)
 	{
+		if (_open == open)
+			return;
 		_open = open;
-		if (immediate) _opening = open ? 1 : 0;
+		SetProcess(true);
 	}
 
 	public override void _Process(double delta)
@@ -74,6 +78,8 @@ public partial class NLoadingShellArt : Control
 		float eased = _opening * _opening * (3 - 2 * _opening);
 		// Full-width cover: its right edge meets the left edge of the hatch opening.
 		_door.Position = new(-49 * eased, 0);
+		if (_opening == (_open ? 1 : 0))
+			SetProcess(false);
 	}
 
 	private static TextureRect Sprite(Texture2D texture) => new()

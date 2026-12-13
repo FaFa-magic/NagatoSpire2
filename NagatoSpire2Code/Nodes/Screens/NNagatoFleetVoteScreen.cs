@@ -27,9 +27,13 @@ public partial class NNagatoFleetVoteScreen : Control, IOverlayScreen
 	public const string ScenePath = "res://NagatoSpire2/scenes/screens/fleet_vote_screen.tscn";
 	public const string ElectionScenePath = "res://NagatoSpire2/scenes/screens/flagship_vote_screen.tscn";
 	public const string ElectionTablePath = "res://NagatoSpire2/scenes/ui/flagship_vote_table.tscn";
+	public const string ElectionBackgroundPath = "res://NagatoSpire2/images/ui/choice/flagship_election_bg.png";
+	private const float ElectionOptionY = 618f;
+	private const float ElectionMaxSpacing = 410f;
+	private const float ElectionTotalSpan = 1320f;
 	public static IEnumerable<string> AssetPaths =>
 	[
-		ScenePath, ElectionScenePath, ElectionTablePath, "res://NagatoSpire2/images/backgrounds/sakura_tree.png",
+		ScenePath, ElectionScenePath, ElectionTablePath, ElectionBackgroundPath,
 		NNagatoFleetVoteCardHolder.ScenePath, NNagatoFleetVoteCardHolder.CardScenePath,
 		NagatoChoiceTable.ScenePath, NagatoChoiceTable.BackgroundPath,
 		"res://scenes/ui/hand_image.tscn", .. NagatoChoicePointingImage.AssetPaths,
@@ -89,8 +93,19 @@ public partial class NNagatoFleetVoteScreen : Control, IOverlayScreen
 		_table = ResourceLoader.Load<PackedScene>(_election ? ElectionTablePath : NagatoChoiceTable.ScenePath).Instantiate<NagatoChoiceTable>();
 		AddChild(_table);
 		MoveChild(_table, 0);
-		_table.Configure(_options.Count, new LocString("gameplay_ui", _election ? "NAGATO_FLAGSHIP_VOTE.title" : "NAGATO_FLEET_VOTE.title").GetFormattedText(),
-			new LocString("gameplay_ui", _election ? "NAGATO_FLAGSHIP_VOTE.instruction" : "NAGATO_FLEET_VOTE.instruction").GetFormattedText(), false);
+		if (_election)
+			_table.Configure(_options.Count,
+				new LocString("gameplay_ui", "NAGATO_FLAGSHIP_VOTE.title").GetFormattedText(),
+				new LocString("gameplay_ui", "NAGATO_FLAGSHIP_VOTE.instruction").GetFormattedText(),
+				showOrdinals: false,
+				optionY: ElectionOptionY,
+				maxSpacing: ElectionMaxSpacing,
+				totalSpan: ElectionTotalSpan);
+		else
+			_table.Configure(_options.Count,
+				new LocString("gameplay_ui", "NAGATO_FLEET_VOTE.title").GetFormattedText(),
+				new LocString("gameplay_ui", "NAGATO_FLEET_VOTE.instruction").GetFormattedText(),
+				showOrdinals: false);
 		for (int i = 0; i < _options.Count; i++)
 		{
 			int index = i;
@@ -158,9 +173,18 @@ public partial class NNagatoFleetVoteScreen : Control, IOverlayScreen
 	{
 		if (_resolving || Lifetime.IsCancellationRequested)
 			return;
-		_table.GetNode<Label>("Design/Instruction").Text = new LocString("gameplay_ui",
-			_votes.ContainsKey(_local.NetId) ? "NAGATO_FLEET_VOTE.waiting" :
-				_election ? "NAGATO_FLAGSHIP_VOTE.instruction" : "NAGATO_FLEET_VOTE.instruction").GetFormattedText();
+		if (_election)
+		{
+			if (_table.GetNodeOrNull<Label>("Design/Waiting") is { } waiting)
+				waiting.Text = _votes.ContainsKey(_local.NetId)
+					? new LocString("gameplay_ui", "NAGATO_FLAGSHIP_VOTE.waiting").GetFormattedText()
+					: "";
+		}
+		else
+		{
+			_table.GetNode<Label>("Design/Instruction").Text = new LocString("gameplay_ui",
+				_votes.ContainsKey(_local.NetId) ? "NAGATO_FLEET_VOTE.waiting" : "NAGATO_FLEET_VOTE.instruction").GetFormattedText();
+		}
 		foreach (var container in _voteContainers)
 		{
 			container.RefreshPlayerVotes(false);
@@ -193,18 +217,26 @@ public partial class NNagatoFleetVoteScreen : Control, IOverlayScreen
 				clickable.Disable();
 		foreach (var hand in _hands)
 			hand.Hide();
-		_table.GetNode<Label>("Design/Instruction").Text = "";
-		void Highlight(int index)
+		if (_election)
 		{
-			if (_highlightedOption == index)
+			if (_table.GetNodeOrNull<Label>("Design/Waiting") is { } waiting)
+				waiting.Text = "";
+		}
+		else
+			_table.GetNode<Label>("Design/Instruction").Text = "";
+		void Highlight(int index, bool finalWinner = false)
+		{
+			if (_highlightedOption == index && !finalWinner)
 				return;
-			if (_highlightedOption >= 0)
+			if (_highlightedOption >= 0 && _highlightedOption != index)
 				foreach (var player in _voteContainers[_highlightedOption].Players)
 					_voteContainers[_highlightedOption].SetPlayerHighlighted(player, false);
 			_highlightedOption = index;
 			foreach (var player in _voteContainers[index].Players)
 				_voteContainers[index].SetPlayerHighlighted(player, true);
 			_table.SetFocusedOption(index);
+			if (_election)
+				UpdateElectionVisuals(index, dimOthers: true, winner: finalWinner);
 		}
 		if (candidates.Count > 1)
 		{
@@ -225,11 +257,22 @@ public partial class NNagatoFleetVoteScreen : Control, IOverlayScreen
 			if (await tween.AwaitFinished(this, Lifetime) != TweenOutcome.Finished)
 				return;
 		}
-		Highlight(winner);
+		Highlight(winner, finalWinner: true);
 		_voteContainers[winner].BouncePlayers();
 		var hold = CreateTween();
 		hold.TweenInterval(0.5);
 		await hold.AwaitFinished(this, Lifetime);
+	}
+
+	private void UpdateElectionVisuals(int focusedIndex, bool dimOthers = false, bool winner = false)
+	{
+		for (int i = 0; i < _holders.Count; i++)
+		{
+			if (_holders[i] is not NNagatoFlagshipCandidate candidate)
+				continue;
+			bool isFocused = i == focusedIndex;
+			candidate.SetVisualState(isFocused, dimmed: dimOthers && !isFocused, winner: winner && isFocused);
+		}
 	}
 
 	private void Layout()
@@ -240,9 +283,13 @@ public partial class NNagatoFleetVoteScreen : Control, IOverlayScreen
 		{
 			_holders[i].GlobalPosition = _table.OptionGlobalPosition(i);
 			if (_election)
+			{
 				_holders[i].Position -= _holders[i].Size * 0.5f;
-			_voteContainers[i].Position = _holders[i].Position + new Vector2(0f, 205f) +
-				(_election ? _holders[i].Size * 0.5f : Vector2.Zero);
+				_voteContainers[i].Position = _holders[i].Position +
+					new Vector2(NNagatoFlagshipCandidate.CandidateWidth * 0.5f, NNagatoFlagshipCandidate.FootAnchorY + 66f);
+			}
+			else
+				_voteContainers[i].Position = _holders[i].Position + new Vector2(0f, 205f);
 		}
 		foreach (var hand in _hands)
 			hand.Scale = Vector2.One * _table.LayoutScale;
@@ -256,7 +303,12 @@ public partial class NNagatoFleetVoteScreen : Control, IOverlayScreen
 		int focused = _holders.FindIndex(holder => controller ? holder.HasFocus() :
 			(holder is NCardHolder cardHolder ? cardHolder.Hitbox.GetGlobalRect() : holder.GetGlobalRect()).HasPoint(GetGlobalMousePosition()));
 		if (!_resolving)
-			_table.SetFocusedOption(active ? focused : -1);
+		{
+			int activeFocused = active ? focused : -1;
+			_table.SetFocusedOption(activeFocused);
+			if (_election)
+				UpdateElectionVisuals(activeFocused);
+		}
 		foreach (var hand in _hands)
 		{
 			hand.Visible = active && !_resolving;

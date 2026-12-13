@@ -1,30 +1,16 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://NagatoSpire2Code/Nodes/Ui/NagatoChoiceTable.cs" id="1"]
-[ext_resource type="Texture2D" path="res://NagatoSpire2/images/backgrounds/sakura_tree.png" id="2"]
+[ext_resource type="Texture2D" path="res://NagatoSpire2/images/ui/choice/flagship_election_bg.png" id="2"]
 
 [sub_resource type="SystemFont" id="Font"]
 font_names = PackedStringArray("Noto Serif CJK SC", "Microsoft YaHei", "Yu Gothic", "Arial")
-
-[sub_resource type="StyleBoxFlat" id="FocusStyle"]
-bg_color = Color(1, 0.86, 0.56, 0.07)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.73, 0.49, 0.19, 0.8)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_left = 8
-corner_radius_bottom_right = 8
-shadow_color = Color(0.72, 0.38, 0.14, 0.15)
-shadow_size = 16
 
 [sub_resource type="Theme" id="Theme"]
 default_font = SubResource("Font")
 default_font_size = 24
 
-[node name="NagatoChoiceTable" type="Control"]
+[node name="NagatoFlagshipVoteTable" type="Control"]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -55,47 +41,54 @@ mouse_filter = 2
 
 [node name="Heading" type="Label" parent="Design"]
 layout_mode = 0
-offset_left = 530.0
-offset_top = 114.0
-offset_right = 1390.0
-offset_bottom = 183.0
+offset_left = 360.0
+offset_top = 86.0
+offset_right = 1560.0
+offset_bottom = 160.0
 mouse_filter = 2
-theme_override_colors/font_color = Color(1, 0.91, 0.73, 1)
-theme_override_colors/font_shadow_color = Color(0.09, 0.025, 0.025, 0.9)
-theme_override_constants/shadow_offset_y = 3
-theme_override_font_sizes/font_size = 44
-text = "军议 · 抉择"
+theme_override_colors/font_color = Color(1, 0.945, 0.78, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.045, 0.1, 0.96)
+theme_override_colors/font_shadow_color = Color(0.02, 0.03, 0.08, 0.92)
+theme_override_constants/outline_size = 9
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 4
+theme_override_font_sizes/font_size = 52
+text = "抉择一名旗舰"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="HeadingRule" type="ColorRect" parent="Design"]
-layout_mode = 0
-offset_left = 830.0
-offset_top = 191.0
-offset_right = 1090.0
-offset_bottom = 193.0
-mouse_filter = 2
-color = Color(0.83, 0.63, 0.33, 0.7)
-
-[node name="Focus" type="Panel" parent="Design"]
-modulate = Color(1, 1, 1, 0)
-layout_mode = 0
-offset_right = 280.0
-offset_bottom = 400.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("FocusStyle")
-
 [node name="Instruction" type="Label" parent="Design"]
 layout_mode = 0
-offset_left = 410.0
-offset_top = 881.0
-offset_right = 1510.0
-offset_bottom = 931.0
+offset_left = 220.0
+offset_top = 168.0
+offset_right = 1700.0
+offset_bottom = 222.0
 mouse_filter = 2
-theme_override_colors/font_color = Color(0.98, 0.88, 0.72, 1)
-theme_override_colors/font_shadow_color = Color(0.09, 0.025, 0.025, 0.9)
+theme_override_colors/font_color = Color(0.96, 0.955, 0.92, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.045, 0.1, 0.96)
+theme_override_colors/font_shadow_color = Color(0.02, 0.03, 0.08, 0.9)
+theme_override_constants/outline_size = 6
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 3
+theme_override_font_sizes/font_size = 27
+text = "旗舰在回合结束时抉择：下回合所有人获得能量或抽2张牌"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Waiting" type="Label" parent="Design"]
+layout_mode = 0
+offset_left = 460.0
+offset_top = 948.0
+offset_right = 1460.0
+offset_bottom = 994.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.95, 0.88, 0.72, 0.92)
+theme_override_colors/font_outline_color = Color(0.03, 0.045, 0.1, 0.94)
+theme_override_colors/font_shadow_color = Color(0.02, 0.03, 0.08, 0.88)
+theme_override_constants/outline_size = 5
+theme_override_constants/shadow_offset_x = 0
 theme_override_constants/shadow_offset_y = 2
-theme_override_font_sizes/font_size = 26
-text = "审阅军书，择一颁令"
+theme_override_font_sizes/font_size = 23
+text = ""
 horizontal_alignment = 1
 vertical_alignment = 1

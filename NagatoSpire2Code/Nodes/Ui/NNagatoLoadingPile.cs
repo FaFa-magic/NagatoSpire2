@@ -2,6 +2,7 @@ using Godot;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Context;
+using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Nodes;
@@ -23,10 +24,9 @@ public partial class NNagatoLoadingPile : Control
 	private NModCardPileButton _button = null!;
 	private NLoadingShellArt _art = null!;
 	private PlayerCombatState? _combatState;
-	private int _count = -1;
-	private int _cost = -1;
+	private CardPile? _pile;
+	private bool _needsRefresh;
 	private bool _packing;
-	private float _refreshRemaining;
 
 	public static void Attach(NCreature creature)
 	{
@@ -38,48 +38,63 @@ public partial class NNagatoLoadingPile : Control
 		});
 	}
 
-	public override void _Ready()
+	private NModCardPileButton CreateButton()
 	{
-		_button = NModCardPileButton.Create(NagatoLoadingPile.Definition);
-		_button.Size = new(144, 320);
-		_button.PivotOffset = _button.Size * .5f;
-		AddChild(_button);
+		var button = NModCardPileButton.Create(NagatoLoadingPile.Definition);
+		button.Size = new(144, 320);
+		button.PivotOffset = button.Size * .5f;
+		AddChild(button);
 		_art = new NLoadingShellArt { Name = "ShellArtwork" };
-		_button.AddChild(_art);
-		_button.MouseEntered += () => _art.Modulate = new Color(1.15f, 1.12f, 1.04f);
-		_button.MouseExited += () => _art.Modulate = Colors.White;
-		_Process(0);
+		button.AddChild(_art);
+		button.MouseEntered += () => _art.Modulate = new Color(1.15f, 1.12f, 1.04f);
+		button.MouseExited += () => _art.Modulate = Colors.White;
+		return button;
+	}
+
+	public override void _ExitTree()
+	{
+		if (_pile != null)
+			_pile.ContentsChanged -= InvalidateValues;
+		_pile = null;
+		_combatState = null;
+	}
+
+	private void InvalidateValues() => _needsRefresh = true;
+
+	private void Bind(PlayerCombatState state)
+	{
+		if (_combatState == state)
+			return;
+		if (_pile != null)
+			_pile.ContentsChanged -= InvalidateValues;
+		_button ??= CreateButton();
+		_combatState = state;
+		_packing = false;
+		_button.Initialize(_player);
+		foreach (var child in _button.GetChildren())
+			if (child is CanvasItem item && item != _art)
+				item.Hide();
+		_pile = NagatoLoadingPile.PileType.GetPile(_player);
+		_pile.ContentsChanged += InvalidateValues;
+		InvalidateValues();
 	}
 
 	public override void _Process(double delta)
 	{
-		if (_player.PlayerCombatState != _combatState)
-		{
-			_combatState = _player.PlayerCombatState;
-			_packing = false;
-			if (_combatState != null)
-				_button.Initialize(_player);
-		}
-		foreach (var child in _button.GetChildren().OfType<CanvasItem>())
-			if (child != _art) child.Hide();
-		if (_combatState == null || !NagatoLoadingPile.HasLoadingPile(_player) || _player.Creature.IsDead || CombatManager.Instance.IsOverOrEnding)
-		{
-			_button.Hide();
+		if (_player.PlayerCombatState is not { } state || !NagatoLoadingPile.HasLoadingPile(_player))
 			return;
-		}
+		Bind(state);
+		if (!_button.Visible)
+			return;
 		Layout();
-		if (_combatState.Phase == PlayerTurnPhase.Play) _packing = false;
-		_art.SetOpen(!_packing && _combatState.Phase == PlayerTurnPhase.Play);
-		_refreshRemaining -= (float)delta;
-		if (_refreshRemaining > 0) return;
-		_refreshRemaining = .1f;
-		var cards = NagatoLoadingPile.GetCards(_player);
-		int cost = NagatoLoadingPile.GetNextCost(_player);
-		if (_count != cards.Count || _cost != cost)
+		if (state.Phase == PlayerTurnPhase.Play)
+			_packing = false;
+		_art.SetOpen(!_packing && state.Phase == PlayerTurnPhase.Play);
+		if (_needsRefresh)
 		{
-			_count = cards.Count;
-			_cost = cost;
-			_art.SetValues(_count, cost);
+			_needsRefresh = false;
+			var status = NagatoLoadingPile.GetStatus(_pile!);
+			_art.SetValues(status.Count, status.NextCost);
 		}
 	}
 
@@ -101,9 +116,10 @@ public partial class NNagatoLoadingPile : Control
 
 	public static Vector2? GetFlightTarget(ModCardPileFlightTargetContext context)
 	{
-		if (context.CardModel?.Owner is not { } player || Find(player) is not { } display ||
-			!GodotObject.IsInstanceValid(display._button))
+		if (context.CardModel?.Owner is not { PlayerCombatState: { } state } player ||
+			Find(player) is not { } display || !display.IsInsideTree())
 			return null;
+		display.Bind(state);
 		display.Layout();
 		return display._button.GetGlobalTransformWithCanvas() * new Vector2(72, 194) -
 			(context.CardNode?.Size ?? Vector2.Zero) * .5f;
@@ -111,8 +127,9 @@ public partial class NNagatoLoadingPile : Control
 
 	internal static async Task PackAnimation(Player player)
 	{
-		if (Find(player) is not { } display || !display.IsInsideTree())
+		if (player.PlayerCombatState is not { } state || Find(player) is not { } display || !display.IsInsideTree())
 			return;
+		display.Bind(state);
 		display._packing = true;
 		display._art.SetOpen(false);
 		await Cmd.Wait(.29f);
@@ -141,6 +158,5 @@ public partial class NNagatoLoadingPile : Control
 		Vector2 target = new(left - 138, bottom.Y - 328);
 		target.X = Mathf.Max(GetViewportRect().Position.X + 16, target.X);
 		_button.Position = GetGlobalTransformWithCanvas().AffineInverse() * target;
-		_button.Scale = Vector2.One;
 	}
 }

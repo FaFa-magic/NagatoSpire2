@@ -26,6 +26,7 @@ public sealed class MirrorSea : ModActTemplate
     public const string MapNodeShaderPath = "res://NagatoSpire2/shaders/map/mirror_sea_map_node.gdshader";
     public const string BossIconShaderPath = "res://NagatoSpire2/shaders/map/mirror_sea_boss_icon.gdshader";
     public const string AncientBgScenePath = "res://NagatoSpire2/scenes/events/nagato_meta_ancient_bg.tscn";
+    public const string RestSiteScenePath = "res://NagatoSpire2/scenes/rest_site/mirror_sea_rest_site.tscn";
     public const string RiftEventPortraitPath = "res://NagatoSpire2/images/events/mirror_sea_rift_event.png";
     public const string CombatBackgroundDirectory = "res://NagatoSpire2/scenes/backgrounds/mirror_sea/";
     public const string CombatBackgroundScenePath = CombatBackgroundDirectory + "mirror_sea_background.tscn";
@@ -82,6 +83,7 @@ public sealed class MirrorSea : ModActTemplate
         BackgroundScenePath = CombatBackgroundScenePath,
         BackgroundLayersDirectoryPath = CombatBackgroundLayersDirectory,
         ChestSpineResourcePath = VanillaAct.ChestSpineResourcePath,
+        RestSiteBackgroundPath = RestSiteScenePath,
         MapTopBgPath = EmptyMapPath,
         MapMidBgPath = VortexMapPath,
         MapBotBgPath = EmptyMapPath

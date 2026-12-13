@@ -1,4 +1,7 @@
 using Godot;
+using MegaCrit.Sts2.Core.Assets;
+using MegaCrit.Sts2.Core.Combat;
+using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Nodes;
 using MegaCrit.Sts2.Core.Nodes.Cards.Holders;
@@ -18,6 +21,7 @@ public partial class NNagatoLoadingButton : Control
 	private const string BlinkSpritePath = "res://NagatoSpire2/images/ui/loading/nagato_fumo_blink.png";
 	private const string ExcitedSpritePath = "res://NagatoSpire2/images/ui/loading/nagato_fumo_excited.png";
 	private const string NodeName = "NagatoLoadingButton";
+	internal static IEnumerable<string> AssetPaths => [IdleSpritePath, BlinkSpritePath, ExcitedSpritePath];
 
 	private const float ButtonWidth = 150f;
 	private const float TopOffset = 141f;
@@ -28,19 +32,23 @@ public partial class NNagatoLoadingButton : Control
 	private const float RetractDuration = 0.13f;
 	private const float BlinkDuration = 0.13f;
 
-	private static Texture2D? _idleTexture;
-	private static Texture2D? _blinkTexture;
-	private static Texture2D? _excitedTexture;
+	private Texture2D _idleTexture = null!;
+	private Texture2D _blinkTexture = null!;
+	private Texture2D _excitedTexture = null!;
 
 	private static readonly Color GlowSakura = new(1.0f, 0.62f, 0.78f);
 	private static readonly Color GlowGold = new(1.0f, 0.88f, 0.48f);
+	private static GradientTexture2D? _glow;
+	private static CanvasItemMaterial? _auraMaterial;
 
 	private NHandCardHolder _holder = null!;
-	private Control _clipBox = null!;
 	private Node2D _auraNode = null!;
 	private TextureRect _mascot = null!;
 
 	private CardModel? _trackedCard;
+	private CardPile? _loadingPile;
+	private int _localCost;
+	private bool? _canLoad;
 	private CardModel? _pressedCard;
 	private int _pressedTurn;
 	private bool _targetActive;
@@ -87,17 +95,43 @@ public partial class NNagatoLoadingButton : Control
 		});
 	}
 
-	public override void _Ready()
+	private void TrackPile(CardPile? pile)
 	{
+		if (_loadingPile == pile)
+			return;
+		if (_loadingPile != null)
+		{
+			_loadingPile.ContentsChanged -= InvalidatePreview;
+			CombatManager.Instance.StateTracker.CombatStateChanged -= OnCombatStateChanged;
+		}
+		_loadingPile = pile;
+		if (pile != null)
+		{
+			pile.ContentsChanged += InvalidatePreview;
+			CombatManager.Instance.StateTracker.CombatStateChanged += OnCombatStateChanged;
+		}
+		InvalidatePreview();
+	}
+
+	public override void _ExitTree() => TrackPile(null);
+
+	private void OnCombatStateChanged(CombatState _) => InvalidatePreview();
+
+	private void InvalidatePreview() => _canLoad = null;
+
+	private void CreateVisuals()
+	{
+		_idleTexture = PreloadManager.Cache.GetTexture2D(IdleSpritePath);
+		_blinkTexture = PreloadManager.Cache.GetTexture2D(BlinkSpritePath);
+		_excitedTexture = PreloadManager.Cache.GetTexture2D(ExcitedSpritePath);
+
 		// Deterministic per-holder visual seed (never touches combat RNG) so hand cards don't blink in unison.
 		ulong id = GetInstanceId();
 		float seed = ((id * 2654435761UL) & 0xFFFFUL) / 65535f;
 		_phase = seed * Mathf.Tau;
 		_blinkCooldown = 1.6f + seed * 2.8f;
 
-		// Bottom of _clipBox aligns precisely with y = TopOffset (= card hitbox top edge y = 0),
-		// while top/left/right have generous padding so ear-bounce, tilt, and plush squish never clip!
-		_clipBox = new Control
+		var clipBox = new Control
 		{
 			Name = "CardEdgePeekClip",
 			ClipContents = true,
@@ -105,17 +139,17 @@ public partial class NNagatoLoadingButton : Control
 			Position = new Vector2(-ClipPadX, -ClipPadTop),
 			Size = new Vector2(ButtonWidth + ClipPadX * 2f, TopOffset + ClipPadTop)
 		};
-		AddChild(_clipBox);
+		AddChild(clipBox);
 
 		_auraNode = new Node2D
 		{
 			Name = "FumoHoverAura",
-			Material = new CanvasItemMaterial { BlendMode = CanvasItemMaterial.BlendModeEnum.Add }
+			Visible = false,
+			Material = _auraMaterial ??= new CanvasItemMaterial { BlendMode = CanvasItemMaterial.BlendModeEnum.Add }
 		};
 		_auraNode.Draw += DrawHoverAura;
-		_clipBox.AddChild(_auraNode);
+		clipBox.AddChild(_auraNode);
 
-		// Keep ZIndex = 0 inside _clipBox so Godot 4 ClipContents always clips cleanly at the card border!
 		Vector2 spriteSize = new(ButtonWidth, TopOffset);
 		_mascot = new TextureRect
 		{
@@ -128,7 +162,7 @@ public partial class NNagatoLoadingButton : Control
 			TextureFilter = TextureFilterEnum.Linear,
 			Position = new Vector2(ClipPadX, ClipPadTop + TopOffset + 12f)
 		};
-		_clipBox.AddChild(_mascot);
+		clipBox.AddChild(_mascot);
 
 		MouseEntered += () =>
 		{
@@ -160,21 +194,41 @@ public partial class NNagatoLoadingButton : Control
 		_hoverBlend = 0f;
 		_pressBlend = 0f;
 		_clickPop = 0f;
+		_auraNode?.Hide();
 		MouseFilter = MouseFilterEnum.Ignore;
 	}
 
-	private static void EnsureTexturesLoaded()
-	{
-		_idleTexture ??= GD.Load<Texture2D>(IdleSpritePath);
-		_blinkTexture ??= GD.Load<Texture2D>(BlinkSpritePath);
-		_excitedTexture ??= GD.Load<Texture2D>(ExcitedSpritePath);
-	}
-
 	private bool CanInteract(CardModel card) =>
-		NPlayerHand.Instance is { CurrentMode: NPlayerHand.Mode.Play, InCardPlay: false, IsInCardSelection: false } hand &&
+		NagatoLoadingInput.IsInputEnabled(card) &&
+		NPlayerHand.Instance is { CurrentMode: NPlayerHand.Mode.Play, InCardPlay: false } hand &&
 		_holder.GetParent() == hand.CardHolderContainer && _holder.Hitbox.IsEnabled && !_holder.InSelectMode &&
 		NRun.Instance?.GlobalUi is { } ui && ui.Overlays.ScreenCount == 0 && !ui.MapScreen.IsOpen &&
-		!ui.TargetManager.IsInSelection && !ui.CapstoneContainer.InUse && NagatoLoadingInput.CanRequest(card);
+		!ui.TargetManager.IsInSelection && !ui.CapstoneContainer.InUse;
+
+	private bool ShouldShow(CardModel? card)
+	{
+		if (card != _trackedCard)
+		{
+			TrackPile(null);
+			_trackedCard = card;
+			ResetVisualState();
+		}
+		if (card == null || !CanInteract(card))
+		{
+			_canLoad = null;
+			return false;
+		}
+		if (_loadingPile == null)
+			TrackPile(NagatoLoadingPile.PileType.GetPile(card.Owner));
+		int localCost = card.EnergyCost.CostsX ? card.EnergyCost.GetAmountToSpend()
+			: card.EnergyCost.GetWithModifiers(CostModifiers.Local);
+		if (_canLoad == null || localCost != _localCost)
+		{
+			_localCost = localCost;
+			_canLoad = NagatoLoadingPile.CanLoadManually(card);
+		}
+		return _canLoad.Value;
+	}
 
 	public override void _Process(double delta)
 	{
@@ -183,18 +237,11 @@ public partial class NNagatoLoadingButton : Control
 		if (_refreshIn <= 0f)
 		{
 			_refreshIn = 0.055f;
-			CardModel? card = _holder.CardModel;
-			if (card != _trackedCard)
-			{
-				_trackedCard = card;
-				_emerge = 0f;
-				_hovered = false;
-				_pressing = false;
-				_pressedCard = null;
-			}
-			bool nextActive = card is not null && CanInteract(card);
+			bool nextActive = ShouldShow(_holder.CardModel);
 			if (nextActive && !_targetActive)
 			{
+				if (_mascot == null)
+					CreateVisuals();
 				_targetActive = true;
 				Visible = true;
 			}
@@ -208,29 +255,28 @@ public partial class NNagatoLoadingButton : Control
 			}
 		}
 
-		if (!Visible)
+		if (!Visible || _mascot == null)
 			return;
 
 		// Animate popping up from behind the card edge or swiftly ducking back behind it
 		if (_targetActive)
 		{
 			_emerge = Math.Min(1f, _emerge + dt / EmergeDuration);
-			MouseFilter = NPlayerHand.Instance?.FocusedHolder == _holder
+			var filter = NPlayerHand.Instance?.FocusedHolder == _holder
 				? MouseFilterEnum.Pass
 				: MouseFilterEnum.Stop;
+			if (MouseFilter != filter)
+				MouseFilter = filter;
 		}
 		else
 		{
 			_emerge = Math.Max(0f, _emerge - dt / RetractDuration);
-			MouseFilter = MouseFilterEnum.Ignore;
 			if (_emerge <= 0.001f)
 			{
 				Visible = false;
 				return;
 			}
 		}
-
-		EnsureTexturesLoaded();
 
 		// Update blink timer (idle only; excited hover/press stays wide-eyed & sparkling!)
 		if (_hovered || _pressing || _clickPop > 0.05f)
@@ -253,9 +299,8 @@ public partial class NNagatoLoadingButton : Control
 		}
 
 		// Select active plushie expression frame
-		Texture2D? desiredTex = (_hovered || _pressing || _clickPop > 0.08f)
-			? (_excitedTexture ?? _idleTexture)
-			: (_blinkRemaining > 0f ? (_blinkTexture ?? _idleTexture) : _idleTexture);
+		var desiredTex = (_hovered || _pressing || _clickPop > 0.08f)
+			? _excitedTexture : (_blinkRemaining > 0f ? _blinkTexture : _idleTexture);
 		if (_mascot.Texture != desiredTex)
 			_mascot.Texture = desiredTex;
 
@@ -308,7 +353,11 @@ public partial class NNagatoLoadingButton : Control
 		float hoverTilt = _hoverBlend * 0.042f * Mathf.Sin(_phase * 1.4f);
 		_mascot.Rotation = (idleSway + hoverWiggle + hoverTilt) * (1f - _pressBlend * 0.7f);
 
-		_auraNode.QueueRedraw();
+		bool glow = (_hoverBlend > 0.012f || _clickPop > 0.01f) && _emerge > 0.25f;
+		if (_auraNode.Visible != glow)
+			_auraNode.Visible = glow;
+		if (glow)
+			_auraNode.QueueRedraw();
 	}
 
 	private void DrawHoverAura()
@@ -322,26 +371,22 @@ public partial class NNagatoLoadingButton : Control
 		float pulse = 0.85f + 0.15f * Mathf.Sin(_phase * 2.4f);
 		float alpha = strength * pulse * 0.34f;
 
-		// Soft warm sakura-gold plush halo behind Nagato Fumo
-		const int segs = 24;
-		for (int i = 0; i < segs; i++)
+		_glow ??= new GradientTexture2D
 		{
-			float a0 = i * Mathf.Tau / segs;
-			float a1 = (i + 1) * Mathf.Tau / segs;
-			_auraNode.DrawPrimitive(
-				[center, center + Vector2.FromAngle(a0) * radius, center + Vector2.FromAngle(a1) * radius],
-				[new Color(GlowSakura, alpha), new Color(GlowGold, 0f), new Color(GlowGold, 0f)], []);
-		}
+			Width = 128, Height = 128,
+			Fill = GradientTexture2D.FillEnum.Radial,
+			FillFrom = new(.5f, .5f), FillTo = new(1f, .5f),
+			Gradient = new Gradient { Colors = [GlowSakura, new Color(GlowGold, 0)] }
+		};
+		_auraNode.DrawTextureRect(_glow, new Rect2(center - Vector2.One * radius, Vector2.One * (2 * radius)),
+			false, new Color(Colors.White, alpha));
 
 		// Brief celebratory warm ring burst right on click!
 		if (_clickPop > 0.02f)
 		{
 			float p = 1f - _clickPop;
 			float ringR = 44f + p * 66f;
-			Vector2[] pts = new Vector2[33];
-			for (int i = 0; i < pts.Length; i++)
-				pts[i] = center + Vector2.FromAngle(i * Mathf.Tau / 32f) * ringR;
-			_auraNode.DrawPolyline(pts, new Color(GlowGold, _clickPop * 0.75f), 2.2f, true);
+			_auraNode.DrawArc(center, ringR, 0, Mathf.Tau, 33, new Color(GlowGold, _clickPop * 0.75f), 2.2f, true);
 		}
 	}
 
@@ -354,7 +399,8 @@ public partial class NNagatoLoadingButton : Control
 		if (click.Pressed)
 		{
 			_pressing = true;
-			_pressedCard = _holder.CardModel is { } card && CanInteract(card) ? card : null;
+			_pressedCard = _holder.CardModel is { } card && CanInteract(card) && NagatoLoadingPile.CanLoadManually(card)
+				? card : null;
 			_pressedTurn = _pressedCard?.Owner.PlayerCombatState?.TurnNumber ?? -1;
 			return;
 		}
@@ -364,11 +410,9 @@ public partial class NNagatoLoadingButton : Control
 		_pressedCard = null;
 		if (pressed != null && pressed == _holder.CardModel &&
 			pressed.Owner.PlayerCombatState?.TurnNumber == _pressedTurn &&
-			new Rect2(Vector2.Zero, Size).HasPoint(click.Position) && CanInteract(pressed))
-		{
+			new Rect2(Vector2.Zero, Size).HasPoint(click.Position) && CanInteract(pressed) &&
+			NagatoLoadingInput.TryRequest(pressed))
 			_clickPop = 1f;
-			NagatoLoadingInput.TryRequest(pressed);
-		}
 	}
 
 	private static float EaseOutBack(float t, float overshoot)

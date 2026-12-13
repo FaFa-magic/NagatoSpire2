@@ -221,7 +221,7 @@ public sealed class InkStainedSteelSakuraTreasureRoomPatch : IPatchMethod
 public sealed class InkStainedSteelSakuraRestSiteActIndexPatch : IPatchMethod
 {
     public static string PatchId => "nagato_fourth_act_rest_site_index";
-    public static string Description => "Use native warm-lit rest animations during fourth-act rest initialization";
+    public static string Description => "Select a native campfire animation for the current rest character";
     public static bool IsCritical => true;
     public static ModPatchTarget[] GetTargets() =>
         [new(typeof(RunState), nameof(RunState.CurrentActIndex), null, MethodType.Getter)];
@@ -229,20 +229,24 @@ public sealed class InkStainedSteelSakuraRestSiteActIndexPatch : IPatchMethod
     [HarmonyPostfix]
     public static void Postfix(RunState __instance, ref int __result)
     {
-        if (!InkStainedSteelSakuraRestSiteContext.IsActive(__instance))
+        if (!ReferenceEquals(InkStainedSteelSakuraRestSiteReadyPatch.ActiveRun, __instance)
+            || (uint)__result >= (uint)__instance.Acts.Count)
             return;
 
-        if (__instance.Act is InkStainedSteelSakura)
-            __result = 0;
-        else if (__instance.Act is MirrorSea)
-            __result = 1;
-        else if (__result >= 3)
-            __result = 2;
+        __result = __instance.Acts[__result] switch
+        {
+            MirrorSea => 2,
+            InkStainedSteelSakura => 0,
+            _ => Math.Min(__result, 2)
+        };
     }
 }
 
 public sealed class InkStainedSteelSakuraRestSiteReadyPatch : IPatchMethod
 {
+    [ThreadStatic]
+    internal static IRunState? ActiveRun;
+
     public static string PatchId => "nagato_fourth_act_rest_site_ready";
     public static string Description => "Keep native rest characters compatible with the fourth act in mixed parties";
     public static bool IsCritical => true;
@@ -250,38 +254,55 @@ public sealed class InkStainedSteelSakuraRestSiteReadyPatch : IPatchMethod
 
     [HarmonyPrefix]
     [HarmonyPriority(Priority.First)]
-    public static void Prefix(NRestSiteCharacter __instance, out bool __state) =>
-        __state = InkStainedSteelSakuraRestSiteContext.Enter(__instance.Player.RunState);
+    public static void Prefix(NRestSiteCharacter __instance, out IRunState? __state)
+    {
+        __state = ActiveRun;
+        ActiveRun = __instance.Player.RunState;
+    }
 
     [HarmonyFinalizer]
-    public static void Finalizer(bool __state) => InkStainedSteelSakuraRestSiteContext.Exit(__state);
+    public static void Finalizer(IRunState? __state) => ActiveRun = __state;
 }
 
 public sealed class InkStainedSteelSakuraRestSiteLayoutPatch : IPatchMethod
 {
     private static readonly AccessTools.FieldRef<NRestSiteRoom, IRunState> RunState =
         AccessTools.FieldRefAccess<NRestSiteRoom, IRunState>("_runState");
-    private static readonly Vector2[] Positions =
+    private static readonly Vector2[] SakuraPositions =
     [
         new(570f, 735f),
         new(1310f, 735f),
         new(680f, 590f),
         new(1200f, 590f)
     ];
+    private static readonly Vector2[] MirrorSeaPositions =
+    [
+        new(560f, 742f),
+        new(1318f, 742f),
+        new(675f, 622f),
+        new(1203f, 622f)
+    ];
 
     public static string PatchId => "nagato_fourth_act_rest_site_layout";
-    public static string Description => "Place native multiplayer resting characters around the indoor hearth";
+    public static string Description => "Place native multiplayer resting characters around custom act hearths";
     public static bool IsCritical => true;
     public static ModPatchTarget[] GetTargets() => [new(typeof(NRestSiteRoom), nameof(NRestSiteRoom._Ready))];
 
     [HarmonyPostfix]
     public static void Postfix(NRestSiteRoom __instance)
     {
-        if (RunState(__instance)?.Act is not InkStainedSteelSakura)
+        Vector2[]? positions = RunState(__instance)?.Act switch
+        {
+            InkStainedSteelSakura => SakuraPositions,
+            MirrorSea => MirrorSeaPositions,
+            _ => null
+        };
+        if (positions == null)
             return;
+
         Control container = __instance.GetNode<Control>("BgContainer");
-        for (int index = 0; index < Positions.Length; index++)
-            container.GetNode<Control>($"Character_{index + 1}").Position = Positions[index];
+        for (int index = 0; index < positions.Length; index++)
+            container.GetNode<Control>($"Character_{index + 1}").Position = positions[index];
     }
 }
 

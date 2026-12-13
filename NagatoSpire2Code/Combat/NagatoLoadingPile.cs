@@ -73,21 +73,46 @@ public static class NagatoLoadingPile
 	public static int GetCurrentCost(CardModel card) => card.EnergyCost.CostsX
 		? card.EnergyCost.GetAmountToSpend() : card.EnergyCost.GetWithModifiers(CostModifiers.All);
 
-	public static int GetNextCost(Player player)
+	public static int GetNextCost(Player player) => player.PlayerCombatState == null
+		? 0 : GetStatus(PileType.GetPile(player)).NextCost;
+
+	internal readonly record struct LoadingStatus(int Count, CardModel? Last, LoadingCardCapability? Slot)
 	{
-		var last = GetCards(player).LastOrDefault();
-		if (last == null || !last.EnergyCost.CostsX && GetCurrentCost(last) < 0)
-			return 0;
-		return (last.Capability<LoadingCardCapability>()?.EnergyValue ?? Math.Max(0, GetCurrentCost(last))) + 1;
+		public int NextCost => Last == null || !Last.EnergyCost.CostsX && Last.EnergyCost.GetWithModifiers(CostModifiers.None) < 0
+			? 0 : (Slot?.EnergyValue ?? GetCurrentCost(Last)) + 1;
 	}
 
-	public static bool CanLoadManually(CardModel card)
+	internal static LoadingStatus GetStatus(CardPile pile)
 	{
+		var cards = pile.Cards;
+		CardModel? last = null;
+		LoadingCardCapability? slot = null;
+		int count = 0;
+		for (int i = 0; i < cards.Count; i++)
+		{
+			var card = cards[i];
+			if (card.HasBeenRemovedFromState)
+				continue;
+			count++;
+			var current = card.Capability<LoadingCardCapability>();
+			if ((current?.Sequence ?? 0) < (slot?.Sequence ?? 0))
+				continue;
+			last = card;
+			slot = current;
+		}
+		return new(count, last, slot);
+	}
+
+	public static bool CanLoadManually(CardModel card) => TryGetManualCost(card, out _);
+
+	private static bool TryGetManualCost(CardModel card, out int cost)
+	{
+		cost = 0;
 		if (card.Owner is not { PlayerCombatState: { Phase: PlayerTurnPhase.Play } state } player ||
-			!HasLoadingPile(player) || !CanResolve(player, state) || !player.IsActiveForHooks || card.Pile != state.Hand)
+			!HasLoadingPile(player) || !CanResolve(player, state) || !player.IsActiveForHooks || !state.Hand.Cards.Contains(card))
 			return false;
 
-		int cost = GetCurrentCost(card);
+		cost = GetCurrentCost(card);
 		return cost >= 0 && cost == GetNextCost(player);
 	}
 
@@ -134,8 +159,9 @@ public static class NagatoLoadingPile
 	public static async Task Load(PlayerChoiceContext choiceContext, CardModel card, bool generated = false, bool manual = false)
 	{
 		var player = card.Owner;
+		int cost = 0;
 		if (player.PlayerCombatState is not { } state || !CanResolve(player, state) || card.HasBeenRemovedFromState ||
-			manual && !CanLoadManually(card))
+			manual && !TryGetManualCost(card, out cost))
 			return;
 		var loading = GetState(player);
 		if (loading.Playing.TryGetValue(card, out var play))
@@ -146,7 +172,7 @@ public static class NagatoLoadingPile
 		}
 		if (IsLoaded(card) || loading.Pending.Contains(card))
 			return;
-		var capability = PrepareLoad(card);
+		var capability = PrepareLoad(card, manual ? cost : null);
 		loading.Pending.Add(card);
 		CardPileAddResult result;
 		try
@@ -181,13 +207,13 @@ public static class NagatoLoadingPile
 			await litany.AfterLoad(choiceContext);
 	}
 
-	private static LoadingCardCapability PrepareLoad(CardModel card)
+	private static LoadingCardCapability PrepareLoad(CardModel card, int? energy = null)
 	{
 		var loading = GetState(card.Owner);
-		loading.Sequence = Math.Max(loading.Sequence, GetCards(card.Owner).Select(model =>
-			model.Capability<LoadingCardCapability>()?.Sequence ?? 0).DefaultIfEmpty().Max()) + 1;
+		var status = GetStatus(PileType.GetPile(card.Owner));
+		loading.Sequence = Math.Max(loading.Sequence, status.Slot?.Sequence ?? 0) + 1;
 		var capability = card.GetOrCreateCapability<LoadingCardCapability>();
-		capability.Set(loading.Sequence, Math.Max(0, GetCurrentCost(card)));
+		capability.Set(loading.Sequence, energy ?? Math.Max(0, GetCurrentCost(card)));
 		return capability;
 	}
 
