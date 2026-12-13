@@ -31,5 +31,18 @@ for (var i = 0; i < files.length; ++i) {
     sound.audioFile = asset;
     console.log("Created " + files[i][0] + " (" + asset.length + " s)");
 }
+var musicFolder = studio.project.create("EventFolder");
+musicFolder.name = "music";
+musicFolder.folder = studio.project.lookup("event:/sfx").folder;
+var musicAsset = studio.project.importAudioFile(studio.project.filePath.replace(/[^\/\\]+$/, "") + "Assets/Nagato_mirror_sea.wav");
+musicAsset.isStreaming = true;
+var music = studio.project.workspace.addEvent("nagato_mirror_sea", false);
+music.folder = musicFolder;
+music.relationships.banks.add(bank);
+music.mixerInput.output = studio.project.lookup("bus:/master/music");
+music.mixer.masterBus.volume = -9.5;
+var musicTrack = music.addGroupTrack("Mirror Sea");
+musicTrack.addSound(music.timeline, "SingleSound", 0, musicAsset.length).audioFile = musicAsset;
+music.addMarkerTrack().addRegion(0, musicAsset.length, "Mirror Sea", studio.project.regionLoopMode.Looping);
 console.log("Saving Nagato project");
 if (!studio.project.save()) throw new Error("Could not save Nagato FMOD project");

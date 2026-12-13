@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dsum88y5qtld8"
-path="res://.godot/imported/ExhaustHandAtTurnEndPower.png-2650b59ebbd8151a5d634c963086e530.ctex"
+uid="uid://b5q2mos76c0rn"
+path="res://.godot/imported/MadDogPower.png-da117a662ead51a640f58deeaa84c43b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://NagatoSpire2/images/powers/big/ExhaustHandAtTurnEndPower.png"
-dest_files=["res://.godot/imported/ExhaustHandAtTurnEndPower.png-2650b59ebbd8151a5d634c963086e530.ctex"]
+source_file="res://NagatoSpire2/images/powers/big/MadDogPower.png"
+dest_files=["res://.godot/imported/MadDogPower.png-da117a662ead51a640f58deeaa84c43b.ctex"]
 
 [params]
 

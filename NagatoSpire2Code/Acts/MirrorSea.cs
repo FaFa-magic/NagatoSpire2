@@ -42,7 +42,8 @@ public sealed class MirrorSea : ModActTemplate
     [
         ModelDb.Encounter<DecimillipedeElite>(),
         ModelDb.Encounter<EntomancerElite>(),
-        ModelDb.Encounter<InfestedPrismsElite>()
+        ModelDb.Encounter<InfestedPrismsElite>(),
+        ModelDb.Encounter<YuudachiMetaElite>()
     ];
 
     public static IEnumerable<EventModel> PoolEvents =>

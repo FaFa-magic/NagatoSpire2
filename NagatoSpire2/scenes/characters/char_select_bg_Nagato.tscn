@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://dsv2vhtcobu2s"]
 
-[ext_resource type="Texture2D" uid="uid://cqeuuph5q62rc" path="res://NagatoSpire2/images/characters/char_select_bg_nagato.png" id="1_background"]
+[ext_resource type="Texture2D" uid="uid://ckhi3emus0q15" path="res://NagatoSpire2/images/characters/char_select_bg_nagato.png" id="1_background"]
 
 [node name="CharSelectBgNagato" type="Control"]
 layout_mode = 3

@@ -1,4 +1,5 @@
 {85a78d26-79b3-4624-b219-1f47be881f9e} bank:/Nagato
+{4c9b349a-a7cb-466c-980f-0046af664e3c} event:/music/nagato_mirror_sea
 {52821724-f66a-4efc-8e4a-abb7b0818861} event:/sfx/nagato/attack
 {b4c322e1-72d6-41b9-825c-fe9d2fda4782} event:/sfx/nagato/cast
 {cf32e344-a388-4823-9324-83b694e58905} event:/sfx/nagato/character_select

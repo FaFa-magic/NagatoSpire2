@@ -4,6 +4,7 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.Saves.Runs;
+using NagatoSpire2.NagatoSpire2Code.Cards.Rare;
 using NagatoSpire2.NagatoSpire2Code.Rewards;
 
 namespace NagatoSpire2.NagatoSpire2Code.Powers;
@@ -34,7 +35,7 @@ public sealed class OffertoryPower : NagatoPowerModel
 
 	public override Task AfterCombatEnd(CombatRoom room)
 	{
-		if (Owner.Player is { } player && Owner.IsAlive)
+		if (Owner.Player is { } player && Owner.IsAlive && ModelDb.Card<Offertory>().IsAllowedInRun(player.RunState))
 			room.AddExtraReward(player, new OffertoryReward(player, IsUpgradedReward));
 		return Task.CompletedTask;
 	}

@@ -1,3 +1,9 @@
+using MegaCrit.Sts2.Core.Combat;
+using MegaCrit.Sts2.Core.Helpers;
+using MegaCrit.Sts2.Core.Nodes.Audio;
+using MegaCrit.Sts2.Core.Rooms;
+using MegaCrit.Sts2.Core.TestSupport;
+using NagatoSpire2.NagatoSpire2Code.Acts;
 using STS2RitsuLib.Audio;
 
 namespace NagatoSpire2.NagatoSpire2Code.Audio;
@@ -7,7 +13,9 @@ public static class NagatoAudio
 	private const string CharacterSelectVoiceChannel = "nagato_character_select_voice";
 	private const string BankResource = "res://NagatoSpire2/sfx/Nagato.bank";
 	private const string GuidResource = "res://NagatoSpire2/sfx/Nagato.guids.txt";
+	private const string MirrorSeaMusicEvent = "event:/music/nagato_mirror_sea";
 	private static IAudioHandle? _characterSelectVoice;
+	private static WeakReference<CombatState>? _mirrorSeaCombat;
 	private static bool _registered;
 	private static bool _warnedPlaybackFailure;
 	private static bool _warnedReleaseFailure;
@@ -73,6 +81,30 @@ public static class NagatoAudio
 			return;
 		FmodStudioDeferredBankRegistration.RegisterBank(BankResource);
 		FmodStudioDeferredBankRegistration.RegisterStudioGuidMappings(GuidResource);
+		CombatManager.Instance.CombatBegan += StartMirrorSeaMusic;
+		CombatManager.Instance.CombatEnded += StopMirrorSeaMusic;
 		_registered = true;
+	}
+
+	private static void StartMirrorSeaMusic(CombatState combat)
+	{
+		if (TestMode.IsOn || NonInteractiveMode.IsActive || combat.RunState.Act is not MirrorSea ||
+			combat.Encounter?.RoomType is not (RoomType.Elite or RoomType.Boss) ||
+			NRunMusicController.Instance is not { } music || FmodStudioServer.TryCheckEventPath(MirrorSeaMusicEvent) != true)
+			return;
+		if (_mirrorSeaCombat != null && _mirrorSeaCombat.TryGetTarget(out var active) && active == combat)
+			return;
+
+		music.PlayCustomMusic(MirrorSeaMusicEvent);
+		_mirrorSeaCombat = new WeakReference<CombatState>(combat);
+	}
+
+	private static void StopMirrorSeaMusic(CombatRoom room)
+	{
+		if (_mirrorSeaCombat == null || !_mirrorSeaCombat.TryGetTarget(out var active) || active != room.CombatState)
+			return;
+
+		_mirrorSeaCombat = null;
+		NRunMusicController.Instance?.StopCustomMusic();
 	}
 }

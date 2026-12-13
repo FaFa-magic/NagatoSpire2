@@ -61,12 +61,20 @@ public partial class NNagatoLoadingButton : Control
 	{
 		if (holder.Hitbox.HasNode(NodeName))
 			return;
+		// Keep Hitbox after Flash and HandIndex (and before CardNode) so the plushie draws above the
+		// card's hotkey label while remaining at ZIndex = 0 — strictly below NGame.HoverTipsContainer.
+		if (holder.GetNodeOrNull<Node>("%HandIndex") is { } handIndex)
+		{
+			int targetIndex = handIndex.GetIndex();
+			if (holder.Hitbox.GetIndex() < targetIndex)
+				holder.MoveChild(holder.Hitbox, targetIndex);
+		}
 		holder.Hitbox.AddChild(new NNagatoLoadingButton
 		{
 			Name = NodeName,
 			_holder = holder,
 			Visible = false,
-			ZIndex = 1,
+			ZIndex = 0,
 			AnchorLeft = 0.5f,
 			AnchorRight = 0.5f,
 			OffsetLeft = -ButtonWidth * 0.5f,

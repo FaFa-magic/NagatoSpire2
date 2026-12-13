@@ -14,6 +14,8 @@ namespace NagatoSpire2.NagatoSpire2Code.Cards.Rare;
 [RegisterCard(typeof(NagatoCardPool), StableEntryStem = "ReturnToFormation")]
 public sealed class Offertory() : NagatoCardModel(0, CardType.Power, CardRarity.Rare, TargetType.Self)
 {
+	public override bool IsAllowedInBlitz => false;
+
 	protected override IEnumerable<DynamicVar> CanonicalVars => [new GoldVar(20)];
 	protected override IEnumerable<string> ExtraRunAssetPaths => [.. base.ExtraRunAssetPaths, OffertoryReward.ImagePath];
 
