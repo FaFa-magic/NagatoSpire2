@@ -100,7 +100,8 @@ public partial class NNagatoDrawPilePreviews : Control
 
     public static void RememberTop(CardPile pile, CardModel card) => ForPile(pile)?._known.Remember([card]);
 
-    public static void RememberOrder(CardPile pile) => ForPile(pile)?._known.Remember(pile.Cards);
+    public static void RememberOrder(CardPile pile, IEnumerable<CardModel>? known = null) =>
+        ForPile(pile)?._known.Remember(known ?? pile.Cards);
 
     public static void RememberTransformation(CardModel original, CardModel? replacement)
     {

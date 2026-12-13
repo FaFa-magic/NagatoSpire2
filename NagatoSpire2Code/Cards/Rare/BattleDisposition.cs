@@ -15,5 +15,5 @@ public sealed class BattleDisposition() : NagatoCardModel(1, CardType.Skill, Car
 	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay) =>
 		await NagatoCardOrderCmd.ReorderDrawPile(choiceContext, Owner, SelectionScreenPrompt);
 
-	protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);
+	protected override void OnUpgrade() => AddKeyword(CardKeyword.Retain);
 }

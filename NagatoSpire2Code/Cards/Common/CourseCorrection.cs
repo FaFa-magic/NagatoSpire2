@@ -4,6 +4,7 @@ using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using NagatoSpire2.NagatoSpire2Code.Nodes.Ui;
 
 namespace NagatoSpire2.NagatoSpire2Code.Cards.Common;
 
@@ -37,8 +38,11 @@ public sealed class CourseCorrection() : NagatoCardModel(0, CardType.Skill, Card
 			return;
 
 		var cards = selected.Where(card => card.Owner == Owner && card.Pile == state.Hand).Distinct().ToArray();
-		if (cards.Length > 0)
-			await CardPileCmd.Add(cards, state.DrawPile, CardPilePosition.Top);
+		if (cards.Length == 0)
+			return;
+
+		await CardPileCmd.Add(cards, state.DrawPile, CardPilePosition.Bottom);
+		NNagatoDrawPilePreviews.RememberOrder(state.DrawPile, cards.Where(card => card.Pile == state.DrawPile));
 	}
 
 	protected override void OnUpgrade()

@@ -6,7 +6,7 @@ using NagatoSpire2.NagatoSpire2Code.Powers;
 
 namespace NagatoSpire2.NagatoSpire2Code.Cards.Uncommon;
 
-public sealed class FleetRegroup() : NagatoCardModel(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
+public sealed class FleetRegroup() : NagatoCardModel(2, CardType.Power, CardRarity.Uncommon, TargetType.Self)
 {
 	protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<FleetRegroupPower>(2m)];
 

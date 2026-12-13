@@ -17,7 +17,13 @@ public sealed class PermanentSealedCapability : CardCapability, ICardDescription
 	public override void Attach(AbstractModel owner, bool isInternal = false)
 	{
 		base.Attach(owner, isInternal);
-		if (owner is not CardModel { IsMutable: true } card || card.Affliction is Sealed)
+		if (owner is CardModel { IsMutable: true } card)
+			ApplySeal(card);
+	}
+
+	internal static void ApplySeal(CardModel card)
+	{
+		if (card.Affliction is Sealed)
 			return;
 		card.ClearAfflictionInternal();
 		var affliction = ModelDb.Affliction<Sealed>().ToMutable();
@@ -26,15 +32,18 @@ public sealed class PermanentSealedCapability : CardCapability, ICardDescription
 		affliction.AfterApplied();
 	}
 
+	private static bool ShowPreview(CardModel card) =>
+		card.CombatState == null && card.Affliction is not Sealed && card is not Shell { SealSuppressed: true };
+
 	public IEnumerable<CardDescriptionFragment> GetDescriptionFragments(CardDescriptionContext context) =>
-		context.Card.CombatState != null || context.Card.Affliction is Sealed ? [] :
+		!ShowPreview(context.Card) ? [] :
 		[new CardDescriptionFragment(new LocString("afflictions", $"{ModelDb.Affliction<Sealed>().Id.Entry}.cardText"))];
 
 	public IEnumerable<IHoverTip> GetHoverTips(CardModel card) =>
-		card.CombatState != null || card.Affliction is Sealed ? [] : HoverTipFactory.FromAffliction<Sealed>();
+		ShowPreview(card) ? HoverTipFactory.FromAffliction<Sealed>() : [];
 
 	public IEnumerable<CardOverlayContribution> GetCardOverlays(CardOverlayContext context) =>
-		context.Card.CombatState != null || context.Card.Affliction is Sealed ? [] :
+		!ShowPreview(context.Card) ? [] :
 		[CardOverlayContribution.FromScenePath("permanent_sealed", NSealedCardVfx.ScenePath)];
 
 	public IEnumerable<string> GetCardOverlayAssetPaths(CardModel card) => [NSealedCardVfx.ScenePath];

@@ -8,10 +8,10 @@ mouse_filter = 2
 script = ExtResource("1_background")
 
 [node name="Ocean" type="TextureRect" parent="."]
-offset_left = -1280.0
-offset_top = -820.0
-offset_right = 1280.0
-offset_bottom = 620.0
+offset_left = -1306.0
+offset_top = -769.0
+offset_right = 1254.0
+offset_bottom = 671.0
 mouse_filter = 2
 texture = ExtResource("2_bg")
 expand_mode = 1

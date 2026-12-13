@@ -7,6 +7,7 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
 using NagatoSpire2.NagatoSpire2Code.Afflictions;
+using NagatoSpire2.NagatoSpire2Code.Cards.Token;
 using NagatoSpire2.NagatoSpire2Code.Nodes.Vfx;
 
 namespace NagatoSpire2.NagatoSpire2Code.Cards.Rare;
@@ -43,7 +44,7 @@ public sealed class SoulbindingTorii() : NagatoCardModel(2, CardType.Attack, Car
 				Owner.PlayerCombatState != state || CombatState != combatState)
 				return;
 
-			if (card == this || card.Pile != state.Hand || card.Affliction is Sealed)
+			if (card == this || card.Pile != state.Hand || card.Affliction is Sealed || card is Shell { SealSuppressed: true })
 				continue;
 
 			if (card.Affliction != null)
@@ -73,6 +74,6 @@ public sealed class SoulbindingTorii() : NagatoCardModel(2, CardType.Attack, Car
 
 		return state.AllCards.Count(card =>
 			card.Affliction is Sealed ||
-			source.Pile == state.Hand && card.Pile == state.Hand && card != source);
+			source.Pile == state.Hand && card.Pile == state.Hand && card != source && card is not Shell { SealSuppressed: true });
 	}
 }

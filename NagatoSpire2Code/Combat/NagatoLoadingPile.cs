@@ -175,8 +175,6 @@ public static class NagatoLoadingPile
 			await CardPileCmd.Draw(choiceContext, 1m, player);
 		if (card.Type == CardType.Power && CanResolve(player, state) && player.GetRelic<LoadingBell>() is { IsMelted: false } bell)
 			await bell.AfterPowerLoaded(choiceContext);
-		if (CanResolve(player, state) && player.Creature.GetPower<SoulWelcomingPower>() is { } soulWelcoming)
-			await soulWelcoming.AfterLoad(choiceContext);
 		if (CanResolve(player, state) && player.Creature.GetPower<SalvoFirePower>() is { } salvoFire)
 			await salvoFire.AfterLoad(choiceContext);
 		if (CanResolve(player, state) && player.Creature.GetPower<ThousandfoldLitanyPower>() is { } litany)
@@ -280,6 +278,8 @@ public static class NagatoLoadingPile
 					card.EnergyCost.CapturedXValue = entry.EnergyValue;
 				if (card.Affliction is Sealed seal)
 					await seal.Play(choiceContext, preserveXValue: true);
+				else if (player.Creature.GetPower<SoulWelcomingPower>() is { } soulWelcoming)
+					await soulWelcoming.PlayFromShell(choiceContext, card);
 				else
 					await CardCmd.AutoPlay(choiceContext, card, null, skipXCapture: true);
 			}
@@ -297,8 +297,11 @@ public static class NagatoLoadingPile
 
 	public static void AfterCardChangedPiles(CardModel card)
 	{
-		if (card is Shell && card.Pile?.IsCombatPile == true)
-			card.Capability<PackedShellCapability>()?.RestoreForCombat(card.Owner);
+		if (card is Shell shell && card.Pile?.IsCombatPile == true)
+		{
+			shell.Capability<PackedShellCapability>()?.RestoreForCombat(card.Owner);
+			shell.RefreshSeal();
+		}
 		if (IsLoaded(card))
 		{
 			if (card.Capability<LoadingCardCapability>() is not { Sequence: > 0 })

@@ -17,7 +17,7 @@ public sealed class MoveAsThunder() : NagatoCardModel(3, CardType.Attack, CardRa
 
 	protected override IEnumerable<DynamicVar> CanonicalVars =>
 	[
-		new RepeatVar(7),
+		new RepeatVar(3),
 		new CalculationBaseVar(0m),
 		new ExtraDamageVar(1m),
 		new CalculatedDamageVar(ValueProp.Move).WithMultiplier((card, _) => card.Owner.Creature.Block)
@@ -46,5 +46,5 @@ public sealed class MoveAsThunder() : NagatoCardModel(3, CardType.Attack, CardRa
 				.Execute(choiceContext);
 	}
 
-	protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);
+	protected override void OnUpgrade() => DynamicVars.Repeat.UpgradeValueBy(2m);
 }

@@ -1,12 +1,16 @@
+using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.CardPools;
+using MegaCrit.Sts2.Core.Saves.Runs;
+using NagatoSpire2.NagatoSpire2Code.Afflictions;
 using NagatoSpire2.NagatoSpire2Code.Capabilities;
 using NagatoSpire2.NagatoSpire2Code.Characters;
 using NagatoSpire2.NagatoSpire2Code.Combat;
+using NagatoSpire2.NagatoSpire2Code.Powers;
 using STS2RitsuLib.Interop.AutoRegistration;
 using STS2RitsuLib.Models.Capabilities;
 using STS2RitsuLib.Scaffolding.Content;
@@ -16,6 +20,11 @@ namespace NagatoSpire2.NagatoSpire2Code.Cards.Token;
 [RegisterCard(typeof(TokenCardPool))]
 public sealed class Shell() : NagatoCardModel(0, CardType.Status, CardRarity.Status, TargetType.Self)
 {
+	[SavedProperty]
+	public bool RestoreSeal { get; private set; }
+
+	internal bool SealSuppressed => IsMutable && Owner?.Creature.GetPower<SoulWelcomingPower>() != null;
+
 	public override CardPoolModel VisualCardPool => ModelDb.CardPool<NagatoCardPool>();
 
 	public override bool CanBeGeneratedInCombat => false;
@@ -40,6 +49,30 @@ public sealed class Shell() : NagatoCardModel(0, CardType.Status, CardRarity.Sta
 
 	protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
 		Contents.Count == 0 ? [] : [new HoverTip(TitleLocString, FullContentsText())];
+
+	public override void AfterCreated()
+	{
+		base.AfterCreated();
+		this.GetOrCreateCapability<PermanentSealedCapability>();
+		RefreshSeal();
+	}
+
+	internal void RefreshSeal()
+	{
+		if (SealSuppressed)
+		{
+			if (Affliction is not Sealed)
+				return;
+			RestoreSeal = true;
+			CardCmd.ClearAffliction(this);
+		}
+		else if (RestoreSeal)
+		{
+			RestoreSeal = false;
+			if (Affliction == null)
+				PermanentSealedCapability.ApplySeal(this);
+		}
+	}
 
 	protected override Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay) =>
 		NagatoLoadingPile.FireShell(choiceContext, this);

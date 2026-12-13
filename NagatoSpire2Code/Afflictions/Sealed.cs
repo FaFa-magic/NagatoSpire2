@@ -4,6 +4,7 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Models;
+using NagatoSpire2.NagatoSpire2Code.Cards.Token;
 
 namespace NagatoSpire2.NagatoSpire2Code.Afflictions;
 
@@ -16,6 +17,8 @@ public sealed class Sealed : NagatoAfflictionModel
 	internal bool IsAutoplaying => _autoplaying;
 
 	protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.FromKeyword(CardKeyword.Exhaust)];
+
+	public override bool CanAfflict(CardModel card) => card is not Shell { SealSuppressed: true } && base.CanAfflict(card);
 
 	public override bool ShouldPlay(CardModel card, AutoPlayType autoPlayType) =>
 		!HasCard || card != Card || autoPlayType != AutoPlayType.None;

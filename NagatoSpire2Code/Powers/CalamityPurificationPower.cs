@@ -7,6 +7,7 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Models;
 using NagatoSpire2.NagatoSpire2Code.Afflictions;
+using NagatoSpire2.NagatoSpire2Code.Cards.Token;
 
 namespace NagatoSpire2.NagatoSpire2Code.Powers;
 
@@ -58,7 +59,8 @@ public sealed class CalamityPurificationPower : NagatoPowerModel
 
 	private async Task SealCard(CardModel card)
 	{
-		if (card.Owner != Owner.Player || card.Type is not (CardType.Status or CardType.Curse) || card.Affliction is Sealed ||
+		if (card.Owner != Owner.Player || card.Type is not (CardType.Status or CardType.Curse) ||
+			card is Shell { SealSuppressed: true } || card.Affliction is Sealed ||
 			card.HasBeenRemovedFromState || Owner.IsDead || CombatManager.Instance.IsOverOrEnding)
 			return;
 		if (card.Affliction != null)

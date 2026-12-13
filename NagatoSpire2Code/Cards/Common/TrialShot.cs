@@ -45,6 +45,6 @@ public sealed class TrialShot() : NagatoCardModel(0, CardType.Attack, CardRarity
 	protected override void OnUpgrade()
 	{
 		DynamicVars.Damage.UpgradeValueBy(2m);
-		DynamicVars["TrialShotPower"].UpgradeValueBy(1m);
+		DynamicVars["TrialShotPower"].UpgradeValueBy(2m);
 	}
 }

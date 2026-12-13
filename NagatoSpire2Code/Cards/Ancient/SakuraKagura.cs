@@ -7,11 +7,14 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
 using NagatoSpire2.NagatoSpire2Code.Cards.Token;
+using NagatoSpire2.NagatoSpire2Code.Keywords;
 
 namespace NagatoSpire2.NagatoSpire2Code.Cards.Ancient;
 
 public sealed class SakuraKagura() : NagatoCardModel(3, CardType.Attack, CardRarity.Ancient, TargetType.AllEnemies)
 {
+	public override IEnumerable<CardKeyword> CanonicalKeywords => [NagatoKeywords.Readiness];
+
 	protected override IEnumerable<DynamicVar> CanonicalVars =>
 	[
 		new DamageVar(7m, ValueProp.Move),
