@@ -1,8 +1,6 @@
-using Godot;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Events;
 using MegaCrit.Sts2.Core.Factories;
-using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Runs;
 using NagatoSpire2.NagatoSpire2Code.Acts;
@@ -31,11 +29,8 @@ public sealed class MirrorSeaRiftEvent : ModEventTemplate
     private Task OnEnterRift()
     {
         ClearCurrentOptions();
-        // Defer EnterAct outside EventOption execution so EventRoom.Exit's AwaitPendingOptionTasks never deadlocks.
-        if (Owner?.RunState is RunState runState && Owner == runState.Players[0])
-        {
-            Callable.From(() => TaskHelper.RunSafely(MirrorSeaRun.EnterMirrorSeaAsync(runState))).CallDeferred();
-        }
+        if (Owner?.RunState is RunState runState)
+            MirrorSeaRun.ReadyToEnterFromRift(runState, Owner);
         return Task.CompletedTask;
     }
 

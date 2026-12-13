@@ -29,7 +29,7 @@ public partial class NNagatoFleetVoteScreen : Control, IOverlayScreen
 	public const string ElectionTablePath = "res://NagatoSpire2/scenes/ui/flagship_vote_table.tscn";
 	public static IEnumerable<string> AssetPaths =>
 	[
-		ScenePath, ElectionScenePath, ElectionTablePath, "res://NagatoSpire2/images/background/sakura_tree.png",
+		ScenePath, ElectionScenePath, ElectionTablePath, "res://NagatoSpire2/images/backgrounds/sakura_tree.png",
 		NNagatoFleetVoteCardHolder.ScenePath, NNagatoFleetVoteCardHolder.CardScenePath,
 		NagatoChoiceTable.ScenePath, NagatoChoiceTable.BackgroundPath,
 		"res://scenes/ui/hand_image.tscn", .. NagatoChoicePointingImage.AssetPaths,

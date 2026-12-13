@@ -15,6 +15,7 @@ using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.Core.Saves.Runs;
 using MegaCrit.Sts2.Core.Saves;
 using MegaCrit.Sts2.Core.Saves.Managers;
+using MegaCrit.Sts2.Core.Timeline;
 using NagatoSpire2.NagatoSpire2Code.Acts;
 using NagatoSpire2.NagatoSpire2Code.Encounters;
 using STS2RitsuLib.Patching.Models;
@@ -42,8 +43,23 @@ public sealed class InkStainedSteelSakuraUnlockEpochPatch : IPatchMethod
         [new(typeof(ProgressSaveManager), "ObtainCharUnlockEpoch", [typeof(Player), typeof(int)])];
 
     [HarmonyPrefix]
-    public static bool Prefix(Player localPlayer, int act) =>
-        act < 3 && localPlayer.RunState.Act is not InkStainedSteelSakura && localPlayer.RunState.Act is not MirrorSea;
+    [HarmonyPriority(Priority.First)]
+    public static bool Prefix(Player localPlayer, ref int act)
+    {
+        ActModel currentAct = localPlayer.RunState.Act;
+        if (currentAct is InkStainedSteelSakura or MirrorSea)
+            return false;
+
+        if (currentAct.Index is >= 0 and < 3)
+            act = currentAct.Index;
+
+        if (act is < 0 or >= 3)
+            return false;
+
+        // Guard modded characters (e.g. Nagato and her skin variants) that do not register vanilla "{CHAR}{act+2}_EPOCH" entries.
+        string epochId = $"{localPlayer.Character.Id.Entry.ToUpperInvariant()}{act + 2}_EPOCH";
+        return EpochModel.IsValid(epochId);
+    }
 }
 
 public sealed class InkStainedSteelSakuraMapPatch : IPatchMethod

@@ -73,8 +73,11 @@ public static class MainFile
 		actPatcher.RegisterPatch<MirrorSeaMapTravelPatch>();
 		actPatcher.RegisterPatch<MirrorSeaActFloorPatch>();
 		actPatcher.RegisterPatch<MirrorSeaHistoryEntryPatch>();
+		actPatcher.RegisterPatch<MirrorSeaUnknownRoomTypesPatch>();
 		actPatcher.RegisterPatch<MirrorSeaRoomTypeRollPatch>();
-		actPatcher.RegisterPatch<MirrorSeaPullEventPatch>();
+		actPatcher.RegisterPatch<MirrorSeaNextEventPatch>();
+		actPatcher.RegisterPatch<MirrorSeaLanternKeyRoomTypesPatch>();
+		actPatcher.RegisterPatch<MirrorSeaLanternKeyNextEventPatch>();
 		actPatcher.RegisterPatch<MirrorSeaSaveNormalizePatch>();
 		actPatcher.RegisterPatch<MirrorSeaActLoadPatch>();
 		actPatcher.RegisterPatch<MirrorSeaActSerializePatch>();

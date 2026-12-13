@@ -48,7 +48,7 @@ internal static class MirrorSeaMapVisuals
     private static readonly Color VanillaBackstopColor = new(0f, 0f, 0f, 0.85098f);
     private static readonly Color TraveledRiftTint = new("FFE4FF");
     private static readonly Color UntraveledRiftTint = new("DF78FF");
-    private static readonly Color TraveledCircleTint = new("F0B4FF");
+    internal static readonly Color TraveledCircleTint = new("F8F2FF");
     private static readonly Color AncientUntravelableTint = new(0.86f, 0.80f, 0.95f, 0.92f);
     private static readonly Vector2 RiftDashSize = new(32f, 16f);
 
@@ -94,12 +94,16 @@ internal static class MirrorSeaMapVisuals
             sm = new ShaderMaterial { Shader = shader };
             icon.Material = sm;
         }
-        sm.SetShaderParameter("map_color", new Color("F6EEFF"));
-        sm.SetShaderParameter("ink_tint", new Color("FFFFFF"));
-        sm.SetShaderParameter("glow_tint", new Color("E89BFF"));
+        sm.SetShaderParameter("initial_color", new Color(0.705882f, 0.615686f, 0.537255f));
+        sm.SetShaderParameter("map_color", new Color("F8F2FF"));
+        sm.SetShaderParameter("ink_tint", new Color("FFFDFF"));
+        sm.SetShaderParameter("fill_tint", new Color(0.14f, 0.08f, 0.26f, 0.72f));
+        sm.SetShaderParameter("glow_tint", new Color("F0CCFF"));
 
         TextureRect outline = node.GetNode<TextureRect>("%Outline");
-        outline.Modulate = new Color(0.92f, 0.55f, 1.0f, 0.25f);
+        outline.Modulate = node.State == MapPointState.Travelable
+            ? new Color(0.96f, 0.68f, 1.0f, 0.52f)
+            : new Color(0.86f, 0.64f, 1.0f, 0.24f);
     }
 
     public static void ConfigureAncientNode(NAncientMapPoint node, Vector2 center)
@@ -524,16 +528,24 @@ public sealed class MirrorSeaBossMapPointPatch : IPatchMethod
         AccessTools.FieldRefAccess<NBossMapPoint, TextureRect>("_placeholderImage");
     private static readonly AccessTools.FieldRef<NBossMapPoint, TextureRect> PlaceholderOutlineRef =
         AccessTools.FieldRefAccess<NBossMapPoint, TextureRect>("_placeholderOutline");
+    private static readonly AccessTools.FieldRef<NBossMapPoint, Tween?> HoverTweenRef =
+        AccessTools.FieldRefAccess<NBossMapPoint, Tween?>("_hoverTween");
     private static readonly MethodInfo ConnectSignalsMethod =
         AccessTools.Method(typeof(NClickableControl), "ConnectSignals");
 
+    private static readonly Color BossHoverTint = new(0.76f, 0.72f, 0.82f, 1.0f);
+    private static readonly Color BossPressTint = new(0.68f, 0.64f, 0.75f, 1.0f);
+
     public static string PatchId => "nagato_mirror_sea_boss_map_point";
-    public static string Description => "Reuse the single shared Nagato META icon on the Mirror Sea Boss map node without a duplicate outline texture";
+    public static string Description => "Reuse the single shared Nagato META icon on the Mirror Sea Boss map node with clean hover/unhover tinting";
     public static bool IsCritical => true;
     public static ModPatchTarget[] GetTargets() =>
     [
         new(typeof(NBossMapPoint), nameof(NBossMapPoint._Ready)),
-        new(typeof(NBossMapPoint), "RefreshColorInstantly")
+        new(typeof(NBossMapPoint), "RefreshColorInstantly"),
+        new(typeof(NBossMapPoint), "OnFocus"),
+        new(typeof(NBossMapPoint), "OnUnfocus"),
+        new(typeof(NBossMapPoint), "OnPress")
     ];
 
     [HarmonyPrefix]
@@ -565,12 +577,56 @@ public sealed class MirrorSeaBossMapPointPatch : IPatchMethod
             return false;
         }
 
-        // RefreshColorInstantly: keep the shared portrait vibrant white while pulsing aura signals Boss state.
-        if (PlaceholderImageRef(__instance) is { } img)
-            img.SelfModulate = Colors.White;
-        if (PlaceholderOutlineRef(__instance) is { } ol)
-            ol.Visible = false;
-        return false;
+        if (__originalMethod.Name == "RefreshColorInstantly")
+        {
+            if (PlaceholderImageRef(__instance) is { } img)
+                img.SelfModulate = Colors.White;
+            if (PlaceholderOutlineRef(__instance) is { } ol)
+                ol.Visible = false;
+            return false;
+        }
+
+        return true;
+    }
+
+    [HarmonyPostfix]
+    public static void Postfix(NBossMapPoint __instance, MethodBase __originalMethod)
+    {
+        if (BossEncounterRef(__instance) is not MirrorSeaBossEncounter)
+            return;
+
+        TextureRect? img = PlaceholderImageRef(__instance);
+        Node2D? container = SpriteContainerRef(__instance);
+        if (img == null || container == null)
+            return;
+
+        if (__originalMethod.Name == "OnFocus")
+        {
+            HoverTweenRef(__instance)?.Kill();
+            Tween tween = __instance.CreateTween().SetParallel();
+            HoverTweenRef(__instance) = tween;
+            tween.TweenProperty(container, "scale", Vector2.One * 1.08f, 0.05);
+            tween.TweenProperty(img, "self_modulate", BossHoverTint, 0.05);
+        }
+        else if (__originalMethod.Name == "OnUnfocus")
+        {
+            HoverTweenRef(__instance)?.Kill();
+            Tween tween = __instance.CreateTween().SetParallel();
+            HoverTweenRef(__instance) = tween;
+            tween.TweenProperty(container, "scale", Vector2.One, 0.35)
+                .SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Cubic);
+            tween.TweenProperty(img, "self_modulate", Colors.White, 0.35)
+                .SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Cubic);
+        }
+        else if (__originalMethod.Name == "OnPress" && __instance.State == MapPointState.Travelable)
+        {
+            HoverTweenRef(__instance)?.Kill();
+            Tween tween = __instance.CreateTween().SetParallel();
+            HoverTweenRef(__instance) = tween;
+            tween.TweenProperty(container, "scale", Vector2.One * 0.96f, 0.2)
+                .SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Cubic);
+            tween.TweenProperty(img, "self_modulate", BossPressTint, 0.2);
+        }
     }
 }
 
@@ -582,33 +638,97 @@ public sealed class MirrorSeaAncientMapPointPatch : IPatchMethod
         AccessTools.FieldRefAccess<NAncientMapPoint, TextureRect>("_icon");
     private static readonly AccessTools.FieldRef<NAncientMapPoint, TextureRect> OutlineRef =
         AccessTools.FieldRefAccess<NAncientMapPoint, TextureRect>("_outline");
+    private static readonly AccessTools.FieldRef<NAncientMapPoint, Tween?> TweenRef =
+        AccessTools.FieldRefAccess<NAncientMapPoint, Tween?>("_tween");
+
+    private static readonly Color RestUntravelableTint = new(0.86f, 0.80f, 0.95f, 0.92f);
+    private static readonly Color HoverTint = new(0.76f, 0.72f, 0.82f, 1.0f);
+    private static readonly Color PressTint = new(0.68f, 0.64f, 0.75f, 1.0f);
 
     public static string PatchId => "nagato_mirror_sea_ancient_map_point";
-    public static string Description => "Keep the shared Nagato META Ancient medallion crisp and bright on the dark Mirror Sea map";
+    public static string Description => "Replace dark vanilla tweens on the Nagato META Ancient node with moderate hover darkening and full restore on unhover";
     public static bool IsCritical => true;
     public static ModPatchTarget[] GetTargets() =>
     [
         new(typeof(NAncientMapPoint), "RefreshColorInstantly"),
         new(typeof(NAncientMapPoint), "AnimHover"),
         new(typeof(NAncientMapPoint), "AnimUnhover"),
+        new(typeof(NAncientMapPoint), "AnimPressDown"),
         new(typeof(NAncientMapPoint), nameof(NAncientMapPoint.OnSelected))
     ];
 
-    [HarmonyPostfix]
-    public static void Postfix(NAncientMapPoint __instance)
+    private static Color GetRestColor(NAncientMapPoint node) =>
+        node.State is MapPointState.Travelable or MapPointState.Traveled ? Colors.White : RestUntravelableTint;
+
+    [HarmonyPrefix]
+    public static bool Prefix(NAncientMapPoint __instance, MethodBase __originalMethod)
     {
         if (AncientRef(__instance) is not NagatoMetaAncient)
-            return;
+            return true;
 
-        if (IconRef(__instance) is { } icon)
-        {
-            icon.SelfModulate = __instance.State is MapPointState.Travelable or MapPointState.Traveled
-                ? Colors.White
-                : new Color(0.86f, 0.80f, 0.95f, 0.92f);
-        }
-
-        if (OutlineRef(__instance) is { } outline)
+        TextureRect? icon = IconRef(__instance);
+        TextureRect? outline = OutlineRef(__instance);
+        if (outline != null)
             outline.Visible = false;
+        if (icon == null)
+            return false;
+
+        switch (__originalMethod.Name)
+        {
+            case "RefreshColorInstantly":
+                TweenRef(__instance)?.Kill();
+                icon.SelfModulate = GetRestColor(__instance);
+                return false;
+
+            case "AnimHover":
+            {
+                TweenRef(__instance)?.Kill();
+                Tween tween = __instance.CreateTween().SetParallel();
+                TweenRef(__instance) = tween;
+                tween.TweenProperty(icon, "scale", Vector2.One * 1.1f, 0.05);
+                tween.TweenProperty(icon, "self_modulate", HoverTint, 0.05);
+                return false;
+            }
+
+            case "AnimUnhover":
+            {
+                TweenRef(__instance)?.Kill();
+                Tween tween = __instance.CreateTween().SetParallel();
+                TweenRef(__instance) = tween;
+                tween.TweenProperty(icon, "scale", Vector2.One, 0.35)
+                    .SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Cubic);
+                tween.TweenProperty(icon, "self_modulate", GetRestColor(__instance), 0.35)
+                    .SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Cubic);
+                return false;
+            }
+
+            case "AnimPressDown":
+            {
+                TweenRef(__instance)?.Kill();
+                Tween tween = __instance.CreateTween().SetParallel();
+                TweenRef(__instance) = tween;
+                tween.TweenProperty(icon, "scale", Vector2.One * 0.92f, 0.2)
+                    .SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Cubic);
+                tween.TweenProperty(icon, "self_modulate", PressTint, 0.2);
+                return false;
+            }
+
+            case nameof(NAncientMapPoint.OnSelected):
+            {
+                __instance.State = MapPointState.Traveled;
+                TweenRef(__instance)?.Kill();
+                Tween tween = __instance.CreateTween().SetParallel();
+                TweenRef(__instance) = tween;
+                tween.TweenProperty(icon, "scale", Vector2.One, 0.3)
+                    .SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Back);
+                tween.TweenProperty(icon, "self_modulate", Colors.White, 0.3)
+                    .SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Cubic);
+                return false;
+            }
+
+            default:
+                return true;
+        }
     }
 }
 
@@ -616,42 +736,139 @@ public sealed class MirrorSeaNormalMapPointPatch : IPatchMethod
 {
     private static readonly AccessTools.FieldRef<NMapPoint, IRunState> RunStateRef =
         AccessTools.FieldRefAccess<NMapPoint, IRunState>("_runState");
+    private static readonly AccessTools.FieldRef<NNormalMapPoint, Control> IconContainerRef =
+        AccessTools.FieldRefAccess<NNormalMapPoint, Control>("_iconContainer");
     private static readonly AccessTools.FieldRef<NNormalMapPoint, TextureRect> IconRef =
         AccessTools.FieldRefAccess<NNormalMapPoint, TextureRect>("_icon");
+    private static readonly AccessTools.FieldRef<NNormalMapPoint, TextureRect> QuestIconRef =
+        AccessTools.FieldRefAccess<NNormalMapPoint, TextureRect>("_questIcon");
     private static readonly AccessTools.FieldRef<NNormalMapPoint, TextureRect> OutlineRef =
         AccessTools.FieldRefAccess<NNormalMapPoint, TextureRect>("_outline");
     private static readonly AccessTools.FieldRef<NNormalMapPoint, NMapCircleVfx?> CircleVfxRef =
         AccessTools.FieldRefAccess<NNormalMapPoint, NMapCircleVfx?>("_circleVfx");
+    private static readonly AccessTools.FieldRef<NNormalMapPoint, Tween?> TweenRef =
+        AccessTools.FieldRefAccess<NNormalMapPoint, Tween?>("_tween");
+
+    private static readonly Color RestUntravelableColor = new(0.95f, 0.91f, 1.0f, 0.88f);
+    private static readonly Color HoverIconColor = new(0.74f, 0.70f, 0.82f, 1.0f);
+    private static readonly Color PressIconColor = new(0.64f, 0.60f, 0.72f, 1.0f);
+    private static readonly Color TravelableOutlineColor = new(0.96f, 0.68f, 1.0f, 0.52f);
+    private static readonly Color RestOutlineColor = new(0.86f, 0.64f, 1.0f, 0.24f);
+    private static readonly Color HoverOutlineColor = new(1.0f, 0.88f, 1.0f, 0.85f);
 
     public static string PatchId => "nagato_mirror_sea_normal_map_point";
-    public static string Description => "Render Mirror Sea map icons in luminous white and keep unknown icon lookups order-independent";
+    public static string Description => "Render Mirror Sea map icons in luminous white with smooth moderate hover darkening and full restore on unhover";
     public static bool IsCritical => true;
     public static ModPatchTarget[] GetTargets() =>
     [
         new(typeof(NNormalMapPoint), "UpdateIcon"),
         new(typeof(NNormalMapPoint), "RefreshColorInstantly"),
+        new(typeof(NNormalMapPoint), "AnimHover"),
+        new(typeof(NNormalMapPoint), "AnimUnhover"),
+        new(typeof(NNormalMapPoint), "AnimPressDown"),
+        new(typeof(NNormalMapPoint), nameof(NNormalMapPoint.OnSelected)),
         new(typeof(NNormalMapPoint), "ShowCircleVfx", [typeof(bool)])
     ];
+
+    private static Color GetRestIconColor(NNormalMapPoint node) =>
+        node.State is MapPointState.Traveled or MapPointState.Travelable ? Colors.White : RestUntravelableColor;
+
+    private static Color GetRestOutlineColor(NNormalMapPoint node) =>
+        node.State == MapPointState.Travelable ? TravelableOutlineColor : RestOutlineColor;
 
     [HarmonyPrefix]
     public static bool Prefix(NNormalMapPoint __instance, MethodBase __originalMethod)
     {
-        if (__originalMethod.Name != "UpdateIcon")
+        if (RunStateRef(__instance)?.Act is not MirrorSea)
             return true;
 
-        if (RunStateRef(__instance)?.Act is not MirrorSea
-            || __instance.Point.PointType != MapPointType.Unknown
-            || __instance.State != MapPointState.Traveled)
+        switch (__originalMethod.Name)
         {
-            return true;
-        }
+            case "UpdateIcon":
+                if (__instance.Point.PointType != MapPointType.Unknown || __instance.State != MapPointState.Traveled)
+                    return true;
 
-        // Mirror Sea '?' rooms are always Event rooms; bypass row-indexed history lookup so counter-clockwise traversal never fails.
-        IconRef(__instance).Texture = ResourceLoader.Load<Texture2D>(
-            NNormalMapPoint.UnknownIconPath(RoomType.Event), null, ResourceLoader.CacheMode.Reuse);
-        OutlineRef(__instance).Texture = ResourceLoader.Load<Texture2D>(
-            NNormalMapPoint.UnknownOutlinePath(RoomType.Event), null, ResourceLoader.CacheMode.Reuse);
-        return false;
+                // Mirror Sea '?' rooms are always Event rooms; bypass row-indexed history lookup so counter-clockwise traversal never fails.
+                IconRef(__instance).Texture = ResourceLoader.Load<Texture2D>(
+                    NNormalMapPoint.UnknownIconPath(RoomType.Event), null, ResourceLoader.CacheMode.Reuse);
+                OutlineRef(__instance).Texture = ResourceLoader.Load<Texture2D>(
+                    NNormalMapPoint.UnknownOutlinePath(RoomType.Event), null, ResourceLoader.CacheMode.Reuse);
+                return false;
+
+            case "AnimHover":
+            {
+                TextureRect icon = IconRef(__instance);
+                TextureRect quest = QuestIconRef(__instance);
+                TextureRect outline = OutlineRef(__instance);
+
+                TweenRef(__instance)?.Kill();
+                Tween tween = __instance.CreateTween().SetParallel();
+                TweenRef(__instance) = tween;
+                tween.TweenProperty(icon, "scale", Vector2.One * 1.45f, 0.05);
+                tween.TweenProperty(quest, "scale", Vector2.One * 1.45f, 0.05);
+                tween.TweenProperty(icon, "self_modulate", HoverIconColor, 0.05);
+                if (__instance.State == MapPointState.Travelable)
+                    tween.TweenProperty(outline, "modulate", HoverOutlineColor, 0.05);
+                return false;
+            }
+
+            case "AnimUnhover":
+            {
+                TextureRect icon = IconRef(__instance);
+                TextureRect quest = QuestIconRef(__instance);
+                TextureRect outline = OutlineRef(__instance);
+
+                TweenRef(__instance)?.Kill();
+                Tween tween = __instance.CreateTween().SetParallel();
+                TweenRef(__instance) = tween;
+                tween.TweenProperty(icon, "scale", Vector2.One, 0.35)
+                    .SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Cubic);
+                tween.TweenProperty(quest, "scale", Vector2.One, 0.35)
+                    .SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Cubic);
+                tween.TweenProperty(icon, "self_modulate", GetRestIconColor(__instance), 0.35)
+                    .SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Cubic);
+                tween.TweenProperty(outline, "modulate", GetRestOutlineColor(__instance), 0.35)
+                    .SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Cubic);
+                return false;
+            }
+
+            case "AnimPressDown":
+            {
+                TextureRect icon = IconRef(__instance);
+                TextureRect quest = QuestIconRef(__instance);
+                TextureRect outline = OutlineRef(__instance);
+
+                TweenRef(__instance)?.Kill();
+                Tween tween = __instance.CreateTween().SetParallel();
+                TweenRef(__instance) = tween;
+                tween.TweenProperty(icon, "scale", Vector2.One * 0.9f, 0.2)
+                    .SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Cubic);
+                tween.TweenProperty(quest, "scale", Vector2.One * 0.9f, 0.2)
+                    .SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Cubic);
+                tween.TweenProperty(icon, "self_modulate", PressIconColor, 0.2);
+                tween.TweenProperty(outline, "modulate", GetRestOutlineColor(__instance), 0.2);
+                return false;
+            }
+
+            default:
+                return true;
+        }
+    }
+
+    private static void ApplyTraveledCircleLightTint(NMapCircleVfx? circle)
+    {
+        if (circle == null)
+            return;
+
+        // map_circle_vfx.tscn bakes dark ink modulate (0.14, 0.12, 0.10) onto its child TextureRect,
+        // while the parent NMapCircleVfx animates modulate:a (0 -> 0.95). Retint the child TextureRect
+        // directly to pale white so the brush circle renders bright without clobbering the fade-in alpha.
+        if (circle.GetNodeOrNull<TextureRect>("TextureRect") is { } image)
+        {
+            image.Modulate = MirrorSeaMapVisuals.TraveledCircleTint;
+            image.SelfModulate = Colors.White;
+        }
+        circle.Modulate = new Color(1f, 1f, 1f, circle.Modulate.A);
     }
 
     [HarmonyPostfix]
@@ -663,20 +880,30 @@ public sealed class MirrorSeaNormalMapPointPatch : IPatchMethod
         if (__originalMethod.Name == "RefreshColorInstantly")
         {
             MirrorSeaMapVisuals.ConfigureWhiteNodeShader(__instance);
-            TextureRect icon = IconRef(__instance);
-            icon.SelfModulate = __instance.State switch
-            {
-                MapPointState.Traveled => Colors.White,
-                MapPointState.Travelable => Colors.White,
-                _ => new Color(0.86f, 0.80f, 0.96f, 0.72f)
-            };
-            OutlineRef(__instance).Modulate = __instance.State == MapPointState.Travelable
-                ? new Color(0.95f, 0.62f, 1.0f, 0.45f)
-                : new Color(0.75f, 0.45f, 0.92f, 0.16f);
+            IconRef(__instance).SelfModulate = GetRestIconColor(__instance);
+            OutlineRef(__instance).Modulate = GetRestOutlineColor(__instance);
+            ApplyTraveledCircleLightTint(CircleVfxRef(__instance));
         }
-        else if (__originalMethod.Name == "ShowCircleVfx" && CircleVfxRef(__instance) is { } circle)
+        else if (__originalMethod.Name == nameof(NNormalMapPoint.OnSelected))
         {
-            circle.Modulate = new Color("F0B4FF");
+            TweenRef(__instance)?.Kill();
+            Tween tween = __instance.CreateTween().SetParallel();
+            TweenRef(__instance) = tween;
+            tween.TweenProperty(IconContainerRef(__instance), "scale", Vector2.One, 0.3)
+                .SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Cubic);
+            tween.TweenProperty(IconRef(__instance), "scale", Vector2.One, 0.3)
+                .SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Back);
+            tween.TweenProperty(QuestIconRef(__instance), "scale", Vector2.One, 0.3)
+                .SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Back);
+            tween.TweenProperty(IconRef(__instance), "self_modulate", Colors.White, 0.3)
+                .SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Cubic);
+            tween.TweenProperty(OutlineRef(__instance), "modulate", RestOutlineColor, 0.3)
+                .SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Cubic);
+            ApplyTraveledCircleLightTint(CircleVfxRef(__instance));
+        }
+        else if (__originalMethod.Name == "ShowCircleVfx")
+        {
+            ApplyTraveledCircleLightTint(CircleVfxRef(__instance));
         }
     }
 }
@@ -685,6 +912,12 @@ public sealed class MirrorSeaTopBarBossPatch : IPatchMethod
 {
     private static readonly AccessTools.FieldRef<NTopBarBossIcon, IRunState> RunState =
         AccessTools.FieldRefAccess<NTopBarBossIcon, IRunState>("_runState");
+    private static readonly AccessTools.FieldRef<NTopBarBossIcon, TextureRect?> BossIconOutline =
+        AccessTools.FieldRefAccess<NTopBarBossIcon, TextureRect?>("_bossIconOutline");
+    private static readonly AccessTools.FieldRef<NTopBarBossIcon, TextureRect?> SecondBossIcon =
+        AccessTools.FieldRefAccess<NTopBarBossIcon, TextureRect?>("_secondBossIcon");
+    private static readonly AccessTools.FieldRef<NTopBarBossIcon, TextureRect?> SecondBossIconOutline =
+        AccessTools.FieldRefAccess<NTopBarBossIcon, TextureRect?>("_secondBossIconOutline");
 
     public static string PatchId => "nagato_mirror_sea_top_bar_boss";
     public static string Description => "Display the shared Nagato META icon and localized hovertip on the TopBar Boss icon in Mirror Sea";
@@ -698,13 +931,29 @@ public sealed class MirrorSeaTopBarBossPatch : IPatchMethod
     [HarmonyPrefix]
     public static bool Prefix(NTopBarBossIcon __instance, MethodBase __originalMethod)
     {
-        if (RunState(__instance)?.Act is not MirrorSea)
+        IRunState? runState = RunState(__instance);
+        if (runState?.Act is not MirrorSea)
+        {
+            // Restore the native boss icon outline when transitioning out of Mirror Sea into Act 3 (Glory).
+            if (__originalMethod.Name == nameof(NTopBarBossIcon.RefreshBossIcon)
+                && runState?.CurrentRoom?.IsVictoryRoom != true)
+            {
+                if (BossIconOutline(__instance) is { } outline)
+                    outline.Visible = true;
+                if (SecondBossIconOutline(__instance) is { } secondOutline
+                    && runState?.Act.SecondBossEncounter != null)
+                {
+                    secondOutline.Visible = true;
+                }
+            }
             return true;
+        }
 
         if (__originalMethod.Name == nameof(NTopBarBossIcon.RefreshBossIcon))
         {
             MirrorSeaMapVisuals.ApplySharedIconToTopBar(__instance);
-            __instance.GetNodeOrNull<Control>("Icon/SecondBossIcon")?.Hide();
+            SecondBossIcon(__instance)?.Hide();
+            SecondBossIconOutline(__instance)?.Hide();
         }
         else
         {

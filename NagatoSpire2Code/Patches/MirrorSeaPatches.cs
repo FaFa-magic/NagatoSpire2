@@ -160,10 +160,26 @@ public sealed class MirrorSeaHistoryEntryPatch : IPatchMethod
     }
 }
 
+public sealed class MirrorSeaUnknownRoomTypesPatch : IPatchMethod
+{
+    public static string PatchId => "nagato_mirror_sea_unknown_room_types";
+    public static string Description => "Restrict '?' room types to Event inside Mirror Sea and on Act 2's first post-treasure pre-boss '?' room (matching LanternKey)";
+    public static bool IsCritical => true;
+    public static ModPatchTarget[] GetTargets() =>
+        [new(typeof(Hook), nameof(Hook.ModifyUnknownMapPointRoomTypes), [typeof(IRunState), typeof(IReadOnlySet<RoomType>)])];
+
+    [HarmonyPostfix]
+    public static void Postfix(IRunState runState, ref IReadOnlySet<RoomType> __result)
+    {
+        if (runState.Act is MirrorSea || MirrorSeaRun.ShouldTriggerRiftEvent(runState, MapPointType.Unknown))
+            __result = new HashSet<RoomType> { RoomType.Event };
+    }
+}
+
 public sealed class MirrorSeaRoomTypeRollPatch : IPatchMethod
 {
     public static string PatchId => "nagato_mirror_sea_room_type_roll";
-    public static string Description => "Guarantee Event rooms on Mirror Sea unknown nodes and on Act 2's first unknown node after the mid-map Treasure";
+    public static string Description => "Ensure first-run tutorial odds cannot override Mirror Sea or Act 2 post-treasure '?' Event rooms";
     public static bool IsCritical => true;
     public static ModPatchTarget[] GetTargets() =>
         [new(typeof(RunManager), "RollRoomTypeFor", [typeof(MapPointType), typeof(IEnumerable<RoomType>)])];
@@ -172,16 +188,13 @@ public sealed class MirrorSeaRoomTypeRollPatch : IPatchMethod
     public static bool Prefix(RunManager __instance, MapPointType pointType, ref RoomType __result)
     {
         RunState? state = __instance.DebugOnlyGetState();
-        if (state == null)
+        if (state == null || pointType != MapPointType.Unknown)
             return true;
 
-        if (state.Act is MirrorSea && pointType == MapPointType.Unknown)
-        {
-            __result = RoomType.Event;
-            return false;
-        }
-
-        if (MirrorSeaRun.ShouldTriggerRiftEvent(state, pointType))
+        // Only short-circuit on brand-new profiles (NumberOfRuns == 0) where UnknownMapPointOdds.Roll
+        // exits early before calling Hook.ModifyUnknownMapPointRoomTypes.
+        if (state.UnlockState.NumberOfRuns == 0
+            && (state.Act is MirrorSea || MirrorSeaRun.ShouldTriggerRiftEvent(state, pointType)))
         {
             __result = RoomType.Event;
             return false;
@@ -191,24 +204,60 @@ public sealed class MirrorSeaRoomTypeRollPatch : IPatchMethod
     }
 }
 
-public sealed class MirrorSeaPullEventPatch : IPatchMethod
+public sealed class MirrorSeaNextEventPatch : IPatchMethod
 {
-    public static string PatchId => "nagato_mirror_sea_pull_event";
-    public static string Description => "Spawn MirrorSeaRiftEvent exclusively on the first '?' room after Act 2's mid-map Treasure chest";
+    public static string PatchId => "nagato_mirror_sea_next_event";
+    public static string Description => "Replace Act 2's first post-treasure pre-boss '?' event with MirrorSeaRiftEvent via Hook.ModifyNextEvent (matching LanternKey)";
     public static bool IsCritical => true;
     public static ModPatchTarget[] GetTargets() =>
-        [new(typeof(ActModel), nameof(ActModel.PullNextEvent), [typeof(RunState)])];
+        [new(typeof(Hook), nameof(Hook.ModifyNextEvent), [typeof(IRunState), typeof(EventModel)])];
+
+    [HarmonyPostfix]
+    public static void Postfix(IRunState runState, ref EventModel __result)
+    {
+        if (MirrorSeaRun.ShouldTriggerRiftEvent(runState))
+            __result = ModelDb.Event<MirrorSeaRiftEvent>();
+    }
+}
+
+public sealed class MirrorSeaLanternKeyRoomTypesPatch : IPatchMethod
+{
+    public static string PatchId => "nagato_mirror_sea_lantern_key_room_types";
+    public static string Description => "Keep LanternKey unknown-room override bound to Act 3 (Glory) when Mirror Sea is inserted";
+    public static bool IsCritical => false;
+    public static ModPatchTarget[] GetTargets() =>
+        [new(typeof(MegaCrit.Sts2.Core.Models.Cards.LanternKey), nameof(MegaCrit.Sts2.Core.Models.Cards.LanternKey.ModifyUnknownMapPointRoomTypes), [typeof(IReadOnlySet<RoomType>)])];
 
     [HarmonyPrefix]
-    public static bool Prefix(RunState runState, ref EventModel __result)
+    public static bool Prefix(MegaCrit.Sts2.Core.Models.Cards.LanternKey __instance, IReadOnlySet<RoomType> roomTypes, ref IReadOnlySet<RoomType> __result)
     {
-        MapPointType pointType = runState.CurrentMapPoint?.PointType ?? MapPointType.Unassigned;
-        if (!MirrorSeaRun.ShouldTriggerRiftEvent(runState, pointType))
+        IRunState? runState = __instance.Owner?.RunState;
+        if (runState == null || !MirrorSeaRun.HasMirrorSea(runState))
             return true;
 
-        EventModel riftEvent = ModelDb.Event<MirrorSeaRiftEvent>();
-        runState.AddVisitedEvent(riftEvent);
-        __result = riftEvent;
+        __result = runState.Act.Index == 2 ? new HashSet<RoomType> { RoomType.Event } : roomTypes;
+        return false;
+    }
+}
+
+public sealed class MirrorSeaLanternKeyNextEventPatch : IPatchMethod
+{
+    public static string PatchId => "nagato_mirror_sea_lantern_key_next_event";
+    public static string Description => "Keep LanternKey next-event override bound to Act 3 (Glory) when Mirror Sea is inserted";
+    public static bool IsCritical => false;
+    public static ModPatchTarget[] GetTargets() =>
+        [new(typeof(MegaCrit.Sts2.Core.Models.Cards.LanternKey), nameof(MegaCrit.Sts2.Core.Models.Cards.LanternKey.ModifyNextEvent), [typeof(EventModel)])];
+
+    [HarmonyPrefix]
+    public static bool Prefix(MegaCrit.Sts2.Core.Models.Cards.LanternKey __instance, EventModel currentEvent, ref EventModel __result)
+    {
+        IRunState? runState = __instance.Owner?.RunState;
+        if (runState == null || !MirrorSeaRun.HasMirrorSea(runState))
+            return true;
+
+        __result = runState.Act.Index == 2
+            ? ModelDb.Event<MegaCrit.Sts2.Core.Models.Events.WarHistorianRepy>()
+            : currentEvent;
         return false;
     }
 }

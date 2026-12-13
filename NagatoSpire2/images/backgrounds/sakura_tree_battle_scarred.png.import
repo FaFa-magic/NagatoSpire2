@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dnglgb2dphqa0"
-path="res://.godot/imported/sakura_tree.png-01ffae25b909fc61a95e4e9bf1ab972a.ctex"
+uid="uid://dhadold8egkqx"
+path="res://.godot/imported/sakura_tree_battle_scarred.png-5fc2813035fa7520cdf8a6575fb3a5d3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://NagatoSpire2/images/background/sakura_tree.png"
-dest_files=["res://.godot/imported/sakura_tree.png-01ffae25b909fc61a95e4e9bf1ab972a.ctex"]
+source_file="res://NagatoSpire2/images/backgrounds/sakura_tree_battle_scarred.png"
+dest_files=["res://.godot/imported/sakura_tree_battle_scarred.png-5fc2813035fa7520cdf8a6575fb3a5d3.ctex"]
 
 [params]
 

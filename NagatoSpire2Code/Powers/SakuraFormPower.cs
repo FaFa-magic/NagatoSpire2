@@ -6,7 +6,9 @@ using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Rooms;
 using NagatoSpire2.NagatoSpire2Code.Afflictions;
+using NagatoSpire2.NagatoSpire2Code.Nodes;
 
 namespace NagatoSpire2.NagatoSpire2Code.Powers;
 
@@ -19,6 +21,26 @@ public sealed class SakuraFormPower : NagatoPowerModel
 	public override PowerType Type => PowerType.Buff;
 
 	public override PowerStackType StackType => PowerStackType.Counter;
+
+	public override Task AfterApplied(Creature? applier, CardModel? cardSource)
+	{
+		SakuraFormBackground.SetActive(true);
+		return Task.CompletedTask;
+	}
+
+	public override Task AfterRemoved(Creature oldOwner)
+	{
+		if (oldOwner.CombatState?.Players.Any(player =>
+			player.Creature.IsAlive && player.Creature.GetPowerAmount<SakuraFormPower>() > 0) != true)
+			SakuraFormBackground.SetActive(false);
+		return Task.CompletedTask;
+	}
+
+	public override Task AfterCombatEnd(CombatRoom room)
+	{
+		SakuraFormBackground.SetActive(false);
+		return Task.CompletedTask;
+	}
 
 	public override int ModifyCardPlayCount(CardModel card, Creature? target, int playCount) =>
 		card == _doubledCard ? playCount + 1 : playCount;
