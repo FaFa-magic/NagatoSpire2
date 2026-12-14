@@ -1,88 +1,103 @@
 shader_type canvas_item;
 render_mode unshaded;
 
+// Foreground thunderstorm color-grade, wind-gusting multi-depth slanted downpour,
+// water-level spray mist, and dramatic lightning exposure crest (in CombatVfxContainer).
 uniform float elapsed = 0.0;
 uniform float strength : hint_range(0.0, 1.0) = 0.0;
 uniform float lightning : hint_range(0.0, 1.0) = 0.0;
-uniform float sky_peak : hint_range(0.0, 1.0) = 0.0;
-uniform float front_flash : hint_range(0.0, 1.0) = 0.0;
-uniform vec2 light_origin = vec2(0.17, 0.17);
-uniform float cloud_seed = 0.0;
+uniform vec2 light_origin = vec2(0.22, 0.16);
 uniform vec2 canvas_size = vec2(1920.0, 1080.0);
 
-float rain_hash(vec2 cell) {
-    return fract(sin(dot(cell, vec2(127.1, 311.7))) * 43758.5453);
+float hash21(vec2 cell) {
+    cell = fract(cell * vec2(127.1, 311.7));
+    cell += dot(cell, cell + 31.4);
+    return fract(cell.x * cell.y);
 }
 
-float cloud_noise(vec2 p) {
-    vec2 cell = floor(p);
+float vnoise(vec2 p) {
+    vec2 i = floor(p);
     vec2 f = fract(p);
     f = f * f * (3.0 - 2.0 * f);
-    return mix(mix(rain_hash(cell), rain_hash(cell + vec2(1.0, 0.0)), f.x),
-        mix(rain_hash(cell + vec2(0.0, 1.0)), rain_hash(cell + vec2(1.0, 1.0)), f.x), f.y);
+    return mix(
+        mix(hash21(i), hash21(i + vec2(1.0, 0.0)), f.x),
+        mix(hash21(i + vec2(0.0, 1.0)), hash21(i + vec2(1.0, 1.0)), f.x),
+        f.y
+    );
 }
 
-float rain_sheet(vec2 pixels, float lane_width, float row_height, float speed, float seed) {
-    vec2 flow = vec2((pixels.x - pixels.y * 0.19) / lane_width,
-        (pixels.y - elapsed * speed) / row_height);
+float rain_layer(vec2 pixels, float lane_width, float row_height, float speed, float wind, float thickness, float min_len, float max_len, float seed) {
+    vec2 flow = vec2(
+        (pixels.x - pixels.y * wind) / lane_width,
+        (pixels.y - elapsed * speed) / row_height
+    );
     vec2 cell = floor(flow);
     vec2 local = fract(flow);
-    float random = rain_hash(cell + seed);
-    float center = 0.16 + rain_hash(cell + seed + 13.7) * 0.68;
-    float dx = abs(local.x - center) * lane_width;
-    float dy = (local.y - (0.18 + random * 0.60)) * row_height;
-    float width = mix(0.58, 1.02, seed / 10.0);
-    float line = 1.0 - smoothstep(width * 0.20, width + 0.55, dx);
-    float length = mix(12.0, 38.0, random) * (0.7 + seed * 0.06);
-    float trail = smoothstep(-length, -length * 0.65, dy) * (1.0 - smoothstep(-1.5, 2.0, dy));
-    return line * trail * mix(0.42, 1.0, random);
+    float r = hash21(cell + seed);
+    float cx = 0.14 + hash21(cell + seed + 19.7) * 0.72;
+    float dx = abs(local.x - cx) * lane_width;
+    float dy = (local.y - (0.16 + r * 0.62)) * row_height;
+    float line = 1.0 - smoothstep(thickness * 0.22, thickness + 0.65, dx);
+    float len = mix(min_len, max_len, r);
+    // Sharp tapered droplet head fading smoothly into motion-blurred tail
+    float trail = smoothstep(-len, -len * 0.35, dy) * (1.0 - smoothstep(-1.2, 2.4, dy));
+    return line * trail * mix(0.40, 1.0, r);
 }
 
 void fragment() {
     vec4 tint = COLOR;
     vec2 pixels = UV * canvas_size;
-    // The long pulse removes darkness and briefly lifts the whole scene above
-    // its original brightness; the separate sky flare is stronger and shorter.
-    vec2 light_delta = (UV - light_origin) / vec2(0.75, 0.85);
-    float exposure = exp(-dot(light_delta, light_delta) * 1.1);
-    float directional_flash = lightning * mix(0.60, 1.0, exposure);
-    // The direction is visible on the leading/trailing edges of the pulse.
-    // At the crest remove darkness everywhere before the restrained exposure lift.
-    float restored_light = mix(directional_flash, lightning, smoothstep(0.75, 1.0, lightning));
-    float shade = strength * 0.48 * (1.0 - restored_light);
-    vec3 shade_color = vec3(0.014, 0.027, 0.058);
-    float rain = rain_sheet(pixels, 25.0, 142.0, 780.0, 1.3) * 0.23
-        + rain_sheet(pixels + vec2(83.0, 27.0), 41.0, 195.0, 1130.0, 5.7) * 0.29
-        + rain_sheet(pixels + vec2(-42.0, 91.0), 69.0, 255.0, 1490.0, 9.2) * 0.28;
-    float depth_fade = mix(1.0, 0.62, smoothstep(0.74, 1.0, UV.y));
-    float rain_alpha = clamp(rain * strength * depth_fade * (0.90 + directional_flash * 1.20), 0.0, 0.66);
-    // A small scene-wide exposure pulse, not a white-out. Its higher power
-    // keeps the extra brightness near the crest while the long tail returns dark.
-    float scene_flash_alpha = strength * 0.10 * pow(lightning, 1.5);
-    float sky_alpha = 0.0;
-    if (sky_peak > 0.001 && UV.y < 0.49) {
-        // Side openings in the canopy are sky; keep the central trunk and
-        // stone combat terrace out of the stronger sky-only flare.
-        float side_sky = smoothstep(0.18, 0.34, abs(UV.x - 0.5));
-        float sky_mask = side_sky * (1.0 - smoothstep(0.27, 0.49, UV.y));
-        vec2 halo = (UV - light_origin) / mix(vec2(0.35, 0.27), vec2(0.28, 0.23), front_flash);
-        float reach = exp(-dot(halo, halo) * 1.4);
-        vec2 clouds = UV * vec2(8.0, 5.0) + vec2(cloud_seed, cloud_seed * 0.37);
-        float mass = cloud_noise(clouds) * 0.68 + cloud_noise(clouds * 2.07 + 7.3) * 0.32;
-        // Behind clouds: broad illuminated billows. In front: sharper brighter
-        // highlights and a short sky-only forked bolt drawn by the room node.
-        float cloud_form = mix(0.55 + mass * 0.45, 0.92 - mass * 0.22, front_flash);
-        sky_alpha = clamp(sky_peak * strength * sky_mask * reach * cloud_form
-            * mix(0.78, 0.96, front_flash), 0.0, 0.82);
-    }
-    float flash_alpha = 1.0 - (1.0 - scene_flash_alpha) * (1.0 - sky_alpha);
-    float light_alpha = 1.0 - (1.0 - rain_alpha) * (1.0 - flash_alpha);
-    vec3 rain_color = mix(vec3(0.60, 0.72, 0.89), vec3(0.93, 0.97, 1.0), directional_flash);
-    // Rain is in front of the illumination, so bright clouds cannot wash away
-    // its specular streaks. Keep the existing single weather draw pass.
-    vec3 light_color = (rain_color * rain_alpha
-        + vec3(0.89, 0.94, 1.0) * flash_alpha * (1.0 - rain_alpha)) / max(light_alpha, 0.0001);
-    float alpha = light_alpha + shade * (1.0 - light_alpha);
-    vec3 premultiplied = light_color * light_alpha + shade_color * shade * (1.0 - light_alpha);
-    COLOR = vec4(premultiplied / max(alpha, 0.0001), alpha) * tint;
+
+    // Breathing storm squall wind tilt
+    float gust = 0.22 + 0.048 * sin(elapsed * 0.62) + 0.018 * sin(elapsed * 1.9);
+
+    // Directional lightning exposure falloff
+    vec2 light_delta = (UV - light_origin) / vec2(0.85, 0.90);
+    float exposure = exp(-dot(light_delta, light_delta) * 0.95);
+    float directional_flash = lightning * mix(0.55, 1.0, exposure);
+    float restored_light = mix(directional_flash, lightning, smoothstep(0.72, 1.0, lightning));
+
+    // Dramatic dark storm-night grading + cinematic edge vignette (stronger at edges, readable center)
+    vec2 vig_d = (UV - vec2(0.5, 0.52)) * vec2(1.18, 1.12);
+    float vignette = smoothstep(0.28, 0.92, dot(vig_d, vig_d));
+    float base_dark = mix(0.38, 0.68, vignette);
+    float shade = strength * base_dark * (1.0 - restored_light * 0.92);
+    vec3 shade_color = vec3(0.016, 0.030, 0.068);
+
+    // Two foreground rain depths: sharp midground needles + fast bokeh near-camera streaks
+    float mid_rain = rain_layer(pixels + vec2(37.0, 11.0), 34.0, 168.0, 1180.0, gust, 0.72, 24.0, 56.0, 3.1) * 0.34
+        + rain_layer(pixels + vec2(-61.0, 73.0), 48.0, 210.0, 1420.0, gust * 1.06, 0.95, 34.0, 74.0, 7.9) * 0.32;
+    float near_rain = rain_layer(pixels + vec2(119.0, -49.0), 96.0, 310.0, 1980.0, gust * 1.14, 1.55, 58.0, 118.0, 13.4) * 0.24;
+
+    float rain = mid_rain + near_rain;
+    // Slight attenuation near very bottom so hand cards stay crisp
+    float bottom_relief = mix(1.0, 0.60, smoothstep(0.76, 1.0, UV.y));
+    float rain_alpha = clamp(rain * strength * bottom_relief * (0.95 + directional_flash * 1.35), 0.0, 0.74);
+
+    // Subtle blowing water-spray mist hugging the pond floor
+    float spray_zone = smoothstep(0.68, 0.98, UV.y);
+    float spray_n = vnoise(vec2(UV.x * 5.0 - elapsed * 0.28, UV.y * 4.5));
+    float spray_alpha = spray_zone * smoothstep(0.36, 0.85, spray_n) * strength * (0.11 + directional_flash * 0.14);
+
+    // Cold silver-blue lightning exposure pulse (high contrast without whiteout wash)
+    float flash_alpha = strength * 0.16 * pow(lightning, 1.45) * mix(0.70, 1.15, exposure);
+
+    vec3 rain_color = mix(vec3(0.62, 0.76, 0.94), vec3(0.96, 0.99, 1.0), clamp(directional_flash * 1.15, 0.0, 1.0));
+    vec3 spray_color = mix(vec3(0.32, 0.46, 0.64), vec3(0.76, 0.88, 1.0), directional_flash);
+    vec3 flash_color = vec3(0.84, 0.92, 1.0);
+
+    // Premultiplied front-to-back clean blend
+    vec3 rgb = shade_color * shade;
+    float a = shade;
+
+    rgb = rgb * (1.0 - spray_alpha) + spray_color * spray_alpha;
+    a = spray_alpha + a * (1.0 - spray_alpha);
+
+    rgb = rgb * (1.0 - flash_alpha) + flash_color * flash_alpha;
+    a = flash_alpha + a * (1.0 - flash_alpha);
+
+    rgb = rgb * (1.0 - rain_alpha) + rain_color * rain_alpha;
+    a = rain_alpha + a * (1.0 - rain_alpha);
+
+    COLOR = vec4(rgb / max(a, 0.0001), clamp(a, 0.0, 0.92)) * tint;
 }

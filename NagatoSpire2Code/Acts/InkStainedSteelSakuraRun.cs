@@ -39,7 +39,8 @@ public static class InkStainedSteelSakuraRun
 
     public static void EnsureAct(RunState? runState)
     {
-        if (runState == null || HasFourthAct(runState) || runState.Acts.Count < 3
+        if (runState == null || runState.GameMode == GameMode.Blitz
+            || HasFourthAct(runState) || runState.Acts.Count < 3
             || runState.CurrentRoom?.IsVictoryRoom == true
             || !runState.Players.Any(player => player.Character is NagatoCharacter)
             || !Data.TryGet(runState, out var data) || !data.Enabled)

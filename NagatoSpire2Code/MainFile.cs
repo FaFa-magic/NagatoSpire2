@@ -71,6 +71,8 @@ public static class MainFile
 		actPatcher.RegisterPatch<MirrorSeaFloorCountPatch>();
 		actPatcher.RegisterPatch<MirrorSeaMapRestorePatch>();
 		actPatcher.RegisterPatch<MirrorSeaMapTravelPatch>();
+		actPatcher.RegisterPatch<MirrorSeaWingedBootsTravelPatch>();
+		actPatcher.RegisterPatch<MirrorSeaWingedBootsRoomPatch>();
 		actPatcher.RegisterPatch<MirrorSeaActFloorPatch>();
 		actPatcher.RegisterPatch<MirrorSeaHistoryEntryPatch>();
 		actPatcher.RegisterPatch<MirrorSeaUnknownRoomTypesPatch>();

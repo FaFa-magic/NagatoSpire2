@@ -1,6 +1,11 @@
 {
   "NAGATO_SPIRE2_MONSTER_NAGATO_BOSS.name": "长门",
+  "NAGATO_SPIRE2_MONSTER_NAGATO_BOSS.intro.banner": "重樱神子 · 长门",
+  "NAGATO_SPIRE2_MONSTER_NAGATO_BOSS.intro.dialogue": "既踏足神樱圣域，便以汝之觉悟，承接吾之审度。",
   "NAGATO_SPIRE2_MONSTER_NAGATO_BOSS.kamui.name": "长门·神威",
+  "NAGATO_SPIRE2_MONSTER_NAGATO_BOSS.kamui.cutinQuote": "神樱既凋……便以余之神威，降下墨染之雷雨。",
+  "NAGATO_SPIRE2_MONSTER_NAGATO_BOSS.kamui.banner": "墨染之神威 · 长门",
+  "NAGATO_SPIRE2_MONSTER_NAGATO_BOSS.kamui.dialogue": "雷雨为凭，黑炎焚界——承受神威吧！",
   "NAGATO_SPIRE2_MONSTER_NAGATO_BOSS.moves.BOMBARDMENT.title": "炮击",
   "NAGATO_SPIRE2_MONSTER_NAGATO_BOSS.moves.KAMUI_BOMBARDMENT.title": "神威炮击",
   "NAGATO_SPIRE2_MONSTER_NAGATO_BOSS.moves.KAMUI.title": "神威觉醒",

@@ -6,3 +6,9 @@
 
 [node name="Visuals" parent="." index="1"]
 scale = Vector2(-0.8, 0.8)
+
+[node name="Eye1Bone" type="SpineBoneNode" parent="Visuals"]
+bone_name = "eye1"
+
+[node name="Eye2Bone" type="SpineBoneNode" parent="Visuals"]
+bone_name = "eye2"

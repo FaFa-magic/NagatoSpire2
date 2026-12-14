@@ -27,12 +27,6 @@
   "NAGATO_SPIRE2_EVENT_NAGATO_META_ANCIENT.talk.NAGATO_SPIRE2_CHARACTER_NAGATO_CHARACTER.0-1r.char": "此处的重樱已化作焦土……汝究竟独自守望了多久？",
   "NAGATO_SPIRE2_EVENT_NAGATO_META_ANCIENT.talk.NAGATO_SPIRE2_CHARACTER_NAGATO_CHARACTER.0-1r.next": "继续",
   "NAGATO_SPIRE2_EVENT_NAGATO_META_ANCIENT.talk.NAGATO_SPIRE2_CHARACTER_NAGATO_CHARACTER.0-2r.ancient": "无需多问。若肯帮吾巡行此海一周、肃清游荡的残影，待汝回到樱树下，吾自会送汝回归原本的航路。先收下一点东西吧。",
-  "NAGATO_SPIRE2_EVENT_NAGATO_META_ANCIENT.pages.INITIAL.description": "长门·META 静立于绯红神木之下，将数件微光流转之物推至你面前。",
-  "NAGATO_SPIRE2_EVENT_NAGATO_META_ANCIENT.pages.INITIAL.options.RELIC.title": "镜海秘藏",
-  "NAGATO_SPIRE2_EVENT_NAGATO_META_ANCIENT.pages.INITIAL.options.RELIC.description": "获得[gold]1[/gold]件随机遗物。",
-  "NAGATO_SPIRE2_EVENT_NAGATO_META_ANCIENT.pages.INITIAL.options.UPGRADE.title": "余烬淬炼",
-  "NAGATO_SPIRE2_EVENT_NAGATO_META_ANCIENT.pages.INITIAL.options.UPGRADE.description": "选择牌组中至多[blue]2[/blue]张牌进行[gold]升级[/gold]。",
-  "NAGATO_SPIRE2_EVENT_NAGATO_META_ANCIENT.pages.INITIAL.options.SUPPLY.title": "绯樱补给",
-  "NAGATO_SPIRE2_EVENT_NAGATO_META_ANCIENT.pages.INITIAL.options.SUPPLY.description": "获得[green]8[/green]点最大生命值与[gold]120[/gold]金币。",
+  "NAGATO_SPIRE2_EVENT_NAGATO_META_ANCIENT.pages.INITIAL.description": "绯红的神木下，长门·META将三面神镜依次排开。日、月、星辰，各映出一条航路。",
   "NAGATO_SPIRE2_EVENT_NAGATO_META_ANCIENT.pages.DONE.description": "“选定左右任一航向启程吧。镜海之内不可回头——绕行一周回到此处时，吾会在此候汝。”"
 }

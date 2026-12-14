@@ -1,5 +1,6 @@
 using MegaCrit.Sts2.Core.Map;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.Core.Saves;
 using MegaCrit.Sts2.Core.Saves.Runs;
 
@@ -9,6 +10,13 @@ public static class MirrorSeaSave
 {
     public static void NormalizeRun(SerializableRun save)
     {
+        if (save.GameMode == GameMode.Blitz)
+        {
+            int mirror = save.Acts.FindIndex(act => act.Id == ModelDb.GetId<MirrorSea>());
+            if (mirror > save.CurrentActIndex)
+                save.Acts.RemoveAt(mirror);
+        }
+
         foreach (SerializableActModel act in save.Acts)
             NormalizeRoomLists(act);
     }

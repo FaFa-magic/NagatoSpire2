@@ -55,13 +55,15 @@ public sealed class NagatoCardBlockToPlatingPatch : IPatchMethod
 		if (CombatManager.Instance.IsOverOrEnding || creature.IsDead || creature.CombatState != combatState)
 			return 0m;
 
-		decimal finalBlock = Math.Max(
-			Hook.ModifyBlock(combatState, creature, amount, props, cardSource, cardPlay, out var modifyingModels),
-			0m);
-		await Hook.AfterModifyingBlockAmount(combatState, finalBlock, cardSource, cardPlay, modifyingModels);
+		decimal modifiedBlock = Hook.ModifyBlock(combatState, creature, amount, props, cardSource, cardPlay, out var modifyingModels);
+		await Hook.AfterModifyingBlockAmount(combatState, modifiedBlock, cardSource, cardPlay, modifyingModels);
 
+		decimal finalBlock = decimal.Floor(modifiedBlock);
 		if (finalBlock <= 0m || CombatManager.Instance.IsOverOrEnding || creature.IsDead || creature.CombatState != combatState)
 			return 0m;
+
+		if (creature.GetPower<SteadfastGuardPower>() is { } guard)
+			finalBlock += guard.Trigger();
 
 		relic.Flash();
 		await PowerCmd.Apply<TemporaryPlatingPower>(

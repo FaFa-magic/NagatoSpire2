@@ -28,10 +28,12 @@ public sealed class ReincarnationsEnd() : NagatoCardModel(0, CardType.Skill, Car
 		{
 			while (CanContinue())
 			{
-				if (Owner.RunState.Rng.CombatCardSelection.NextItem(state.Hand.Cards) is { } discard)
-					await CardCmd.Discard(choiceContext, discard);
-				if (!CanContinue() || await CardPileCmd.Draw(choiceContext, Owner) == null)
+				var card = await CardPileCmd.Draw(choiceContext, Owner);
+				if (card == null || card == target || Owner.PlayerCombatState != state ||
+					Owner.Creature.IsDead || CombatManager.Instance.IsOverOrEnding)
 					break;
+				if (card.Pile == state.Hand)
+					await CardCmd.Discard(choiceContext, card);
 			}
 		}
 		finally

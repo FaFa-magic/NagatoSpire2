@@ -27,12 +27,6 @@
   "NAGATO_SPIRE2_EVENT_NAGATO_META_ANCIENT.talk.NAGATO_SPIRE2_CHARACTER_NAGATO_CHARACTER.0-1r.char": "この地の重桜は灰燼に沈んでいる……そなたはどれほど独りで守り続けてきたのだ？",
   "NAGATO_SPIRE2_EVENT_NAGATO_META_ANCIENT.talk.NAGATO_SPIRE2_CHARACTER_NAGATO_CHARACTER.0-1r.next": "続ける",
   "NAGATO_SPIRE2_EVENT_NAGATO_META_ANCIENT.talk.NAGATO_SPIRE2_CHARACTER_NAGATO_CHARACTER.0-2r.ancient": "問う必要はない。余のためにこの海域を一周して残響を払ってくれるなら、桜の下へ戻った折に元の航路へ送り届けよう。まずは何か一つ受け取っておけ。",
-  "NAGATO_SPIRE2_EVENT_NAGATO_META_ANCIENT.pages.INITIAL.description": "紅の神木の下で、長門(META)は静かにいくつかの品を差し出した。",
-  "NAGATO_SPIRE2_EVENT_NAGATO_META_ANCIENT.pages.INITIAL.options.RELIC.title": "鏡海の秘蔵",
-  "NAGATO_SPIRE2_EVENT_NAGATO_META_ANCIENT.pages.INITIAL.options.RELIC.description": "ランダムなレリックを[gold]1[/gold]つ獲得する。",
-  "NAGATO_SPIRE2_EVENT_NAGATO_META_ANCIENT.pages.INITIAL.options.UPGRADE.title": "残り火の鍛錬",
-  "NAGATO_SPIRE2_EVENT_NAGATO_META_ANCIENT.pages.INITIAL.options.UPGRADE.description": "デッキのカードを最大[blue]2[/blue]枚選んで[gold]アップグレード[/gold]する。",
-  "NAGATO_SPIRE2_EVENT_NAGATO_META_ANCIENT.pages.INITIAL.options.SUPPLY.title": "紅桜の補給",
-  "NAGATO_SPIRE2_EVENT_NAGATO_META_ANCIENT.pages.INITIAL.options.SUPPLY.description": "最大HPを[green]8[/green]、ゴールドを[gold]120[/gold]獲得する。",
+  "NAGATO_SPIRE2_EVENT_NAGATO_META_ANCIENT.pages.INITIAL.description": "紅の神木の下、長門(META)は三面の神鏡を並べた。日と月と星が、それぞれ異なる航路を映し出す。",
   "NAGATO_SPIRE2_EVENT_NAGATO_META_ANCIENT.pages.DONE.description": "「左右どちらの航路でも構わぬ。一度進めば引き返せぬぞ――一周してここへ戻ったとき、余が待っていよう。」"
 }

@@ -26,18 +26,12 @@ public sealed class SympatheticDetonation() : NagatoCardModel(1, CardType.Attack
 			.WithHitFx("vfx/vfx_attack_blunt")
 			.Execute(choiceContext);
 
-		if (!CombatManager.Instance.IsOverOrEnding && !Owner.Creature.IsDead && cardPlay.Target.IsHittable)
-		{
-			int increase = DynamicVars["DamagePercent"].IntValue -
-				cardPlay.Target.GetPowerAmount<SympatheticDetonationPower>();
-			if (increase > 0)
-				await PowerCmd.Apply<SympatheticDetonationPower>(
-					choiceContext,
-					cardPlay.Target,
-					increase,
-					Owner.Creature,
-					this);
-		}
+		if (CombatManager.Instance.IsOverOrEnding || Owner.Creature.IsDead || !cardPlay.Target.IsHittable)
+			return;
+
+		var power = await PowerCmd.Apply<SympatheticDetonationPower>(choiceContext, cardPlay.Target, 1m, Owner.Creature, this);
+		if (power != null)
+			power.DamagePercent = Math.Max(power.DamagePercent, DynamicVars["DamagePercent"].IntValue);
 	}
 
 	protected override void OnUpgrade() => DynamicVars["DamagePercent"].UpgradeValueBy(25m);

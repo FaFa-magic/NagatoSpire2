@@ -1,6 +1,11 @@
 {
   "NAGATO_SPIRE2_MONSTER_NAGATO_BOSS.name": "長門",
+  "NAGATO_SPIRE2_MONSTER_NAGATO_BOSS.intro.banner": "重桜の御狐・長門",
+  "NAGATO_SPIRE2_MONSTER_NAGATO_BOSS.intro.dialogue": "神木の聖域に踏み入りし者よ……その覚悟、余に見せてみよ。",
   "NAGATO_SPIRE2_MONSTER_NAGATO_BOSS.kamui.name": "長門・神威",
+  "NAGATO_SPIRE2_MONSTER_NAGATO_BOSS.kamui.cutinQuote": "神木が枯れようとも……余の神威にて、墨染めの雷雨を降らせよう。",
+  "NAGATO_SPIRE2_MONSTER_NAGATO_BOSS.kamui.banner": "墨染めの神威・長門",
+  "NAGATO_SPIRE2_MONSTER_NAGATO_BOSS.kamui.dialogue": "雷雨を纏い、黒炎よ燃え上がれ——神威を受けるがよい！",
   "NAGATO_SPIRE2_MONSTER_NAGATO_BOSS.moves.BOMBARDMENT.title": "砲撃",
   "NAGATO_SPIRE2_MONSTER_NAGATO_BOSS.moves.KAMUI_BOMBARDMENT.title": "神威砲撃",
   "NAGATO_SPIRE2_MONSTER_NAGATO_BOSS.moves.KAMUI.title": "神威覚醒",

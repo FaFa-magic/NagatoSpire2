@@ -27,12 +27,6 @@
   "NAGATO_SPIRE2_EVENT_NAGATO_META_ANCIENT.talk.NAGATO_SPIRE2_CHARACTER_NAGATO_CHARACTER.0-1r.char": "The Sacred Sakura here burns in twilight... How long have you kept vigil alone?",
   "NAGATO_SPIRE2_EVENT_NAGATO_META_ANCIENT.talk.NAGATO_SPIRE2_CHARACTER_NAGATO_CHARACTER.0-1r.next": "Continue",
   "NAGATO_SPIRE2_EVENT_NAGATO_META_ANCIENT.talk.NAGATO_SPIRE2_CHARACTER_NAGATO_CHARACTER.0-2r.ancient": "Spare your questions. Aid me by circling this sea and clearing the echoes; return beneath the tree, and I shall guide you home. First, take something with you.",
-  "NAGATO_SPIRE2_EVENT_NAGATO_META_ANCIENT.pages.INITIAL.description": "Standing beneath the crimson Sacred Sakura, Nagato META extends a quiet offering before you.",
-  "NAGATO_SPIRE2_EVENT_NAGATO_META_ANCIENT.pages.INITIAL.options.RELIC.title": "Mirror Hoard",
-  "NAGATO_SPIRE2_EVENT_NAGATO_META_ANCIENT.pages.INITIAL.options.RELIC.description": "Obtain [gold]1[/gold] random Relic.",
-  "NAGATO_SPIRE2_EVENT_NAGATO_META_ANCIENT.pages.INITIAL.options.UPGRADE.title": "Ember Tempering",
-  "NAGATO_SPIRE2_EVENT_NAGATO_META_ANCIENT.pages.INITIAL.options.UPGRADE.description": "[gold]Upgrade[/gold] up to [blue]2[/blue] cards in your deck.",
-  "NAGATO_SPIRE2_EVENT_NAGATO_META_ANCIENT.pages.INITIAL.options.SUPPLY.title": "Crimson Provisions",
-  "NAGATO_SPIRE2_EVENT_NAGATO_META_ANCIENT.pages.INITIAL.options.SUPPLY.description": "Gain [green]8[/green] Max HP and [gold]120[/gold] Gold.",
+  "NAGATO_SPIRE2_EVENT_NAGATO_META_ANCIENT.pages.INITIAL.description": "Beneath the crimson Sacred Sakura, Nagato META sets out three mirrors. The sun, the moon, and the stars each reveal a different course.",
   "NAGATO_SPIRE2_EVENT_NAGATO_META_ANCIENT.pages.DONE.description": "\"Choose either course—left or right. Once begun, there is no turning back. When your circuit brings you back here, I shall be waiting.\""
 }

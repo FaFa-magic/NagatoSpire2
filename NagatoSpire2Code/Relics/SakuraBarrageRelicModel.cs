@@ -23,6 +23,9 @@ public abstract class SakuraBarrageRelicModel : NagatoRelicModel
 
 	protected virtual int ShellsRequired => 1;
 
+	protected int ShellsPlayed => CombatManager.Instance.History.CardPlaysFinished.Count(entry =>
+		entry.CardPlay.Player == Owner && entry.CardPlay.Card is Shell);
+
 	protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
 	[
 		HoverTipFactory.Static(StaticHoverTip.Block),
@@ -44,20 +47,19 @@ public abstract class SakuraBarrageRelicModel : NagatoRelicModel
 	public override Task BeforeCombatStart()
 	{
 		Triggered = false;
+		InvokeDisplayAmountChanged();
 		return Task.CompletedTask;
 	}
 
 	public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
 	{
-		if (Triggered
-			|| cardPlay.Player != Owner
-			|| cardPlay.Card is not Shell
-			|| Owner.Creature.IsDead
-			|| CombatManager.Instance.IsOverOrEnding)
+		if (cardPlay.Player != Owner || cardPlay.Card is not Shell)
 			return;
 
-		if (ShellsRequired > 1 && CombatManager.Instance.History.CardPlaysFinished.Count(entry =>
-			entry.CardPlay.Player == Owner && entry.CardPlay.Card is Shell) < ShellsRequired)
+		if (ShowCounter)
+			InvokeDisplayAmountChanged();
+		if (Triggered || Owner.Creature.IsDead || CombatManager.Instance.IsOverOrEnding ||
+			ShellsRequired > 1 && ShellsPlayed < ShellsRequired)
 			return;
 
 		Triggered = true;
@@ -68,6 +70,7 @@ public abstract class SakuraBarrageRelicModel : NagatoRelicModel
 	public override Task AfterCombatEnd(CombatRoom room)
 	{
 		Triggered = false;
+		InvokeDisplayAmountChanged();
 		return Task.CompletedTask;
 	}
 }

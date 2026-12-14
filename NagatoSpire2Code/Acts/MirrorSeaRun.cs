@@ -27,6 +27,7 @@ public static class MirrorSeaRun
     public static bool ShouldTriggerRiftEvent(IRunState? runState, MapPointType? explicitPointType = null)
     {
         if (runState == null
+            || runState.GameMode == GameMode.Blitz
             || runState.Act.Index != 1
             || HasMirrorSea(runState))
         {
@@ -113,7 +114,7 @@ public static class MirrorSeaRun
     /// </summary>
     public static int InsertMirrorSeaAct(RunState? runState)
     {
-        if (runState == null)
+        if (runState == null || runState.GameMode == GameMode.Blitz)
             return -1;
 
         for (int i = 0; i < runState.Acts.Count; i++)

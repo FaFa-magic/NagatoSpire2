@@ -21,6 +21,12 @@ public sealed class SteadfastGuardPower : NagatoPowerModel
 	protected override object InitInternalData() => new Data();
 	protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.Static(StaticHoverTip.Block)];
 
+	internal int Trigger()
+	{
+		Flash();
+		return Amount;
+	}
+
 	public override async Task AfterBlockGained(Creature creature, decimal amount, ValueProp props, CardModel? cardSource)
 	{
 		var data = GetInternalData<Data>();
@@ -29,8 +35,7 @@ public sealed class SteadfastGuardPower : NagatoPowerModel
 		data.Granting = true;
 		try
 		{
-			Flash();
-			await CreatureCmd.GainBlock(Owner, Amount, ValueProp.Unpowered, null, fast: true);
+			await CreatureCmd.GainBlock(Owner, Trigger(), ValueProp.Unpowered, null, fast: true);
 		}
 		finally
 		{

@@ -1,0 +1,352 @@
+diff --git a/NagatoSpire2Code/Acts/MirrorSeaMap.cs b/NagatoSpire2Code/Acts/MirrorSeaMap.cs
+--- a/NagatoSpire2Code/Acts/MirrorSeaMap.cs
++++ b/NagatoSpire2Code/Acts/MirrorSeaMap.cs
+@@ -63,49 +63,40 @@
+     public override MapPoint BossMapPoint { get; }
+     protected override MapPoint?[,] Grid { get; } = new MapPoint?[7, GridRowCount];
+
+-    public MirrorSeaMap()
++    public MirrorSeaMap() : this(false)
++    {
++    }
++
++    internal MirrorSeaMap(bool linear)
+     {
+         StartingMapPoint = CreatePoint(StartCoord, MapPointType.Ancient);
+         BossMapPoint = CreatePoint(BossCoord, MapPointType.Boss);
+
+-        // Clockwise ring: 先古之民 -> 火堆 -> 精英怪 -> 事件房 -> 商店 -> 事件房 -> 精英怪 -> 火堆 -> Boss
+-        MapPoint r1 = PlaceRingPoint(RightRestCoord, MapPointType.RestSite);
+-        MapPoint r2 = PlaceRingPoint(RightEliteCoord, MapPointType.Elite);
+-        MapPoint r3 = PlaceRingPoint(RightEventCoord, MapPointType.Unknown);
+-        MapPoint b = PlaceRingPoint(BottomShopCoord, MapPointType.Shop);
+-        MapPoint l3 = PlaceRingPoint(LeftEventCoord, MapPointType.Unknown);
+-        MapPoint l2 = PlaceRingPoint(LeftEliteCoord, MapPointType.Elite);
+-        MapPoint l1 = PlaceRingPoint(LeftRestCoord, MapPointType.RestSite);
+-
+-        // Start branches symmetrically left or right.
+-        StartingMapPoint.AddChildPoint(r1);
+-        StartingMapPoint.AddChildPoint(l1);
+-
+-        // Bidirectional edges around the ring (backtracking is blocked dynamically in GetTravelablePoints).
+-        r1.AddChildPoint(r2);
+-        r2.AddChildPoint(r1);
+-
+-        r2.AddChildPoint(r3);
+-        r3.AddChildPoint(r2);
+-
+-        r3.AddChildPoint(b);
+-        b.AddChildPoint(r3);
+-
+-        b.AddChildPoint(l3);
+-        l3.AddChildPoint(b);
+-
+-        l3.AddChildPoint(l2);
+-        l2.AddChildPoint(l3);
+-
+-        l2.AddChildPoint(l1);
+-        l1.AddChildPoint(l2);
+-
+-        // Both final nodes (left rest if clockwise, right rest if counter-clockwise) return to the transformed 12:00 Boss.
+-        r1.AddChildPoint(BossMapPoint);
+-        l1.AddChildPoint(BossMapPoint);
+-
+-        startMapPoints.Add(r1);
+-        startMapPoints.Add(l1);
++        MapPoint[] ring =
++        [
++            PlaceRingPoint(RightRestCoord, MapPointType.RestSite),
++            PlaceRingPoint(RightEliteCoord, MapPointType.Elite),
++            PlaceRingPoint(RightEventCoord, MapPointType.Unknown),
++            PlaceRingPoint(BottomShopCoord, MapPointType.Shop),
++            PlaceRingPoint(LeftEventCoord, MapPointType.Unknown),
++            PlaceRingPoint(LeftEliteCoord, MapPointType.Elite),
++            PlaceRingPoint(LeftRestCoord, MapPointType.RestSite)
++        ];
++        StartingMapPoint.AddChildPoint(ring[0]);
++        startMapPoints.Add(ring[0]);
++        for (int i = 1; i < ring.Length; i++)
++        {
++            ring[i - 1].AddChildPoint(ring[i]);
++            if (!linear)
++                ring[i].AddChildPoint(ring[i - 1]);
++        }
++        if (!linear)
++        {
++            StartingMapPoint.AddChildPoint(ring[^1]);
++            startMapPoints.Add(ring[^1]);
++            ring[0].AddChildPoint(BossMapPoint);
++        }
++        ring[^1].AddChildPoint(BossMapPoint);
+     }
+
+     public static bool IsBossPhase(IRunState runState) =>
+diff --git a/NagatoSpire2Code/Acts/MirrorSeaRun.cs b/NagatoSpire2Code/Acts/MirrorSeaRun.cs
+--- a/NagatoSpire2Code/Acts/MirrorSeaRun.cs
++++ b/NagatoSpire2Code/Acts/MirrorSeaRun.cs
+@@ -7,6 +7,7 @@
+ using MegaCrit.Sts2.Core.Models.Acts;
+ using MegaCrit.Sts2.Core.Runs;
+ using MegaCrit.Sts2.Core.Runs.History;
++using MegaCrit.Sts2.Core.Saves.Runs;
+ using NagatoSpire2.NagatoSpire2Code.Events;
+
+ namespace NagatoSpire2.NagatoSpire2Code.Acts;
+@@ -24,10 +25,44 @@
+     public static bool HasMirrorSea(IRunState? runState) =>
+         runState?.Acts.Any(act => act is MirrorSea) == true;
+
++    internal static BlitzActMap AddBlitzRift(IRunState runState, BlitzActMap map)
++    {
++        List<MapPoint> route = map.GetMapPoints();
++        int treasure = route.FindIndex(point => point.PointType == MapPointType.Treasure);
++        int boss = route.IndexOf(map.BossMapPoint);
++        if (treasure < 0 || treasure >= boss || HasMirrorSea(runState)
++            || route.Skip(treasure + 1).TakeWhile(point => point != map.BossMapPoint)
++                .Any(point => point.PointType == MapPointType.Unknown))
++            return map;
++
++        int next = Math.Max(treasure + 1, runState.VisitedMapCoords.Count);
++        if (next > boss)
++            return map;
++
++        SerializableActMap saved = SerializableActMap.FromActMap(map);
++        MapCoord coord = route[next].coord;
++        static MapCoord Shift(MapCoord point) => new(point.col, point.row + 1);
++        foreach (SerializableMapPoint? point in saved.Points.Append(saved.BossPoint).Append(saved.SecondBossPoint))
++        {
++            if (point == null || point.Coord.row < coord.row)
++                continue;
++            point.Coord = Shift(point.Coord);
++            point.ChildCoords = point.ChildCoords?.ConvertAll(Shift);
++        }
++        saved.GridHeight++;
++        saved.Points.Add(new SerializableMapPoint
++        {
++            Coord = coord,
++            PointType = MapPointType.Unknown,
++            CanBeModified = false,
++            ChildCoords = [Shift(coord)]
++        });
++        return new BlitzActMap(saved, runState);
++    }
++
+     public static bool ShouldTriggerRiftEvent(IRunState? runState, MapPointType? explicitPointType = null)
+     {
+         if (runState == null
+-            || runState.GameMode == GameMode.Blitz
+             || runState.Act.Index != 1
+             || HasMirrorSea(runState))
+         {
+@@ -114,7 +149,7 @@
+     /// </summary>
+     public static int InsertMirrorSeaAct(RunState? runState)
+     {
+-        if (runState == null || runState.GameMode == GameMode.Blitz)
++        if (runState == null)
+             return -1;
+
+         for (int i = 0; i < runState.Acts.Count; i++)
+diff --git a/NagatoSpire2Code/Acts/MirrorSeaSave.cs b/NagatoSpire2Code/Acts/MirrorSeaSave.cs
+--- a/NagatoSpire2Code/Acts/MirrorSeaSave.cs
++++ b/NagatoSpire2Code/Acts/MirrorSeaSave.cs
+@@ -1,6 +1,5 @@
+ using MegaCrit.Sts2.Core.Map;
+ using MegaCrit.Sts2.Core.Models;
+-using MegaCrit.Sts2.Core.Runs;
+ using MegaCrit.Sts2.Core.Saves;
+ using MegaCrit.Sts2.Core.Saves.Runs;
+
+@@ -10,13 +9,6 @@
+ {
+     public static void NormalizeRun(SerializableRun save)
+     {
+-        if (save.GameMode == GameMode.Blitz)
+-        {
+-            int mirror = save.Acts.FindIndex(act => act.Id == ModelDb.GetId<MirrorSea>());
+-            if (mirror > save.CurrentActIndex)
+-                save.Acts.RemoveAt(mirror);
+-        }
+-
+         foreach (SerializableActModel act in save.Acts)
+             NormalizeRoomLists(act);
+     }
+diff --git a/NagatoSpire2Code/Acts/InkStainedSteelSakuraRun.cs b/NagatoSpire2Code/Acts/InkStainedSteelSakuraRun.cs
+--- a/NagatoSpire2Code/Acts/InkStainedSteelSakuraRun.cs
++++ b/NagatoSpire2Code/Acts/InkStainedSteelSakuraRun.cs
+@@ -39,8 +39,7 @@
+
+     public static void EnsureAct(RunState? runState)
+     {
+-        if (runState == null || runState.GameMode == GameMode.Blitz
+-            || HasFourthAct(runState) || runState.Acts.Count < 3
++        if (runState == null || HasFourthAct(runState) || runState.Acts.Count < 3
+             || runState.CurrentRoom?.IsVictoryRoom == true
+             || !runState.Players.Any(player => player.Character is NagatoCharacter)
+             || !Data.TryGet(runState, out var data) || !data.Enabled)
+diff --git a/NagatoSpire2Code/Acts/InkStainedSteelSakuraSave.cs b/NagatoSpire2Code/Acts/InkStainedSteelSakuraSave.cs
+--- a/NagatoSpire2Code/Acts/InkStainedSteelSakuraSave.cs
++++ b/NagatoSpire2Code/Acts/InkStainedSteelSakuraSave.cs
+@@ -1,9 +1,6 @@
+-using MegaCrit.Sts2.Core.Entities.Ascension;
+ using MegaCrit.Sts2.Core.Map;
+ using MegaCrit.Sts2.Core.Models;
+-using MegaCrit.Sts2.Core.Models.Acts;
+ using MegaCrit.Sts2.Core.Models.Encounters;
+-using MegaCrit.Sts2.Core.Runs;
+ using MegaCrit.Sts2.Core.Saves;
+ using MegaCrit.Sts2.Core.Saves.Runs;
+
+@@ -13,41 +10,12 @@
+ {
+     public static void NormalizeRun(SerializableRun save)
+     {
+-        if (save.GameMode == GameMode.Blitz)
+-        {
+-            int fourth = save.Acts.FindIndex(act => act.Id == ModelDb.GetId<InkStainedSteelSakura>());
+-            if (fourth > save.CurrentActIndex)
+-            {
+-                save.Acts.RemoveAt(fourth);
+-                RestoreBlitzBosses(save);
+-            }
+-        }
+-
+         foreach (SerializableActModel act in save.Acts)
+             NormalizeRoomLists(act);
+         if (save.CurrentActIndex >= 0 && save.CurrentActIndex < save.Acts.Count
+             && save.Acts[save.CurrentActIndex].Id == ModelDb.GetId<InkStainedSteelSakura>()
+             && save.PreFinishedRoom is { } room && room.EncounterId == ModelDb.GetId<QueenBoss>())
+             room.EncounterId = InkStainedSteelSakura.Boss.Id;
+-    }
+-
+-    private static void RestoreBlitzBosses(SerializableRun save)
+-    {
+-        SerializableActModel? glory = save.Acts.LastOrDefault(act => act.Id == ModelDb.GetId<Glory>());
+-        if (glory?.SerializableRooms is not { BossEncountersVisited: 0, SecondBossId: not null } rooms
+-            || glory.SavedMap?.SecondBossPoint is { } boss && save.VisitedMapCoords.Contains(boss.Coord))
+-            return;
+-
+-        int level = AscensionManager.ClampToMode(save.GameMode, save.Ascension);
+-        if (new AscensionManager(save.GameMode, level).HasLevel(AscensionLevel.DoubleBoss))
+-            return;
+-
+-        rooms.SecondBossId = null;
+-        if (glory.SavedMap?.SecondBossPoint is { } second)
+-        {
+-            glory.SavedMap.BossPoint.ChildCoords?.Remove(second.Coord);
+-            glory.SavedMap.SecondBossPoint = null;
+-        }
+     }
+
+     public static void NormalizeRoomLists(SerializableActModel save)
+diff --git a/NagatoSpire2Code/MainFile.cs b/NagatoSpire2Code/MainFile.cs
+--- a/NagatoSpire2Code/MainFile.cs
++++ b/NagatoSpire2Code/MainFile.cs
+@@ -70,6 +70,7 @@
+ 		actPatcher.RegisterPatch<MirrorSeaMapPatch>();
+ 		actPatcher.RegisterPatch<MirrorSeaFloorCountPatch>();
+ 		actPatcher.RegisterPatch<MirrorSeaMapRestorePatch>();
++		actPatcher.RegisterPatch<MirrorSeaBlitzEventIconPatch>();
+ 		actPatcher.RegisterPatch<MirrorSeaMapTravelPatch>();
+ 		actPatcher.RegisterPatch<MirrorSeaActFloorPatch>();
+ 		actPatcher.RegisterPatch<MirrorSeaHistoryEntryPatch>();
+diff --git a/NagatoSpire2Code/Patches/InkStainedSteelSakuraPatches.cs b/NagatoSpire2Code/Patches/InkStainedSteelSakuraPatches.cs
+--- a/NagatoSpire2Code/Patches/InkStainedSteelSakuraPatches.cs
++++ b/NagatoSpire2Code/Patches/InkStainedSteelSakuraPatches.cs
+@@ -105,16 +105,19 @@
+ public sealed class InkStainedSteelSakuraMapRestorePatch : IPatchMethod
+ {
+     public static string PatchId => "nagato_fourth_act_map_restore";
+-    public static string Description => "Restore fixed node flags on loaded fourth-act maps";
++    public static string Description => "Use the fixed fourth-act route in Blitz and preserve its nodes across save/load";
+     public static bool IsCritical => true;
+     public static ModPatchTarget[] GetTargets() =>
+         [new(typeof(Hook), nameof(Hook.ModifyGeneratedMapLate), [typeof(IRunState), typeof(ActMap), typeof(int)])];
+
+     [HarmonyPrefix]
+-    public static void Prefix(IRunState runState, ActMap map, int actIndex)
++    public static void Prefix(IRunState runState, ref ActMap map, int actIndex)
+     {
+         if (actIndex < 0 || actIndex >= runState.Acts.Count || runState.Acts[actIndex] is not InkStainedSteelSakura)
+             return;
++        if (map is BlitzActMap && map.StartingMapPoint.PointType != MapPointType.Treasure)
++            map = new BlitzActMap(SerializableActMap.FromActMap(new InkStainedSteelSakuraMap()), runState);
++
+         map.StartingMapPoint.CanBeModified = false;
+         map.BossMapPoint.CanBeModified = false;
+         foreach (MapPoint point in map.GetAllMapPoints())
+diff --git a/NagatoSpire2Code/Patches/MirrorSeaPatches.cs b/NagatoSpire2Code/Patches/MirrorSeaPatches.cs
+--- a/NagatoSpire2Code/Patches/MirrorSeaPatches.cs
++++ b/NagatoSpire2Code/Patches/MirrorSeaPatches.cs
+@@ -62,16 +62,26 @@
+ public sealed class MirrorSeaMapRestorePatch : IPatchMethod
+ {
+     public static string PatchId => "nagato_mirror_sea_map_restore";
+-    public static string Description => "Keep all Mirror Sea heart-ring map nodes immutable across save/load";
++    public static string Description => "Route Blitz through the rift and keep Mirror Sea nodes fixed across save/load";
+     public static bool IsCritical => true;
+     public static ModPatchTarget[] GetTargets() =>
+         [new(typeof(Hook), nameof(Hook.ModifyGeneratedMapLate), [typeof(IRunState), typeof(ActMap), typeof(int)])];
+
+     [HarmonyPrefix]
+-    public static void Prefix(IRunState runState, ActMap map, int actIndex)
+-    {
+-        if (actIndex < 0 || actIndex >= runState.Acts.Count || runState.Acts[actIndex] is not MirrorSea)
+-            return;
++    public static void Prefix(IRunState runState, ref ActMap map, int actIndex)
++    {
++        if (actIndex < 0 || actIndex >= runState.Acts.Count)
++            return;
++
++        ActModel act = runState.Acts[actIndex];
++        if (map is BlitzActMap blitz && act.Index == 1)
++            map = MirrorSeaRun.AddBlitzRift(runState, blitz);
++        if (act is not MirrorSea)
++            return;
++
++        if (map is BlitzActMap && (map.StartingMapPoint.Children.Count != 1
++            || map.StartingMapPoint.Children.First().coord != MirrorSeaMap.RightRestCoord))
++            map = new BlitzActMap(SerializableActMap.FromActMap(new MirrorSeaMap(linear: true)), runState);
+
+         map.StartingMapPoint.CanBeModified = false;
+         map.BossMapPoint.CanBeModified = false;
+diff --git a/NagatoSpire2Code/Patches/MirrorSeaMapVisualPatches.cs b/NagatoSpire2Code/Patches/MirrorSeaMapVisualPatches.cs
+--- a/NagatoSpire2Code/Patches/MirrorSeaMapVisualPatches.cs
++++ b/NagatoSpire2Code/Patches/MirrorSeaMapVisualPatches.cs
+@@ -5,6 +5,7 @@
+ using MegaCrit.Sts2.Core.Localization;
+ using MegaCrit.Sts2.Core.Map;
+ using MegaCrit.Sts2.Core.Models;
++using MegaCrit.Sts2.Core.Nodes.CommonUi;
+ using MegaCrit.Sts2.Core.Nodes.GodotExtensions;
+ using MegaCrit.Sts2.Core.Nodes.HoverTips;
+ using MegaCrit.Sts2.Core.Nodes.Screens.Map;
+@@ -18,6 +19,28 @@
+ using STS2RitsuLib.Patching.Models;
+
+ namespace NagatoSpire2.NagatoSpire2Code.Patches;
++
++public sealed class MirrorSeaBlitzEventIconPatch : IPatchMethod
++{
++    public static string PatchId => "nagato_mirror_sea_blitz_event_icon";
++    public static string Description => "Show unvisited rift and Mirror Sea events as question marks in Blitz";
++    public static bool IsCritical => false;
++    public static ModPatchTarget[] GetTargets() =>
++        [new(typeof(NBlitzTopBarMapPoint), "UpdateIcon")];
++
++    [HarmonyPrefix]
++    public static void Prefix(NBlitzTopBarMapPoint __instance, IRunState ____runState,
++        TextureRect ____icon, TextureRect ____outline)
++    {
++        if (__instance.Point.PointType != MapPointType.Unknown
++            || (____runState.Act.Index != 1 && ____runState.Act is not MirrorSea))
++            return;
++
++        string name = NNormalMapPoint.IconName(MapPointType.Unknown);
++        ____icon.Texture = ResourceLoader.Load<Texture2D>(NNormalMapPoint.IconPath(name));
++        ____outline.Texture = ResourceLoader.Load<Texture2D>(NNormalMapPoint.OutlinePath(name));
++    }
++}
+
+ internal static class MirrorSeaMapVisuals
+ {

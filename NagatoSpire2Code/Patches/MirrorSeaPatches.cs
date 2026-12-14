@@ -5,6 +5,7 @@ using MegaCrit.Sts2.Core.Hooks;
 using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Map;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.Relics;
 using MegaCrit.Sts2.Core.Multiplayer.Serialization;
 using MegaCrit.Sts2.Core.Nodes;
 using MegaCrit.Sts2.Core.Rooms;
@@ -95,6 +96,44 @@ public sealed class MirrorSeaMapTravelPatch : IPatchMethod
             return true;
 
         __result = MirrorSeaMap.GetTravelablePoints(runState, currentPoint);
+        return false;
+    }
+}
+
+public sealed class MirrorSeaWingedBootsTravelPatch : IPatchMethod
+{
+    public static string PatchId => "nagato_mirror_sea_winged_boots_travel";
+    public static string Description => "Disable free travel from Winged Boots in the Mirror Sea";
+    public static bool IsCritical => true;
+    public static ModPatchTarget[] GetTargets() =>
+        [new(typeof(WingedBoots), nameof(WingedBoots.ShouldAllowFreeTravel), [])];
+
+    [HarmonyPrefix]
+    public static bool Prefix(WingedBoots __instance, ref bool __result)
+    {
+        if (__instance is not { IsMutable: true, Owner.RunState.Act: MirrorSea })
+            return true;
+
+        __result = false;
+        return false;
+    }
+}
+
+public sealed class MirrorSeaWingedBootsRoomPatch : IPatchMethod
+{
+    public static string PatchId => "nagato_mirror_sea_winged_boots_room";
+    public static string Description => "Preserve Winged Boots charges on entering Mirror Sea rooms";
+    public static bool IsCritical => true;
+    public static ModPatchTarget[] GetTargets() =>
+        [new(typeof(WingedBoots), nameof(WingedBoots.AfterRoomEntered), [typeof(AbstractRoom)])];
+
+    [HarmonyPrefix]
+    public static bool Prefix(WingedBoots __instance, ref Task __result)
+    {
+        if (__instance is not { IsMutable: true, Owner.RunState.Act: MirrorSea })
+            return true;
+
+        __result = Task.CompletedTask;
         return false;
     }
 }
