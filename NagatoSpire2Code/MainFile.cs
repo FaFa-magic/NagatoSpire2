@@ -7,6 +7,7 @@ using NagatoSpire2.NagatoSpire2Code.Currency;
 using NagatoSpire2.NagatoSpire2Code.Networking;
 using NagatoSpire2.NagatoSpire2Code.Nodes.Ui;
 using NagatoSpire2.NagatoSpire2Code.Rewards;
+using NagatoSpire2.NagatoSpire2Code.Story;
 using MegaCrit.Sts2.Core.Modding;
 using NagatoSpire2.NagatoSpire2Code.Patches;
 using STS2RitsuLib;
@@ -193,5 +194,10 @@ public static class MainFile
 		removalPatcher.RegisterPatch<NagatoDeckRemovalPatch>();
 		if (!removalPatcher.PatchAll())
 			throw new InvalidOperationException("Critical Nagato deck removal patch failed.");
+
+		var storyPatcher = RitsuLibFramework.CreatePatcher(ModId, "nagato_story_patches");
+		NagatoStoryRegistration.Register(storyPatcher);
+		if (!storyPatcher.PatchAll())
+			Logger.ErrorNoTrace("Nagato story patches failed to apply.");
 	}
 }

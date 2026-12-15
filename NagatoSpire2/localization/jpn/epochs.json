@@ -1,0 +1,23 @@
+{
+  "STORY_NAGATO_SAKURA": "長門・墨桜帰航録",
+  "NAGATO_ARRIVAL_EPOCH.title": "神木の外、海なき塔",
+  "NAGATO_ARRIVAL_EPOCH.description": "重桜母港の夕暮れ、突如裂けた空間の狭間から、長門とあなたは海の見えぬ異界の塔へと落ちた。\n\n神木も艦隊も届かぬ闇の中で、小さな旗艦はそれでも背筋を伸ばし、あなたを海へ連れ帰ると誓う。\n\n「物語を読む」から第一章を開始できます。",
+  "NAGATO_ARRIVAL_EPOCH.unlockInfo": "{IsRevealed:長門で1回勝利済み。|長門で1回勝利すると解放。}",
+  "NAGATO_ARRIVAL_EPOCH.unlockText": "第一章・オリジナル物語 / 日本語ボイス",
+  "NAGATO_CAMPFIRE_EPOCH.title": "甲冑を解き、焚き火の温もり",
+  "NAGATO_CAMPFIRE_EPOCH.description": "古びた鳥居の残る石室の焚き火で、長門は重い艤装を下ろし、焼き団子と焙じ茶、そして不器用な紙垂の御守に束の間の安らぎを見出す。\n\n艦隊名簿に勢いで記した双方向の約定と、夜更けに垣間見た白い小箱が、静かに運命の種を蒔く。\n\n「物語を読む」から第二章を開始できます。",
+  "NAGATO_CAMPFIRE_EPOCH.unlockInfo": "{IsRevealed:長門で2回勝利済み。|長門で2回勝利すると解放。}",
+  "NAGATO_CAMPFIRE_EPOCH.unlockText": "第二章・オリジナル物語 / 日本語ボイス",
+  "NAGATO_PACT_EPOCH.title": "亀裂と囁きの契約",
+  "NAGATO_PACT_EPOCH.description": "二層の石橋で強敵に追い詰められた長門を庇い、あなたは深い傷を負って倒れる。\n\n自責と誇りに揺れる深夜の霧の奥、最初の悪魔[red]ヴァクー[/red]が黒炎の羊皮紙と紅き耳飾りを差し出した……。\n\n「物語を読む」から第三章を開始できます。",
+  "NAGATO_PACT_EPOCH.unlockInfo": "{IsRevealed:長門で3回勝利済み。|長門で3回勝利すると解放。}",
+  "NAGATO_PACT_EPOCH.unlockText": "第三章・オリジナル物語 / 日本語ボイス",
+  "NAGATO_STORM_EPOCH.title": "墨染めの神威、制御不能の雷雨",
+  "NAGATO_STORM_EPOCH.description": "黒炎を纏い遠ざかる神子。焼け爛れた神木と豪雨の下、囁きの裏に潜む罠がついに激突の時を迎える。",
+  "NAGATO_STORM_EPOCH.unlockInfo": "先の雷雲はまだ塔の奥を覆っている。今後の更新をお待ちください。",
+  "NAGATO_STORM_EPOCH.unlockText": "第四章・近日公開",
+  "NAGATO_OATH_EPOCH.title": "破契の盤面、白桜の誓い",
+  "NAGATO_OATH_EPOCH.description": "悪魔の理で悪魔の契りを砕いた先、胸に秘め続けた答えが、舞い散る白桜と暁の光の中で結ばれる。",
+  "NAGATO_OATH_EPOCH.unlockInfo": "白き桜は今も塔の果てで待っている。今後の更新をお待ちください。",
+  "NAGATO_OATH_EPOCH.unlockText": "第五章・近日公開"
+}

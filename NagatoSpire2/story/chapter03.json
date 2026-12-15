@@ -1,0 +1,1625 @@
+{
+  "id": "chapter03",
+  "title": {
+    "zhs": "第三章 · 裂痕与低语的契约",
+    "jpn": "第三章・亀裂と囁きの契約",
+    "eng": "Chapter 3 · Cracks and the Whispering Pact"
+  },
+  "voice_root": "res://NagatoSpire2/audio/story/chapter03/",
+  "portrait_profiles": {
+    "default": {
+      "body": "res://NagatoSpire2/images/ui/battle_rewards/changmen_painting.png",
+      "size": [
+        1799,
+        1184
+      ],
+      "face_position": [
+        854,
+        428
+      ],
+      "face_size": [
+        100,
+        99
+      ],
+      "origin": [
+        258,
+        42
+      ],
+      "battle_origin": [
+        120,
+        46
+      ],
+      "scale": 0.78,
+      "faces": {
+        "gentle": "res://NagatoSpire2/images/story/face_gentle.png",
+        "closed": "res://NagatoSpire2/images/story/face_closed.png",
+        "worried": "res://NagatoSpire2/images/story/face_worried.png",
+        "surprised": "res://NagatoSpire2/images/story/face_surprised.png",
+        "shy": "res://NagatoSpire2/images/story/face_shy.png",
+        "smile": "res://NagatoSpire2/images/story/face_smile.png",
+        "angry": "res://NagatoSpire2/images/story/face_angry.png",
+        "corrupted": "res://NagatoSpire2/images/story/face_corrupted.png"
+      }
+    },
+    "unrigged": {
+      "body": "res://NagatoSpire2/images/story/chapter02/nagato_unrigged.png",
+      "size": [
+        1025,
+        1184
+      ],
+      "face_position": [
+        447,
+        174
+      ],
+      "face_size": [
+        138,
+        137
+      ],
+      "origin": [
+        529,
+        26
+      ],
+      "battle_origin": [
+        400,
+        26
+      ],
+      "scale": 0.84,
+      "faces": {
+        "gentle": "res://NagatoSpire2/images/story/face_gentle.png",
+        "closed": "res://NagatoSpire2/images/story/face_closed.png",
+        "worried": "res://NagatoSpire2/images/story/face_worried.png",
+        "surprised": "res://NagatoSpire2/images/story/face_surprised.png",
+        "shy": "res://NagatoSpire2/images/story/face_shy.png",
+        "smile": "res://NagatoSpire2/images/story/face_smile.png",
+        "angry": "res://NagatoSpire2/images/story/face_angry.png",
+        "corrupted": "res://NagatoSpire2/images/story/face_corrupted.png"
+      }
+    }
+  },
+  "props": {
+    "BigShipsBigGuns": {
+      "texture": "res://NagatoSpire2/images/story/props/big_ships_big_guns.png"
+    },
+    "LongevityCharm": {
+      "texture": "res://NagatoSpire2/images/story/props/longevity_charm.png"
+    },
+    "FleetRegister": {
+      "texture": "res://NagatoSpire2/images/story/props/fleet_register.png"
+    },
+    "WhiteBox": {
+      "texture": "res://NagatoSpire2/images/story/props/white_box.png"
+    },
+    "WhisperingEarring": {
+      "texture": "res://NagatoSpire2/images/story/props/whispering_earring.png"
+    }
+  },
+  "scenes": {
+    "spire_act2_elite_battle": {
+      "background": "res://NagatoSpire2/images/story/chapter03/act2_bridge.jpg",
+      "profile": "default",
+      "layout": "battle",
+      "cg": false
+    },
+    "spire_act2_elite_clash": {
+      "background": "res://NagatoSpire2/images/story/chapter03/act2_elite_clash.jpg",
+      "profile": "default",
+      "layout": "battle",
+      "cg": false
+    },
+    "spire_act2_camp": {
+      "background": "res://NagatoSpire2/images/story/chapter03/act2_camp.jpg",
+      "profile": "default",
+      "fire_glow": true,
+      "cg": false
+    },
+    "spire_act2_camp_midnight": {
+      "background": "res://NagatoSpire2/images/story/chapter03/act2_camp_midnight.jpg",
+      "profile": "default",
+      "fire_glow": false,
+      "cg": false
+    },
+    "vakuu_shadow_alcove": {
+      "background": "res://NagatoSpire2/images/story/chapter03/vakuu_chamber.jpg",
+      "profile": "default",
+      "cg": false
+    },
+    "cg_pact_awakening": {
+      "background": "res://NagatoSpire2/images/story/chapter03/cg_pact_awakening.jpg",
+      "profile": "default",
+      "cg": true
+    }
+  },
+  "lines": [
+    {
+      "id": "ch03_001",
+      "speaker": "narrator",
+      "scene": "spire_act2_elite_battle",
+      "text": {
+        "zhs": "二层的空气比底层沉重得多。刚跨过一座布满裂痕的石桥，三具披挂黑铁尖刺的巨型构装精英便封死了前后退路！",
+        "jpn": "第二層の空気は下層よりも遥かに重苦しかった。亀裂の走る石橋を渡り終えた途端、黒鉄の棘を纏った三体の巨大構築精鋭が前後の退路を完全に塞ぐ！",
+        "eng": "The air on the second floor hung far heavier than below. The moment we crossed a cracked stone bridge, three towering construct elites bristling with black-iron spikes sealed off every path forward and back!"
+      },
+      "expression": "normal",
+      "portrait": true,
+      "effect": "shake"
+    },
+    {
+      "id": "ch03_002",
+      "speaker": "narrator",
+      "scene": "spire_act2_elite_clash",
+      "text": {
+        "zhs": "领头那具铁骸巨像高举缠绕暗紫雷光的重戟，敌人头顶赫然亮起刺目的「连击与反伤」意图。这一战，绝不是靠蛮力就能硬碾过去的对手。",
+        "jpn": "先頭に立つ鉄骸の巨像が暗紫の雷光を纏う重戟を高く掲げ、その頭上には「連撃と反射」の苛烈な意図がぎらりと浮かぶ。力押しだけでねじ伏せられる相手ではない。",
+        "eng": "The vanguard iron colossus raised a heavy halberd crackling with dark-violet lightning, a glaring Multi-Strike and Thorns intent flaring above its head. This was no foe we could simply brute-force through."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch03_003",
+      "speaker": "commander",
+      "scene": "spire_act2_elite_battle",
+      "text": {
+        "zhs": "长门，注意它的意图——它身上挂着反伤荆棘，这回合还有三段高额连斩！先叠厚装甲稳守过这一轮，等它收势再反击！",
+        "jpn": "長門、敵の意図を見ろ――奴は反射の棘を纏った上、このターンに三連撃の重い斬撃を繰り出してくる！まずは装甲を固めてこの一巡を凌ぎ、隙を見て反撃だ！",
+        "eng": "Nagato, watch its intent—it's got Thorns up, and it's winding up a massive three-hit cleave this turn! Stack your armor and weather this round first, then counter once it drops its guard!"
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch03_004",
+      "speaker": "narrator",
+      "scene": "spire_act2_elite_battle",
+      "text": {
+        "zhs": "换作昨日，长门听见我的提示定会立刻配合调整节奏。可今天，站在石桥最前方的她，金色眼眸里却烧着一股近乎焦躁的执拗。",
+        "jpn": "昨日までなら、こちらの指示を聞けば即座に呼吸を合わせてくれたはずだった。だが今日、石橋の最前線に立つ彼女の金色の瞳には、焦燥にも似た頑なな炎が燃えていた。",
+        "eng": "Yesterday, she would have adjusted her tempo the instant she heard my call. Today, standing at the head of the stone bridge, her golden eyes burned with an almost feverish, stubborn urgency."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch03_005",
+      "speaker": "nagato",
+      "scene": "spire_act2_elite_battle",
+      "text": {
+        "zhs": "稳守？若连区区守门铁骸都要瞻前顾后、畏首畏尾，吾何时才能带汝杀出这座鬼塔！",
+        "jpn": "守りを固めよだと？たかが門番ごときに尻込みしていては、いつまで経ってもお主をこの塔から連れ出せぬではないか！",
+        "eng": "Hold the line, you say? If I cower before a mere gatekeeper, how am I ever to fight you free of this cursed Spire?!"
+      },
+      "expression": "normal",
+      "voice": "ch03_005.ogg",
+      "voice_style": "cold_pride",
+      "voice_reference": "dignified",
+      "caption": "幼さのある澄んだ少女の声。意地を張って少し硬く冷ややかな口調で突き放すように話す。",
+      "voice_text": "守りを固めよだと？たかが門番ごときに尻込みしていては、いつまで経ってもおぬしをこの塔から連れ出せぬではないか！",
+      "voice_seconds": 11.967
+    },
+    {
+      "id": "ch03_006",
+      "speaker": "nagato",
+      "scene": "spire_act2_elite_battle",
+      "text": {
+        "zhs": "看好了——在它落戟之前，直接将它碾碎便是！绯樱连斩——再进！休想喘息！！",
+        "jpn": "見ておれ――奴の戟が落ちる前に、叩き潰してしまえば済む話だ！緋桜の連撃――まだだ、さらに斬り伏せるっ！！",
+        "eng": "Watch me—I need only crush it to splinters before its halberd ever falls! Crimson Sakura Flurry—not yet, strike again!!"
+      },
+      "expression": "normal",
+      "voice": "ch03_006.ogg",
+      "voice_style": "battle",
+      "voice_reference": "battle",
+      "caption": "幼さのある澄んだ少女の声。戦場の旗艦として凛と力強く命じる。鋭く明瞭に。",
+      "voice_text": "見ておれ、奴のほこが落ちる前に、叩き潰してしまえば済む話だ！ひざくらの連撃、まだだ、さらに斬り伏せるっ！！",
+      "effect": "crimson_slash",
+      "voice_seconds": 11.911
+    },
+    {
+      "id": "ch03_007",
+      "speaker": "narrator",
+      "scene": "spire_act2_elite_battle",
+      "text": {
+        "zhs": "凄艳的血色樱刃一次又一次呼啸而出！每挥出一击，长门便主动燃去一分气血换取猛攻，完全无视了敌人甲壳上弹回的荆棘反震，也跳过了本该先立起的防御护盾。",
+        "jpn": "凄艶な血色の桜刃が幾度も宙を裂く！一太刀振るうたび、長門は自らの気血を削って猛攻へと注ぎ込み、敵の甲殻から跳ね返る棘の反動も、本来先に張るべき防護の盾も顧みようとしない。",
+        "eng": "Savage, blood-hued sakura blades shrieked through the air again and again! With every strike, Nagato burned away her own vitality to fuel the onslaught—ignoring the stinging thorns rebounding off the construct's carapace and forsaking the shields she should have raised first."
+      },
+      "expression": "normal",
+      "portrait": true,
+      "effect": "flash"
+    },
+    {
+      "id": "ch03_008",
+      "speaker": "commander",
+      "scene": "spire_act2_elite_battle",
+      "text": {
+        "zhs": "长门，停手！血线压得太低了，它的核心还没碎——这一轮斩不掉它的！！",
+        "jpn": "長門、やめろ！体力を削りすぎだ、奴の核はまだ砕けていない――このターンでは仕留めきれないぞ！！",
+        "eng": "Nagato, stop! Your vitals are dropping too low, and its core isn't broken yet—you can't finish it this turn!!"
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch03_009",
+      "speaker": "nagato",
+      "scene": "spire_act2_elite_battle",
+      "text": {
+        "zhs": "吵死了，还差最后一击——装填！「炮弹」已成，给吾碎开啊！！",
+        "jpn": "黙れ、あと一撃で届く――装填っ！「砲弾」は成った、砕け散れぇっ！！",
+        "eng": "Silence! One more blow will reach—load!! The shell is chambered—shatter to pieces!!"
+      },
+      "expression": "surprised",
+      "voice": "ch03_009.ogg",
+      "voice_style": "battle",
+      "voice_reference": "battle",
+      "caption": "幼さのある澄んだ少女の声。戦場の旗艦として凛と力強く命じる。鋭く明瞭に。",
+      "voice_text": "黙れ、あと一撃で届く、装填っ！「砲弾」は成った、砕け散れぇっ！！",
+      "voice_seconds": 7.367
+    },
+    {
+      "id": "ch03_010",
+      "speaker": "narrator",
+      "scene": "spire_act2_elite_battle",
+      "text": {
+        "zhs": "轰隆一声巨响，炮弹正面炸开了铁骸左半边黑甲。可硝烟尚未散尽，那具怪物胸口骤然亮起刺眼紫芒——第二段护甲凭空合拢，硬生生吞下了最后的斩杀伤害！",
+        "jpn": "轟音とともに砲弾が鉄骸の左半身の黒甲を吹き飛ばした。だが硝煙が晴れぬうちに、怪物の胸部から眩い紫光が迸り――二段目の装甲が虚空からせり上がって合体し、トドメの一撃を無情にも呑み込んだ！",
+        "eng": "A thunderous blast blew open the left half of the construct's black plating. Yet before the smoke could clear, a blinding violet glare erupted from its chest—a second layer of armor snapped shut out of thin air, swallowing the killing blow whole!"
+      },
+      "expression": "normal",
+      "portrait": true,
+      "effect": "shake"
+    },
+    {
+      "id": "ch03_011",
+      "speaker": "narrator",
+      "scene": "spire_act2_elite_battle",
+      "text": {
+        "zhs": "更糟的是，连番强攻耗尽了本回合全部能量，长门身周的樱色灵盾薄如蝉翼；强行透支带来的血气反噬让她呼吸猛地一窒，脚下踉跄了半步！",
+        "jpn": "さらに悪いことに、怒涛の強攻で今ターンの霊力は完全に尽き果て、長門を囲む桜色の霊盾は蝉の羽のように薄かった。無理な過負荷による反動が息を詰まらせ、彼女の足元が半歩よろめく！",
+        "eng": "Worse still, that relentless barrage had bled her energy dry for the turn, leaving the sakura-tinted spirit barrier around her paper-thin. The backlash of overexertion choked the breath from her lungs, and her footing faltered half a step!"
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch03_012",
+      "speaker": "nagato",
+      "scene": "spire_act2_elite_battle",
+      "text": {
+        "zhs": "什……？！护甲居然再生了……能量也……糟了，闪避不及——！",
+        "jpn": "なっ……！？装甲が再生しただと……霊力も尽きた……まずい、避けきれん――！",
+        "eng": "Wh—?! Its armor regenerated...?! And my energy is spent... Damn it, I cannot evade in time—!"
+      },
+      "expression": "surprised",
+      "voice": "ch03_012.ogg",
+      "voice_style": "surprised",
+      "voice_reference": "default",
+      "caption": "幼さのある澄んだ少女の声。予想外の事態に短く息を呑んで驚き、すぐ気を引き締める。",
+      "voice_text": "なっ……！？装甲が再生しただと……霊力も尽きた……まずい、避けきれんっ！",
+      "voice_seconds": 8.886
+    },
+    {
+      "id": "ch03_013",
+      "speaker": "narrator",
+      "scene": "spire_act2_elite_battle",
+      "text": {
+        "zhs": "铁骸巨像发出金属摩擦般的狂啸，缠绕紫电的重戟撕裂空气，携着足以劈碎战舰装甲的沛然巨力，朝着失去平衡的长门当头劈落！",
+        "jpn": "鉄骸の巨像が金属の軋むような咆哮を上げ、紫電を纏う重戟が空気を引き裂く。戦艦の装甲すら両断せんばかりの凄まじい威力を乗せ、体勢を崩した長門の頭上へと振り下ろされた！",
+        "eng": "Screaming like grinding steel, the iron colossus swung its lightning-wreathed halberd through the air, bringing enough brute force to cleave battleship armor straight down toward Nagato's exposed head!"
+      },
+      "expression": "normal",
+      "portrait": true,
+      "effect": "crimson_slash"
+    },
+    {
+      "id": "ch03_014",
+      "speaker": "narrator",
+      "scene": "spire_act2_elite_battle",
+      "text": {
+        "zhs": "时间仿佛在一瞬间被拉长。长门睁大金色瞳孔，左手本能地试图抬炮格挡，可受损迟滞的舰装根本来不及回防——",
+        "jpn": "一瞬、時の流れが引き延ばされたかのようだった。長門は金色の瞳を見開き、本能的に左腕の砲身を持ち上げて受け止めようとするが、損傷で鈍った艤装は到底間に合わない――",
+        "eng": "Time seemed to stretch into a single taut instant. Nagato's golden eyes flew wide as her left hand instinctively tried to heave a gun mount up to parry, but her battered rigging sluggishly refused to answer in time—"
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch03_015",
+      "speaker": "narrator",
+      "scene": "spire_act2_elite_battle",
+      "text": {
+        "zhs": "几乎没有经过任何思考，我的身体先于大脑猛冲了出去！",
+        "jpn": "思考が追いつくよりも早く、俺の身体が勝手に飛び出していた！",
+        "eng": "Before a single coherent thought could form, my body lunged ahead of my mind!"
+      },
+      "expression": "normal",
+      "portrait": true,
+      "effect": "shake"
+    },
+    {
+      "id": "ch03_016",
+      "speaker": "commander",
+      "scene": "spire_act2_elite_battle",
+      "text": {
+        "zhs": "长门——让开！！",
+        "jpn": "長門――退けっ！！",
+        "eng": "Nagato—get back!!"
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch03_017",
+      "speaker": "narrator",
+      "scene": "spire_act2_elite_battle",
+      "text": {
+        "zhs": "我一把将娇小的她狠狠推离戟锋正中，自己却借着前冲的惯性侧身迎上！沉重的戟刃擦着肩胛狠狠撕裂海军外套，沿着右侧肋骨划开一道深可见骨的血口，余震将我整个人狠狠砸飞撞在石桥断柱上！",
+        "jpn": "小柄な彼女を戟の軌道から力任せに突き飛ばし、俺自身は踏み込んだ勢いのまま半身で刃を受け止めた！重い戟刃が肩甲骨を掠めて海軍のコートを引き裂き、右の肋骨に沿って骨まで達せんばかりの深い裂傷を刻む。余波の衝撃が俺の身体を石橋の折れた柱へと叩きつけた！",
+        "eng": "I shoved her slight frame clear of the blade's path and threw my own shoulder into the momentum! The heavy edge tore through my naval coat past the shoulder blade, carving a bone-deep gash down my right ribs as the shockwave hurled me crashing into a broken bridge pillar!"
+      },
+      "expression": "normal",
+      "portrait": true,
+      "effect": "heavy_shake"
+    },
+    {
+      "id": "ch03_018",
+      "speaker": "narrator",
+      "scene": "spire_act2_elite_battle",
+      "text": {
+        "zhs": "剧痛如烙铁般炸开，铁锈味的血腥瞬间涌上喉咙。我重重跌坐在碎石里，视线阵阵发黑——可即便意识即将涣散的那一秒，我的左手仍凭着本能，死死按住了左胸内袋里那只白色方盒。",
+        "jpn": "焼き鏝を当てられたような激痛が弾け、鉄錆の匂いが喉元まで込み上げる。瓦礫の中へ崩れ落ち、視界が幾度も暗転する――それでも意識が遠のく刹那、俺の左手は本能のまま、左胸の内ポケットに忍ばせたあの白い小箱を固く押さえ続けていた。",
+        "eng": "White-hot agony detonated across my chest, the iron tang of blood flooding my throat. I slumped hard onto the shattered stone, vision flickering black—yet even as consciousness threatened to slip, my left hand instinctively clamped tight over the little white box inside my breast pocket."
+      },
+      "expression": "normal",
+      "portrait": false,
+      "effect": "shake",
+      "props": [
+        "WhiteBox"
+      ]
+    },
+    {
+      "id": "ch03_019",
+      "speaker": "nagato",
+      "scene": "spire_act2_elite_battle",
+      "text": {
+        "zhs": "指、指挥官——！！！",
+        "jpn": "し、指揮官―――っ！！！",
+        "eng": "C-Commander—!!!"
+      },
+      "expression": "surprised",
+      "effect": "shake",
+      "voice": "ch03_019.ogg",
+      "voice_style": "furious_shout",
+      "voice_reference": "battle",
+      "caption": "幼さのある澄んだ少女の声。大切な相手を傷つけられ激昂し、切迫して力強く叫ぶ。",
+      "voice_text": "し、指揮官、っ！！！",
+      "props": [],
+      "voice_seconds": 2.427
+    },
+    {
+      "id": "ch03_020",
+      "speaker": "narrator",
+      "scene": "spire_act2_elite_battle",
+      "text": {
+        "zhs": "那一声破音的凄厉呼喊，彻底击碎了长门平日里所有的端庄与从容。",
+        "jpn": "声の掠れた悲痛な叫びが、長門の普段の気高さと余裕を粉々に打ち砕いた。",
+        "eng": "That ragged, cracking cry shattered every last vestige of Nagato's usual poise and dignity."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch03_021",
+      "speaker": "narrator",
+      "scene": "spire_act2_elite_battle",
+      "text": {
+        "zhs": "她看着我胸前迅速洇开的刺目鲜红，看着血肉之躯的指挥官为了护住全副武装的「大七战列舰」而倒在冰冷石柱下，双瞳瞬间剧烈收缩，一股近乎撕裂肺腑的剧痛与暴怒直冲天灵！",
+        "jpn": "俺の胸元へ急速に広がる鮮烈な紅を、そして完全武装の「ビッグセブン戦艦」を庇うために生身の指揮官が冷たい石柱の下へ倒れ伏す様を目の当たりにし、彼女の双眸は激しく収縮した。張り裂けんばかりの痛みと激情が、一気に脳天へと突き上げる！",
+        "eng": "Staring at the vivid crimson soaking across my coat—watching a flesh-and-blood Commander collapse against cold stone to shield a fully armed Big Seven battleship—her pupils constricted to pinpricks, and an anguish sharp enough to tear her lungs apart surged into pure, blinding fury!"
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch03_022",
+      "speaker": "nagato",
+      "scene": "spire_act2_elite_battle",
+      "text": {
+        "zhs": "尔等孽畜……竟敢在吾面前伤及指挥官……不可饶恕！！「大舰巨炮」——全火门超载齐射！！给吾化作灰烬吧！！",
+        "jpn": "貴様らごとき妖が……余の目の前で指揮官を傷つけるとは……万死に値する！！「大艦巨砲」――全砲門、臨界斉射！！塵一つ残さず焼き尽くしてくれるっ！！",
+        "eng": "Wretched fiends... to dare spill the Commander's blood before My very eyes... A thousand deaths will not suffice!! \"Big Ships, Big Guns\"—all batteries, critical overdrive salvo!! Turn them to ash—leave not a single speck behind!!"
+      },
+      "expression": "angry",
+      "effect": "sakura_salvo",
+      "voice": "ch03_022.ogg",
+      "voice_style": "furious_shout",
+      "voice_reference": "battle",
+      "caption": "幼さのある澄んだ少女の声。大切な相手を傷つけられ激昂し、切迫して力強く叫ぶ。",
+      "voice_text": "貴様らごときあやかしが……よの目の前で指揮官を傷つけるとは……ばんしにあたいする！！「たいかんきょほう」、ぜんほうもん、りんかいせいしゃ！！塵一つ残さず焼き尽くしてくれるっ！！",
+      "props": [
+        "BigShipsBigGuns"
+      ],
+      "voice_seconds": 17.822
+    },
+    {
+      "id": "ch03_023",
+      "speaker": "narrator",
+      "scene": "spire_act2_elite_battle",
+      "text": {
+        "zhs": "狂暴失控的樱色火雨淹没了整座石桥！长门几乎是以燃尽自身灵力的惨烈打法，在漫天狂舞的炮弹与一道凌厉绝伦的拔刀斩击里，硬生生将三具铁骸精英劈作焦炭。",
+        "jpn": "制御を失った狂暴な桜色の火雨が石橋全体を飲み込んだ！自らの霊力を焼き尽くさんばかりの凄絶な戦い方で、長門は嵐のように降り注ぐ砲弾と研ぎ澄まされた抜刀の一閃により、三体の鉄骸精鋭を文字通り焦土へと叩き斬った。",
+        "eng": "A wild, unbridled tempest of sakura fire swallowed the entire bridge! Fighting as if to burn her own spirit to cinders, Nagato unleashed a storm of shells and one devastating iaido slash, cleaving all three iron constructs into blackened scrap."
+      },
+      "expression": "normal",
+      "portrait": true,
+      "effect": "heavy_shake",
+      "props": []
+    },
+    {
+      "id": "ch03_024",
+      "speaker": "narrator",
+      "scene": "spire_act2_elite_battle",
+      "text": {
+        "zhs": "战斗结束的瞬间，她连舰装都顾不上收起，跌跌撞撞扑跪到我身前，纤细的手颤抖得连按住止血布都在打晃。",
+        "jpn": "戦闘が終わった瞬間、彼女は艤装を解く余裕すらなく、よろめきながら俺の前へ駆け寄って膝をついた。華奢な指先は震えが止まらず、止血の布を押さえる手さえ小刻みに揺れている。",
+        "eng": "The instant the battle ended, she didn't even pause to dismiss her rigging, stumbling forward to drop to her knees beside me—her slender hands trembling so violently she could barely hold the dressing against my wound."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch03_025",
+      "speaker": "nagato",
+      "scene": "spire_act2_elite_battle",
+      "text": {
+        "zhs": "指挥官！振作一点，喂，睁开眼看着吾啊……！这么多血……怎么会流这么多血……！",
+        "jpn": "指揮官！しっかりしろ、おい、目を開けて余を見ろ……！こんなに血が……どうして、こんなにも……！",
+        "eng": "Commander! Stay with me—open your eyes and look at Me...! There is so much blood... Why—how could there be this much...?!"
+      },
+      "expression": "worried",
+      "voice": "ch03_025.ogg",
+      "voice_style": "uneasy",
+      "voice_reference": "default",
+      "caption": "幼さのある澄んだ少女の声。胸の奥の寂しさや不安をこらえながら、少し小さく控えめに話す。",
+      "voice_text": "指揮官！しっかりしろ、おい、目を開けてよを見ろ……！こんなに血が……どうして、こんなにも……！",
+      "voice_seconds": 11.72
+    },
+    {
+      "id": "ch03_026",
+      "speaker": "commander",
+      "scene": "spire_act2_elite_battle",
+      "text": {
+        "zhs": "咳……别慌，没伤到要害……就是皮肉口子深了点，看着吓人……你呢，没被戟风扫到吧？",
+        "jpn": "げほっ……落ち着け、急所は外れてる……ただ傷口が少し深くて見栄えが悪いだけだ……。それよりお前、戟の余波は受けてないな？",
+        "eng": "*Cough*... Easy, it missed anything vital... Just a deep flesh wound, looks worse than it is... What about you—did that halberd clip you?"
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch03_027",
+      "speaker": "narrator",
+      "scene": "spire_act2_elite_battle",
+      "text": {
+        "zhs": "听见我虚弱却还先关心她的话，长门浑身猛地一僵。她的视线缓缓下移，停在了我沾着血迹、却依旧下意识按在左胸内袋上的那只手上。",
+        "jpn": "掠れた声で真っ先に自分を気遣う言葉に、長門の全身がぴたりと強張った。彼女の視線がゆっくりと下がり、血に濡れながらもなお無意識に左胸の内ポケットを押さえている俺の手の上で止まる。",
+        "eng": "At those weak words putting her safety first, Nagato's whole frame went rigid. Her gaze drifted slowly downward, coming to rest on my bloodstained hand—still unconsciously guarding the inside pocket over my left breast."
+      },
+      "expression": "normal",
+      "portrait": true,
+      "props": [
+        "WhiteBox"
+      ]
+    },
+    {
+      "id": "ch03_028",
+      "speaker": "narrator",
+      "scene": "spire_act2_elite_battle",
+      "text": {
+        "zhs": "——哪怕疼得脸色惨白，指挥官护着的依然是那个东西。而身为重樱旗舰的她，却连让指挥官不受擦伤的誓言都在第二天就彻底食言了。",
+        "jpn": "――苦痛に顔面を蒼白に染めながらも、指揮官が守り続けているのはやはりあれなのだ。そして重桜の旗艦たる自分はといえば、指揮官に掠り傷一つ負わせぬという誓いすら、わずか二日目にして無残に破り捨ててしまった。",
+        "eng": "—Even pale with agony, that was still what the Commander protected. And she, the flagship of the Sakura Empire, had shattered her own vow not to let a single scratch touch him on only their second day."
+      },
+      "expression": "normal",
+      "portrait": true,
+      "props": []
+    },
+    {
+      "id": "ch03_029",
+      "speaker": "nagato",
+      "scene": "spire_act2_elite_battle",
+      "text": {
+        "zhs": "……是吾的错。明明汝叫吾先守住……是吾太弱，连一击都斩不断它……才害汝替吾挡了这一戟……",
+        "jpn": "……余のせいだ。お主が守れと言ったのに……余が弱すぎて、一撃で断ち切れなかったから……お主にこんな傷を……。",
+        "eng": "...It is My fault. You told Me to guard first... Because I was too weak to sever it in a single blow... I brought this wound upon you..."
+      },
+      "expression": "worried",
+      "voice": "ch03_029.ogg",
+      "voice_style": "whisper",
+      "voice_reference": "default",
+      "caption": "幼さのある澄んだ少女の声。誰もいない闇の中で、自分を責めるように小さく静かにつぶやく。",
+      "voice_text": "……よのせいだ。おぬしが守れと言ったのに……よが弱すぎて、一撃で断ち切れなかったから……おぬしにこんな傷を……。",
+      "voice_seconds": 14.557
+    },
+    {
+      "id": "ch03_030",
+      "speaker": "narrator",
+      "scene": "spire_act2_camp",
+      "text": {
+        "zhs": "强撑着挪到二层中段的废弃石窟营火时，天色一样的塔顶幽光早已暗沉下去。",
+        "jpn": "痛みを堪えて第二層中ほどの廃石窟にある焚き火まで辿り着いた頃には、空模様のように揺らめいていた塔頂の幽光もすっかり暗く沈んでいた。",
+        "eng": "By the time we limped to an abandoned cavern campfire midway through the second floor, the eerie, sky-like glow high in the Spire had dimmed to near darkness."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch03_031",
+      "speaker": "narrator",
+      "scene": "spire_act2_camp",
+      "text": {
+        "zhs": "长门沉默地用急救绷带替我清理伤口、敷上从补给箱里翻出的止血草药。她的动作极轻，仿佛怕碰疼我半分，可缠绕绷带的指尖却一直冰凉得吓人。",
+        "jpn": "長門は無言のまま応急包帯で傷口を拭き取り、補給箱から見つけた止血の薬草を当てていく。少しも痛ませまいとするかのように手つきはどこまでも優しかったが、包帯を巻く指先は気味が悪いほど冷え切っていた。",
+        "eng": "Nagato cleaned my wound in silence and dressed it with styptic herbs scavenged from a supply crate. Her touch was feather-light, as though terrified of hurting me even a fraction more—yet the fingertips winding the bandages were frighteningly ice-cold."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch03_032",
+      "speaker": "narrator",
+      "scene": "spire_act2_camp",
+      "text": {
+        "zhs": "自离开石桥起，她便再没有像昨天那样端着威严架子斗嘴，也没再说过一句多余的话，只是死死咬着下唇，黑色狐耳垂得低低的。",
+        "jpn": "石橋を離れてからというもの、彼女は昨日のように威厳を気取って軽口を叩くことも、余計な一言を漏らすこともなく、ただ下唇を強く噛み締め、黒い狐耳を力なく垂れ下げていた。",
+        "eng": "Ever since leaving the bridge, she hadn't put on her haughty flagship banter as she had yesterday, nor spoken a single unnecessary word—only biting her lower lip hard, her black fox ears drooping low."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch03_033",
+      "speaker": "commander",
+      "scene": "spire_act2_camp",
+      "text": {
+        "zhs": "绷带打完最后一个结，我看她低着头肩膀微微发紧，伸出没受伤的左手，轻轻碰了碰她的手背。",
+        "jpn": "包帯の最後の結び目を終え、俯いたまま肩を小さく強張らせている彼女を見て、俺は怪我をしていない左手を伸ばし、その手の甲にそっと触れた。",
+        "eng": "As she tied off the last knot of the bandage, I saw her head bowed and her shoulders drawn tight; reaching out with my uninjured left hand, I gently brushed the back of hers."
+      },
+      "expression": "normal",
+      "choices": [
+        {
+          "zhs": "「别这么自责了，长门。战场上哪有百分百不出错的？再说，昨天不是说好你的后背归我守吗？」",
+          "jpn": "「そんなに自分を責めるな、長門。戦場で一度も過ちを犯さない者なんていない。それに昨日、お前の背中は俺が守るって約束しただろう？」",
+          "eng": "\"Don't beat yourself up like that, Nagato. Nobody fights without making a mistake on the battlefield. Besides—didn't we agree yesterday that I've got your back?\""
+        },
+        {
+          "zhs": "「放心，这点皮外伤养一晚就能走。下次听我的节奏一起打，我们俩谁也不用一个人硬扛。」",
+          "jpn": "「安心しろ、この程度の傷なら一晩休めば歩ける。次は俺のリズムに合わせて一緒に戦おう。二人とも、一人で無理に背負い込む必要はないんだ」",
+          "eng": "\"Don't worry, a flesh wound like this will hold up fine after a night's rest. Next time we'll match each other's rhythm—neither of us has to shoulder everything alone.\""
+        }
+      ]
+    },
+    {
+      "id": "ch03_034",
+      "speaker": "narrator",
+      "scene": "spire_act2_camp",
+      "text": {
+        "zhs": "我本意是想宽慰她，让她卸下心头那块沉重的石头。可没料到，手指刚一触及她的手背，长门却像被滚烫的炭火灼了一下，猛地抽回了手！",
+        "jpn": "彼女の心を少しでも軽くしてやりたくての行動だった。しかし思いもよらず、指先が手の甲に触れた瞬間、長門は焼けた炭火にでも弾かれたかのように、激しくその手を引っ込めた！",
+        "eng": "I only meant to ease her mind and lift some of that crushing weight off her chest. Yet the moment my fingers touched her skin, Nagato recoiled as if scalded by white-hot embers, snatching her hand back!"
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch03_035",
+      "speaker": "nagato",
+      "scene": "spire_act2_camp",
+      "text": {
+        "zhs": "……别碰吾。吾不需要汝的宽慰。",
+        "jpn": "……触れるな。お主の慰めなど、余には不要だ。",
+        "eng": "...Do not touch Me. I have no need of your pitying comfort."
+      },
+      "expression": "worried",
+      "voice": "ch03_035.ogg",
+      "voice_style": "cold_pride",
+      "voice_reference": "dignified",
+      "caption": "幼さのある澄んだ少女の声。意地を張って少し硬く冷ややかな口調で突き放すように話す。",
+      "voice_text": "……触れるな。おぬしの慰めなど、よには不要だ。",
+      "voice_seconds": 5.51
+    },
+    {
+      "id": "ch03_036",
+      "speaker": "commander",
+      "scene": "spire_act2_camp",
+      "text": {
+        "zhs": "长门……？",
+        "jpn": "長門……？",
+        "eng": "Nagato...?"
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch03_037",
+      "speaker": "narrator",
+      "scene": "spire_act2_camp",
+      "text": {
+        "zhs": "她猛地站起身背对着我，红白巫女袖下的拳头攥得指节发白。火光在她脚边拉出一道孤单而僵硬的影子。",
+        "jpn": "彼女は勢いよく立ち上がって俺に背を向け、紅白の巫女袖の下で指の関節が白くなるほど拳を握り締めた。焚き火の光が、その足元に孤独で硬直した影を長く落とす。",
+        "eng": "She rose abruptly and turned her back to me, fists clenched inside her red-and-white shrine maiden sleeves until her knuckles turned white. Firelight stretched a rigid, solitary shadow across the stone at her feet."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch03_038",
+      "speaker": "nagato",
+      "scene": "spire_act2_camp",
+      "text": {
+        "zhs": "「哪有不出错的」……哼，说得何等轻巧。若是大和在这里，若是港区其他更强大的战舰在这里，会愚蠢到连一道铁骸护甲都轰不穿、还要一个没有舰装的人类替她挡刀么？！",
+        "jpn": "「間違うこともある」……ふん、よくも気安く言えたものだな。大和がこの場におれば、母港の他の強き艦たちであれば、装甲一つ貫けず生身の人間を盾にするような醜態を晒したか！？",
+        "eng": "\"Everyone makes mistakes\"... Hmph, how lightly you say it. Had Yamato been here—had any of the stronger ships of our home port stood in My place—would they have disgraced themselves by failing to pierce a single plate of armor, hiding behind a flesh-and-blood human as their shield?!"
+      },
+      "expression": "normal",
+      "voice": "ch03_038.ogg",
+      "voice_style": "cold_pride",
+      "voice_reference": "dignified",
+      "caption": "幼さのある澄んだ少女の声。意地を張って少し硬く冷ややかな口調で突き放すように話す。",
+      "voice_text": "「間違うこともある」……ふん、よくも気安く言えたものだな。やまとがこの場におれば、母港の他の強き艦たちであれば、装甲一つ貫けず生身の人間を盾にするようなしゅうたいを晒したか！？",
+      "voice_seconds": 19.24
+    },
+    {
+      "id": "ch03_039",
+      "speaker": "commander",
+      "scene": "spire_act2_camp",
+      "text": {
+        "zhs": "长门！你在胡说什么——我从来没有拿你和任何人比过！",
+        "jpn": "長門！何を馬鹿なことを――俺がお前を他の誰かと比べたことなど一度もない！",
+        "eng": "Nagato! What are you talking about—I have never once compared you to anyone else!"
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch03_040",
+      "speaker": "nagato",
+      "scene": "spire_act2_camp",
+      "text": {
+        "zhs": "够了！汝受了伤，失血过多便早些闭眼休息，别再费口舌敷衍吾！",
+        "jpn": "もうよい！お主は傷を負っているのだ、余計な口を利かず早く休め！",
+        "eng": "Enough! You are wounded—save your breath and get some rest!"
+      },
+      "expression": "worried",
+      "voice": "ch03_040.ogg",
+      "voice_style": "cold_pride",
+      "voice_reference": "dignified",
+      "caption": "幼さのある澄んだ少女の声。意地を張って少し硬く冷ややかな口調で突き放すように話す。",
+      "voice_text": "もうよい！おぬしは傷を負っているのだ、よけいな口を利かず早く休め！",
+      "voice_seconds": 7.441
+    },
+    {
+      "id": "ch03_041",
+      "speaker": "narrator",
+      "scene": "spire_act2_camp",
+      "text": {
+        "zhs": "她的声音高了半度，尾音却藏不住一丝极细微的颤抖。她不敢回头——因为她知道只要一回头，自己眼眶里那点憋得发酸的狼狈就会彻底藏不住。",
+        "jpn": "声の調子が半音上がったものの、語尾に滲む微かな震えまでは隠しきれなかった。彼女は振り返ることができない――振り返れば最後、目元に堪えた滲む涙と惨めさが、すべて露わになってしまいそうだったから。",
+        "eng": "Her voice rose a pitch sharper, yet couldn't quite hide the razor-thin tremor at its edge. She dared not turn around—knowing that if she did, the stinging helplessness welling at the corners of her eyes would betray her completely."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch03_042",
+      "speaker": "nagato",
+      "scene": "spire_act2_camp",
+      "text": {
+        "zhs": "今夜由吾全权守夜。汝安心睡下便是——从明日起，吾绝不会再让任何敌人的锋刃靠近汝三步之内。",
+        "jpn": "今宵の寝ずの番は余が引き受ける。お主は黙って眠れ――明日からは、いかなる敵の刃もお主から三歩以内には決して近づけぬ。",
+        "eng": "I shall keep watch alone tonight. Say no more and sleep—from tomorrow onward, no enemy's blade shall ever come within three paces of you again."
+      },
+      "expression": "normal",
+      "voice": "ch03_042.ogg",
+      "voice_style": "dignified",
+      "voice_reference": "dignified",
+      "caption": "幼さのある澄んだ少女の声。古風で威厳ある重桜の旗艦として、落ち着いて堂々と話す。",
+      "voice_text": "今宵のねずのばんはよが引き受ける。おぬしは黙って眠れ、明日からは、いかなる敵の刃もおぬしから三歩以内には決して近づけぬ。",
+      "voice_seconds": 13.92
+    },
+    {
+      "id": "ch03_043",
+      "speaker": "narrator",
+      "scene": "spire_act2_camp",
+      "text": {
+        "zhs": "说完，她甚至没有像昨晚那样卸下舰装，而是穿着全套沉重冰冷的钢铁舰装，径直走到洞口阴影里抱臂伫立。",
+        "jpn": "そう言い残すと、彼女は昨夜のように艤装を解くことすらせず、重く冷たい鋼鉄の艤装をすべて身に纏ったまま、洞窟の入り口の暗がりへと歩み寄り腕を組んで立ち尽くした。",
+        "eng": "With that, she didn't even unequip her rigging as she had the night before; still clad in every pound of cold, heavy steel, she walked straight into the shadows at the cavern mouth and stood there with her arms folded."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch03_044",
+      "speaker": "narrator",
+      "scene": "spire_act2_camp",
+      "text": {
+        "zhs": "我想起身追上去拉住她好好谈一谈，可肋骨处一阵尖锐的撕裂痛骤然袭来，止血药里带着的镇痛昏沉也顺着失血后的虚弱席卷了神经。",
+        "jpn": "立ち上がって追いかけ、彼女を引き留めてきちんと話し合おうとしたが、脇腹に鋭い裂痛が走り、止血薬に含まれた鎮痛の眠気も失血の虚脱感とともに一気に神経を覆い尽くした。",
+        "eng": "I tried to push myself up and go after her to talk things through, but a stabbing jolt tore through my ribs, and the sedative haze in the herbs washed over my blood-drained nerves."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch03_045",
+      "speaker": "commander",
+      "scene": "spire_act2_camp",
+      "text": {
+        "zhs": "长门……明天醒来，我们必须好好聊聊。不要一个人钻牛角尖……",
+        "jpn": "長門……明日の朝起きたら、ちゃんと話し合おう。一人で抱え込むなよ……",
+        "eng": "Nagato... When we wake up tomorrow, we're talking this out. Don't lock yourself inside your own head..."
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch03_046",
+      "speaker": "narrator",
+      "scene": "spire_act2_camp",
+      "text": {
+        "zhs": "昏暗中，洞口那道纤细却强挺得笔直的身影没有回答。失血后的倦意终究沉沉压下，我的呼吸在火光摇曳间渐渐放缓。",
+        "jpn": "薄暗がりの中、入り口に凛と背筋を伸ばして立つ華奢な人影からの返事はなかった。やがて失血による深い倦怠が抗いがたく押し寄せ、俺の呼吸は揺れる火明かりの中でゆっくりと穏やかになっていった。",
+        "eng": "Out in the dimness, the slender figure holding herself ramrod-straight at the entrance gave no reply. Heavy exhaustion from the blood loss finally dragged me under, my breathing slowing in the flicker of the dying fire."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch03_047",
+      "speaker": "narrator",
+      "scene": "spire_act2_camp_midnight",
+      "text": {
+        "zhs": "不知过了多久。营火已经缩成一捧暗红微光，石窟里只剩下我略显沉重却平稳的呼吸声。",
+        "jpn": "どれほどの時が過ぎただろうか。焚き火はすでにひと握りの暗い燠火へと縮み、石窟にはやや重くも規則正しい俺の寝息だけが残っていた。",
+        "eng": "Hours slipped by. The campfire had dwindled to a fistful of dull crimson embers, leaving only my heavy, steady breathing inside the cavern."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch03_048",
+      "speaker": "narrator",
+      "scene": "spire_act2_camp_midnight",
+      "text": {
+        "zhs": "一直站在洞口一动不动的长门，终于缓缓转过身来。她静静看了一眼石壁旁包着渗血绷带的我，目光又一次落回我胸前微微隆起的那只白色方盒轮廓上。",
+        "jpn": "入り口で微動だにせず立ち尽くしていた長門が、ついにゆっくりと振り返った。岩壁の傍らで血の滲む包帯を巻かれて眠る俺を一瞥し、その視線は再び胸元にわずかに浮かび上がる白い小箱の輪郭へと落ちる。",
+        "eng": "Nagato, motionless at the cavern mouth for hours, finally turned slowly around. She looked quietly at me sleeping against the rock wall in blood-seeping bandages—and once more, her gaze fell upon the faint outline of the little white box resting over my chest."
+      },
+      "expression": "normal",
+      "portrait": true,
+      "props": [
+        "WhiteBox"
+      ]
+    },
+    {
+      "id": "ch03_049",
+      "speaker": "nagato",
+      "scene": "spire_act2_camp_midnight",
+      "text": {
+        "zhs": "……真没用啊，长门。嘴上喊着重樱旗舰、喊着「BIG SEVEN」，结果连最重要的人都护不住……",
+        "jpn": "……本当に情けないな、長門。重桜の旗艦だの「ビッグセブン」だのと豪語しておきながら、一番大切な者すら守れぬとは……。",
+        "eng": "...How truly pathetic you are, Nagato. Boasting of being the Sakura Empire's flagship, one of the \"Big Seven\"—and yet you cannot even protect the one person who matters most..."
+      },
+      "expression": "worried",
+      "voice": "ch03_049.ogg",
+      "voice_style": "whisper",
+      "voice_reference": "default",
+      "caption": "幼さのある澄んだ少女の声。誰もいない闇の中で、自分を責めるように小さく静かにつぶやく。",
+      "voice_text": "……本当に情けないな、ながと。じゅうおうの旗艦だの「ビッグセブン」だのと豪語しておきながら、一番大切な者すら守れぬとは……。",
+      "props": [],
+      "voice_seconds": 13.593
+    },
+    {
+      "id": "ch03_050",
+      "speaker": "nagato",
+      "scene": "spire_act2_camp_midnight",
+      "text": {
+        "zhs": "如果吾再弱下去……不仅无法带汝活着走出这座塔，甚至……连站在汝身旁的资格，都要彻底失去吧。",
+        "jpn": "これ以上、余が弱いままでいては……お主を生きて塔の外へ連れ出すどころか、隣に立つ資格すら失ってしまう……。",
+        "eng": "If I remain this weak any longer... forget leading you out of this Spire alive—I will lose even the right to stand beside you..."
+      },
+      "expression": "worried",
+      "voice": "ch03_050.ogg",
+      "voice_style": "whisper",
+      "voice_reference": "default",
+      "caption": "幼さのある澄んだ少女の声。誰もいない闇の中で、自分を責めるように小さく静かにつぶやく。",
+      "voice_text": "これ以上、よが弱いままでいては……おぬしを生きて塔の外へ連れ出すどころか、隣に立つ資格すら失ってしまう……。",
+      "voice_seconds": 12.707
+    },
+    {
+      "id": "ch03_051",
+      "speaker": "narrator",
+      "scene": "spire_act2_camp_midnight",
+      "text": {
+        "zhs": "她悄悄按了按右鬓的金色发饰，可这一次，那熟悉的金属触感非但没能让她镇定下来，反而冰得让她指尖发颤。",
+        "jpn": "彼女は右のこめかみの金の髪飾りにそっと指を添えたが、今回ばかりは馴染み深い金属の感触も心を落ち着かせるどころか、指先が震えるほど冷たく感じられた。",
+        "eng": "She pressed a quiet hand to the golden hair ornament at her right temple, yet this time the familiar touch of metal brought no calm—only a chill so sharp her fingertips trembled."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch03_052",
+      "speaker": "narrator",
+      "scene": "spire_act2_camp_midnight",
+      "text": {
+        "zhs": "为了平复翻涌如沸的自责与烦躁，她放轻脚步走出洞口几丈，打算顺着走廊巡查一下前方的岔路。",
+        "jpn": "煮えたぎるような自責と焦燥を鎮めようと、彼女は足音を殺して洞窟の外へ数丈ほど歩み出し、廊下の先の分岐を見回ることにした。",
+        "eng": "Hoping to quiet the seething self-reproach and agitation within her, she stepped silently out past the cavern threshold to scout the corridor forks ahead."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch03_053",
+      "speaker": "narrator",
+      "scene": "vakuu_shadow_alcove",
+      "text": {
+        "zhs": "刚拐过一处布满蛛网的拱门，走廊尽头的浓雾忽然如帷幕般无声向两侧分开。",
+        "jpn": "蜘蛛の巣が張り巡らされたアーチを曲がった途端、廊下の奥に立ち込めていた濃霧が、幕を引くように音もなく左右へと割れた。",
+        "eng": "The instant she rounded a cobweb-draped archway, the thick mist choking the far end of the corridor parted silently to either side like velvet curtains."
+      },
+      "expression": "normal",
+      "portrait": false,
+      "effect": "dark"
+    },
+    {
+      "id": "ch03_054",
+      "speaker": "narrator",
+      "scene": "vakuu_shadow_alcove",
+      "text": {
+        "zhs": "没有怪物嘶吼，没有杀意逼人。蛛网垂挂的暗红石室里堆满晃眼的金币与成排墨水瓶，空气中浮起一缕优雅得近乎诡异的羊皮纸墨香。",
+        "jpn": "魔物の咆哮も、迫りくる殺気もない。蜘蛛の糸が垂れる暗い紅の石室には眩い金貨の山と整然と並ぶインク瓶が積み上げられ、宙には不気味なほど気品ある羊皮紙と墨の香りが漂っていた。",
+        "eng": "There was no monstrous roar, no crushing bloodlust. Inside the cobweb-hung crimson stone alcove lay glittering mounds of gold coins and neat rows of inkwells, the air perfumed with the eerily refined scent of parchment and fresh ink."
+      },
+      "expression": "normal",
+      "portrait": false
+    },
+    {
+      "id": "ch03_055",
+      "speaker": "narrator",
+      "scene": "vakuu_shadow_alcove",
+      "text": {
+        "zhs": "一尊蓝肤四目、头生粗壮弯角、身后舒展着庞大暗红蝠翼、颈间串着数枚金冠的巨型恶魔，正咧开满口尖牙、手按一卷巨大的羊皮契约，朝她兴味盎然地歪过头来。",
+        "jpn": "青い肌に四つの眼、太く曲がった角を戴き、背に巨大な暗紅の蝙蝠翼を広げ、首元には幾つもの金の冠を連ねた巨体の悪魔が――鋭い牙を覗かせて口元を歪め、巨大な羊皮紙の契約書に手を添えたまま、興味深そうに彼女へ首を傾げていた。",
+        "eng": "A towering demon—blue-skinned and four-eyed, crowned with thick curved horns, vast dark-crimson bat wings unfurled behind him and golden crowns strung heavy around his neck—grinned wide with needle-sharp fangs, one hand resting atop an enormous parchment scroll as he tilted his head toward her in keen amusement."
+      },
+      "expression": "normal",
+      "portrait": false
+    },
+    {
+      "id": "ch03_056",
+      "speaker": "vakuu",
+      "scene": "vakuu_shadow_alcove",
+      "text": {
+        "zhs": "哦呀，深夜独自徘徊的重樱小神子……真是令人心碎的狼狈模样呢。连炮管上的血腥味都没擦干净，就被自己的无能折磨得睡不着觉了么？",
+        "jpn": "おや、こんな夜更けに独りで彷徨う重桜の小さな神子殿……実に胸が痛むほど惨めなお姿ですこと。砲身にこびりついた血の匂いすら拭えぬまま、己の無力さに苛まれて眠れずにいるのですか？",
+        "eng": "Oh, my. The little shrine maiden of the Sakura Empire, wandering alone at this hour... What a heartbreakingly wretched sight. Not even the scent of blood wiped from your barrels, yet already kept awake by the torment of your own inadequacy?"
+      },
+      "expression": "normal",
+      "portrait": false
+    },
+    {
+      "id": "ch03_057",
+      "speaker": "nagato",
+      "scene": "vakuu_shadow_alcove",
+      "text": {
+        "zhs": "谁？！藏头露尾的妖邪，报上名来！",
+        "jpn": "何者だっ！？闇に潜む妖め、名を名乗れ！",
+        "eng": "Who goes there?! Lurking fiend of the shadows—state your name!"
+      },
+      "expression": "surprised",
+      "effect": "shake",
+      "voice": "ch03_057.ogg",
+      "voice_style": "battle",
+      "voice_reference": "battle",
+      "caption": "幼さのある澄んだ少女の声。戦場の旗艦として凛と力強く命じる。鋭く明瞭に。",
+      "voice_text": "何者だっ！？闇に潜むあやかしめ、名を名乗れ！",
+      "voice_seconds": 4.997
+    },
+    {
+      "id": "ch03_058",
+      "speaker": "narrator",
+      "scene": "vakuu_shadow_alcove",
+      "text": {
+        "zhs": "长门瞬间抬炮瞄准，樱色灵光在炮口急促闪烁。可那阴影里的存在丝毫不见慌张，反而像是欣赏一场精妙戏剧般轻轻鼓了两下掌。",
+        "jpn": "長門は即座に砲身を構え、砲口に桜色の霊光を激しく明滅させた。だが闇の主は動じる様子など微塵もなく、むしろ見事な芝居を鑑賞するかのように軽く二度拍手してみせた。",
+        "eng": "Nagato snapped her guns up in an instant, sakura spirit-light flickering sharply at the muzzles. Yet the figure in the shadows betrayed not a shred of alarm—instead giving two light, appreciative claps, as if applauding a fine play."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch03_059",
+      "speaker": "vakuu",
+      "scene": "vakuu_shadow_alcove",
+      "text": {
+        "zhs": "别这么紧张，我可不是那些只知道挥舞骨棒的粗鲁怪物。我是瓦库——这座高塔里最讲道理、也最守信用的「第一个恶魔」。",
+        "jpn": "そう身構えないでください。私は骨棒を振り回すだけの野蛮な化け物とは違います。ヴァクー――この塔で最も話が分かり、最も信義を重んじる「最初の悪魔」でございますよ。",
+        "eng": "Now, now, no need to bristle. I am hardly one of those brutish beasts who know only how to swing a bone club. I am Vakuu—the First Demon, and easily the most reasonable, contract-abiding gentleman in this Spire."
+      },
+      "expression": "normal",
+      "portrait": false
+    },
+    {
+      "id": "ch03_060",
+      "speaker": "vakuu",
+      "scene": "vakuu_shadow_alcove",
+      "text": {
+        "zhs": "我刚才一直在看呢。看你拼尽全力挥出那几轮可怜的炮火，看你眼睁睁看着那个人类替你挨了一戟，看你嘴上强撑着「吾乃旗舰」，心底却怕得发抖——怕自己不够强，怕一旦回去，你就会像把旗舰位子让出去那次一样，被轻轻丢在身后。",
+        "jpn": "先ほどからずっと拝見しておりましたよ。懸命に放ったあの哀れな斉射も、あの人間が貴女の身代わりに戟を受けるのをただ見ているしかなかった瞬間も。「余は旗艦なり」と虚勢を張りながら、心の奥では震え上がっている――己の弱さゆえに、かつて旗艦の座を譲ったあの時のように、戻った途端にそっと置き去りにされるのではないかと怯えているのですよね？",
+        "eng": "I was watching, you know. Watching those pitiful salvos you strained to loose, watching you stand helpless as that human took a halberd blow in your stead. Clinging to \"I am the flagship\" while trembling inside—terrified that you aren't strong enough, terrified that the moment you return, you'll be quietly left behind all over again, just like the day you yielded your flagship's post."
+      },
+      "expression": "normal",
+      "portrait": false
+    },
+    {
+      "id": "ch03_061",
+      "speaker": "nagato",
+      "scene": "vakuu_shadow_alcove",
+      "text": {
+        "zhs": "住口！！你这恶魔休得窥探吾之心念！！再敢多说半句，吾立刻将你轰成齑粉！",
+        "jpn": "黙れっ！！悪魔風情が余の心を覗き見るな！！これ以上戯言を吐くなら、今すぐ灰にしてくれるっ！",
+        "eng": "Silence!! A mere demon dares peer into My heart?! Utter one more word of filth and I will blast you into cinders right where you stand!!"
+      },
+      "expression": "angry",
+      "voice": "ch03_061.ogg",
+      "voice_style": "furious_shout",
+      "voice_reference": "battle",
+      "caption": "幼さのある澄んだ少女の声。大切な相手を傷つけられ激昂し、切迫して力強く叫ぶ。",
+      "voice_text": "黙れっ！！悪魔風情がよの心を覗き見るな！！これ以上ざれごとを吐くなら、今すぐ灰にしてくれるっ！",
+      "voice_seconds": 11.017
+    },
+    {
+      "id": "ch03_062",
+      "speaker": "narrator",
+      "scene": "vakuu_shadow_alcove",
+      "text": {
+        "zhs": "长门的手在抖。不是怕他的威胁，而是被这个素未谋面的恶魔一针见血地剖开了最血淋淋的伤口。",
+        "jpn": "長門の手が震えていた。悪魔の脅しに怯えたからではない――見知らぬはずのこの存在に、最も生々しい心の傷口を容赦なく抉り出されたからだった。",
+        "eng": "Nagato's hands were shaking. Not out of fear of his threats, but because this stranger of a demon had driven a scalpel straight into her rawest, bleeding wound."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch03_063",
+      "speaker": "vakuu",
+      "scene": "vakuu_shadow_alcove",
+      "text": {
+        "zhs": "轰成齑粉？呵……靠你现在这点连二层铁骸都打不穿的火力么？明天就是三层的门户了，那里的怪物可比刚才那只残忍十倍。下一次，那位指挥官替你挡的，可就不只是肋骨上一道伤口了哦？",
+        "jpn": "灰にする、ですか？ふふ……二層の鉄骸すら貫けぬその貧弱な火力で？明日はいよいよ三層の門前――あそこの化け物は先ほどの十倍は残酷ですよ。次に指揮官殿が貴女の盾となる時は、脇腹の裂傷ひとつでは済みませんことよ？",
+        "eng": "Reduce me to ash? Heh... with firepower that couldn't even pierce a second-floor iron construct? Tomorrow brings the threshold of the third floor, where the monsters are ten times crueler than that thing. Next time your Commander steps in front of a blade for you, it won't stop at a gash across the ribs, now will it?"
+      },
+      "expression": "normal",
+      "portrait": false
+    },
+    {
+      "id": "ch03_064",
+      "speaker": "narrator",
+      "scene": "vakuu_shadow_alcove",
+      "text": {
+        "zhs": "这一句话如同一盆冰水，瞬间浇灭了长门炮口上所有虚张声势的怒火。她的手指僵在半空，金色的瞳孔微微发颤。",
+        "jpn": "その一言は氷水を浴びせられたかのように、長門の砲口に灯っていた虚勢の怒火を一瞬で消し去った。彼女の指は宙で凍りつき、金色の瞳が微かに揺らぐ。",
+        "eng": "Those words fell like a bucket of ice water, snuffing out every blustering spark of wrath at her gun muzzles. Her fingers froze midair, her golden pupils quivering faintly."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch03_065",
+      "speaker": "vakuu",
+      "scene": "vakuu_shadow_alcove",
+      "text": {
+        "zhs": "何必那么辛苦呢？只需付出小小代价，你就可以拥有我的更多力量。",
+        "jpn": "なぜ、そのように苦しむ必要がありましょう？ほんの些細な代償を払うだけで、貴女は私のさらなる力を手に入れられるのです。",
+        "eng": "Why put yourself through such torment? For just a modest price, you could wield so much more of my power."
+      },
+      "expression": "normal",
+      "portrait": false
+    },
+    {
+      "id": "ch03_066",
+      "speaker": "narrator",
+      "scene": "vakuu_shadow_alcove",
+      "text": {
+        "zhs": "瓦库优雅地打了个响指。手下那卷流淌着漆黑墨焰与金红古文的巨幅羊皮契约轰然铺展，同时，一对泛着妖异血光的赤红宝石耳环悬浮在了契约签名线正上方。",
+        "jpn": "ヴァクーが優雅に指を鳴らす。その手元にあった、漆黒の墨炎と金紅の古文字が脈打つ巨大な羊皮紙の契約書が轟然と広がり、同時に、妖しい血光を帯びた一対の真紅の宝石イヤリングが署名欄の真上にふわりと浮かび上がった。",
+        "eng": "Vakuu snapped his fingers with effortless grace. Beneath his hand, the vast parchment scroll surged open, seething with pitch-black ink-flame and crimson-gold runes, while a pair of blood-red ruby earrings hovered suspended directly above the signature line, gleaming with an uncanny luminescence."
+      },
+      "expression": "normal",
+      "portrait": false,
+      "effect": "dark_pact",
+      "props": [
+        "WhisperingEarring"
+      ]
+    },
+    {
+      "id": "ch03_067",
+      "speaker": "vakuu",
+      "scene": "vakuu_shadow_alcove",
+      "text": {
+        "zhs": "把你自己交给我，你就能变得和我一样万众畏惧。漆黑的神威之火会替你燃尽塔内一切挡路的孽障——从此以后，再也不会有怪物敢靠近他半步，也不会有任何人敢小觑你分毫。",
+        "jpn": "貴女自身を私に委ねれば、私と同じように万人に畏れられる存在となれます。漆黒の神威の炎が、塔内で道を阻む障りを残らず焼き尽くしましょう――これより先、彼に半歩たりとも近づく魔物はいなくなり、貴女を侮る者も誰一人いなくなります。",
+        "eng": "Give yourself to me, and you shall become as feared as I am. Pitch-black flames of divine might will incinerate every abomination in this Spire that dares bar your path—never again will a monster come within half a step of him, nor will a single soul dare look down on you."
+      },
+      "expression": "normal",
+      "portrait": false,
+      "props": [
+        "WhisperingEarring"
+      ]
+    },
+    {
+      "id": "ch03_068",
+      "speaker": "nagato",
+      "scene": "vakuu_shadow_alcove",
+      "text": {
+        "zhs": "……恶魔的交易从不免费。说出你的代价。",
+        "jpn": "……悪魔の取引にただのものなどない。代償を申せ。",
+        "eng": "...A demon's bargain is never given for free. Name your price."
+      },
+      "expression": "worried",
+      "voice": "ch03_068.ogg",
+      "voice_style": "uneasy",
+      "voice_reference": "default",
+      "caption": "幼さのある澄んだ少女の声。胸の奥の寂しさや不安をこらえながら、少し小さく控えめに話す。",
+      "voice_text": "……悪魔の取引にただのものなどない。代償を申せ。",
+      "voice_seconds": 5.914
+    },
+    {
+      "id": "ch03_069",
+      "speaker": "vakuu",
+      "scene": "vakuu_shadow_alcove",
+      "text": {
+        "zhs": "多么聪明又果决的小旗舰呀。条款白纸黑字写得清清楚楚：我借你足以横扫高塔的「墨染神威」，外加这枚为你加速灵力运转的「低语耳环」——",
+        "jpn": "なんと聡明で潔い小さな旗艦でしょう。条項は白紙に黒々と明記されております――私からは塔を席巻するに足る「墨染めの神威」と、霊力の巡りを加速させるこの「囁きのイヤリング」をお貸しいたしましょう。",
+        "eng": "What a clever, decisive little flagship you are. The terms are laid out in crisp black and white: I shall lend you the Ink-Stained Might to sweep this Spire clean, together with this Whispering Earring to quicken the flow of your spirit—"
+      },
+      "expression": "normal",
+      "portrait": false,
+      "props": [
+        "WhisperingEarring"
+      ]
+    },
+    {
+      "id": "ch03_070",
+      "speaker": "vakuu",
+      "scene": "vakuu_shadow_alcove",
+      "text": {
+        "zhs": "作为等价交换，你只需将「重樱旗舰之权柄与自身归属」暂押于我名下，并在每场交锋伊始，容许我替你接管第一轮的战术起手。听上去……是不是划算得令人难以拒绝？",
+        "jpn": "等価交換として、貴女には「重桜旗艦の権柄と己が身の帰属」を仮に私の名義へ預けていただき、各戦の初手――最初の一巡の采配のみ、私にお任せいただくだけ。いかがです……断り難いほど破格の好条件ではありませんか？",
+        "eng": "And in fair exchange, you need only place \"the authority of the Sakura Empire's flagship and the title to your person\" in temporary escrow under my name, and permit me to assume tactical command of your opening salvo at the start of every battle. Tell me... doesn't that sound almost too generous to refuse?"
+      },
+      "expression": "normal",
+      "portrait": false,
+      "props": [
+        "WhisperingEarring"
+      ]
+    },
+    {
+      "id": "ch03_071",
+      "speaker": "narrator",
+      "scene": "vakuu_shadow_alcove",
+      "text": {
+        "zhs": "悬浮的羊皮纸上密密麻麻浮现着数不清的暗金小字。瓦库用袖口微不可察地遮掩了末尾几行关于「违约彻底奴役」与「强制执行最优毁灭」的细则，只把最上方诱人的「赋予无上神威」亮得熠熠生辉。",
+        "jpn": "宙に浮かぶ羊皮紙には、数え切れぬほどの暗い金文字がびっしりと浮かび上がっていた。ヴァクーは袖口で末尾の数行――「違約時の完全隷属」や「最適なる破滅の強制執行」に関する細則をさりげなく覆い隠し、最上段に輝く甘美な「無上の神威付与」の一文だけを眩いばかりに照らし出していた。",
+        "eng": "Countless lines of tiny dark-gold script swarmed across the floating parchment. With an imperceptible sweep of his cuff, Vakuu veiled the bottommost clauses—those detailing \"total subjugation upon default\" and \"mandatory execution of optimal annihilation\"—leaving only the seductive header, \"Bestowal of Supreme Divine Might,\" shining brilliantly at the top."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch03_072",
+      "speaker": "narrator",
+      "scene": "vakuu_shadow_alcove",
+      "text": {
+        "zhs": "长门死死盯着那卷燃烧黑炎的契约。她当然记得第一层地图边角上刻着的那句警告——「勿听恶魔之低语，勿签无底之契」。",
+        "jpn": "長門は黒炎を纏うその契約書をじっと睨みつけた。第一層の地図の片隅に刻まれていたあの警告――「悪魔の囁きに耳を貸すな、底なき契りを結ぶな」という一文を、彼女が忘れているはずもない。",
+        "eng": "Nagato stared fixedly at the black-flamed scroll. Of course she remembered the warning carved into the margin of the first floor's map—\"Heed not the demon's whisper; sign no bottomless pact.\""
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch03_073",
+      "speaker": "narrator",
+      "scene": "vakuu_shadow_alcove",
+      "text": {
+        "zhs": "理智在尖叫着让她转身离开，回到营火旁向指挥官坦白一切。",
+        "jpn": "理性が悲鳴を上げていた――今すぐ踵を返し、焚き火の元へ戻って指揮官にすべてを打ち明けろ、と。",
+        "eng": "Reason screamed at her to turn around, walk back to the campfire, and confess everything to the Commander."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch03_074",
+      "speaker": "narrator",
+      "scene": "vakuu_shadow_alcove",
+      "text": {
+        "zhs": "可一闭上眼，眼前浮现的便是指挥官替她挡戟时满胸口涌出的鲜血、苍白的脸色，以及自己无能为力跪在石桥上的惨状。",
+        "jpn": "だが目を閉じれば、瞼の裏に浮かぶのは自分の身代わりに戟を受けた指揮官の胸元から溢れ出す鮮血と蒼白な顔色、そして石橋の上で何もできずに跪いていた無力な己の姿ばかりだった。",
+        "eng": "Yet the moment she closed her eyes, all she saw was the blood pouring across the Commander's chest as he took that halberd for her, his deathly pale face, and herself kneeling helplessly on the stone bridge."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch03_075",
+      "speaker": "nagato",
+      "scene": "vakuu_shadow_alcove",
+      "text": {
+        "zhs": "（心声）……既然高塔的灾厄注定要有人承担代价，那就由身为神子的吾一人背负。只要能换来足以将他完好无损送出高塔的力量……纵使坠入魔道，又有何惧！",
+        "jpn": "（心の声）……この塔の厄災に誰かが代償を払わねばならぬのなら、神子たる余が一人で背負えばよい。お主を傷一つなく塔の外へ送り出せる力が手に入るなら……たとえ魔道に堕ちようと、恐るるに足らん！",
+        "eng": "(Inner voice) ...If someone must pay the toll for this Spire's calamity, then I, as Shrine Maiden, shall bear it alone. If it buys the strength to see you safely out of this tower without another scratch... then even should I fall into darkness, I have nothing to fear!"
+      },
+      "expression": "worried",
+      "voice": "ch03_075.ogg",
+      "voice_style": "cold_pride",
+      "voice_reference": "dignified",
+      "caption": "幼さのある澄んだ少女の声。意地を張って少し硬く冷ややかな口調で突き放すように話す。",
+      "voice_text": "……この塔のやくさいに誰かが代償を払わねばならぬのなら、みこたるよが一人で背負えばよい。おぬしを傷一つなく塔の外へ送り出せる力が手に入るなら……たとえ魔道に堕ちようと、恐るるに足らん！",
+      "voice_seconds": 20.696
+    },
+    {
+      "id": "ch03_076",
+      "speaker": "vakuu",
+      "scene": "vakuu_shadow_alcove",
+      "text": {
+        "zhs": "怎么，还在犹豫？那位指挥官此刻正因为你的弱小而发着高烧呢。你真的打算明天再看着他替你流干最后一滴血么？",
+        "jpn": "おや、まだ迷っておられるのですか？あの指揮官殿は今この瞬間も、貴女の弱さのせいで高熱にうなされているのですよ。明日もまた、貴女の身代わりに最後の一滴まで血を流し尽くすおつもりですか？",
+        "eng": "What, still hesitating? That Commander of yours is burning with fever at this very moment, all because of your weakness. Do you truly intend to watch him bleed himself dry for you again tomorrow?"
+      },
+      "expression": "normal",
+      "portrait": false
+    },
+    {
+      "id": "ch03_077",
+      "speaker": "nagato",
+      "scene": "vakuu_shadow_alcove",
+      "text": {
+        "zhs": "……闭嘴！吾不会再让那种事发生第二次！",
+        "jpn": "……黙れ！二度とあのようなことはさせぬ！",
+        "eng": "...Silence! I will never let that happen a second time!"
+      },
+      "expression": "angry",
+      "voice": "ch03_077.ogg",
+      "voice_style": "cold_pride",
+      "voice_reference": "dignified",
+      "caption": "幼さのある澄んだ少女の声。意地を張って少し硬く冷ややかな口調で突き放すように話す。",
+      "voice_text": "……黙れ！二度とあのようなことはさせぬ！",
+      "voice_seconds": 3.825
+    },
+    {
+      "id": "ch03_078",
+      "speaker": "narrator",
+      "scene": "vakuu_shadow_alcove",
+      "text": {
+        "zhs": "她深吸一口气，没有去细读契约底端密密麻麻的蝇头小字，直接抬起右手，狠狠咬破食指指尖！",
+        "jpn": "彼女は深く息を吸い込むと、契約書の末尾に連なる蟻のような細則に目を通すこともなく、右手を上げて人差し指の先を強く噛み切った！",
+        "eng": "Drawing a deep breath, she spared not a glance for the dense crawl of fine print at the bottom of the scroll—she simply raised her right hand and bit hard into the tip of her forefinger!"
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch03_079",
+      "speaker": "nagato",
+      "scene": "vakuu_shadow_alcove",
+      "text": {
+        "zhs": "若这是守护他的唯一捷径——重樱联合舰队旗舰·长门，在此落名！但你记住，恶魔：吾只借你的力，绝不会听命于你！",
+        "jpn": "これがお主を守る唯一の道ならば――重桜連合艦隊旗艦・長門、ここに名を刻む！だが忘れるな、悪魔よ。余は貴様の力を借りるだけだ、決して傀儡にはならぬ！",
+        "eng": "If this be the sole path to protect him—then I, Nagato, Flagship of the Sakura Empire Combined Fleet, set My name here! Yet mark this, demon: I borrow your strength alone. I will never be your puppet!"
+      },
+      "expression": "normal",
+      "voice": "ch03_079.ogg",
+      "voice_style": "dignified",
+      "voice_reference": "dignified",
+      "caption": "幼さのある澄んだ少女の声。古風で威厳ある重桜の旗艦として、落ち着いて堂々と話す。",
+      "voice_text": "これがおぬしを守る唯一の道ならば、じゅうおうれんごうかんたいきかん・ながと、ここに名を刻む！だが忘れるな、悪魔よ。よは貴様の力を借りるだけだ、決してかいらいにはならぬ！",
+      "voice_seconds": 19.307
+    },
+    {
+      "id": "ch03_080",
+      "speaker": "narrator",
+      "scene": "vakuu_shadow_alcove",
+      "text": {
+        "zhs": "一滴温热的鲜血按上羊皮纸末栏。",
+        "jpn": "温かな鮮血の一滴が、羊皮紙の署名欄に押し当てられた。",
+        "eng": "A single warm drop of crimson pressed onto the parchment's final line."
+      },
+      "expression": "normal",
+      "portrait": true,
+      "effect": "dark_pact",
+      "props": [
+        "WhisperingEarring"
+      ]
+    },
+    {
+      "id": "ch03_081",
+      "speaker": "narrator",
+      "scene": "vakuu_shadow_alcove",
+      "text": {
+        "zhs": "刹那间，整张羊皮契约爆发出刺骨的紫黑火光，化作无数游蛇般的墨色符文顺着长门白皙的手腕疯狂缠绕攀附，最后深深刻入她的宽袖之下！",
+        "jpn": "その刹那、羊皮紙全体が凍てつくような紫黒の火光を放ち、無数の蛇のようにうねる墨色の呪文となって長門の白い手首へと狂おしく絡みつき、ついには広い袖の奥へと深く刻み込まれた！",
+        "eng": "In that instant, the entire parchment erupted in bone-chilling violet-black fire, dissolving into writhing serpents of ink-black runes that coiled frantically up Nagato's pale wrist and burned themselves deep beneath her wide sleeve!"
+      },
+      "expression": "normal",
+      "portrait": true,
+      "effect": "heavy_shake",
+      "props": [
+        "WhisperingEarring"
+      ]
+    },
+    {
+      "id": "ch03_082",
+      "speaker": "vakuu",
+      "scene": "vakuu_shadow_alcove",
+      "text": {
+        "zhs": "哈哈哈……好极了，好极了！按规矩，我必须再向尊贵的客户确认最后一遍哦——",
+        "jpn": "ははは……素晴らしい、実に素晴らしい！では規約に従い、大切なお客様へ最後の確認を差し上げねばなりませんね――",
+        "eng": "Hahaha... Splendid, simply splendid! Now, as a matter of protocol, I must seek one final confirmation from my esteemed client—"
+      },
+      "expression": "normal",
+      "portrait": false
+    },
+    {
+      "id": "ch03_083",
+      "speaker": "vakuu",
+      "scene": "vakuu_shadow_alcove",
+      "text": {
+        "zhs": "「你有好好完整地阅读过契约吧？你是在完全知情、主动、而且愿意接受所有相关责任的条件下签下的名字对吧？」",
+        "jpn": "「契約書は隅々までしっかりお読みになりましたね？十分な理解と自由意志に基づき、関連する一切の責任を引き受けた上でご署名された――それで間違いありませんか？」",
+        "eng": "\"You read the contract in its entirety, yes? You signed willingly, in full knowledge of its terms, and agree to accept all attendant liabilities?\""
+      },
+      "expression": "normal",
+      "portrait": false
+    },
+    {
+      "id": "ch03_084",
+      "speaker": "nagato",
+      "scene": "vakuu_shadow_alcove",
+      "text": {
+        "zhs": "……嗯。所有后果，由吾一人承担。与他无关。",
+        "jpn": "……うむ。すべての責は、余が一人で負う。あやつには一切関わりないことだ。",
+        "eng": "...Yes. All consequences rest on My shoulders alone. It has nothing whatsoever to do with him."
+      },
+      "expression": "corrupted",
+      "voice": "ch03_084.ogg",
+      "voice_style": "corrupted",
+      "voice_reference": "corrupted",
+      "caption": "幼さのある澄んだ少女の声。静かで冷たく、暗い覚悟と微かな痛みを秘めた落ち着いた声。",
+      "voice_text": "……うむ。すべての責は、よが一人で負う。あやつには一切関わりないことだ。",
+      "voice_seconds": 9.402
+    },
+    {
+      "id": "ch03_085",
+      "speaker": "narrator",
+      "scene": "vakuu_shadow_alcove",
+      "text": {
+        "zhs": "那对赤红如血的「低语耳环」化作一道冰冷流光，轻巧却不容抗拒地扣上了长门的耳垂。",
+        "jpn": "血のように赤い「囁きのイヤリング」が一筋の冷たい流光となり、軽やかに、しかし抗いようのない力で長門の耳たぶへと嵌め込まれた。",
+        "eng": "The blood-red Whispering Earrings dissolved into a streak of frigid light and clasped themselves onto Nagato's earlobes—delicate, yet inescapable."
+      },
+      "expression": "normal",
+      "portrait": true,
+      "effect": "dark_pact",
+      "props": [
+        "WhisperingEarring"
+      ]
+    },
+    {
+      "id": "ch03_086",
+      "speaker": "narrator",
+      "scene": "cg_pact_awakening",
+      "text": {
+        "zhs": "与此同时，一股前所未有、狂暴而炽冷的漆黑灵力顺着耳垂轰然灌入她的舰装与四肢百骸！原本温润清雅的樱色神火瞬间被染上一层粘稠如墨的暗黑烈焰，在她的发梢与主炮边熊熊燃起！",
+        "jpn": "同時に、かつてないほど狂暴で凍てつくほど熾烈な漆黒の霊力が、耳たぶから彼女の艤装と全身の隅々まで轟然と流れ込んだ！本来は温かく清雅な桜色の神火は瞬く間に墨のように粘りつく暗黒の烈火へと染め上げられ、その髪先と主砲の傍らで凄まじく燃え上がった！",
+        "eng": "At that exact moment, a torrent of pitch-black spirit power—savage and freezing as burning ice—roared down from her ears through her rigging and every fiber of her body! Her once-gentle, noble sakura flames were instantly stained with viscous, ink-dark fire, blazing fiercely along the tips of her hair and beside her main batteries!"
+      },
+      "expression": "normal",
+      "portrait": true,
+      "effect": "dark_pact",
+      "props": []
+    },
+    {
+      "id": "ch03_087",
+      "speaker": "nagato",
+      "scene": "cg_pact_awakening",
+      "text": {
+        "zhs": "呃……！这股力量……竟如此庞大……仿佛连整座高塔都能一炮轰塌……！",
+        "jpn": "ぐっ……！この力は……凄まじい……まるで塔そのものさえ一撃で吹き飛ばせそうだ……！",
+        "eng": "Ghh...! This power... is staggering... It feels as though I could blow the entire Spire apart in a single shot...!"
+      },
+      "expression": "corrupted",
+      "voice": "ch03_087.ogg",
+      "voice_style": "corrupted",
+      "voice_reference": "corrupted",
+      "caption": "幼さのある澄んだ少女の声。静かで冷たく、暗い覚悟と微かな痛みを秘めた落ち着いた声。",
+      "voice_text": "ぐっ……！この力は……凄まじい……まるで塔そのものさえ一撃で吹き飛ばせそうだ……！",
+      "props": [],
+      "voice_seconds": 10.209
+    },
+    {
+      "id": "ch03_088",
+      "speaker": "narrator",
+      "scene": "cg_pact_awakening",
+      "text": {
+        "zhs": "一股陌生的、既冰冷又带着致命甜腻的细语，紧贴着她的左耳鼓膜悄然响起——",
+        "jpn": "見知らぬ、冷たくも致命的な甘さを帯びた囁きが、彼女の左の鼓膜へ張り付くようにそっと響いた――",
+        "eng": "An unfamiliar whisper—at once ice-cold and fatally honeyed—breathed softly directly against her left eardrum—"
+      },
+      "expression": "normal",
+      "portrait": true,
+      "props": []
+    },
+    {
+      "id": "ch03_089",
+      "speaker": "vakuu",
+      "scene": "cg_pact_awakening",
+      "text": {
+        "zhs": "——「这样才对。」",
+        "jpn": "――「そう、それでいい。」",
+        "eng": "—\"Just like that.\""
+      },
+      "expression": "normal",
+      "portrait": false,
+      "props": []
+    },
+    {
+      "id": "ch03_090",
+      "speaker": "vakuu",
+      "scene": "cg_pact_awakening",
+      "text": {
+        "zhs": "——「这样就好。把软弱丢掉，把温情丢掉……只需听我的，一切就会变得无比轻松哦，我的小旗舰。」",
+        "jpn": "――「これでいい。弱さなど捨てて、情など捨てて……ただ私の声に従えば、すべてが驚くほど楽になりますよ、私の小さな旗艦殿。」",
+        "eng": "—\"There now. Cast aside your weakness, cast aside your tenderness... Simply do as I say, and everything will become wonderfully effortless, my little flagship.\""
+      },
+      "expression": "normal",
+      "portrait": false,
+      "props": []
+    },
+    {
+      "id": "ch03_091",
+      "speaker": "narrator",
+      "scene": "cg_pact_awakening",
+      "text": {
+        "zhs": "长门猛地晃了晃头，想把那声紧贴耳膜的低语甩出去。可就在她抬眸的瞬间，那双一向清澈明亮的金色眼眸深处，悄然掠过了一道刺骨的猩红暗芒。",
+        "jpn": "長門は耳に張り付くその囁きを振り払おうと激しく頭を振った。だが顔を上げた瞬間、いつも澄み渡っていた金色の瞳の奥を、凍えるような真紅の暗い光芒がひそやかに過った。",
+        "eng": "Nagato shook her head sharply, trying to fling the clinging whisper from her ear. Yet the moment she raised her eyes, a chilling glint of dark crimson flickered quietly across the depths of her once-clear golden gaze."
+      },
+      "expression": "normal",
+      "portrait": true,
+      "effect": "flash",
+      "props": []
+    },
+    {
+      "id": "ch03_092",
+      "speaker": "nagato",
+      "scene": "cg_pact_awakening",
+      "text": {
+        "zhs": "……够了。滚回你的阴影里去。今后的路，由吾自己走。",
+        "jpn": "……十分だ。貴様の闇へ引っ込め。この先の道は、余自身で歩む。",
+        "eng": "...That is enough. Crawl back into your shadows. The road ahead, I walk by My own will."
+      },
+      "expression": "corrupted",
+      "voice": "ch03_092.ogg",
+      "voice_style": "corrupted",
+      "voice_reference": "corrupted",
+      "caption": "幼さのある澄んだ少女の声。静かで冷たく、暗い覚悟と微かな痛みを秘めた落ち着いた声。",
+      "voice_text": "……十分だ。貴様の闇へ引っ込め。この先の道は、よじしんで歩む。",
+      "props": [],
+      "voice_seconds": 8.568
+    },
+    {
+      "id": "ch03_093",
+      "speaker": "vakuu",
+      "scene": "cg_pact_awakening",
+      "text": {
+        "zhs": "遵命，尊贵的契约者。祝你明天……玩得愉快。我们很快会再见的。",
+        "jpn": "仰せのままに、尊き契約者殿。明日はどうか……存分にお楽しみください。またすぐにお目にかかりましょう。",
+        "eng": "As you wish, my honored signatory. Do have a... delightful time tomorrow. We shall see each other again very soon."
+      },
+      "expression": "normal",
+      "portrait": false,
+      "props": []
+    },
+    {
+      "id": "ch03_094",
+      "speaker": "narrator",
+      "scene": "vakuu_shadow_alcove",
+      "text": {
+        "zhs": "紫黑迷雾合拢，瓦库的身影如融化的墨汁般悄然隐退，唯余空气里一声若有若无的戏谑轻笑。",
+        "jpn": "紫黒の霧が閉じ、ヴァクーの姿は溶けた墨のように音もなく闇へと退いた。ただ宙には、あるかなきかの嘲弄めいた忍び笑いだけが残された。",
+        "eng": "The violet-black mist closed in, and Vakuu's silhouette melted away like spilled ink, leaving behind only the faintest echo of mocking laughter in the dark."
+      },
+      "expression": "normal",
+      "portrait": false,
+      "effect": "dark"
+    },
+    {
+      "id": "ch03_095",
+      "speaker": "narrator",
+      "scene": "spire_act2_camp_midnight",
+      "text": {
+        "zhs": "长门独自站在原地良久，缓缓垂眸看向自己正在微微发抖的右手。",
+        "jpn": "長門はその場に独りしばらく立ち尽くし、微かに震え続ける自らの右手へとゆっくり視線を落とした。",
+        "eng": "Nagato stood alone for a long while, slowly lowering her gaze to her own faintly trembling right hand."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch03_096",
+      "speaker": "narrator",
+      "scene": "spire_act2_camp_midnight",
+      "text": {
+        "zhs": "袖口之下，一道漆黑如诅咒锁链般的契约墨纹已死死烙进肌肤；而发丝掩映下的那对赤红宝石耳环，正发出几乎不可察觉的微弱冷光。",
+        "jpn": "袖口の下では、呪いの鎖にも似た漆黒の契約紋が肌へと深く焼き付いて離れず、黒髪の合間に覗く一対の真紅の宝石イヤリングは、気づかぬほど微かな冷光を放っていた。",
+        "eng": "Beneath her cuff, an ink-black pact mark like a cursed chain had seared itself fast into her skin; while half-hidden beneath her locks, the pair of crimson jewel earrings pulsed with a faint, icy light."
+      },
+      "expression": "corrupted",
+      "portrait": true,
+      "props": [
+        "WhisperingEarring"
+      ]
+    },
+    {
+      "id": "ch03_097",
+      "speaker": "narrator",
+      "scene": "spire_act2_camp_midnight",
+      "text": {
+        "zhs": "她拉下红白振袖将手腕上的墨纹严严实实遮住，又伸手把两缕黑发拨下来盖住耳垂，这才迈开脚步，悄无声息地走回营火石窟。",
+        "jpn": "彼女は紅白の振袖を引き下ろして手首の墨紋を隙間なく隠し、さらに黒髪を二房垂らして耳たぶを覆い隠してから、ようやく音もなく焚き火の石窟へと歩き出した。",
+        "eng": "She tugged down her red-and-white sleeve to conceal the black mark around her wrist, combed two strands of dark hair forward to hide her earlobes, and only then stepped silently back toward the campfire cavern."
+      },
+      "expression": "normal",
+      "portrait": true,
+      "props": []
+    },
+    {
+      "id": "ch03_098",
+      "speaker": "narrator",
+      "scene": "spire_act2_camp_midnight",
+      "text": {
+        "zhs": "石壁下，我似乎在睡梦中被伤口的抽痛惊扰了一下，微微蹙着眉，嘴里迷迷糊糊含混地唤了一声她的名字。",
+        "jpn": "岩壁の下で、俺は眠りの中でも傷の疼きにうなされたのか、微かに眉を顰め、夢うつつの中で曖昧に彼女の名を呼んだ。",
+        "eng": "At the foot of the rock wall, a sharp throb from the wound seemed to stir me in my sleep; my brow furrowed slightly, and I murmured her name half-coherently in the dark."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch03_099",
+      "speaker": "commander",
+      "scene": "spire_act2_camp_midnight",
+      "text": {
+        "zhs": "我在半梦半醒的疼痛里隐约感觉一道冰冷的气息走近了营火旁，模糊间下意识伸出手去抓她衣角。",
+        "jpn": "半覚醒の痛みの狭間で、冷たい気配が焚き火の傍らへ近づいてくるのをおぼろげに感じ、俺は無意識のうちに彼女の袖口を掴もうと手を伸ばした。",
+        "eng": "Caught half-asleep between dreams and pain, I dimly sensed a cold presence approaching the fire and reached out instinctively to catch the hem of her sleeve."
+      },
+      "expression": "normal",
+      "choices": [
+        {
+          "zhs": "「……长门？别走太远……外面太黑了，快回火边来……」",
+          "jpn": "「……長門？あまり遠くへ行くな……外は暗いんだ、早く火の側へ戻ってこい……」",
+          "eng": "\"...Nagato? Don't wander off... It's too dark out there, come back to the fire...\""
+        },
+        {
+          "zhs": "「……刚才不是你的错……别一个人扛着啊，长门……」",
+          "jpn": "「……さっきのはお前のせいじゃない……一人で背負い込むなよ、長門……」",
+          "eng": "\"...Earlier wasn't your fault... Don't carry it all by yourself, Nagato...\""
+        }
+      ]
+    },
+    {
+      "id": "ch03_100",
+      "speaker": "narrator",
+      "scene": "spire_act2_camp_midnight",
+      "text": {
+        "zhs": "长门的脚步在离我一步之遥处猛地停住。她看着我半伸在空中、沾着药膏与血痕的手，金瞳剧烈地颤了一下，却最终没有握上去。",
+        "jpn": "長門の足が、俺から一歩手前の場所でぴたりと止まった。軟膏と血痕のついたまま宙へ差し出された俺の手を見つめ、金色の瞳が激しく揺らいだが、それでも最後までその手を握り返すことはなかった。",
+        "eng": "Nagato stopped dead a single pace away. Staring at my hand hovering midair, smeared with salve and dried blood, her golden eyes shuddered violently—yet in the end, she never took it."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch03_101",
+      "speaker": "nagato",
+      "scene": "spire_act2_camp_midnight",
+      "text": {
+        "zhs": "……蠢货。都伤成这样了，还只顾着担心吾么。",
+        "jpn": "……愚か者め。これほどの傷を負っておきながら、まだ余のことばかり案じるのか。",
+        "eng": "...Fool. Bleeding from a wound like this, and still you fret only over Me."
+      },
+      "expression": "worried",
+      "voice": "ch03_101.ogg",
+      "voice_style": "whisper",
+      "voice_reference": "default",
+      "caption": "幼さのある澄んだ少女の声。誰もいない闇の中で、自分を責めるように小さく静かにつぶやく。",
+      "voice_text": "……愚か者め。これほどの傷を負っておきながら、まだよのことばかり案じるのか。",
+      "voice_seconds": 8.799
+    },
+    {
+      "id": "ch03_102",
+      "speaker": "nagato",
+      "scene": "spire_act2_camp_midnight",
+      "text": {
+        "zhs": "安心睡吧，指挥官。从明日开始，汝再也不必替吾流一滴血了——哪怕要吾彻底变成令人畏惧的怪物，吾也定会把汝送回重樱的樱花树下。",
+        "jpn": "安らかに眠れ、指揮官。明日からは、もう二度と余のために血を流させはせぬ――たとえ余が、万人に畏れられる怪物へ成り果てようとも、必ずお主を重桜の桜の下へ送り届けてみせる。",
+        "eng": "Sleep peacefully, Commander. From tomorrow onward, I shall never let you shed another drop of blood for My sake—even if it means becoming a monster feared by all the world, I swear I will bring you home beneath the cherry blossoms of the Sakura Empire."
+      },
+      "expression": "corrupted",
+      "voice": "ch03_102.ogg",
+      "voice_style": "corrupted",
+      "voice_reference": "corrupted",
+      "caption": "幼さのある澄んだ少女の声。静かで冷たく、暗い覚悟と微かな痛みを秘めた落ち着いた声。",
+      "voice_text": "安らかに眠れ、指揮官。明日からは、もう二度とよのために血を流させはせぬ、たとえよが、万人に畏れられる怪物へ成り果てようとも、必ずおぬしをじゅうおうの桜の下へ送り届けてみせる。",
+      "voice_seconds": 20.721
+    },
+    {
+      "id": "ch03_103",
+      "speaker": "narrator",
+      "scene": "spire_act2_camp_midnight",
+      "text": {
+        "zhs": "耳垂上的赤红宝石耳环轻轻闪过一缕微光，一道极细极冷的低语顺着黑发钻进她的耳畔——",
+        "jpn": "耳たぶに揺れる真紅の宝石イヤリングが微かな光を放ち、黒髪を伝って極細で冷たい囁きが彼女の耳元へと滑り込んだ――",
+        "eng": "The crimson jewel at her earlobe gave a quiet, fleeting glimmer, and a razor-thin, ice-cold whisper slipped past her dark hair into her ear—"
+      },
+      "expression": "normal",
+      "portrait": true,
+      "props": [
+        "WhisperingEarring"
+      ],
+      "effect": "dark_pact"
+    },
+    {
+      "id": "ch03_104",
+      "speaker": "narrator",
+      "scene": "spire_act2_camp_midnight",
+      "text": {
+        "zhs": "「这样才对。」",
+        "jpn": "「そう、それでいい。」",
+        "eng": "\"Just like that.\""
+      },
+      "expression": "normal",
+      "portrait": false,
+      "props": [
+        "WhisperingEarring"
+      ]
+    },
+    {
+      "id": "ch03_105",
+      "speaker": "narrator",
+      "scene": "spire_act2_camp_midnight",
+      "text": {
+        "zhs": "营火最后一点火星熄灭在沉沉黑暗之中。高塔深处，暴雨与惊雷的前兆已开始悄然聚集。",
+        "jpn": "焚き火の最後の火の粉が深い闇の中へと消え落ちた。塔の奥底では、嵐と轟雷の前触れがすでに静かに渦巻き始めていた。",
+        "eng": "The last stray spark of the campfire died into the suffocating dark. Deep within the Spire, the omens of storm and thunder had already begun to gather in silence."
+      },
+      "expression": "normal",
+      "portrait": false,
+      "props": [],
+      "effect": "dark"
+    },
+    {
+      "id": "ch03_106",
+      "speaker": "narrator",
+      "scene": "spire_act2_camp_midnight",
+      "text": {
+        "zhs": "（第三章 · 完）",
+        "jpn": "（第三章・完）",
+        "eng": "(End of Chapter 3)"
+      },
+      "expression": "normal",
+      "portrait": false,
+      "end_chapter": true
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "STORY_NAGATO_SAKURA": "Nagato · Ink & Sakura Chronicles",
+  "NAGATO_ARRIVAL_EPOCH.title": "Beyond the Sacred Tree, Tower Without a Sea",
+  "NAGATO_ARRIVAL_EPOCH.description": "When twilight mist tears open above the Sakura port, Nagato and you plummet into a cold, sea-less Spire.\n\nFar from the Sacred Sakura and the Combined Fleet, the petite flagship still steps squarely in front of you and swears to bring you home.\n\nClick \"Read Story\" to begin Chapter 1.",
+  "NAGATO_ARRIVAL_EPOCH.unlockInfo": "{IsRevealed:Won 1 run as Nagato.|Win 1 run as Nagato to unlock.}",
+  "NAGATO_ARRIVAL_EPOCH.unlockText": "Chapter 1 · Original Story / Japanese Voice",
+  "NAGATO_CAMPFIRE_EPOCH.title": "Unarmored by the Warm Campfire",
+  "NAGATO_CAMPFIRE_EPOCH.description": "Beside a half-ruined torii and crackling fire, Nagato finally sets down her heavy rigging—sharing roasted dango, hot tea, and a lopsided handmade charm.\n\nA flustered reciprocal clause in the Fleet Register and a fleeting glimpse of a white box at midnight quietly plant seeds of fate.\n\nClick \"Read Story\" to begin Chapter 2.",
+  "NAGATO_CAMPFIRE_EPOCH.unlockInfo": "{IsRevealed:Won 2 runs as Nagato.|Win 2 runs as Nagato to unlock.}",
+  "NAGATO_CAMPFIRE_EPOCH.unlockText": "Chapter 2 · Original Story / Japanese Voice",
+  "NAGATO_PACT_EPOCH.title": "Cracks and the Whispering Pact",
+  "NAGATO_PACT_EPOCH.description": "An Act 2 ambush shatters Nagato's overconfident rush, leaving you gravely wounded after taking a fatal blow in her stead.\n\nAlone in the midnight mist, guilt and pride draw the Guardian Fox before [red]Vakuu[/red]—who unveils a burning contract and crimson whispering earrings.\n\nClick \"Read Story\" to begin Chapter 3.",
+  "NAGATO_PACT_EPOCH.unlockInfo": "{IsRevealed:Won 3 runs as Nagato.|Win 3 runs as Nagato to unlock.}",
+  "NAGATO_PACT_EPOCH.unlockText": "Chapter 3 · Original Story / Japanese Voice",
+  "NAGATO_STORM_EPOCH.title": "Ink-Stained Might, Runaway Storm",
+  "NAGATO_STORM_EPOCH.description": "Wrapped in dark flame and cold distance, Nagato marches toward a scarred Sacred Sakura beneath pouring rain and thunder—where hidden whispers ignite open confrontation.",
+  "NAGATO_STORM_EPOCH.unlockInfo": "Storm clouds still veil the upper Spire. Coming in a future update.",
+  "NAGATO_STORM_EPOCH.unlockText": "Chapter 4 · Coming Soon",
+  "NAGATO_OATH_EPOCH.title": "Shattered Pact, White Sakura Oath",
+  "NAGATO_OATH_EPOCH.description": "Once the demon's own contract law turns against him, the answer guarded close to the heart finally blooms beneath falling white cherry blossoms.",
+  "NAGATO_OATH_EPOCH.unlockInfo": "White blossoms await at the end of the Spire. Coming in a future update.",
+  "NAGATO_OATH_EPOCH.unlockText": "Chapter 5 · Coming Soon"
+}

@@ -1,0 +1,23 @@
+{
+  "STORY_NAGATO_SAKURA": "长门 · 墨樱归航录",
+  "NAGATO_ARRIVAL_EPOCH.title": "神木之外，无海之塔",
+  "NAGATO_ARRIVAL_EPOCH.description": "重樱港区黄昏的樱雾骤然翻卷，长门与你意外坠入一座不见大海的陌生高塔。\n\n离开神木与联合舰队的庇佑，小小旗舰仍挺直脊背挡在你身前，立下亲自带你归航的誓言。\n\n点击「阅读剧情」开始第一章。",
+  "NAGATO_ARRIVAL_EPOCH.unlockInfo": "{IsRevealed:已使用长门获得 1 次胜利。|使用长门获得 1 次胜利后解锁。}",
+  "NAGATO_ARRIVAL_EPOCH.unlockText": "第一章 · 原创剧情 / 日语配音",
+  "NAGATO_CAMPFIRE_EPOCH.title": "卸甲之时，营火微温",
+  "NAGATO_CAMPFIRE_EPOCH.description": "高塔中一处残破鸟居旁的营火前，长门难得卸下沉重的战列舰装，在热茶、烤团子与笨拙的纸垂御守间卸下几分威严。\n\n她在《联合舰队名册》上气急败坏写下的双向条文，与夜色中瞥见的那只白色方盒，悄悄埋下了命运的种子。\n\n点击「阅读剧情」开始第二章。",
+  "NAGATO_CAMPFIRE_EPOCH.unlockInfo": "{IsRevealed:已使用长门获得 2 次胜利。|使用长门获得 2 次胜利后解锁。}",
+  "NAGATO_CAMPFIRE_EPOCH.unlockText": "第二章 · 原创剧情 / 日语配音",
+  "NAGATO_PACT_EPOCH.title": "裂痕与低语的契约",
+  "NAGATO_PACT_EPOCH.description": "二层断桥上的强敌围攻打破了脆弱的平衡。为了替失算的长门挡下重戟，你身负重伤倒在石柱下。\n\n深夜迷雾深处，[red]瓦库[/red]向自责与骄傲交织的神子摊开了燃烧黑炎的羊皮契约与赤红耳环……\n\n点击「阅读剧情」开始第三章。",
+  "NAGATO_PACT_EPOCH.unlockInfo": "{IsRevealed:已使用长门获得 3 次胜利。|使用长门获得 3 次胜利后解锁。}",
+  "NAGATO_PACT_EPOCH.unlockText": "第三章 · 原创剧情 / 日语配音",
+  "NAGATO_STORM_EPOCH.title": "墨染神威，失控的雷雨",
+  "NAGATO_STORM_EPOCH.description": "缠绕黑炎的神子步步疏离，在焦黑战损的神木与倾盆雷雨之下，藏在低语耳环背后的阴谋即将引爆正面交锋。",
+  "NAGATO_STORM_EPOCH.unlockInfo": "前方的雷云仍笼罩着高塔深处，敬请期待后续更新。",
+  "NAGATO_STORM_EPOCH.unlockText": "第四章 · 敬请期待",
+  "NAGATO_OATH_EPOCH.title": "破契之局，白樱誓约",
+  "NAGATO_OATH_EPOCH.description": "以恶魔之律粉碎恶魔之契后，藏在胸口许久的答案，将在漫天白樱与破晓晨光中迎来最终归宿。",
+  "NAGATO_OATH_EPOCH.unlockInfo": "前方的白樱仍在高塔尽头静静守候，敬请期待后续更新。",
+  "NAGATO_OATH_EPOCH.unlockText": "第五章 · 敬请期待"
+}

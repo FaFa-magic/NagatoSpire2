@@ -1,0 +1,1473 @@
+{
+  "id": "chapter01",
+  "title": {
+    "zhs": "第一章 · 神木之外，无海之塔",
+    "jpn": "第一章・神木の外、海なき塔",
+    "eng": "Chapter 1 · Beyond the Sacred Tree, Tower Without a Sea"
+  },
+  "voice_root": "res://NagatoSpire2/audio/story/chapter01/",
+  "portrait_profiles": {
+    "default": {
+      "body": "res://NagatoSpire2/images/ui/battle_rewards/changmen_painting.png",
+      "size": [
+        1799,
+        1184
+      ],
+      "face_position": [
+        854,
+        428
+      ],
+      "face_size": [
+        100,
+        99
+      ],
+      "origin": [
+        258,
+        42
+      ],
+      "battle_origin": [
+        120,
+        46
+      ],
+      "scale": 0.78,
+      "faces": {
+        "gentle": "res://NagatoSpire2/images/story/face_gentle.png",
+        "closed": "res://NagatoSpire2/images/story/face_closed.png",
+        "worried": "res://NagatoSpire2/images/story/face_worried.png",
+        "surprised": "res://NagatoSpire2/images/story/face_surprised.png",
+        "shy": "res://NagatoSpire2/images/story/face_shy.png",
+        "smile": "res://NagatoSpire2/images/story/face_smile.png",
+        "angry": "res://NagatoSpire2/images/story/face_angry.png",
+        "corrupted": "res://NagatoSpire2/images/story/face_corrupted.png"
+      }
+    },
+    "unrigged": {
+      "body": "res://NagatoSpire2/images/story/chapter02/nagato_unrigged.png",
+      "size": [
+        1025,
+        1184
+      ],
+      "face_position": [
+        447,
+        174
+      ],
+      "face_size": [
+        138,
+        137
+      ],
+      "origin": [
+        529,
+        26
+      ],
+      "battle_origin": [
+        400,
+        26
+      ],
+      "scale": 0.84,
+      "faces": {
+        "gentle": "res://NagatoSpire2/images/story/face_gentle.png",
+        "closed": "res://NagatoSpire2/images/story/face_closed.png",
+        "worried": "res://NagatoSpire2/images/story/face_worried.png",
+        "surprised": "res://NagatoSpire2/images/story/face_surprised.png",
+        "shy": "res://NagatoSpire2/images/story/face_shy.png",
+        "smile": "res://NagatoSpire2/images/story/face_smile.png",
+        "angry": "res://NagatoSpire2/images/story/face_angry.png",
+        "corrupted": "res://NagatoSpire2/images/story/face_corrupted.png"
+      }
+    }
+  },
+  "props": {
+    "BigShipsBigGuns": {
+      "texture": "res://NagatoSpire2/images/story/props/big_ships_big_guns.png"
+    },
+    "LongevityCharm": {
+      "texture": "res://NagatoSpire2/images/story/props/longevity_charm.png"
+    },
+    "FleetRegister": {
+      "texture": "res://NagatoSpire2/images/story/props/fleet_register.png"
+    },
+    "WhiteBox": {
+      "texture": "res://NagatoSpire2/images/story/props/white_box.png"
+    },
+    "WhisperingEarring": {
+      "texture": "res://NagatoSpire2/images/story/props/whispering_earring.png"
+    }
+  },
+  "scenes": {
+    "port_sakura_dusk": {
+      "background": "res://NagatoSpire2/images/story/chapter01/port_dusk.jpg",
+      "profile": "default",
+      "lighten": false,
+      "cg": false
+    },
+    "spire_rift": {
+      "background": "res://NagatoSpire2/images/story/chapter01/cg_rift.jpg",
+      "profile": "default",
+      "lighten": false,
+      "cg": true
+    },
+    "spire_base": {
+      "background": "res://NagatoSpire2/images/story/chapter01/spire_corridor.jpg",
+      "profile": "default",
+      "lighten": false,
+      "cg": false
+    },
+    "spire_corridor_battle": {
+      "background": "res://NagatoSpire2/images/story/chapter01/spire_corridor.jpg",
+      "profile": "default",
+      "layout": "battle",
+      "lighten": false,
+      "cg": false
+    },
+    "spire_map_altar": {
+      "background": "res://NagatoSpire2/images/story/chapter01/spire_altar.jpg",
+      "profile": "default",
+      "lighten": false,
+      "cg": false
+    }
+  },
+  "lines": [
+    {
+      "id": "ch01_001",
+      "speaker": "narrator",
+      "scene": "port_sakura_dusk",
+      "text": {
+        "zhs": "暮色沉在重樱港区的石阶尽头。风从海面吹来，卷起几瓣迟暮的樱花，轻轻掠过朱红鸟居的檐角。",
+        "jpn": "暮色が重桜母港の石段の果てに沈んでゆく。海から吹き寄せる風が名残の桜を数片さらって、朱塗りの鳥居の軒先をそっと掠めた。",
+        "eng": "Twilight settled at the foot of the Sakura Empire port's stone steps. A sea breeze swept up a few lingering cherry blossoms, brushing them lightly past the eaves of the vermilion torii gate."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch01_002",
+      "speaker": "narrator",
+      "scene": "port_sakura_dusk",
+      "text": {
+        "zhs": "原本这只是一趟再平常不过的傍晚巡视。长门披着红白巫女振袖走在前头半步，黑色的狐耳在晚风里微微一动，金色的双瞳平静地望着海平线。",
+        "jpn": "本来であれば、それはごくありふれた夕暮れの見回りのはずだった。紅白の巫女装束をまとった長門が半歩前を歩き、黒き狐耳が夜風にわずかに揺れ、金色の双眸は穏やかに水平線を見つめていた。",
+        "eng": "It was meant to be nothing more than an ordinary evening patrol. Clad in her red-and-white shrine maiden furisode, Nagato walked half a pace ahead, her black fox ears twitching faintly in the evening breeze as her golden eyes gazed calmly across the horizon."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch01_003",
+      "speaker": "nagato",
+      "scene": "port_sakura_dusk",
+      "text": {
+        "zhs": "海雾起得比往日早了些……指挥官，巡查完毕后便早些回执务室吧。陆奥那家伙若见吾归迟，又该闹着要翻点心匣了。",
+        "jpn": "海霧がいつもより早いな……指揮官、見回りが済んだら早めに執務室へ戻るとしよう。陸奥の奴、余の帰りが遅ければまた菓子箱を漁りかねん。",
+        "eng": "The sea mist rises earlier than usual... Commander, once our patrol is concluded, let us make haste back to the office. Should I tarry, Mutsu is liable to raid the confection box again."
+      },
+      "expression": "normal",
+      "voice": "ch01_003.ogg",
+      "voice_style": "dignified",
+      "voice_reference": "dignified",
+      "caption": "幼さのある澄んだ少女の声。古風で威厳ある重桜の旗艦として、落ち着いて堂々と話す。",
+      "voice_text": "海霧がいつもより早いな……指揮官、見回りが済んだら早めにしつむしつへ戻るとしよう。むつの奴、よの帰りが遅ければまた菓子箱を漁りかねん。",
+      "voice_seconds": 17.288
+    },
+    {
+      "id": "ch01_004",
+      "speaker": "commander",
+      "scene": "port_sakura_dusk",
+      "text": {
+        "zhs": "正好，我也想趁着樱花还没落完，找个清静的地方把一样东西交给你。",
+        "jpn": "ちょうどよかった。私も桜が散りきらないうちに、どこか静かな場所で渡したいものがあったんだ。",
+        "eng": "Good timing, actually. Before the last of the blossoms fall, I was hoping to find a quiet spot to hand something over to you."
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch01_005",
+      "speaker": "narrator",
+      "scene": "port_sakura_dusk",
+      "text": {
+        "zhs": "我下意识抬手，隔着深蓝色的海军外套轻轻按了按左胸内袋。那里隔着两层棉布手帕，稳稳藏着一只巴掌大小的硬质白色方盒。",
+        "jpn": "私は無意識に手を伸ばし、濃紺の海軍外套越しに左胸の内ポケットをそっと押さえた。そこには二重の綿のハンカチに包まれた、手のひらほどの硬質な白い小箱が確かに収まっている。",
+        "eng": "Unconsciously, I raised a hand and pressed lightly against the inside left breast pocket of my navy-blue coat. Wrapped in two layers of cotton handkerchief, a rigid, palm-sized white box rested safely inside."
+      },
+      "expression": "normal",
+      "portrait": true,
+      "props": [
+        "WhiteBox"
+      ]
+    },
+    {
+      "id": "ch01_006",
+      "speaker": "nagato",
+      "scene": "port_sakura_dusk",
+      "text": {
+        "zhs": "唔……？要交给吾的物事？莫非是新的演习名册，抑或是……什么稀罕的茶点？",
+        "jpn": "む……？余に渡す物とな？まさか新しい演習名簿か、それとも……珍しい茶菓子でも用意したのか？",
+        "eng": "Hmm...? Something to bestow upon me? Could it be a new exercise roster, or perhaps... have you procured some rare tea sweets?"
+      },
+      "expression": "surprised",
+      "voice": "ch01_006.ogg",
+      "voice_style": "shy",
+      "voice_reference": "default",
+      "caption": "幼さのある澄んだ少女の声。古風な威厳を保とうとしながらも照れて少し声色が柔らかくなる。自然で可愛らしく。",
+      "voice_text": "む……？よに渡す物とな？まさか新しいえんしゅうめいぼか、それとも……珍しい茶菓子でも用意したのか？",
+      "props": [],
+      "voice_seconds": 14.103
+    },
+    {
+      "id": "ch01_007",
+      "speaker": "narrator",
+      "scene": "port_sakura_dusk",
+      "text": {
+        "zhs": "她的狐耳不易察觉地轻轻竖起了一瞬，又赶紧端正神色，把那抹期待藏进一本正经的端庄里。",
+        "jpn": "彼女の狐耳が気づかれないほど一瞬だけぴんと立ち、すぐさま真面目な表情を取り繕って、その微かな期待を端正な威厳の奥へとしまい込んだ。",
+        "eng": "Her fox ears perked up for the briefest instant before she hastily composed her expression, tucking that flicker of anticipation behind a mask of solemn dignity."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch01_008",
+      "speaker": "narrator",
+      "scene": "spire_rift",
+      "text": {
+        "zhs": "可话音尚未落地，脚下的石阶忽然发出一声低沉得令人牙酸的闷响。海面上的樱雾骤然翻卷成暗紫色的漩涡，仿佛整片天空被一只无形巨手撕开了豁口！",
+        "jpn": "だがその言葉が落ちきらぬうちに、足元の石段が歯の浮くような低く重苦しい唸りを上げた。海面を漂っていた桜霧が突如として暗紫色の渦へと巻き上がり、まるで空そのものが目に見えぬ巨手によって引き裂かれたかのようだった！",
+        "eng": "Yet before the words had even faded, the stone steps beneath our feet let out a low, bone-deep groan. The blossom-laced mist over the sea violently churned into a dark violet vortex, as though an unseen giant hand had torn a gash straight across the sky!"
+      },
+      "expression": "normal",
+      "portrait": false,
+      "effect": "rift_tear"
+    },
+    {
+      "id": "ch01_009",
+      "speaker": "nagato",
+      "scene": "spire_rift",
+      "text": {
+        "zhs": "——镜面海域？！不对，这股灵压的走向全乱了！指挥官，退到吾身后！",
+        "jpn": "――鏡面海域か！？いや、この気配はまるで違う……！指揮官、余の後ろへ下がれっ！",
+        "eng": "—A Mirror Sea?! No, this presence is entirely different...! Commander, get behind me at once!"
+      },
+      "expression": "surprised",
+      "effect": "shake",
+      "voice": "ch01_009.ogg",
+      "voice_style": "battle",
+      "voice_reference": "battle",
+      "caption": "幼さのある澄んだ少女の声。戦場の旗艦として凛と力強く命じる。鋭く明瞭に。",
+      "voice_text": "きょうめんかいいきか！？いや、この気配はまるで違う……！指揮官、よの後ろへ下がれっ！",
+      "voice_seconds": 8.563
+    },
+    {
+      "id": "ch01_010",
+      "speaker": "narrator",
+      "scene": "spire_rift",
+      "text": {
+        "zhs": "沉重厚实的重樱战列舰装几乎在同一刹那自樱光中展开！她毫不犹豫地横跨一步挡在我身前，宽大的绯红振袖在狂风里猎猎作响。",
+        "jpn": "重厚な重桜戦艦の艤装が、桜色の光とともにほぼ同じ瞬間に展開される。彼女は迷うことなく一歩踏み出して私の前に立ちはだかり、広やかな緋色の振袖が烈風の中で激しくはためいた。",
+        "eng": "In that very instant, her massive Sakura Empire battleship rigging materialized in a burst of sakura light. Without a shred of hesitation, she stepped across in front of me, her wide crimson sleeves snapping furiously in the gale."
+      },
+      "expression": "normal",
+      "portrait": false,
+      "effect": "flash"
+    },
+    {
+      "id": "ch01_011",
+      "speaker": "narrator",
+      "scene": "spire_rift",
+      "text": {
+        "zhs": "刺目的白光瞬间吞没了大海、鸟居与樱林。坠落失重的眩晕感扑面而来，我在天旋地转里伸手死死攥住了她的手腕，另一只手则本能地护住了左胸内袋。",
+        "jpn": "目を眩ませる白光が一瞬で海も鳥居も桜林も呑み込んだ。底知れぬ落下の浮遊感が押し寄せる中、私は天地が逆転する渦の中で必死に彼女の手首を掴み、もう片方の手で本能的に左胸の内ポケットを庇った。",
+        "eng": "Blinding white light swallowed sea, torii, and sakura grove alike. As a dizzying sensation of freefall overwhelmed me, I clutched desperately at her wrist amidst the spinning void, my other hand instinctively shielding my left breast pocket."
+      },
+      "expression": "normal",
+      "portrait": false,
+      "effect": "flash"
+    },
+    {
+      "id": "ch01_012",
+      "speaker": "nagato",
+      "scene": "spire_rift",
+      "text": {
+        "zhs": "指、指挥官！抓紧吾的手，绝不可松开——！",
+        "jpn": "し、指揮官っ！余の手を離すでないぞ――！",
+        "eng": "C-Commander! Do not dare let go of my hand—!"
+      },
+      "expression": "surprised",
+      "voice": "ch01_012.ogg",
+      "voice_style": "flustered",
+      "voice_reference": "default",
+      "caption": "幼さのある澄んだ少女の声。不意を突かれて慌て、少し顔を赤らめながら強がって言い返す。短く自然に。",
+      "voice_text": "し、指揮官っ！よの手を離すでないぞっ！",
+      "voice_seconds": 4.926
+    },
+    {
+      "id": "ch01_013",
+      "speaker": "narrator",
+      "scene": "spire_base",
+      "text": {
+        "zhs": "失重感戛然而止。后背重重撞在冰冷粗糙的石砖上，空气中再没有一丝海风的咸涩，取而代之的，是陈年石苔、铁锈与微弱余烬混杂的阴冷气息。",
+        "jpn": "無重力の感覚がぷつりと途絶えた。背中が冷たくざらついた石畳に強く叩きつけられ、空気からは潮風の塩気も消え失せ、代わりに古びた苔と鉄錆、そして微かな残り火が混ざり合った陰鬱な冷気が鼻を突いた。",
+        "eng": "The weightlessness snapped to an abrupt halt. My back slammed hard against cold, rough flagstones. Not a trace of salty sea breeze remained in the air—only a dank, chilly stench of ancient moss, rusted iron, and faint, dying embers."
+      },
+      "expression": "normal",
+      "portrait": false,
+      "effect": "dark"
+    },
+    {
+      "id": "ch01_014",
+      "speaker": "narrator",
+      "scene": "spire_base",
+      "text": {
+        "zhs": "我咳了两声撑起身，抬头望去——四周是望不到顶的漆黑巨石回廊，惨白的幽光沿着古老的拱顶蜿蜒向上，看不到海，也看不到一寸天空。",
+        "jpn": "私は二度ほど咳き込みながら身を起こし、見上げた。――周囲は天井すら見通せぬ漆黒の巨石回廊。青白い幽光が古びたアーチに沿って上へと這い上がり、海も、一寸の空さえもどこにも見えなかった。",
+        "eng": "Coughing twice, I pushed myself up and looked around. Towering corridors of pitch-black stone stretched endlessly upward, pale spectral light snaking along ancient vaulted arches. There was no sea, nor even a sliver of sky."
+      },
+      "expression": "normal",
+      "portrait": false
+    },
+    {
+      "id": "ch01_015",
+      "speaker": "commander",
+      "scene": "spire_base",
+      "text": {
+        "zhs": "长门！你没事吧？有没有哪里磕伤？",
+        "jpn": "長門！大丈夫か？どこか打ったりしていないか？",
+        "eng": "Nagato! Are you alright? Did you get hurt anywhere?"
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch01_016",
+      "speaker": "narrator",
+      "scene": "spire_base",
+      "text": {
+        "zhs": "几步之外，长门正单膝点地稳住身形。她第一时间抬起右手护住主炮炮管，左手却下意识飞快地轻按了一下右鬓那枚标志性的金色花饰发簪，确认发冠端正后，才缓缓站直身子。",
+        "jpn": "数歩先で、長門が片膝をついて体勢を立て直していた。彼女はとっさに右手を挙げて主砲の砲身を庇うと同時に、左手は無意識のうちに素早く右の鬢に差した金色の花飾りの簪をそっと押さえ、髪冠の乱れがないことを確かめてからゆっくりと立ち上がった。",
+        "eng": "A few paces away, Nagato steadied herself on one knee. Her first instinct was to raise her right hand to guard her main gun barrels, while her left darted up to lightly touch the signature golden floral hairpin at her right temple—only rising to her feet once she was sure her ornament sat straight."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch01_017",
+      "speaker": "nagato",
+      "scene": "spire_base",
+      "text": {
+        "zhs": "哼……区区空间震荡，还伤不到重樱的联合舰队旗舰。倒是汝——方才落地时还护着胸口，可有伤到筋骨？",
+        "jpn": "ふっ……これしき空間の揺らぎ、重桜連合艦隊旗艦たる余を傷つけるには足りん。それよりお主――落ちた時、胸元を庇っておったな。骨に別状はないか？",
+        "eng": "Hmph... A mere tremor of space is scarcely enough to harm the flagship of the Sakura Empire's Combined Fleet. More importantly, you—you were shielding your chest as we fell. Are your bones intact?"
+      },
+      "expression": "normal",
+      "voice": "ch01_017.ogg",
+      "voice_style": "dignified",
+      "voice_reference": "dignified",
+      "caption": "幼さのある澄んだ少女の声。古風で威厳ある重桜の旗艦として、落ち着いて堂々と話す。",
+      "voice_text": "ふっ……これしき空間の揺らぎ、じゅうおうれんごうかんたいきかんたるよを傷つけるには足りん。それよりおぬし、落ちた時、胸元を庇っておったな。骨にべつじょうはないか？",
+      "voice_seconds": 18.369
+    },
+    {
+      "id": "ch01_018",
+      "speaker": "commander",
+      "scene": "spire_base",
+      "text": {
+        "zhs": "我没事，只是把怀里一样很重要的东西护住了。倒是你……刚才那一下震得那么狠，舰装真的没受损吗？",
+        "jpn": "私は平気だ、懐の大事なものを守っていただけだよ。それより君の方こそ……さっきあれだけ強く揺れたのに、艤装は本当に無傷なのか？",
+        "eng": "I'm fine—just protecting something important in my coat. What about you? After an impact that violent, is your rigging truly undamaged?"
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch01_019",
+      "speaker": "narrator",
+      "scene": "spire_base",
+      "text": {
+        "zhs": "长门目光微微一晃，极快地从我左胸口掠过，旋即转开视线望向幽暗无尽的石廊深处。她身后的狐尾紧绷着垂在裙摆旁，显然并不像嘴上说得那样镇定。",
+        "jpn": "長門の視線がわずかに揺れ、素早く私の左胸元を掠めると、すぐさま暗い石廊の奥へと逸らされた。裾の脇に垂れた狐尾が張り詰めており、口で言うほど落ち着いているわけではないのは明らかだった。",
+        "eng": "Nagato's gaze wavered slightly, flicking swiftly over my left chest before turning away toward the shadowy depths of the corridor. Behind her skirt, her fox tail hung taut—betraying that she was far less composed than her words claimed."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch01_020",
+      "speaker": "nagato",
+      "scene": "spire_base",
+      "text": {
+        "zhs": "没有浪声，没有海风，连神木的灵脉都感应不到半分……这里究竟是什么鬼地方？",
+        "jpn": "波の音も、潮風も、神木の気配すら一切感じられん……ここはいったい、何処なのだ？",
+        "eng": "No sound of waves, no sea breeze, not even a whisper of the Sacred Sakura's spiritual veins... Just what is this cursed place?"
+      },
+      "expression": "worried",
+      "voice": "ch01_020.ogg",
+      "voice_style": "uneasy",
+      "voice_reference": "default",
+      "caption": "幼さのある澄んだ少女の声。胸の奥の寂しさや不安をこらえながら、少し小さく控えめに話す。",
+      "voice_text": "波の音も、潮風も、しんぼくの気配すら一切感じられん……ここはいったい、どこなのだ？",
+      "voice_seconds": 11.068
+    },
+    {
+      "id": "ch01_021",
+      "speaker": "narrator",
+      "scene": "spire_base",
+      "text": {
+        "zhs": "就在这时，昏暗石廊的尽头响起一阵沉闷而粘腻的拖行声。两道披着残破甲胄、眼眶里燃烧着浑浊幽火的异形身影，正提着锈迹斑斑的骨棒朝我们逼近！",
+        "jpn": "まさにその時、薄暗い石廊の突き当たりから鈍く湿った引きずるような音が響いた。朽ちた甲冑を纏い、眼窩に濁った鬼火を宿した異形の影が二体、錆びだらけの骨棍棒を提げてこちらへ迫ってくる！",
+        "eng": "Just then, a dull, slimy dragging sound echoed from the far end of the dim corridor. Two grotesque silhouettes clad in tattered armor, murky phantom flames burning in their eye sockets, were advancing toward us with rusted bone clubs in hand!"
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch01_022",
+      "speaker": "narrator",
+      "scene": "spire_base",
+      "text": {
+        "zhs": "更诡异的是，随着敌意逼近，长门身侧的空气里竟无声浮现出数张流转着樱色朱纹的浮空卡牌——其中一枚朱红鸟居形制的遗物虚影，正沉静地悬在她左肩上方，隐隐散发出炽烈的炮火威压。",
+        "jpn": "さらに異様なことに、敵意が近づくにつれ、長門の傍らの虚空に桜色の朱紋を帯びた数枚の札が音もなく浮かび上がった――その傍らでは朱塗りの鳥居を象った遺物の虚影が左肩の上に静かに佇み、烈々たる砲火の威圧を密かに放っていた。",
+        "eng": "Stranger still, as their hostility drew near, several floating cards traced with crimson sakura sigils materialized silently in the air beside Nagato—while the spectral form of a vermilion torii relic hovered calmly above her left shoulder, radiating a fierce, smoldering pressure of artillery fire."
+      },
+      "expression": "normal",
+      "portrait": true,
+      "props": [
+        "BigShipsBigGuns"
+      ]
+    },
+    {
+      "id": "ch01_023",
+      "speaker": "nagato",
+      "scene": "spire_base",
+      "text": {
+        "zhs": "这、这些符纸般的牌面是……「大舰巨炮」？还有「装填」的印记？吾之灵力竟被此地法则化作了牌阵！",
+        "jpn": "こ、この札のようなものは……「大艦巨砲」？それに「装填」の印だと？余の霊力が、この地の理によって札に変わっておるのか！",
+        "eng": "Th-these talisman-like cards are... 'Big Ships, Big Guns'? And a seal of 'Load' as well? My spiritual power is being reshaped into cards by the laws of this realm!"
+      },
+      "expression": "surprised",
+      "voice": "ch01_023.ogg",
+      "voice_style": "surprised",
+      "voice_reference": "default",
+      "caption": "幼さのある澄んだ少女の声。予想外の事態に短く息を呑んで驚き、すぐ気を引き締める。",
+      "voice_text": "こ、この札のようなものは……「たいかんきょほう」？それに「装填」の印だと？よの霊力が、この地の理によって札に変わっておるのか！",
+      "props": [
+        "BigShipsBigGuns"
+      ],
+      "voice_seconds": 16.047
+    },
+    {
+      "id": "ch01_024",
+      "speaker": "commander",
+      "scene": "spire_base",
+      "text": {
+        "zhs": "别慌，这是某种强加的战斗规则——我看得懂！这些牌记录着你的炮击与术式，每回合有固定的能量。长门，听我口令，咱们边打边摸清它的规律！",
+        "jpn": "慌てるな、これはある種の強制された戦闘ルールだ――私には読める！その札はお前の砲撃や術式を記録していて、毎ターン決まったコストで動かせる。長門、私の指示に合わせて、戦いながら法則を掴もう！",
+        "eng": "Stay calm—it's a kind of forced combat rule, and I can read it! These cards record your barrages and arts, with fixed energy each turn. Nagato, follow my lead, and we'll figure out its rules as we fight!"
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch01_025",
+      "speaker": "narrator",
+      "scene": "spire_corridor_battle",
+      "text": {
+        "zhs": "第一头石廊守卫发出刺耳嘶吼，挥起沉重骨棒当头砸下！阴冷的劲风瞬间刮得长门黑发翻飞。",
+        "jpn": "一体目の石廊の番兵が耳を劈く咆哮を上げ、重々しい骨棍棒を頭上から振り下ろした！冷え切った烈風が長門の黒髪を激しく煽り立てる。",
+        "eng": "The first corridor sentinel let out a piercing shriek and swung its heavy bone club straight down! A freezing gust whipped Nagato's black hair violently through the air."
+      },
+      "expression": "normal",
+      "portrait": true,
+      "effect": "shake",
+      "props": []
+    },
+    {
+      "id": "ch01_026",
+      "speaker": "nagato",
+      "scene": "spire_corridor_battle",
+      "text": {
+        "zhs": "放肆的孽物！纵使身处无海之境，吾之主炮亦不容尔等宵小近身！",
+        "jpn": "無礼な妖め！海なき地であろうと、余の主砲は貴様らの接近を許さん！",
+        "eng": "Insolent wretches! Even in a sea-forsaken land, my main batteries shall never suffer your approach!"
+      },
+      "expression": "normal",
+      "voice": "ch01_026.ogg",
+      "voice_style": "battle",
+      "voice_reference": "battle",
+      "caption": "幼さのある澄んだ少女の声。戦場の旗艦として凛と力強く命じる。鋭く明瞭に。",
+      "voice_text": "無礼なあやかしめ！海なき地であろうと、よの主砲は貴様らの接近を許さん！",
+      "voice_seconds": 7.562
+    },
+    {
+      "id": "ch01_027",
+      "speaker": "commander",
+      "scene": "spire_corridor_battle",
+      "text": {
+        "zhs": "左边那只准备挥击，先别硬拼！先架起守势，把防护叠起来！",
+        "jpn": "左の奴が振りかぶっている、無理に撃ち合うな！まずは守りを固めて、防御を重ねるんだ！",
+        "eng": "The one on the left is winding up—don't trade blows head-on! Raise your guard first and stack up your defenses!"
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch01_028",
+      "speaker": "nagato",
+      "scene": "spire_corridor_battle",
+      "text": {
+        "zhs": "明白了！起盾护身——唔，随着鸟居遗物共鸣，护盾直接化作了厚重的战舰装甲！",
+        "jpn": "心得た！守りを固める――むっ、鳥居の遺物に呼応し、防壁が厚き戦艦の装甲へと変わったぞ！",
+        "eng": "Understood! Raising defenses—hmph! Resonating with the torii relic, the barrier has forged itself into thick battleship armor!"
+      },
+      "expression": "normal",
+      "voice": "ch01_028.ogg",
+      "voice_style": "battle",
+      "voice_reference": "battle",
+      "caption": "幼さのある澄んだ少女の声。戦場の旗艦として凛と力強く命じる。鋭く明瞭に。",
+      "voice_text": "心得た！守りを固める、むっ、鳥居の遺物に呼応し、防壁が厚き戦艦の装甲へと変わったぞ！",
+      "voice_seconds": 10.93
+    },
+    {
+      "id": "ch01_029",
+      "speaker": "narrator",
+      "scene": "spire_corridor_battle",
+      "text": {
+        "zhs": "樱色灵光凝作半透明的战列舰重甲虚影横亘身前。骨棒重重砸在装甲上，爆出刺耳的金铁交鸣，却连长门裙角都未能撼动半分！",
+        "jpn": "桜色の霊光が半透明の戦艦重装甲の虚影となって目の前に立ち塞がる。骨棍棒が装甲へ真っ向から叩きつけられ、耳障りな金鉄の響きを爆ぜさせたが、長門の裾一つ揺らすことさえできなかった！",
+        "eng": "Sakura-tinted spirit light condensed into the translucent bulwark of a battleship's heavy armor before her. The bone club crashed down with a deafening clang of metal on stone, yet failed to stir even the hem of Nagato's robe!"
+      },
+      "expression": "normal",
+      "portrait": true,
+      "effect": "flash"
+    },
+    {
+      "id": "ch01_030",
+      "speaker": "narrator",
+      "scene": "spire_corridor_battle",
+      "text": {
+        "zhs": "然而长门看着手边悬浮的几张攻击牌，眉头却微微蹙了起来——她盯着身旁那枚空着的漆金炮弹匣，目光骤然一亮。",
+        "jpn": "だが長門は手元に浮かぶ数枚の攻撃札を見やり、わずかに眉をひそめた――そして傍らに浮かぶ空の漆金色の砲弾匣へ目を留めた瞬間、その瞳が鋭く輝いた。",
+        "eng": "Yet as Nagato glanced at the attack cards hovering beside her, her brows knitted slightly—until her gaze fell upon the empty, gold-lacquered shell casing floating at her side, and her eyes lit up."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch01_031",
+      "speaker": "nagato",
+      "scene": "spire_corridor_battle",
+      "text": {
+        "zhs": "原来如此……「装填」之意，便是将未发之术与炮击按序压入巨型炮弹之中，待下一轮齐射引爆。",
+        "jpn": "なるほど……「装填」とは、撃ちきれぬ術と砲撃を順々に巨砲弾へ込め、次なる斉射で一気に解き放つ理か。",
+        "eng": "I see... To 'Load' is to pack unspent arts and barrages in sequence into a massive shell, only to unleash them all in the next salvo."
+      },
+      "expression": "normal",
+      "voice": "ch01_031.ogg",
+      "voice_style": "dignified",
+      "voice_reference": "dignified",
+      "caption": "幼さのある澄んだ少女の声。古風で威厳ある重桜の旗艦として、落ち着いて堂々と話す。",
+      "voice_text": "なるほど……「装填」とは、撃ちきれぬ術と砲撃を順々に巨砲弾へ込め、次なる斉射で一気に解き放つ理か。",
+      "voice_seconds": 12.537
+    },
+    {
+      "id": "ch01_032",
+      "speaker": "commander",
+      "scene": "spire_corridor_battle",
+      "text": {
+        "zhs": "对！不过装填顺序很讲究——这回合先用连射消耗掉敌人的外壳，再把重击留在后段收尾怎么样？",
+        "jpn": "その通り！ただ装填の順番が肝心なんだ――このターンは先に連射で敵の外殻を削って、重い一撃を後ろに回してトドメにするのはどうだ？",
+        "eng": "Exactly! Though the loading order matters a lot—what if we load rapid fire first to chip away their armor, and save the heavy strike for the end as the finisher?"
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch01_033",
+      "speaker": "nagato",
+      "scene": "spire_corridor_battle",
+      "text": {
+        "zhs": "不可！穿甲破防之弹理应压在整枚炮弹的最前头撕开敌甲，再以双联重炮紧随其后贯入要害！",
+        "jpn": "ならぬ！装甲を砕く徹甲弾こそ砲弾の先頭へ込めて敵陣を崩し、すかさず連装主砲を急所へ叩き込むべきだ！",
+        "eng": "Unacceptable! An armor-piercing round meant to shatter plating must be loaded at the very fore of the shell to break the foe, followed instantaneously by twin main guns driving into their vitals!"
+      },
+      "expression": "normal",
+      "voice": "ch01_033.ogg",
+      "voice_style": "battle",
+      "voice_reference": "battle",
+      "caption": "幼さのある澄んだ少女の声。戦場の旗艦として凛と力強く命じる。鋭く明瞭に。",
+      "voice_text": "ならぬ！装甲を砕くてっこうだんこそ砲弾の先頭へ込めて敵陣を崩し、すかさずれんそうしゅほうを急所へ叩き込むべきだ！",
+      "voice_seconds": 12.084
+    },
+    {
+      "id": "ch01_034",
+      "speaker": "narrator",
+      "scene": "spire_corridor_battle",
+      "text": {
+        "zhs": "说这话时，她神色陡然锐利起来，纤细的手指干脆利落地一挥，硬是按自己的铁律重新排定了装填次序。",
+        "jpn": "そう告げた瞬間、彼女の眼差しは一気に鋭利な刃へと変わり、華奢な指先を迷いなく一閃させて、己の鉄則通りに装填の順番をきっぱりと組み替えてしまった。",
+        "eng": "As she spoke, her expression sharpened instantly; with one crisp flick of her slender fingers, she rearranged the loading order entirely according to her own ironclad doctrine."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch01_035",
+      "speaker": "nagato",
+      "scene": "spire_corridor_battle",
+      "text": {
+        "zhs": "重樱旗舰从不留后手。最锋利、最决绝的那一发，永远要装填在炮弹的最前段！指挥官，看着便是！",
+        "jpn": "重桜の旗艦は後手など踏まぬ。最も鋭く、最も苛烈な一撃こそ、常に砲弾の最前へ装填するものよ！指揮官、しかと見ているがよい！",
+        "eng": "The Sakura Empire's flagship never yields the initiative! The sharpest, fiercest blow must always be loaded at the very tip of the shell! Watch closely, Commander!"
+      },
+      "expression": "normal",
+      "voice": "ch01_035.ogg",
+      "voice_style": "dignified",
+      "voice_reference": "dignified",
+      "caption": "幼さのある澄んだ少女の声。古風で威厳ある重桜の旗艦として、落ち着いて堂々と話す。",
+      "voice_text": "じゅうおうの旗艦は後手など踏まぬ。最も鋭く、最も苛烈な一撃こそ、常に砲弾の最前へ装填するものよ！指揮官、しかと見ているがよい！",
+      "voice_seconds": 15.409
+    },
+    {
+      "id": "ch01_036",
+      "speaker": "narrator",
+      "scene": "spire_corridor_battle",
+      "text": {
+        "zhs": "炮闩发出清脆厚重的「咔哒」合拢声。几张樱色卡牌化作流光钻入炮弹壳内，随即滑入抽牌堆深处。",
+        "jpn": "鎖栓が小気味よくも重厚な「カチャリ」という音を立てて閉じた。数枚の桜色の札が光の筋となって砲弾殻の内部へと吸い込まれ、そのまま山札の奥深くへと滑り込んでゆく。",
+        "eng": "The breechblock snapped shut with a crisp, weighty clack. Several sakura-hued cards dissolved into streams of light, spiraling inside the shell casing before slipping deep into the draw pile."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch01_037",
+      "speaker": "narrator",
+      "scene": "spire_corridor_battle",
+      "text": {
+        "zhs": "下一回合伊始，敌人刚刚举起武器，那枚沉甸甸的「炮弹」牌便已赫然跃入长门指尖！",
+        "jpn": "次のターンが始まった瞬間、敵が武器を振り上げるよりも早く、あのずっしりと重い「砲弾」の札が堂々と長門の指先へ躍り出た！",
+        "eng": "At the dawn of the very next turn, before the foes could even raise their weapons, that weighty 'Shell' card leaped right into Nagato's fingertips!"
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch01_038",
+      "speaker": "commander",
+      "scene": "spire_corridor_battle",
+      "text": {
+        "zhs": "就是现在！先按你的顺序引爆炮弹，再借「大舰巨炮」的余威收尾！",
+        "jpn": "今だ！お前の順番通りに砲弾を撃ち放って、そのまま「大艦巨砲」の余勢で決めろ！",
+        "eng": "Now! Detonate the shell in the exact order you set, then ride the momentum of 'Big Ships, Big Guns' to finish them!"
+      },
+      "expression": "normal",
+      "props": [
+        "BigShipsBigGuns"
+      ]
+    },
+    {
+      "id": "ch01_039",
+      "speaker": "nagato",
+      "scene": "spire_corridor_battle",
+      "text": {
+        "zhs": "——全炮门，放！重樱「BIG SEVEN」，在此显威！！",
+        "jpn": "――全砲門、斉射っ！重桜の「ビッグセブン」、ここに見参っ！！",
+        "eng": "—All batteries, open fire! Behold the might of the Sakura Empire's 'BIG SEVEN'!!"
+      },
+      "expression": "normal",
+      "effect": "sakura_salvo",
+      "voice": "ch01_039.ogg",
+      "voice_style": "battle",
+      "voice_reference": "battle",
+      "caption": "幼さのある澄んだ少女の声。戦場の旗艦として凛と力強く命じる。鋭く明瞭に。",
+      "voice_text": "ぜんほうもん、斉射っ！じゅうおうの「ビッグセブン」、ここに見参っ！！",
+      "props": [
+        "BigShipsBigGuns"
+      ],
+      "voice_seconds": 5.876
+    },
+    {
+      "id": "ch01_040",
+      "speaker": "narrator",
+      "scene": "spire_corridor_battle",
+      "text": {
+        "zhs": "震耳欲聋的炮鸣在石廊间轰然回荡！炽热的穿甲弹率先炸碎怪物浑身黑甲，紧接着双联炮火如骤雨倾泻，最后朱红鸟居虚影骤亮，漫天樱花化作凌厉弹幕横扫全廊！",
+        "jpn": "耳をつんざく砲声が石廊いっぱいに轟き渡った！熾烈な徹甲弾が真っ先に怪物の漆黒の甲冑を粉砕し、続いて連装砲火が驟雨のように降り注ぎ、最後には朱塗りの鳥居の虚影が煌めいて、空を覆う桜吹雪が容赦ない弾幕となって回廊を掃討した！",
+        "eng": "Thunderous cannon fire roared through the stone corridor! First, the searing armor-piercing round blew apart the monsters' black plating; next, twin-mounted salvos rained down like a storm; finally, the vermilion torii phantom blazed bright, unleashing a sweeping barrage of razor-sharp cherry blossoms across the entire hall!"
+      },
+      "expression": "normal",
+      "portrait": true,
+      "effect": "heavy_shake",
+      "props": []
+    },
+    {
+      "id": "ch01_041",
+      "speaker": "narrator",
+      "scene": "spire_corridor_battle",
+      "text": {
+        "zhs": "烟尘散尽。两头狰狞的异形守卫在漫天零落的樱瓣里化作飞灰，石廊重新归于寂静。",
+        "jpn": "硝煙と塵が晴れてゆく。二体の悍ましい異形の番兵は舞い散る桜の花びらの中で灰燼と化し、石廊には再び静寂が戻った。",
+        "eng": "The smoke and dust cleared. Amidst drifting cherry petals, the two hideous sentinels crumbled into ash, leaving the corridor silent once more."
+      },
+      "expression": "normal",
+      "portrait": true,
+      "effect": "flash"
+    },
+    {
+      "id": "ch01_042",
+      "speaker": "narrator",
+      "scene": "spire_corridor_battle",
+      "text": {
+        "zhs": "长门缓缓放下抬起的手臂，炮口仍飘着一缕淡淡的硝烟。只是在确认危机解除的那一秒，我看见她悄悄吐出一口憋了许久的气，左手又极快地轻按了一下右侧的金色发饰。",
+        "jpn": "長門は掲げていた腕をゆっくりと下ろし、砲口からはなお淡い硝煙がひと筋立ち昇っていた。ただ、危機が去ったと確かめたその一秒、彼女がずっと息を詰めていたように小さく息を吐き、左手でまたも素早く右の金色髪飾りをそっと押さえるのを私は見逃さなかった。",
+        "eng": "Nagato slowly lowered her arm, a wisp of pale gunsmoke still curling from her barrels. Yet in the exact second she confirmed the threat was gone, I caught her quietly letting out a breath she'd been holding—and her left hand darting up once more to lightly press the golden ornament at her right temple."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch01_043",
+      "speaker": "commander",
+      "scene": "spire_corridor_battle",
+      "text": {
+        "zhs": "硝烟慢慢散去，我走上前拍了拍肩上的石灰，笑着望向依然挺直脊背的小小旗舰。",
+        "jpn": "硝煙がゆっくりと薄れる中、私は歩み寄って肩についた漆喰の粉を払い、なお背筋をぴんと伸ばし続ける小さな旗艦へ微笑みかけた。",
+        "eng": "As the gunsmoke slowly thinned, I stepped forward, brushed the stone dust off my shoulder, and smiled down at the petite flagship still keeping her spine ramrod straight."
+      },
+      "expression": "normal",
+      "choices": [
+        {
+          "zhs": "「不愧是重樱的 BIG SEVEN，刚才那套装填顺序漂亮得没话说。」",
+          "jpn": "「さすが重桜の BIG SEVEN だ。さっきの装填順、文句なしの美しさだったよ。」",
+          "eng": "\"Befitting a BIG SEVEN of the Sakura Empire. That loading order was flawless.\""
+        },
+        {
+          "zhs": "「打得很帅，不过刚才你按发饰那一下——其实一开始还是有点紧张吧？」",
+          "jpn": "「見事な戦いぶりだったな。ただ、さっき髪飾りを押さえたの――最初はやっぱり少し緊張してたんじゃないか？」",
+          "eng": "\"That was an impressive fight. Though catching you touch your hairpin just now... were you actually a little nervous at first?\""
+        }
+      ]
+    },
+    {
+      "id": "ch01_044",
+      "speaker": "nagato",
+      "scene": "spire_corridor_battle",
+      "text": {
+        "zhs": "哼、哼哼……那、那自然是理所当然的！若是回应夸奖便飘飘然，岂不有失旗舰威仪？……至于紧张什么的，胡言乱语！吾只是确认发冠没有被狂风吹歪罢了！",
+        "jpn": "ふ、ふふん……そ、それは当然のことよ！褒められた程度で浮かれていては、旗艦の威厳に関わるではないか！……緊張など、戯言を！余はただ、髪飾りが風で乱れておらぬか確かめただけだっ！",
+        "eng": "H-hmph...! Th-that goes without saying! It would ill befit a flagship's dignity to grow giddy over mere praise! ...Nervous? Absurd nonsense! I was merely verifying the gale had not knocked my hair ornament askew!"
+      },
+      "expression": "shy",
+      "voice": "ch01_044.ogg",
+      "voice_style": "shy",
+      "voice_reference": "default",
+      "caption": "幼さのある澄んだ少女の声。古風な威厳を保とうとしながらも照れて少し声色が柔らかくなる。自然で可愛らしく。",
+      "voice_text": "ふ、ふふん……そ、それは当然のことよ！褒められた程度で浮かれていては、旗艦の威厳に関わるではないか！……緊張など、ざれごとを！よはただ、髪飾りが風で乱れておらぬか確かめただけだっ！",
+      "voice_seconds": 21.588
+    },
+    {
+      "id": "ch01_045",
+      "speaker": "narrator",
+      "scene": "spire_corridor_battle",
+      "text": {
+        "zhs": "她嘴上严词否认，两只黑色狐耳却诚实地微微发烫、往两侧斜了斜，连尾尖都在裙摆后头不自然地轻晃了两下。",
+        "jpn": "口ではきっぱりと否定しながらも、一対の黒き狐耳は正直にじんわりと熱を帯びて左右へ傾き、尻尾の先までが裾の後ろでぎこちなく二度ほど揺れた。",
+        "eng": "Her words denied it flatly, yet her pair of black fox ears flushed warmly and tilted outward in betrayal, while even the tip of her tail twitched stiffly twice behind her skirt."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch01_046",
+      "speaker": "commander",
+      "scene": "spire_corridor_battle",
+      "text": {
+        "zhs": "好好好，是发冠的事。看来以后只要看到你按右鬓的金簪，我就知道你是在强撑着端架子了。",
+        "jpn": "はいはい、髪飾りのことだったな。これからは右の鬢の金簪を押さえるたび、無理して貫禄を保ってる合図だって覚えておくよ。",
+        "eng": "Right, right, just the ornament. From now on, whenever I see you press that golden hairpin at your right temple, I'll know you're putting on a brave front."
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch01_047",
+      "speaker": "nagato",
+      "scene": "spire_corridor_battle",
+      "text": {
+        "zhs": "无、无礼之徒！不许把这种奇怪的臆测记在心里！",
+        "jpn": "ぶ、無礼者めっ！そのような勝手な決めつけを胸に刻むでないっ！",
+        "eng": "I-impudent fool! Do not go etching such baseless presumptions into your memory!"
+      },
+      "expression": "surprised",
+      "voice": "ch01_047.ogg",
+      "voice_style": "flustered",
+      "voice_reference": "default",
+      "caption": "幼さのある澄んだ少女の声。不意を突かれて慌て、少し顔を赤らめながら強がって言い返す。短く自然に。",
+      "voice_text": "ぶ、ぶれいものめっ！そのような勝手な決めつけを胸に刻むでないっ！",
+      "voice_seconds": 6.679
+    },
+    {
+      "id": "ch01_048",
+      "speaker": "narrator",
+      "scene": "spire_corridor_battle",
+      "text": {
+        "zhs": "可看着她气鼓鼓却又迅速恢复神采的模样，刚坠入异界时那股令人窒息的冰冷压迫感，反倒在这几句斗嘴里散去了大半。",
+        "jpn": "けれど頬を膨らませつつもたちまち生気を取り戻した彼女を見ていると、異界へ落ちたばかりの頃に胸を締めつけていた凍てつく圧迫感も、この軽口の中で半分以上霧散していた。",
+        "eng": "Still, watching her puff out her cheeks only to recover her vigor right away melted away most of the suffocating chill that had gripped us upon falling into this strange world."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch01_049",
+      "speaker": "narrator",
+      "scene": "spire_map_altar",
+      "text": {
+        "zhs": "穿过石廊，前方出现一处稍微开阔的圆形石台。台心残留着一盏幽蓝的冷火，旁边的石柱上钉着一卷泛黄的羊皮地图。",
+        "jpn": "石廊を通り抜けると、その先はやや開けた円形の石台になっていた。台座の中央には青白い冷火がひとつ灯り、傍らの石柱には黄ばんだ羊皮紙の地図が打ちつけられていた。",
+        "eng": "Beyond the corridor lay a slightly wider circular stone dais. A single pale-blue cold flame lingered at its center, and pinned to a nearby stone pillar was a yellowed parchment map."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch01_050",
+      "speaker": "narrator",
+      "scene": "spire_map_altar",
+      "text": {
+        "zhs": "我走上前取下羊皮纸摊开。上面密密麻麻绘着蜿蜒向上的阶梯与房间标记——营火、怪群、未知的问号、商铺，以及最顶端一颗漆黑如心脏般的印记。",
+        "jpn": "私は歩み寄って羊皮紙を外し、広げてみた。そこには上へと連なる螺旋の階段と無数の部屋の印――焚き火、魔物の群れ、未知の疑問符、商店、そして最頂部に漆黒の心臓を象った印がびっしりと描かれていた。",
+        "eng": "I stepped up, pulled down the parchment, and unrolled it. Crowded across the sheet were winding stairs ascending upward and markings for countless chambers—campfires, monster packs, mysterious question marks, a merchant's stall, and at the very summit, an emblem shaped like a pitch-black heart."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch01_051",
+      "speaker": "commander",
+      "scene": "spire_map_altar",
+      "text": {
+        "zhs": "是一座高塔的路线图。从刚才坠落的位置来看，我们正处在最底层，而且四周没有任何向下的出口。",
+        "jpn": "高い塔の道順だな。さっき落ちた場所からすると、私たちは今いちばん下の階にいて、下へ向かう出口はどこにもないみたいだ。",
+        "eng": "It's a route map of a colossal tower. Judging by where we landed, we're at the very bottom floor—and there doesn't seem to be any exit leading downward."
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch01_052",
+      "speaker": "nagato",
+      "scene": "spire_map_altar",
+      "text": {
+        "zhs": "也就是说，想要查明空间畸变的源头、找到返回重樱港区的航路，便只有一路向上打穿这座无海之塔了。",
+        "jpn": "つまり、空間異変の元凶を突き止め、重桜の母港へ帰る航路を見出すには、この海なき塔をひたすら上へ切り拓くほかないということか。",
+        "eng": "In other words, to uncover the cause of this spatial anomaly and chart a course home to the Sakura Empire port, we have no choice but to carve our way straight up this sea-less spire."
+      },
+      "expression": "normal",
+      "voice": "ch01_052.ogg",
+      "voice_style": "dignified",
+      "voice_reference": "dignified",
+      "caption": "幼さのある澄んだ少女の声。古風で威厳ある重桜の旗艦として、落ち着いて堂々と話す。",
+      "voice_text": "つまり、空間いへんの元凶を突き止め、じゅうおうの母港へ帰る航路を見出すには、この海なき塔をひたすら上へ切り拓くほかないということか。",
+      "voice_seconds": 14.17
+    },
+    {
+      "id": "ch01_053",
+      "speaker": "narrator",
+      "scene": "spire_map_altar",
+      "text": {
+        "zhs": "她凑到地图边上仔细端详。因为身高比我矮上不少，她不得不微微踮起脚尖，一缕黑亮的长发顺着肩头滑落下来，带着港区樱林里特有的淡雅熏香。",
+        "jpn": "彼女も地図の脇に顔を寄せてじっくりと見入った。私より随分と小柄なため、わずかに爪先立ちにならねばならず、艶やかな黒髪が一房肩口から滑り落ちて、重桜の桜林特有の清らかな残り香がふわりと漂った。",
+        "eng": "She leaned in beside the map to study it closely. Being quite a bit shorter than me, she had to rise slightly onto her tiptoes; a lock of lustrous black hair slipped down over her shoulder, carrying the faint, delicate fragrance of the port's sakura groves."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch01_054",
+      "speaker": "commander",
+      "scene": "spire_map_altar",
+      "text": {
+        "zhs": "我蹲低一点给你看吧，踮着脚累。",
+        "jpn": "少し屈んで見せてやろうか。爪先立ちは疲れるだろう。",
+        "eng": "Let me crouch down a little for you. Standing on tiptoe like that must be tiring."
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch01_055",
+      "speaker": "nagato",
+      "scene": "spire_map_altar",
+      "text": {
+        "zhs": "唔——！谁、谁说吾需要迁就高度了！……咳，既然指挥官执意要单膝凑近，吾便勉为其难领汝这份情。",
+        "jpn": "むぅっ――！だ、誰が高さを合わせよと申した！……こほん。指揮官がそこまで言うのなら、ありがたく好意を受け取ってやろう。",
+        "eng": "Mmph—! Wh-who asked you to stoop to my height?! ...Ahem. Very well, if you insist upon kneeling closer, Commander, I shall graciously accept your consideration."
+      },
+      "expression": "shy",
+      "voice": "ch01_055.ogg",
+      "voice_style": "flustered",
+      "voice_reference": "default",
+      "caption": "幼さのある澄んだ少女の声。不意を突かれて慌て、少し顔を赤らめながら強がって言い返す。短く自然に。",
+      "voice_text": "むぅっっ！だ、誰が高さを合わせよと申した！……こほん。指揮官がそこまで言うのなら、ありがたく好意を受け取ってやろう。",
+      "voice_seconds": 12.926
+    },
+    {
+      "id": "ch01_056",
+      "speaker": "narrator",
+      "scene": "spire_map_altar",
+      "text": {
+        "zhs": "我忍住笑意将地图微微放低。石台上的冷火映在她清澈的金色瞳孔里，也映出了她眼底那一闪而逝的沉重。",
+        "jpn": "私は笑いを噛み殺して地図を少し低く構えた。石台の冷火が彼女の澄んだ金色の瞳に映り込み、その瞳の奥に一瞬だけ過った重苦しい影をも映し出していた。",
+        "eng": "Suppressing a smile, I lowered the map slightly. The cold flame on the dais reflected in her clear golden eyes—catching, for a fleeting moment, a solemn heaviness beneath them."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch01_057",
+      "speaker": "narrator",
+      "scene": "spire_map_altar",
+      "text": {
+        "zhs": "我忽然注意到，在地图边缘一处被墨水刻意涂抹过的岔路旁，用尖锐如爪痕的字体刻着一行极小的古语——似乎在警告攀登者切勿在疲惫时回应暗影里的交易。",
+        "jpn": "ふと、地図の端でインクに塗り潰された脇道の傍らに、爪痕のように鋭利な筆致で極小の古語が刻まれているのに気づいた――疲弊した折に闇の取引へ応じるな、と登攀者に警告しているようだった。",
+        "eng": "Then I noticed something along the map's margin: beside a branching path deliberately blotted out with ink, a tiny line of archaic script was etched in strokes sharp as claw marks—warning climbers never to answer bargains whispered from the shadows when weary."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch01_058",
+      "speaker": "commander",
+      "scene": "spire_map_altar",
+      "text": {
+        "zhs": "这里写着什么……“勿听恶魔之低语，勿签无底之契”？看来塔里除了怪物，还有会做交易的麻烦家伙。",
+        "jpn": "ここに何か書いてあるな……『悪魔の囁きに耳を貸すな、底なしの契りを結ぶな』か？この塔には魔物だけじゃなく、取引を持ちかけてくる厄介な連中もいるらしい。",
+        "eng": "There's something written here... 'Heed not the whispers of fiends, nor sign a bottomless pact'? Looks like this spire holds more than monsters—there are troublesome characters willing to make deals, too."
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch01_059",
+      "speaker": "nagato",
+      "scene": "spire_map_altar",
+      "text": {
+        "zhs": "妖魔鬼怪的蛊惑伎俩罢了。吾乃重樱神子，奉神木之庇佑，岂会为区区邪祟之言所动。",
+        "jpn": "妖や魔の甘言など取るに足らぬ。余は重桜の神子、神木の加護を背負う身。邪な囁きごときに揺らぐはずがなかろう。",
+        "eng": "The honeyed snares of fiends and phantoms are beneath notice. I am the miko of the Sakura Empire, bearer of the Sacred Sakura's blessing. No wicked whisper could ever sway me."
+      },
+      "expression": "normal",
+      "voice": "ch01_059.ogg",
+      "voice_style": "dignified",
+      "voice_reference": "dignified",
+      "caption": "幼さのある澄んだ少女の声。古風で威厳ある重桜の旗艦として、落ち着いて堂々と話す。",
+      "voice_text": "あやかしやまの甘言など取るに足らぬ。よはじゅうおうのみこ、しんぼくの加護を背負う身。よこしまなささやきごときに揺らぐはずがなかろう。",
+      "voice_seconds": 14.899
+    },
+    {
+      "id": "ch01_060",
+      "speaker": "narrator",
+      "scene": "spire_map_altar",
+      "text": {
+        "zhs": "她说得斩钉截铁，语气里透着重樱旗舰与生俱来的骄傲。可不知为何，当她望向那条蜿蜒得仿佛没有尽头的黑暗阶梯时，垂在身侧的手指却悄悄收紧了。",
+        "jpn": "その口調は断固としていて、重桜の旗艦が生まれながらに持つ誇りに満ちていた。だがなぜか、どこまでも続くかのように曲がりくねる闇の階段を見つめるうち、体の横に垂らした指先がそっと握り締められた。",
+        "eng": "Her declaration rang resolute, steeped in the innate pride of the Sakura Empire's flagship. Yet for some reason, as she stared into the endlessly winding staircase of darkness, the fingers hanging at her side quietly curled into a fist."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch01_061",
+      "speaker": "narrator",
+      "scene": "spire_map_altar",
+      "text": {
+        "zhs": "离开大海、离开重樱神木、离开陆奥与江风，也离开了整支联合舰队。在这座未知而森严的高塔里，她第一次只剩下自己——和身旁毫无战舰装甲护身的指挥官。",
+        "jpn": "海を離れ、重桜の神木を離れ、陸奥や江風、そして連合艦隊のすべてから切り離された。この未知で厳粛な高塔の中、彼女は生まれて初めてただ一人――戦艦の装甲も持たぬ指揮官だけを傍らに置いて立っていた。",
+        "eng": "Severed from the sea, from the Sacred Sakura, from Mutsu and Kawakaze, and from the entire Combined Fleet. Inside this grim, uncharted spire, she stood alone for the very first time—with only a Commander devoid of battleship armor at her side."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch01_062",
+      "speaker": "nagato",
+      "scene": "spire_map_altar",
+      "text": {
+        "zhs": "指挥官……方才那一战，敌人虽然不堪一击，可这座塔越往上，怪物只会越强吧。",
+        "jpn": "指揮官……先ほどの敵こそ脆かったが、この塔は上へ行くほど、魔物も強くなるのだろうな。",
+        "eng": "Commander... Though those earlier foes were brittle enough, the higher we climb this spire, the stronger its monsters will surely grow."
+      },
+      "expression": "worried",
+      "voice": "ch01_062.ogg",
+      "voice_style": "uneasy",
+      "voice_reference": "default",
+      "caption": "幼さのある澄んだ少女の声。胸の奥の寂しさや不安をこらえながら、少し小さく控えめに話す。",
+      "voice_text": "指揮官……先ほどの敵こそ脆かったが、この塔は上へ行くほど、魔物も強くなるのだろうな。",
+      "voice_seconds": 10.018
+    },
+    {
+      "id": "ch01_063",
+      "speaker": "commander",
+      "scene": "spire_map_altar",
+      "text": {
+        "zhs": "大概会。而且这里的规则和平时的海战不同，我们得一步步积攒牌组和遗物，不能急。",
+        "jpn": "おそらくはな。それにここの戦いは普段の海戦とは仕組みが違う。焦らず一歩ずつ、札と遺物を蓄えていかなければ。",
+        "eng": "Most likely. And the rules here aren't like our usual naval battles—we'll have to build up our deck and relics step by step without rushing."
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch01_064",
+      "speaker": "nagato",
+      "scene": "spire_map_altar",
+      "text": {
+        "zhs": "……汝没有舰装，亦没有战舰的钢铁护甲。在这座高塔里，汝是血肉之躯，一旦受伤便极度凶险。",
+        "jpn": "……お主には艤装も、戦艦の鋼鉄もない。この塔では生身の身――ひとたび傷つけば、命に関わろう。",
+        "eng": "...You possess neither rigging nor the steel hull of a warship. Within this spire, you are mere flesh and blood—a single grave wound could cost your life."
+      },
+      "expression": "normal",
+      "voice": "ch01_064.ogg",
+      "voice_style": "dignified",
+      "voice_reference": "dignified",
+      "caption": "幼さのある澄んだ少女の声。古風で威厳ある重桜の旗艦として、落ち着いて堂々と話す。",
+      "voice_text": "……おぬしにはぎそうも、戦艦の鋼鉄もない。この塔では生身の身、ひとたび傷つけば、命に関わろう。",
+      "voice_seconds": 11.852
+    },
+    {
+      "id": "ch01_065",
+      "speaker": "narrator",
+      "scene": "spire_map_altar",
+      "text": {
+        "zhs": "她转过身，金色眼眸异常认真地直视着我。那双平日里总带着几分故作老成威严的眼底，此刻却亮得近乎倔强。",
+        "jpn": "彼女は振り返り、金色の瞳で異常なほど真っ直ぐに私を見据えた。普段は少し背伸びをして威厳を繕っているその瞳の奥が、今は頑ななほどに澄んで輝いていた。",
+        "eng": "She turned to face me, locking her golden eyes onto mine with startling earnestness. Those eyes, so often narrowed in practiced, solemn dignity, now shone with an almost stubborn clarity."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch01_066",
+      "speaker": "nagato",
+      "scene": "spire_map_altar",
+      "text": {
+        "zhs": "所以听好了，指挥官。从踏上第一级台阶起，无论前方有什么样的怪物与灾厄，都由吾一人挡在最前头。",
+        "jpn": "ゆえによく聞け、指揮官。最初の一歩を踏み出したその時から、前方にいかなる魔物や災厄が立ち塞がろうと、すべて余が一人で最前に立って退けてみせる。",
+        "eng": "Therefore listen well, Commander. From the moment we set foot upon the first step, whatever monsters or calamities bar our path ahead, I alone shall stand at the vanguard and strike them all down."
+      },
+      "expression": "normal",
+      "voice": "ch01_066.ogg",
+      "voice_style": "dignified",
+      "voice_reference": "dignified",
+      "caption": "幼さのある澄んだ少女の声。古風で威厳ある重桜の旗艦として、落ち着いて堂々と話す。",
+      "voice_text": "ゆえによく聞け、指揮官。最初の一歩を踏み出したその時から、前方にいかなる魔物や災厄が立ち塞がろうと、すべてよが一人で最前に立って退けてみせる。",
+      "voice_seconds": 17.003
+    },
+    {
+      "id": "ch01_067",
+      "speaker": "nagato",
+      "scene": "spire_map_altar",
+      "text": {
+        "zhs": "吾决不容许汝在这座鬼地方受哪怕半分擦伤——吾乃长门，定会亲手把汝平安带回重樱的海边！",
+        "jpn": "このような場所で、お主に掠り傷一つ負わせるわけにはいかぬ――余は長門。必ずやこの手で、お主を重桜の海へ連れ帰ってみせよう！",
+        "eng": "I will not suffer you to take even a single scratch in a wretched place like this—I am Nagato, and by my own hand, I swear to bring you safely back to the seas of the Sakura Empire!"
+      },
+      "expression": "normal",
+      "voice": "ch01_067.ogg",
+      "voice_style": "dignified",
+      "voice_reference": "dignified",
+      "caption": "幼さのある澄んだ少女の声。古風で威厳ある重桜の旗艦として、落ち着いて堂々と話す。",
+      "voice_text": "このような場所で、おぬしにかすりきず一つ負わせるわけにはいかぬ、よはながと。必ずやこの手で、おぬしをじゅうおうの海へ連れ帰ってみせよう！",
+      "voice_seconds": 14.499
+    },
+    {
+      "id": "ch01_068",
+      "speaker": "commander",
+      "scene": "spire_map_altar",
+      "text": {
+        "zhs": "看着眼前明明自己也第一次踏入异界、却硬要把整座高塔扛在纤细双肩上的少女，我向前迈了半步。",
+        "jpn": "自身にとっても初めての異界であるはずなのに、その華奢な両肩だけでこの高塔のすべてを背負い込もうとする少女を見つめ、私は半歩前へと踏み出した。",
+        "eng": "Looking at the girl who was stepping into an unknown world for the very first time herself, yet insisting on shouldering the entire spire on her slender frame alone, I took half a step forward."
+      },
+      "expression": "normal",
+      "choices": [
+        {
+          "zhs": "「好，那前线就交给旗舰大人了。不过战术和你的后背，归我来守。」",
+          "jpn": "「わかった、前線は旗艦殿に任せるよ。ただし戦術と、お前の背中は私が守る。」",
+          "eng": "\"Alright, then the vanguard is yours, Lady Flagship. But the tactics—and your back—are mine to guard.\""
+        },
+        {
+          "zhs": "「别总是说『你一个人』啊，长门。我们是一起掉进来的，也要一起打出去。」",
+          "jpn": "「そうやってすぐ『余が一人で』って言うなよ、長門。一緒に落ちてきたんだ、一緒にここを切り抜けよう。」",
+          "eng": "\"Don't always shoulder everything 'alone,' Nagato. We fell in here together, and we'll fight our way out together.\""
+        }
+      ]
+    },
+    {
+      "id": "ch01_069",
+      "speaker": "narrator",
+      "scene": "spire_map_altar",
+      "text": {
+        "zhs": "听到我的回答，长门明显怔了一下。她嘴唇微张，似乎想再摆出旗舰不容置疑的架子反驳两句，可对上我平静的眼神，那句硬邦邦的训斥终究还是咽了回去。",
+        "jpn": "私の答えを聞いた長門は、明らかに一瞬息を呑んだ。唇をわずかに開き、再び旗艦としての有無を言わさぬ体面で言い返そうとしたものの、私の穏やかな視線とぶつかると、その堅苦しい叱責もついに喉の奥へと飲み込まれた。",
+        "eng": "Hearing my reply, Nagato visibly froze. Her lips parted slightly, as though about to summon her unquestionable flagship authority to retort—yet meeting my steady gaze, she swallowed those stiff words back down."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch01_070",
+      "speaker": "nagato",
+      "scene": "spire_map_altar",
+      "text": {
+        "zhs": "……哼。总是这般不听劝谏的指挥官。也罢……既然汝坚持要与吾并肩，那便把后背交予汝看顾吧。",
+        "jpn": "……ふっ。まったく、いつも余の言葉に素直に従わぬ指揮官だな。よかろう……そこまで並び立つと言うなら、余の背はお主に預けてやろう。",
+        "eng": "...Hmph. Truly, you are forever a Commander who refuses to heed my commands obediently. Very well... if you insist on standing beside me, then I shall entrust my back to your keeping."
+      },
+      "expression": "shy",
+      "voice": "ch01_070.ogg",
+      "voice_style": "gentle",
+      "voice_reference": "default",
+      "caption": "幼さのある澄んだ少女の声。肩の力を抜き、信頼する指揮官へ穏やかで温かく語りかける。",
+      "voice_text": "……ふっ。まったく、いつもよの言葉に素直に従わぬ指揮官だな。よかろう……そこまで並び立つと言うなら、よの背はおぬしに預けてやろう。",
+      "voice_seconds": 16.211
+    },
+    {
+      "id": "ch01_071",
+      "speaker": "narrator",
+      "scene": "spire_map_altar",
+      "text": {
+        "zhs": "她的声音低了几分，却多了一丝真切的温度。一直紧绷着的狐耳也稍稍放松，轻轻抖落了上面沾着的一星石尘。",
+        "jpn": "彼女の声はわずかに低くなり、それでいて確かな温もりが宿っていた。ずっと張り詰めていた狐耳もほんの少し解け、耳先に付着していたひと粒の石塵をそっと払い落とした。",
+        "eng": "Her voice dropped a touch, carrying a quiet, genuine warmth. Her taut fox ears relaxed ever so slightly, gently shaking off a stray speck of stone dust."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch01_072",
+      "speaker": "commander",
+      "scene": "spire_map_altar",
+      "text": {
+        "zhs": "对了，刚才还没来得及问——进塔前你问我怀里护着什么东西。等咱们顺利走出这座塔、回到樱林里，我再亲手交给你。",
+        "jpn": "そうだ、さっき聞きそびれていたな――塔に落ちる前、私が懐に何を守っていたのかって話。無事にこの塔を出て桜林へ帰ったら、改めて直接お前に渡すよ。",
+        "eng": "Oh, right—before I forget. Earlier you asked what I was guarding inside my coat. Once we make it out of this tower and back to the cherry blossoms, I'll put it right in your hands."
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch01_073",
+      "speaker": "narrator",
+      "scene": "spire_map_altar",
+      "text": {
+        "zhs": "我再次隔着衣料确认了左胸内袋的轮廓。方盒完好无损，边角也没有磕变形。",
+        "jpn": "私は改めて服越しに左胸の内ポケットの輪郭を確かめた。白い方箱は無傷で、角もどこも潰れてはいなかった。",
+        "eng": "Through the fabric, I checked the outline of my left inner pocket once more. The square box was completely intact, not even a corner dented."
+      },
+      "expression": "normal",
+      "portrait": true,
+      "props": [
+        "WhiteBox"
+      ]
+    },
+    {
+      "id": "ch01_074",
+      "speaker": "nagato",
+      "scene": "spire_map_altar",
+      "text": {
+        "zhs": "竟、竟还要卖关子到归航之后么……真是恶劣的性子。",
+        "jpn": "わ、わざわざ帰還の後まで焦らすとは……実に意地の悪い性分だな。",
+        "eng": "T-to leave me in suspense all the way until our return... What a terribly mischievous disposition you have."
+      },
+      "expression": "surprised",
+      "voice": "ch01_074.ogg",
+      "voice_style": "shy",
+      "voice_reference": "default",
+      "caption": "幼さのある澄んだ少女の声。古風な威厳を保とうとしながらも照れて少し声色が柔らかくなる。自然で可愛らしく。",
+      "voice_text": "わ、わざわざ帰還の後まで焦らすとは……実に意地の悪い性分だな。",
+      "props": [],
+      "voice_seconds": 8.139
+    },
+    {
+      "id": "ch01_075",
+      "speaker": "nagato",
+      "scene": "spire_map_altar",
+      "text": {
+        "zhs": "不过既然如此，吾便更没有理由在此止步了。——走吧，指挥官。第一处营火就在前方的岔路尽头。",
+        "jpn": "だが、そうと決まればなおさら、ここで立ち止まるわけにはいかぬな。――参ろう、指揮官。最初の焚き火は、この先の分かれ道だ。",
+        "eng": "Yet all the more reason, then, that we cannot linger here. —Come, Commander. The first campfire awaits just beyond the fork ahead."
+      },
+      "expression": "normal",
+      "voice": "ch01_075.ogg",
+      "voice_style": "gentle",
+      "voice_reference": "default",
+      "caption": "幼さのある澄んだ少女の声。肩の力を抜き、信頼する指揮官へ穏やかで温かく語りかける。",
+      "voice_text": "だが、そうと決まればなおさら、ここで立ち止まるわけにはいかぬな。参ろう、指揮官。最初の焚き火は、この先の分かれ道だ。",
+      "voice_seconds": 13.302
+    },
+    {
+      "id": "ch01_076",
+      "speaker": "narrator",
+      "scene": "spire_map_altar",
+      "text": {
+        "zhs": "长门率先转身迈向通往塔上的石阶，沉重的舰装主炮在幽暗里泛着沉稳的钢铁微光。",
+        "jpn": "長門は率先して踵を返し、塔の上へと続く石段へ踏み出した。重厚な艤装の主砲が薄闇の中で落ち着いた鋼の微光を放っている。",
+        "eng": "Nagato turned first and strode toward the stone steps climbing into the spire. In the gloom, her heavy main battery rigging gleamed with a steady, steely sheen."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch01_077",
+      "speaker": "narrator",
+      "scene": "spire_map_altar",
+      "text": {
+        "zhs": "我跟在她身侧半步之后，顺手拾起一张方才战后凝结在石台边的樱色术牌，牌背还残留着一点温暖的灵力余温。",
+        "jpn": "私は彼女の半歩後ろに付き従いながら、先ほどの戦いの後に石台の脇で凝結していた桜色の術札を一枚拾い上げた。札の裏には、まだほのかな霊力の余温が残っていた。",
+        "eng": "Falling in half a step beside her, I scooped up a sakura-tinted spell card that had crystallized near the edge of the dais after the battle; its back still held a faint, lingering warmth of spirit power."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch01_078",
+      "speaker": "commander",
+      "scene": "spire_map_altar",
+      "text": {
+        "zhs": "走吧，长门。先看看第一层的风向。",
+        "jpn": "行こうか、長門。まずは一階の様子を確かめよう。",
+        "eng": "Let's go, Nagato. First, let's see what awaits us on the opening floor."
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch01_079",
+      "speaker": "nagato",
+      "scene": "spire_map_altar",
+      "text": {
+        "zhs": "嗯！无论前面是何等魑魅魍魉，只要有吾的巨炮与汝的谋略在，便无所畏惧！",
+        "jpn": "うむ！この先にいかなる魑魅魍魎が待ち受けようと、余の巨砲とお主の策があれば恐るるに足らん！",
+        "eng": "Indeed! No matter what ghouls or phantoms lie in wait ahead, with my great cannons and your stratagems, there is nothing to fear!"
+      },
+      "expression": "normal",
+      "voice": "ch01_079.ogg",
+      "voice_style": "dignified",
+      "voice_reference": "dignified",
+      "caption": "幼さのある澄んだ少女の声。古風で威厳ある重桜の旗艦として、落ち着いて堂々と話す。",
+      "voice_text": "うむ！この先にいかなるちみもうりょうが待ち受けようと、よの巨砲とおぬしの策があれば恐るるに足らん！",
+      "voice_seconds": 10.366
+    },
+    {
+      "id": "ch01_080",
+      "speaker": "narrator",
+      "scene": "spire_map_altar",
+      "text": {
+        "zhs": "石阶一路蜿蜒没入浓重的暗影。两道身影并肩踩着碎石向前，脚步声在空旷的高塔里清晰而笃定。",
+        "jpn": "石段はそのまま濃密な暗影の中へと曲がりくねりながら消えてゆく。二つの影は並んで砕石を踏みしめ進み、足音は広大な高塔に澄み切って力強く響いた。",
+        "eng": "The stone stairs wound steadily into thick shadow. Side by side, our two silhouettes trod across the crushed gravel, our footsteps ringing clear and resolute through the vast spire."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch01_081",
+      "speaker": "narrator",
+      "scene": "spire_map_altar",
+      "text": {
+        "zhs": "彼时的我们谁也没有想到——这座沉默耸立的高塔，最锋利的刀刃从来不是明面上的怪物与炮火。",
+        "jpn": "その時の私たちは、思いもよらなかった――この沈黙して聳える高塔において、最も鋭利な刃とは決して眼前に立ち塞がる魔物や砲火などではないことを。",
+        "eng": "Neither of us realized it then—that in this silent, towering spire, the sharpest blades are never the monsters or cannon fire standing in plain sight."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch01_082",
+      "speaker": "narrator",
+      "scene": "spire_map_altar",
+      "text": {
+        "zhs": "而是那些藏在微笑、逞强与骄傲背后的，最隐秘的裂隙。",
+        "jpn": "それはむしろ、微笑みや強がり、そして誇りの背後に隠された、最も人知れぬ亀裂なのだと。",
+        "eng": "Rather, they are the hidden fractures concealed behind smiles, bravado, and pride."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch01_083",
+      "speaker": "narrator",
+      "scene": "spire_map_altar",
+      "text": {
+        "zhs": "（石廊深处，一声极轻极滑、仿佛隔着无数石壁传来的笑声悄然消散在风里，无人察觉。）",
+        "jpn": "（石廊の奥底で、幾重もの石壁を隔てて届いたかのような極めて軽く滑らかな笑い声がふっと風に溶け、誰に気づかれることもなく消えた。）",
+        "eng": "(Deep within the stone passages, an impossibly faint, silky laugh—as though drifting through countless walls of rock—dissolved quietly into the draft, noticed by none.)"
+      },
+      "expression": "normal",
+      "portrait": false,
+      "effect": "dark"
+    },
+    {
+      "id": "ch01_084",
+      "speaker": "nagato",
+      "scene": "spire_map_altar",
+      "text": {
+        "zhs": "……嗯？指挥官，方才汝可有听见什么声音？像是……纸页翻动的声响。",
+        "jpn": "……ん？指揮官、今なにか聞こえなかったか？まるで……紙をめくるような音が。",
+        "eng": "...Hmm? Commander, did you hear something just now? It sounded almost like... pages turning."
+      },
+      "expression": "surprised",
+      "voice": "ch01_084.ogg",
+      "voice_style": "uneasy",
+      "voice_reference": "default",
+      "caption": "幼さのある澄んだ少女の声。胸の奥の寂しさや不安をこらえながら、少し小さく控えめに話す。",
+      "voice_text": "……ん？指揮官、今なにか聞こえなかったか？まるで……紙をめくるような音が。",
+      "voice_seconds": 10.463
+    },
+    {
+      "id": "ch01_085",
+      "speaker": "commander",
+      "scene": "spire_map_altar",
+      "text": {
+        "zhs": "可能是风吹过上面的石缝吧。怎么了？",
+        "jpn": "上の石の隙間を風が吹き抜けた音じゃないかな。どうした？",
+        "eng": "Probably just wind whistling through a crack above. Why, what's wrong?"
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch01_086",
+      "speaker": "nagato",
+      "scene": "spire_map_altar",
+      "text": {
+        "zhs": "不……许是吾多心了。走吧，切莫在原地耽搁太久。",
+        "jpn": "いや……余の気のせいだろう。行こう、ここに長居は無用だ。",
+        "eng": "No... merely my imagination, I suppose. Come, there is no sense lingering here."
+      },
+      "expression": "normal",
+      "voice": "ch01_086.ogg",
+      "voice_style": "dignified",
+      "voice_reference": "dignified",
+      "caption": "幼さのある澄んだ少女の声。古風で威厳ある重桜の旗艦として、落ち着いて堂々と話す。",
+      "voice_text": "いや……よの気のせいだろう。行こう、ここに長居は無用だ。",
+      "voice_seconds": 7.477
+    },
+    {
+      "id": "ch01_087",
+      "speaker": "narrator",
+      "scene": "spire_map_altar",
+      "text": {
+        "zhs": "她微微侧眸，最后回头看了一眼来处空荡荡的漆黑石壁。",
+        "jpn": "彼女はわずかに視線を横へ流し、最後に一度だけ来た道――何もない漆黒の石壁を振り返った。",
+        "eng": "Glancing slightly sideways, she looked back one last time at the empty, pitch-black stone walls behind us."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch01_088",
+      "speaker": "narrator",
+      "scene": "spire_map_altar",
+      "text": {
+        "zhs": "不知为何，那一瞬间她忽然觉得肩上的舰装比平时沉重了一星半点——可她只是不动声色地把脊背挺得更直，大步跨上了第一级高阶。",
+        "jpn": "なぜかその瞬間、彼女は肩の上の艤装が普段よりほんの少しだけ重くなったような気がした――それでも表情ひとつ変えず背筋をいっそう真っ直ぐに伸ばし、一段目の高い石段へと大股で足を掛けた。",
+        "eng": "For some reason, in that instant, the rigging upon her shoulders felt just a fraction heavier than usual—yet without betraying a flicker of unease, she straightened her spine all the higher and strode boldly onto the first steep step."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch01_089",
+      "speaker": "narrator",
+      "scene": "spire_map_altar",
+      "text": {
+        "zhs": "我望了一眼她被幽光照得格外瘦削的背影，加快两步追上去，与她走在了同一条线上。",
+        "jpn": "幽かな光に照らされていっそう華奢に見えるその背中を見つめ、私は二歩ほど駆け足で追いつき、彼女と同じ線上に並んで歩いた。",
+        "eng": "Watching her back, made to look all the slimmer beneath the pale glow, I quickened my pace to catch up and fell into step right beside her."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch01_090",
+      "speaker": "commander",
+      "scene": "spire_map_altar",
+      "text": {
+        "zhs": "别走太快，长门。台阶上有青苔，当心脚下。",
+        "jpn": "あんまり急ぐなよ、長門。段に苔が生えてるから、足元に気をつけて。",
+        "eng": "Don't rush ahead too fast, Nagato. There's moss on the steps—watch your footing."
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch01_091",
+      "speaker": "nagato",
+      "scene": "spire_map_altar",
+      "text": {
+        "zhs": "吾、吾才不会在区区青苔上失足！……不过，石阶确实阴滑，汝自己才要紧跟着吾的步伐！",
+        "jpn": "よ、余がたかが苔ごときで足を滑らせるものかっ！……だが、石段が滑りやすいのは確かだ。お主こそ、余の歩調から遅れるでないぞ！",
+        "eng": "A-as if I would ever lose my footing over mere moss! ...Though the stone steps are undeniably slick. See to it that you do not fall behind my pace!"
+      },
+      "expression": "shy",
+      "voice": "ch01_091.ogg",
+      "voice_style": "flustered",
+      "voice_reference": "default",
+      "caption": "幼さのある澄んだ少女の声。不意を突かれて慌て、少し顔を赤らめながら強がって言い返す。短く自然に。",
+      "voice_text": "よ、よがたかが苔ごときで足を滑らせるものかっ！……だが、石段が滑りやすいのは確かだ。おぬしこそ、よの歩調から遅れるでないぞ！",
+      "voice_seconds": 15.898
+    },
+    {
+      "id": "ch01_092",
+      "speaker": "narrator",
+      "scene": "spire_map_altar",
+      "text": {
+        "zhs": "嘴上说着训斥的话，她的步子却真真切切地放慢了半拍，正好留出足够我并肩而行的距离。",
+        "jpn": "口では小言を言いながらも、彼女の歩みは確かに半拍だけ緩められ、ちょうど私が肩を並べて歩けるだけの幅が空けられていた。",
+        "eng": "For all her scolding words, her stride genuinely slowed by half a beat—leaving just enough room for me to walk shoulder to shoulder beside her."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch01_093",
+      "speaker": "narrator",
+      "scene": "spire_map_altar",
+      "text": {
+        "zhs": "远离大海的第一夜，樱色的火光与沉重的炮影，就这样在这座沉默无尽的高塔里迈出了第一步。",
+        "jpn": "海を離れた最初の夜、桜色の灯火と重厚な砲影は、こうして沈黙果てしなき高塔の内で最初の一歩を踏み出した。",
+        "eng": "On their first night far from the sea, a sakura-hued light and the heavy silhouette of naval guns took their very first step into the boundless silence of the spire."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch01_094",
+      "speaker": "narrator",
+      "scene": "spire_map_altar",
+      "text": {
+        "zhs": "前方隐约透出一缕橙红温暖的火光——第一座可供歇脚的营火，已近在眼前。",
+        "jpn": "前方の闇の奥に、橙色の温かな火影がほのかに揺らいでいる――最初の休息となる焚き火は、もう目の前だった。",
+        "eng": "Ahead, a warm flicker of amber firelight glowed faintly in the dark—our first campfire to rest by was already right before our eyes."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch01_095",
+      "speaker": "nagato",
+      "scene": "spire_map_altar",
+      "text": {
+        "zhs": "前头有火光……看来今夜总算能寻一处避风之地整备炮弹与牌阵了。",
+        "jpn": "先に火の気があるな……今宵はようやく、風を凌いで砲弾と札を整えられそうだ。",
+        "eng": "There is firelight ahead... At last, tonight we may shelter from the draft and ready our shells and cards."
+      },
+      "expression": "normal",
+      "voice": "ch01_095.ogg",
+      "voice_style": "gentle",
+      "voice_reference": "default",
+      "caption": "幼さのある澄んだ少女の声。肩の力を抜き、信頼する指揮官へ穏やかで温かく語りかける。",
+      "voice_text": "先に火の気があるな……今宵はようやく、風を凌いで砲弾と札を整えられそうだ。",
+      "voice_seconds": 9.519
+    },
+    {
+      "id": "ch01_096",
+      "speaker": "narrator",
+      "scene": "spire_map_altar",
+      "text": {
+        "zhs": "（第一章 · 完）",
+        "jpn": "（第一章・完）",
+        "eng": "(Chapter 1 — End)"
+      },
+      "expression": "normal",
+      "portrait": false,
+      "end_chapter": true
+    }
+  ]
+}
