@@ -118,9 +118,6 @@
     "LongevityCharm": {
       "texture": "res://NagatoSpire2/images/story/props/longevity_charm.png"
     },
-    "FleetRegister": {
-      "texture": "res://NagatoSpire2/images/story/props/fleet_register.png"
-    },
     "WhiteBox": {
       "texture": "res://NagatoSpire2/images/story/props/white_box.png"
     },
@@ -129,15 +126,6 @@
     },
     "ShatteredEarring": {
       "texture": "res://NagatoSpire2/images/story/props/shattered_earring.png"
-    },
-    "OfudaSeal": {
-      "texture": "res://NagatoSpire2/images/story/props/ofuda_seal.png"
-    },
-    "TideReverse": {
-      "texture": "res://NagatoSpire2/images/story/props/tide_reverse.png"
-    },
-    "Iai": {
-      "texture": "res://NagatoSpire2/images/story/props/iai_blade.png"
     }
   },
   "scenes": {
@@ -902,6 +890,7 @@
       "voice_reference": "default",
       "caption": "幼さのある澄んだ少女の声。不意を突かれて慌て、少し顔を赤らめながら強がって言い返す。短く自然に。",
       "voice_text": "だ、誰が可愛いなどと申した！厳粛なる神前のおまもりだぞ！……そ、それと、こちらだ！",
+      "props": [],
       "voice_seconds": 10.774
     },
     {
@@ -914,10 +903,7 @@
         "eng": "Flustered, she flipped to the last page of the Combined Fleet Register, dipped a charcoal brush into ink thawed beside the campfire, scribbled several lines with a fierce little frown, and slapped the register down onto my knee."
       },
       "expression": "normal",
-      "portrait": true,
-      "props": [
-        "FleetRegister"
-      ]
+      "portrait": true
     },
     {
       "id": "ch02_054",
@@ -929,9 +915,6 @@
         "eng": "The laws of this tower are treacherous—should we ever get separated, or should some bizarre faction here lead you astray... In short! Here in this sealess tower, you and I alone constitute a two-person Combined Fleet! Inscribe your name here and seal the pact!"
       },
       "expression": "normal",
-      "props": [
-        "FleetRegister"
-      ],
       "voice": "ch02_054.ogg",
       "voice_style": "dignified",
       "voice_reference": "dignified",
@@ -973,10 +956,7 @@
         "eng": "—\"Be it hereby entered in the Provisional Combined Fleet Register: the person of Nagato, Flagship of the Sakura Empire Combined Fleet, together with the authority of her rigging and the charge of her homeward voyage, shall fall wholly under the Commander's direct command; likewise, the Commander's safety and return shall rest solely in Flagship Nagato's keeping. Each belongs unto the other, and neither may be yielded to another save by joint signature.\""
       },
       "expression": "normal",
-      "portrait": true,
-      "props": [
-        "FleetRegister"
-      ]
+      "portrait": true
     },
     {
       "id": "ch02_058",
@@ -1029,9 +1009,6 @@
       },
       "expression": "normal",
       "portrait": true,
-      "props": [
-        "FleetRegister"
-      ],
       "effect": "flash"
     },
     {
@@ -1090,7 +1067,6 @@
       "caption": "幼さのある澄んだ少女の声。肩の力を抜き、信頼する指揮官へ穏やかで温かく語りかける。",
       "voice_text": "……よかろう。みこに二言はない。その名簿もおまもりも、おぬしが肌身離さず持っておれ……決して失くすでないぞ。",
       "props": [
-        "FleetRegister",
         "LongevityCharm"
       ],
       "voice_seconds": 13.715

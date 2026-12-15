@@ -118,9 +118,6 @@
     "LongevityCharm": {
       "texture": "res://NagatoSpire2/images/story/props/longevity_charm.png"
     },
-    "FleetRegister": {
-      "texture": "res://NagatoSpire2/images/story/props/fleet_register.png"
-    },
     "WhiteBox": {
       "texture": "res://NagatoSpire2/images/story/props/white_box.png"
     },
@@ -129,15 +126,6 @@
     },
     "ShatteredEarring": {
       "texture": "res://NagatoSpire2/images/story/props/shattered_earring.png"
-    },
-    "OfudaSeal": {
-      "texture": "res://NagatoSpire2/images/story/props/ofuda_seal.png"
-    },
-    "TideReverse": {
-      "texture": "res://NagatoSpire2/images/story/props/tide_reverse.png"
-    },
-    "Iai": {
-      "texture": "res://NagatoSpire2/images/story/props/iai_blade.png"
     }
   },
   "scenes": {
@@ -462,11 +450,7 @@
       },
       "expression": "normal",
       "portrait": true,
-      "effect": "seal_reverse",
-      "props": [
-        "OfudaSeal",
-        "TideReverse"
-      ]
+      "effect": "seal_reverse"
     },
     {
       "id": "ch05_021",
@@ -490,8 +474,7 @@
       },
       "expression": "normal",
       "portrait": true,
-      "effect": "seal_reverse",
-      "props": []
+      "effect": "seal_reverse"
     },
     {
       "id": "ch05_023",
@@ -738,7 +721,6 @@
       "portrait": true,
       "effect": "pact_shatter",
       "props": [
-        "FleetRegister",
         "LongevityCharm"
       ]
     },
@@ -754,7 +736,6 @@
       "expression": "normal",
       "portrait": true,
       "props": [
-        "FleetRegister",
         "LongevityCharm"
       ]
     },
@@ -818,8 +799,7 @@
       "portrait": true,
       "effect": "pact_shatter",
       "props": [
-        "LongevityCharm",
-        "FleetRegister"
+        "LongevityCharm"
       ]
     },
     {
@@ -862,9 +842,6 @@
       "voice_reference": "default",
       "caption": "幼さのある澄んだ少女の声。予想外の事態に短く息を呑んで驚き、胸を高鳴らせる。",
       "voice_text": "あ、あれは……焚き火の夜に、よが書き間違えためいぼのページ……！？お、おぬし、ずっと胸元に持っておったのか……！？",
-      "props": [
-        "FleetRegister"
-      ],
       "voice_seconds": 13.887
     },
     {
@@ -876,8 +853,7 @@
         "jpn": "第一条、先占帰属の無効！長門の権柄もその身も、とうに双署の先契で縛られている。俺の共署と同意なくして、彼女にお前へ単独で担保を差し出す法理上の資格など最初から存在しない！天下の「第一の悪魔」が、他人の名義に抵当に入った空手形を後生大事に抱え込んでいたとは――塔の先古の民に知れたら、腹を抱えて笑い転げるだろうな！",
         "eng": "Point one: your claim of collateral is void! Nagato's authority and person were already bound under a prior joint contract. Without my countersignature and consent, she never held the legal standing to pledge them to you in the first place! Imagine The First Demon himself proudly accepting a worthless second mortgage already signed over to someone else—if the Ancients of this Spire ever found out, they'd laugh themselves sick!"
       },
-      "expression": "normal",
-      "props": []
+      "expression": "normal"
     },
     {
       "id": "ch05_052",
@@ -1168,13 +1144,13 @@
         "eng": "I, Nagato, Guardian Fox of the Sakura Empire, sever all doubt and every false pact with one pure flash—Iai!!"
       },
       "expression": "normal",
-      "props": [],
       "voice": "ch05_073.ogg",
       "voice_style": "battle",
       "voice_reference": "battle",
       "caption": "幼さのある澄んだ少女の声。戦場の旗艦として凛と力強く命じる。鋭く明瞭に。",
       "voice_text": "じゅうおうのみこ・ながと、このすみわたるいっせんにて、すべての迷いといつわりのちぎりを断つ、「いあい」っ！！",
       "effect": "iai_shatter",
+      "props": [],
       "voice_seconds": 10.08
     },
     {

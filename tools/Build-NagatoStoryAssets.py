@@ -307,14 +307,7 @@ def build_props():
     shutil.copy2(ROOT / "NagatoSpire2/images/relics/big/BigShipsBigGuns.png", OUT / "props/big_ships_big_guns.png")
     # 3. Whispering Earring (Official STS2 crimson teardrop earrings!)
     shutil.copy2(STS2 / "images/relics/whispering_earring.png", OUT / "props/whispering_earring.png")
-    # 4. Fleet Register (Framed crisp portrait from FleetRegister card art with gold border)
-    fr = Image.open(ROOT / "NagatoSpire2/images/cards/FleetRegister.png").convert("RGBA").resize((240, 184), Image.Resampling.LANCZOS)
-    canvas = Image.new("RGBA", (280, 280), (0, 0, 0, 0))
-    draw = ImageDraw.Draw(canvas)
-    draw.rounded_rectangle([12, 40, 268, 240], radius=14, fill=(28, 16, 24, 235), outline=(235, 192, 118, 255), width=5)
-    canvas.alpha_composite(fr, (20, 48))
-    canvas.save(OUT / "props/fleet_register.png")
-    # 5. Wrapped White Velvet Box — painterly white-ivory graded ring box from JanusSpire2's ringbox_closed shifted to warm white velvet + sakura ribbon!
+    # 4. Wrapped White Velvet Box — painterly white-ivory graded ring box from JanusSpire2's ringbox_closed shifted to warm white velvet!
     rb_src = JANUS_STORY / "chapter05/ringbox_closed.png"
     if rb_src.exists():
         rb = Image.open(rb_src).convert("RGBA").resize((280, 280), Image.Resampling.LANCZOS)

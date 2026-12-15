@@ -118,9 +118,6 @@
     "LongevityCharm": {
       "texture": "res://NagatoSpire2/images/story/props/longevity_charm.png"
     },
-    "FleetRegister": {
-      "texture": "res://NagatoSpire2/images/story/props/fleet_register.png"
-    },
     "WhiteBox": {
       "texture": "res://NagatoSpire2/images/story/props/white_box.png"
     },
@@ -129,15 +126,6 @@
     },
     "ShatteredEarring": {
       "texture": "res://NagatoSpire2/images/story/props/shattered_earring.png"
-    },
-    "OfudaSeal": {
-      "texture": "res://NagatoSpire2/images/story/props/ofuda_seal.png"
-    },
-    "TideReverse": {
-      "texture": "res://NagatoSpire2/images/story/props/tide_reverse.png"
-    },
-    "Iai": {
-      "texture": "res://NagatoSpire2/images/story/props/iai_blade.png"
     }
   },
   "scenes": {
@@ -1086,11 +1074,7 @@
         "eng": "My eyes swept rapidly over the stack, picking out four extraordinarily specialized, non-lethal control cards, which I quietly slipped inside my left sleeve—"
       },
       "expression": "normal",
-      "portrait": false,
-      "props": [
-        "OfudaSeal",
-        "TideReverse"
-      ]
+      "portrait": false
     },
     {
       "id": "ch04_070",
@@ -1102,11 +1086,7 @@
         "eng": "A Sealing Ofuda to lock down outer firing lanes, a Restraining Art to blunt an incoming assault, a Sacred-Rope Barrier to bind spiritual circuits, and a Reverse-Tide Secret Art capable of turning the order of loading and draw completely upside down!"
       },
       "expression": "normal",
-      "portrait": false,
-      "props": [
-        "OfudaSeal",
-        "TideReverse"
-      ]
+      "portrait": false
     },
     {
       "id": "ch04_071",
@@ -1118,8 +1098,7 @@
         "eng": "Yet those four cards alone could only stall Vakuu for a moment; they weren't enough to destroy a pact forged by the demon's own hand. To render Vakuu's contract null and void, I needed one decisive trump card able to shatter demonic law from its very legal foundations..."
       },
       "expression": "normal",
-      "portrait": false,
-      "props": []
+      "portrait": false
     },
     {
       "id": "ch04_072",
@@ -1146,7 +1125,6 @@
       "portrait": false,
       "effect": "flash",
       "props": [
-        "FleetRegister",
         "LongevityCharm"
       ]
     },
@@ -1162,7 +1140,6 @@
       "expression": "normal",
       "portrait": false,
       "props": [
-        "FleetRegister",
         "LongevityCharm"
       ]
     },
@@ -1178,7 +1155,6 @@
       "expression": "normal",
       "portrait": false,
       "props": [
-        "FleetRegister",
         "LongevityCharm"
       ]
     },
@@ -1194,7 +1170,6 @@
       "expression": "normal",
       "portrait": false,
       "props": [
-        "FleetRegister",
         "LongevityCharm"
       ]
     },
@@ -1209,9 +1184,7 @@
       },
       "expression": "normal",
       "portrait": false,
-      "props": [
-        "FleetRegister"
-      ]
+      "props": []
     },
     {
       "id": "ch04_078",
@@ -1223,8 +1196,7 @@
         "eng": "If Vakuu prided himself so fiercely on the letter of contract law, then I would use his own prized ironclad rules to shatter his pact to dust at the exact moment of his greatest triumph!"
       },
       "expression": "normal",
-      "portrait": false,
-      "props": []
+      "portrait": false
     },
     {
       "id": "ch04_079",
@@ -2080,7 +2052,7 @@
         "jpn": "ご安心を、親愛なる契約者殿。あなたが最も愛する者をその手で吹き飛ばし、あなたの黒炎の中で倒れ伏す様を目の当たりにさせれば……心の奥に残ったその無用な甘さも完全に崩れ落ち、素直に私だけの完璧な「傀儡の中の傀儡」になってくれますからね？",
         "eng": "\"Rest easy, my dear signatory. Once you blast the person you cherish most to ruin with your own hands—once you watch him collapse inside your very own black fire—that last scrap of useless softness in your heart will crumble away, leaving you my flawless 'puppet of puppets,' hm?\""
       },
-      "expression": "normal",
+      "expression": "kamui_angry",
       "portrait": false
     },
     {
@@ -2092,7 +2064,7 @@
         "jpn": "さあ――「それでいい」！黒炎装填完了！第一ターン、必殺斉射・発動！！",
         "eng": "\"Come now—'Just like that'! Black-flame load complete! Turn One—lethal salvo, commence!!\""
       },
-      "expression": "normal",
+      "expression": "kamui_angry",
       "portrait": false
     },
     {
@@ -2104,7 +2076,7 @@
         "jpn": "青白い落雷が黒焦げの神木の頂へと轟然と落ちた！荒れ狂う黒炎の重圧に水辺全体が激しく沸き立ち、空気そのものが熱に歪み揺らいだ！",
         "eng": "Blinding white lightning crashed straight down onto the crown of the charred Sacred Sakura! The entire pool boiled violently beneath the pressure of the raging black fire, warping the scorching air!"
       },
-      "expression": "normal",
+      "expression": "kamui_angry",
       "portrait": true,
       "effect": "thunder"
     },
@@ -2117,7 +2089,7 @@
         "jpn": "丸腰の俺は豪雨の真ん中に立ち、悪魔によって極限まで引き上げられた重桜最強戦艦の漆黒の砲口と真正面から向き合っていた。常人ならば一歩踏み外しただけで、一瞬にして塵と化す威力だ。",
         "eng": "Unarmed, I stood square in the downpour, facing the pitch-black muzzles of the Sakura Empire's mightiest battleship driven to her utmost limit by a demon. One misstep, and an ordinary mortal would turn to ash in a blink."
       },
-      "expression": "normal",
+      "expression": "kamui_angry",
       "portrait": true
     },
     {
@@ -2129,7 +2101,7 @@
         "jpn": "だが俺は半歩も退くどころか、ゆっくりと白い息を吐き出し、口元には極限まで冷静で、すべてを賭けたかのような不敵な笑みさえ浮かべていた。",
         "eng": "Yet rather than retreating half an inch, I let out a slow plume of white breath—and a grin, ice-cold and reckless enough to wager everything, tugged at the corner of my mouth."
       },
-      "expression": "normal",
+      "expression": "kamui_angry",
       "portrait": true
     },
     {
@@ -2141,12 +2113,8 @@
         "jpn": "左手を一振りすると、先ほど石殿の遺跡で密かに仕込んでおいた四枚の順番制御の霊札――「封印御札」「牽制術式」「神縄結界」、そして「逆流秘術」が扇のように豪雨の中へ一気に浮かび上がり、澄み切って鋭い金青の霊光を放った！",
         "eng": "With a flick of my left wrist, the four order-control cards I had secretly prepared in the shrine ruins—Sealing Ofuda, Restraining Art, Sacred-Rope Barrier, and Reverse-Tide Secret Art—fanned out through the pouring rain, gleaming with crisp gold-and-azure spirit light!"
       },
-      "expression": "normal",
-      "portrait": true,
-      "props": [
-        "OfudaSeal",
-        "TideReverse"
-      ]
+      "expression": "kamui_angry",
+      "portrait": true
     },
     {
       "id": "ch04_146",
@@ -2157,11 +2125,8 @@
         "jpn": "そして俺の右手は、右胸の内ポケットに収まった『連合艦隊名簿』の上をそっと叩いた。",
         "eng": "Meanwhile, my right hand patted lightly over the Combined Fleet Register resting inside my right breast pocket."
       },
-      "expression": "normal",
-      "portrait": true,
-      "props": [
-        "FleetRegister"
-      ]
+      "expression": "kamui_angry",
+      "portrait": true
     },
     {
       "id": "ch04_147",
@@ -2172,7 +2137,7 @@
         "jpn": "暴風雨が海軍服を激しく翻す中、俺は漆黒の砲口と深紅の瞳を真正面に見据え、雷鳴さえ貫く剣のような声で叫び返した！",
         "eng": "As wind and rain whipped my uniform furiously around me, I stared straight into those pitch-black muzzles and crimson eyes and shouted back, my voice cutting through the thunder like a blade!"
       },
-      "expression": "normal",
+      "expression": "kamui_angry",
       "choices": [
         {
           "zhs": "「瓦库！你算计了一整夜，可惜你根本不懂长门！今天我就用你最爱的规矩，把你的破契约当场撕碎！」",
@@ -2184,8 +2149,7 @@
           "jpn": "「長門！よく聞け――たとえ今のお前が目を真っ赤にして全身から黒炎を噴き上げていようと、俺は一歩も引かない！必ずこの手で、お前をこの悪魔から奪い返してやる！」",
           "eng": "\"Nagato! Listen to me—even with your eyes glowing blood-red and black fire pouring off you, I'm not backing down a single step! I'm tearing you out of this demon's hands myself!\""
         }
-      ],
-      "props": []
+      ]
     },
     {
       "id": "ch04_148",
@@ -2196,7 +2160,7 @@
         "jpn": "黒炎と砲口の奥で、悪魔の意思に押さえつけられていた深紅の瞳が、激しくびくりと震えた！",
         "eng": "Deep behind the wall of black flame and gun barrels, the crimson eyes pinned down by the demon's will shuddered violently!"
       },
-      "expression": "normal",
+      "expression": "kamui_angry",
       "portrait": true
     },
     {
@@ -2225,7 +2189,7 @@
         "jpn": "おやおや、丸腰のまま数枚の補助札ごときで神威の黒炎に立ち向かうとは？人間の最も滑稽なところは、死に際になってもそんな退屈な英雄気取りをやめられないことですよ！",
         "eng": "\"Oh my, empty-handed save for a handful of support scraps, yet you dare stand before Kamui's black fire? The most laughable thing about humans is how they insist on playing out these tiresome heroics right up to their dying breath!\""
       },
-      "expression": "normal",
+      "expression": "kamui_angry",
       "portrait": false
     },
     {
@@ -2237,7 +2201,7 @@
         "jpn": "じっくり味わうがいい、この第一ターン必殺の黒炎の「砲弾」を――その生身の身体で、いったい何発耐えられるか見物ですね！！",
         "eng": "\"Savor this Turn-One lethal black-flame 'Shell' to the fullest—let us see just how many rounds that mortal flesh of yours can endure!!\""
       },
-      "expression": "normal",
+      "expression": "kamui_angry",
       "portrait": false
     },
     {
@@ -2287,9 +2251,6 @@
         "eng": "Opening gambit, move one—Restraining Art, chained straight into Sealing Ofuda to lock down both outer firing lanes!!"
       },
       "expression": "normal",
-      "props": [
-        "OfudaSeal"
-      ],
       "effect": "seal_reverse"
     },
     {
@@ -2303,8 +2264,7 @@
       },
       "expression": "normal",
       "portrait": true,
-      "effect": "seal_reverse",
-      "props": []
+      "effect": "seal_reverse"
     },
     {
       "id": "ch04_157",

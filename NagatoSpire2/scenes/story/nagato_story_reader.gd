@@ -62,6 +62,8 @@ const COPY = {
 		"wear_ring_short": "Drag oath ring onto finger"
 	}
 }
+const CHOICE_WIDTH = 1400.0
+const CHOICE_MAX_WIDTH = 1520.0
 const VAKUU_CRIMSON = Color(0.98, 0.34, 0.42)
 const VAKUU_CRIMSON_HEX = "#ff5568"
 const NAGATO_GOLD = Color(1.0, 0.90, 0.68)
@@ -474,9 +476,12 @@ func _build() -> void:
 	_toolbar.add_child(_language_selector)
 	_toolbar.minimum_size_changed.connect(func(): call_deferred("_position_toolbar"))
 	_choices = VBoxContainer.new()
-	_choices.position = Vector2(460, 460)
-	_choices.size = Vector2(1000, 240)
+	_choices.position = Vector2((DESIGN.x - CHOICE_WIDTH) * 0.5, 440.0)
+	_choices.size = Vector2(CHOICE_WIDTH, 180.0)
+	_choices.custom_minimum_size = Vector2(CHOICE_WIDTH, 0.0)
+	_choices.alignment = BoxContainer.ALIGNMENT_CENTER
 	_choices.add_theme_constant_override("separation", 20)
+	_choices.minimum_size_changed.connect(func(): call_deferred("_position_choices"))
 	_design.add_child(_choices)
 	_history_panel = _modal()
 	_history_panel.name = "History"
@@ -551,6 +556,17 @@ func _position_toolbar() -> void:
 	_toolbar.reset_size()
 	_toolbar.position = Vector2(DESIGN.x - 32 - _toolbar.size.x, 24)
 	_title.size.x = minf(710, _toolbar.position.x - 76)
+
+func _position_choices() -> void:
+	if _choices == null: return
+	var min_sz: Vector2 = _choices.get_combined_minimum_size()
+	var box_w: float = clampf(maxf(CHOICE_WIDTH, min_sz.x), CHOICE_WIDTH, CHOICE_MAX_WIDTH)
+	_choices.size.x = box_w
+	var box_h: float = _choices.get_combined_minimum_size().y
+	_choices.size = Vector2(box_w, box_h)
+	var cx: float = (DESIGN.x - box_w) * 0.5
+	var cy: float = clampf(510.0 - box_h * 0.5, 130.0, 706.0 - box_h)
+	_choices.position = Vector2(cx, cy)
 
 func _refresh_buttons() -> void:
 	for key in ["hide", "auto", "history", "mute", "skip", "exit"]:
@@ -654,8 +670,22 @@ func _show_line(index: int) -> void:
 		child.queue_free()
 	if _choosing:
 		_skip = false
+		_choices.size = Vector2(CHOICE_WIDTH, 0.0)
 		for option in line.choices:
-			_button(_choices, _localized(option), _choose.bind(option), Vector2(1000, 80))
+			var btn := _button(_choices, _localized(option), _choose.bind(option), Vector2(CHOICE_WIDTH, 78.0))
+			btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			btn.alignment = HORIZONTAL_ALIGNMENT_CENTER
+			btn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			for state_key in ["normal", "hover", "pressed", "focus"]:
+				var sb := btn.get_theme_stylebox(state_key)
+				if sb is StyleBoxFlat:
+					var dup := sb.duplicate() as StyleBoxFlat
+					dup.content_margin_left = 36
+					dup.content_margin_right = 36
+					dup.content_margin_top = 14
+					dup.content_margin_bottom = 14
+					btn.add_theme_stylebox_override(state_key, dup)
+		call_deferred("_position_choices")
 	_play_voice(_voice, line)
 	_refresh_buttons()
 
@@ -848,7 +878,10 @@ func _process(delta: float) -> void:
 	var count = _text.get_total_character_count()
 	_text.visible_characters = mini(count, int(_typed))
 	if _choosing:
-		if _text.visible_characters >= count: _choices.show()
+		if _text.visible_characters >= count:
+			if not _choices.visible:
+				_position_choices()
+				_choices.show()
 		return
 	if _oath_wear_active:
 		return
@@ -872,7 +905,9 @@ func advance() -> void:
 	if _text.visible_characters < count:
 		_typed = count
 		_text.visible_characters = count
-		if _choosing: _choices.show()
+		if _choosing:
+			_position_choices()
+			_choices.show()
 	elif _oath_wear_active:
 		return
 	elif not _choosing:
@@ -988,6 +1023,7 @@ func _set_language(language: String) -> void:
 	_text.visible_characters = int(_typed)
 	if _choosing and cur_line.has("choices"):
 		for i in _choices.get_child_count(): _choices.get_child(i).text = _localized(cur_line.choices[i])
+		call_deferred("_position_choices")
 	var opp_label = _active_opponent_data.get("label", _chapter.get("opponent", {}).get("label", {}))
 	_opponent_name.text = _localized(opp_label)
 	_refresh_props()

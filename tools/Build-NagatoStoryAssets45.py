@@ -298,117 +298,29 @@ def build_ch4_scenes_and_cgs():
     storm_comp.alpha_composite(rain_veil)
     storm_comp.convert("RGB").save(CH4 / "scarred_sakura_storm.jpg", "JPEG", quality=93, optimize=True)
 
-    # 5. FINELY COMPOSED CG #1: Kamui Crimson-Eye Black-Flame Storm Awakening (ch04_129..135)
-    # Layered: Depth-blurred Storm Sakura + Crimson Divine Seal Ring + Seamlessly blended Kamui Cut-in + Rain + Embers + Eye Rim Flare!
-    cg1 = storm_final.filter(ImageFilter.GaussianBlur(radius=3.8))
-    cg1 = grade_rgb(cg1, brightness=0.72, contrast=1.18, tint=(0.96, 0.78, 0.92), vignette=0.45).convert("RGBA")
-    # Layer 2: Crimson-gold Divine Seal Halo behind Nagato's head
-    seal = Image.open(ROOT / "NagatoSpire2/images/vfx/boss/nagato_divine_seal_ring.png").convert("RGBA").resize((920, 920), Image.Resampling.LANCZOS)
-    s_arr = np.asarray(seal, dtype=np.float32)
-    # Shift seal into ominous dark-crimson & molten gold
-    s_arr[:, :, 0] = np.clip(s_arr[:, :, 0] * 1.15, 0, 255)
-    s_arr[:, :, 1] = np.clip(s_arr[:, :, 1] * 0.28, 0, 255)
-    s_arr[:, :, 2] = np.clip(s_arr[:, :, 2] * 0.36, 0, 255)
-    s_arr[:, :, 3] *= 0.62
-    seal_red = Image.fromarray(s_arr.astype(np.uint8), "RGBA").filter(ImageFilter.GaussianBlur(radius=1.2))
-    cg1.alpha_composite(seal_red, (500, -40))
-    # Layer 3: Full-res Kamui cut-in feathered seamlessly so black letterbox disappears into the storm!
-    cutin = cover_resize(Image.open(ROOT / "NagatoSpire2/images/vfx/boss/nagato_kamui_cutin.png").convert("RGB"))
-    c_arr = np.asarray(cutin, dtype=np.float32)
-    lum = 0.299 * c_arr[:, :, 0] + 0.587 * c_arr[:, :, 1] + 0.114 * c_arr[:, :, 2]
-    # Keep character figure opaque in center & luminous flame wisps bright, fade outer pure-black edges smoothly
-    nx = (xx - 960.0) / 760.0
-    ny = (yy - 500.0) / 480.0
-    oval = np.clip(1.22 - np.sqrt(nx * nx * 0.85 + ny * ny * 1.05), 0.0, 1.0)
-    lum_alpha = np.clip((lum - 8.0) / 34.0, 0.0, 1.0)
-    mask = np.clip(np.maximum(oval * 1.15 * np.clip((lum - 3.0) / 14.0, 0.0, 1.0), lum_alpha * 0.92), 0.0, 1.0)
-    # Slight smooth feather
-    mask_img = Image.fromarray((mask * 255).astype(np.uint8), "L").filter(ImageFilter.GaussianBlur(radius=8.0))
-    cutin_rgba = cutin.convert("RGBA")
-    cutin_rgba.putalpha(mask_img)
-    cg1.alpha_composite(cutin_rgba)
-    # Layer 4: Atmospheric Crimson Flame Aura, Storm Rain & Glowing Embers
-    glow_bg = np.zeros((h, w, 3), dtype=np.float32)
-    aura_l = np.exp(-(((xx - 560.0) / 360.0) ** 2 + ((yy - 780.0) / 260.0) ** 2))
-    aura_r = np.exp(-(((xx - 1360.0) / 360.0) ** 2 + ((yy - 780.0) / 260.0) ** 2))
-    eye_bar = np.exp(-(((xx - 960.0) / 520.0) ** 2 + ((yy - 498.0) / 14.0) ** 2))
-    glow_bg[:, :, 0] = 175.0 * (aura_l + aura_r) + 190.0 * eye_bar
-    glow_bg[:, :, 1] = 28.0 * (aura_l + aura_r) + 38.0 * eye_bar
-    glow_bg[:, :, 2] = 48.0 * (aura_l + aura_r) + 64.0 * eye_bar
-    cg1_rgb = add_linear(cg1.convert("RGB"), glow_bg, 0.56)
-    cg1_comp = cg1_rgb.convert("RGBA")
-    cg1_comp.alpha_composite(draw_rain_streaks((w, h), count=250, seed=412, color=(195, 215, 255), alpha_range=(26, 70)))
-    cg1_final = add_optical_embers(cg1_comp.convert("RGB"), count=85, seed=413, exclude_rect=(730, 300, 1190, 690), radius_range=(3.0, 12.0))
-    grade_rgb(cg1_final, contrast=1.08, vignette=0.26).save(CH4 / "cg_kamui_storm_awakening.jpg", "JPEG", quality=93, optimize=True)
+    # 5. The storm awakening (ch04_129..137) is a finished illustration.
+    # Keep the tracked JPG intact on checkouts without the local art sources.
+    cg1_master = ROOT / "art_sources/story/cg_kamui_storm_awakening_master.jpg"
+    if cg1_master.is_file():
+        shutil.copyfile(cg1_master, CH4 / "cg_kamui_storm_awakening.jpg")
 
-    # 6. FINELY COMPOSED CG #2: Black Cannon Singularity Lock-On vs Commander's Seal Cards (ch04_152..175)
-    cg2 = storm_final.copy().convert("RGBA")
-    nagato = Image.open(ROOT / "NagatoSpire2/images/ui/battle_rewards/changmen_painting.png").convert("RGBA")
-    kam_face = Image.open(OUT / "face_kamui_angry.png").convert("RGBA")
-    nagato.alpha_composite(kam_face, (854, 428))
-    # Dramatic storm-night dark rim lighting on Nagato (never blown out!)
-    n_arr = np.asarray(nagato, dtype=np.float32)
-    n_arr[:, :, 0] *= 0.86
-    n_arr[:, :, 1] *= 0.74
-    n_arr[:, :, 2] *= 0.90
-    nagato_lit = Image.fromarray(np.clip(n_arr, 0, 255).astype(np.uint8), "RGBA")
-    nw, nh = int(1799 * 0.72), int(1184 * 0.72)
-    nagato_lit = nagato_lit.resize((nw, nh), Image.Resampling.LANCZOS)
-    # Brooding crimson Kamui pressure aura behind Nagato's silhouette
-    aura = np.zeros((h, w, 4), dtype=np.uint8)
-    na = np.exp(-(((xx - 840.0) / 500.0) ** 2 + ((yy - 490.0) / 390.0) ** 2))
-    aura[:, :, 0] = 165
-    aura[:, :, 1] = 14
-    aura[:, :, 2] = 42
-    aura[:, :, 3] = (na * 145).astype(np.uint8)
-    cg2.alpha_composite(Image.fromarray(aura, "RGBA"))
-    cg2.alpha_composite(nagato_lit, (200, 108))
-    # Flank golden-blue Ofuda seal rings intercepting the side cannons (Commander's first move!)
-    seal_blue = Image.open(ROOT / "NagatoSpire2/images/vfx/boss/nagato_divine_seal_ring.png").convert("RGBA").resize((430, 430), Image.Resampling.LANCZOS)
-    sb_a = np.asarray(seal_blue, dtype=np.float32)
-    sb_a[:, :, 0] = np.clip(sb_a[:, :, 0] * 0.60, 0, 255)
-    sb_a[:, :, 1] = np.clip(sb_a[:, :, 1] * 0.95, 0, 255)
-    sb_a[:, :, 2] = np.clip(sb_a[:, :, 2] * 1.28, 0, 255)
-    sb_a[:, :, 3] *= 0.74
-    seal_blue_img = Image.fromarray(sb_a.astype(np.uint8), "RGBA")
-    cg2.alpha_composite(seal_blue_img, (75, 250))
-    cg2.alpha_composite(seal_blue_img, (1395, 240))
-    # Terrifying concentrated Black-Crimson Singularity Core right at her upper-right 41cm turret muzzle (1110, 275)!
-    cx_s, cy_s = 1110.0, 275.0
-    dx, dy = xx - cx_s, yy - cy_s
-    dist_c = np.sqrt(dx * dx + dy * dy)
-    outer_ring = np.exp(-((dist_c - 92.0) / 34.0) ** 2)
-    inner_flare = np.exp(-(dist_c / 175.0) ** 1.6)
-    anamorphic = np.exp(-((dx / 660.0) ** 2 + (dy / 11.0) ** 2))
-    cg2_arr = np.asarray(cg2.convert("RGB"), dtype=np.float32)
-    void_mask = np.clip(1.0 - np.exp(-(dist_c / 52.0) ** 3.4), 0.08, 1.0)
-    cg2_arr *= void_mask[:, :, None]
-    core = np.zeros((h, w, 3), dtype=np.float32)
-    core[:, :, 0] = 255.0 * (outer_ring * 1.05 + inner_flare * 0.58 + anamorphic * 0.85)
-    core[:, :, 1] = 255.0 * (outer_ring * 0.22 + inner_flare * 0.12 + anamorphic * 0.30)
-    core[:, :, 2] = 255.0 * (outer_ring * 0.42 + inner_flare * 0.25 + anamorphic * 0.50)
-    # Subtle second charged crimson glint on her upper-left turret (625, 275)
-    d2 = np.sqrt((xx - 625.0) ** 2 + (yy - 275.0) ** 2)
-    g2 = np.exp(-(d2 / 85.0) ** 1.5)
-    core[:, :, 0] += 210.0 * g2 * 0.55
-    core[:, :, 1] += 36.0 * g2 * 0.55
-    core[:, :, 2] += 72.0 * g2 * 0.55
-    cg2_out = Image.fromarray(np.clip(cg2_arr + core, 0, 255).astype(np.uint8), "RGB").convert("RGBA")
-    # Crisp crimson-violet energy tendrils converging into the main singularity muzzle
-    arc_layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    ad = ImageDraw.Draw(arc_layer)
-    rng = np.random.default_rng(452)
-    for _ in range(26):
-        ang = rng.uniform(0, math.tau)
-        r0 = rng.uniform(62, 108)
-        r1 = rng.uniform(220, 440)
-        p0 = (cx_s + math.cos(ang) * r0, cy_s + math.sin(ang) * r0)
-        p1 = (cx_s + math.cos(ang) * r1, cy_s + math.sin(ang) * r1)
-        ad.line([p0, p1], fill=(255, 95, 125, int(rng.integers(95, 195))), width=int(rng.integers(2, 4)))
-    cg2_out.alpha_composite(arc_layer.filter(ImageFilter.GaussianBlur(radius=2.0)))
-    cg2_out.alpha_composite(draw_rain_streaks((w, h), count=240, seed=455, color=(190, 215, 255), alpha_range=(24, 64)))
-    cg2_final = add_optical_embers(cg2_out.convert("RGB"), count=75, seed=456, exclude_rect=(730, 350, 960, 560), radius_range=(2.5, 10.0))
-    grade_rgb(cg2_final, contrast=1.08, vignette=0.28).save(CH4 / "cg_black_cannon_lock.jpg", "JPEG", quality=93, optimize=True)
+    # 6. STRICTLY SYMMETRICAL CG #2: Black Cannon Singularity Lock-On (ch04_152..175)
+    # Built from the freshly painted symmetrical master in art_sources/story/cg_black_cannon_lock_master.jpg
+    cg2_master = ROOT / "art_sources/story/cg_black_cannon_lock_master.jpg"
+    cg2_src = cover_resize(Image.open(cg2_master).convert("RGB"), (w, h))
+    # Subtle thunderstorm-night mood grade matching scarred_sakura_storm.jpg while keeping crimson orb & cyan seals crisp!
+    cg2_graded = grade_rgb(cg2_src, brightness=0.88, contrast=1.10, color=1.06, tint=(0.95, 0.94, 1.04), vignette=0.22)
+    cg2_arr = np.asarray(cg2_graded, dtype=np.float32)
+    # Gentle additive luminance lift on the bright crimson singularity & luminous cyan seal rings
+    r_ch, g_ch, b_ch = cg2_arr[:, :, 0], cg2_arr[:, :, 1], cg2_arr[:, :, 2]
+    crimson_glow = np.clip((r_ch - np.maximum(g_ch, b_ch) - 55.0) / 140.0, 0.0, 1.0) * 0.22
+    cyan_glow = np.clip((np.minimum(g_ch, b_ch) - r_ch - 30.0) / 140.0, 0.0, 1.0) * 0.20
+    cg2_arr[:, :, 0] += 180.0 * crimson_glow
+    cg2_arr[:, :, 1] += 28.0 * crimson_glow + 145.0 * cyan_glow
+    cg2_arr[:, :, 2] += 42.0 * crimson_glow + 165.0 * cyan_glow
+    cg2_comp = Image.fromarray(np.clip(cg2_arr, 0, 255).astype(np.uint8), "RGB").convert("RGBA")
+    cg2_comp.alpha_composite(draw_rain_streaks((w, h), count=170, seed=455, color=(195, 220, 255), alpha_range=(18, 48)))
+    cg2_comp.convert("RGB").save(CH4 / "cg_black_cannon_lock.jpg", "JPEG", quality=94, optimize=True)
     print("Built Chapter 4 scenes & CGs.")
 
 
@@ -707,8 +619,7 @@ def build_oath_ceremony_assets_and_props():
     for af in ("bgm_oath.ogg", "sfx_oath_ring.ogg", "sfx_oath_bell.ogg"):
         shutil.copy2(JANUS_AUDIO5 / af, AUDIO5 / af)
 
-    # 5. Build New Story Props (Shattered Earring, Control Seal Cards, Iai Blade)
-    # Shattered Whispering Earring prop
+    # 5. Build New Relic Story Prop (Shattered Whispering Earring; no card-art props)
     ear = Image.open(STS2 / "images/relics/whispering_earring.png").convert("RGBA").resize((240, 240), Image.Resampling.LANCZOS)
     canvas = Image.new("RGBA", (280, 280), (0, 0, 0, 0))
     ea_t = np.asarray(ear, dtype=np.uint8).copy()
@@ -723,21 +634,7 @@ def build_oath_ceremony_assets_and_props():
     cd = ImageDraw.Draw(canvas)
     cd.line([(24, 168), (256, 108)], fill=(255, 248, 225, 235), width=5)
     canvas.save(PROPS / "shattered_earring.png")
-
-    # Framed crisp card-art props for Commander's Control Seals & Nagato's Iai
-    def make_framed_prop(card_file: str, dst_name: str, border_col=(235, 192, 118, 255)):
-        src = ROOT / "NagatoSpire2/images/cards" / card_file
-        im = Image.open(src).convert("RGBA").resize((240, 184), Image.Resampling.LANCZOS)
-        c = Image.new("RGBA", (280, 280), (0, 0, 0, 0))
-        d = ImageDraw.Draw(c)
-        d.rounded_rectangle([12, 40, 268, 240], radius=14, fill=(28, 16, 24, 238), outline=border_col, width=5)
-        c.alpha_composite(im, (20, 48))
-        c.save(PROPS / dst_name)
-
-    make_framed_prop("Ofuda.png", "ofuda_seal.png", (165, 212, 255, 255))
-    make_framed_prop("TideExchange.png", "tide_reverse.png", (150, 215, 255, 255))
-    make_framed_prop("Iai.png", "iai_blade.png", (255, 226, 175, 255))
-    print("Built Oath ceremony assets, audio, and Ch4-5 props.")
+    print("Built Oath ceremony assets, audio, and shattered earring relic prop.")
 
 
 if __name__ == "__main__":
