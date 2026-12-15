@@ -38,7 +38,9 @@
         "shy": "res://NagatoSpire2/images/story/face_shy.png",
         "smile": "res://NagatoSpire2/images/story/face_smile.png",
         "angry": "res://NagatoSpire2/images/story/face_angry.png",
-        "corrupted": "res://NagatoSpire2/images/story/face_corrupted.png"
+        "corrupted": "res://NagatoSpire2/images/story/face_corrupted.png",
+        "sobbing": "res://NagatoSpire2/images/story/face_sobbing.png",
+        "kamui_angry": "res://NagatoSpire2/images/story/face_kamui_angry.png"
       }
     },
     "unrigged": {
@@ -72,7 +74,40 @@
         "shy": "res://NagatoSpire2/images/story/face_shy.png",
         "smile": "res://NagatoSpire2/images/story/face_smile.png",
         "angry": "res://NagatoSpire2/images/story/face_angry.png",
-        "corrupted": "res://NagatoSpire2/images/story/face_corrupted.png"
+        "corrupted": "res://NagatoSpire2/images/story/face_corrupted.png",
+        "sobbing": "res://NagatoSpire2/images/story/face_sobbing.png",
+        "kamui_angry": "res://NagatoSpire2/images/story/face_kamui_angry.png"
+      }
+    },
+    "oath": {
+      "body": "res://NagatoSpire2/images/ui/battle_rewards/changmen_h_painting.png",
+      "size": [
+        1800,
+        1211
+      ],
+      "face_position": [
+        818,
+        650
+      ],
+      "face_size": [
+        140,
+        110
+      ],
+      "origin": [
+        186,
+        -142
+      ],
+      "battle_origin": [
+        186,
+        -142
+      ],
+      "scale": 0.86,
+      "faces": {
+        "shy": "res://NagatoSpire2/images/story/chapter05/oath_face_shy.png",
+        "smile": "res://NagatoSpire2/images/story/chapter05/oath_face_smile.png",
+        "oath_joy": "res://NagatoSpire2/images/story/chapter05/oath_face_oath_joy.png",
+        "surprised": "res://NagatoSpire2/images/story/chapter05/oath_face_surprised.png",
+        "gentle": "res://NagatoSpire2/images/story/chapter05/oath_face_smile.png"
       }
     }
   },
@@ -91,6 +126,18 @@
     },
     "WhisperingEarring": {
       "texture": "res://NagatoSpire2/images/story/props/whispering_earring.png"
+    },
+    "ShatteredEarring": {
+      "texture": "res://NagatoSpire2/images/story/props/shattered_earring.png"
+    },
+    "OfudaSeal": {
+      "texture": "res://NagatoSpire2/images/story/props/ofuda_seal.png"
+    },
+    "TideReverse": {
+      "texture": "res://NagatoSpire2/images/story/props/tide_reverse.png"
+    },
+    "Iai": {
+      "texture": "res://NagatoSpire2/images/story/props/iai_blade.png"
     }
   },
   "scenes": {
@@ -292,7 +339,7 @@
       "voice": "ch03_012.ogg",
       "voice_style": "surprised",
       "voice_reference": "default",
-      "caption": "幼さのある澄んだ少女の声。予想外の事態に短く息を呑んで驚き、すぐ気を引き締める。",
+      "caption": "幼さのある澄んだ少女の声。予想外の事態に短く息を呑んで驚き、胸を高鳴らせる。",
       "voice_text": "なっ……！？装甲が再生しただと……霊力も尽きた……まずい、避けきれんっ！",
       "voice_seconds": 8.886
     },
@@ -388,7 +435,7 @@
       "voice": "ch03_019.ogg",
       "voice_style": "furious_shout",
       "voice_reference": "battle",
-      "caption": "幼さのある澄んだ少女の声。大切な相手を傷つけられ激昂し、切迫して力強く叫ぶ。",
+      "caption": "幼さのある澄んだ少女の声。抑えきれない感情が溢れ、切迫して力強く叫ぶ。",
       "voice_text": "し、指揮官、っ！！！",
       "props": [],
       "voice_seconds": 2.427
@@ -431,7 +478,7 @@
       "voice": "ch03_022.ogg",
       "voice_style": "furious_shout",
       "voice_reference": "battle",
-      "caption": "幼さのある澄んだ少女の声。大切な相手を傷つけられ激昂し、切迫して力強く叫ぶ。",
+      "caption": "幼さのある澄んだ少女の声。抑えきれない感情が溢れ、切迫して力強く叫ぶ。",
       "voice_text": "貴様らごときあやかしが……よの目の前で指揮官を傷つけるとは……ばんしにあたいする！！「たいかんきょほう」、ぜんほうもん、りんかいせいしゃ！！塵一つ残さず焼き尽くしてくれるっ！！",
       "props": [
         "BigShipsBigGuns"
@@ -477,7 +524,7 @@
       "voice": "ch03_025.ogg",
       "voice_style": "uneasy",
       "voice_reference": "default",
-      "caption": "幼さのある澄んだ少女の声。胸の奥の寂しさや不安をこらえながら、少し小さく控えめに話す。",
+      "caption": "幼さのある澄んだ少女の声。胸の奥の動揺や不安をこらえながら、少し小さく控えめに話す。",
       "voice_text": "指揮官！しっかりしろ、おい、目を開けてよを見ろ……！こんなに血が……どうして、こんなにも……！",
       "voice_seconds": 11.72
     },
@@ -533,7 +580,7 @@
       "voice": "ch03_029.ogg",
       "voice_style": "whisper",
       "voice_reference": "default",
-      "caption": "幼さのある澄んだ少女の声。誰もいない闇の中で、自分を責めるように小さく静かにつぶやく。",
+      "caption": "幼さのある澄んだ少女の声。静かに寄り添い、心の奥の本音をそっと優しくささやく。",
       "voice_text": "……よのせいだ。おぬしが守れと言ったのに……よが弱すぎて、一撃で断ち切れなかったから……おぬしにこんな傷を……。",
       "voice_seconds": 14.557
     },
@@ -662,7 +709,7 @@
       "voice_style": "cold_pride",
       "voice_reference": "dignified",
       "caption": "幼さのある澄んだ少女の声。意地を張って少し硬く冷ややかな口調で突き放すように話す。",
-      "voice_text": "「間違うこともある」……ふん、よくも気安く言えたものだな。やまとがこの場におれば、母港の他の強き艦たちであれば、装甲一つ貫けず生身の人間を盾にするようなしゅうたいを晒したか！？",
+      "voice_text": "「間違うこともある」……ふん、よくも気安く言えたものだな。やまとがこの場におれば、ぼこうの他の強き艦たちであれば、装甲一つ貫けずなまみの人間を盾にするようなしゅうたいを晒したか！？",
       "voice_seconds": 19.24
     },
     {
@@ -809,7 +856,7 @@
       "voice": "ch03_049.ogg",
       "voice_style": "whisper",
       "voice_reference": "default",
-      "caption": "幼さのある澄んだ少女の声。誰もいない闇の中で、自分を責めるように小さく静かにつぶやく。",
+      "caption": "幼さのある澄んだ少女の声。静かに寄り添い、心の奥の本音をそっと優しくささやく。",
       "voice_text": "……本当に情けないな、ながと。じゅうおうの旗艦だの「ビッグセブン」だのと豪語しておきながら、一番大切な者すら守れぬとは……。",
       "props": [],
       "voice_seconds": 13.593
@@ -827,7 +874,7 @@
       "voice": "ch03_050.ogg",
       "voice_style": "whisper",
       "voice_reference": "default",
-      "caption": "幼さのある澄んだ少女の声。誰もいない闇の中で、自分を責めるように小さく静かにつぶやく。",
+      "caption": "幼さのある澄んだ少女の声。静かに寄り添い、心の奥の本音をそっと優しくささやく。",
       "voice_text": "これ以上、よが弱いままでいては……おぬしを生きて塔の外へ連れ出すどころか、隣に立つ資格すら失ってしまう……。",
       "voice_seconds": 12.707
     },
@@ -971,7 +1018,7 @@
       "voice": "ch03_061.ogg",
       "voice_style": "furious_shout",
       "voice_reference": "battle",
-      "caption": "幼さのある澄んだ少女の声。大切な相手を傷つけられ激昂し、切迫して力強く叫ぶ。",
+      "caption": "幼さのある澄んだ少女の声。抑えきれない感情が溢れ、切迫して力強く叫ぶ。",
       "voice_text": "黙れっ！！悪魔風情がよの心を覗き見るな！！これ以上ざれごとを吐くなら、今すぐ灰にしてくれるっ！",
       "voice_seconds": 11.017
     },
@@ -1067,7 +1114,7 @@
       "voice": "ch03_068.ogg",
       "voice_style": "uneasy",
       "voice_reference": "default",
-      "caption": "幼さのある澄んだ少女の声。胸の奥の寂しさや不安をこらえながら、少し小さく控えめに話す。",
+      "caption": "幼さのある澄んだ少女の声。胸の奥の動揺や不安をこらえながら、少し小さく控えめに話す。",
       "voice_text": "……悪魔の取引にただのものなどない。代償を申せ。",
       "voice_seconds": 5.914
     },
@@ -1542,7 +1589,7 @@
       "voice": "ch03_101.ogg",
       "voice_style": "whisper",
       "voice_reference": "default",
-      "caption": "幼さのある澄んだ少女の声。誰もいない闇の中で、自分を責めるように小さく静かにつぶやく。",
+      "caption": "幼さのある澄んだ少女の声。静かに寄り添い、心の奥の本音をそっと優しくささやく。",
       "voice_text": "……愚か者め。これほどの傷を負っておきながら、まだよのことばかり案じるのか。",
       "voice_seconds": 8.799
     },
@@ -1560,7 +1607,7 @@
       "voice_style": "corrupted",
       "voice_reference": "corrupted",
       "caption": "幼さのある澄んだ少女の声。静かで冷たく、暗い覚悟と微かな痛みを秘めた落ち着いた声。",
-      "voice_text": "安らかに眠れ、指揮官。明日からは、もう二度とよのために血を流させはせぬ、たとえよが、万人に畏れられる怪物へ成り果てようとも、必ずおぬしをじゅうおうの桜の下へ送り届けてみせる。",
+      "voice_text": "安らかに眠れ、指揮官。明日からは、もう二度とよのために血を流させはせぬ、たとえよが、ばんにんに畏れられる怪物へ成り果てようとも、必ずおぬしをじゅうおうの桜の下へ送り届けてみせる。",
       "voice_seconds": 20.721
     },
     {

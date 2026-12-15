@@ -38,7 +38,9 @@
         "shy": "res://NagatoSpire2/images/story/face_shy.png",
         "smile": "res://NagatoSpire2/images/story/face_smile.png",
         "angry": "res://NagatoSpire2/images/story/face_angry.png",
-        "corrupted": "res://NagatoSpire2/images/story/face_corrupted.png"
+        "corrupted": "res://NagatoSpire2/images/story/face_corrupted.png",
+        "sobbing": "res://NagatoSpire2/images/story/face_sobbing.png",
+        "kamui_angry": "res://NagatoSpire2/images/story/face_kamui_angry.png"
       }
     },
     "unrigged": {
@@ -72,7 +74,40 @@
         "shy": "res://NagatoSpire2/images/story/face_shy.png",
         "smile": "res://NagatoSpire2/images/story/face_smile.png",
         "angry": "res://NagatoSpire2/images/story/face_angry.png",
-        "corrupted": "res://NagatoSpire2/images/story/face_corrupted.png"
+        "corrupted": "res://NagatoSpire2/images/story/face_corrupted.png",
+        "sobbing": "res://NagatoSpire2/images/story/face_sobbing.png",
+        "kamui_angry": "res://NagatoSpire2/images/story/face_kamui_angry.png"
+      }
+    },
+    "oath": {
+      "body": "res://NagatoSpire2/images/ui/battle_rewards/changmen_h_painting.png",
+      "size": [
+        1800,
+        1211
+      ],
+      "face_position": [
+        818,
+        650
+      ],
+      "face_size": [
+        140,
+        110
+      ],
+      "origin": [
+        186,
+        -142
+      ],
+      "battle_origin": [
+        186,
+        -142
+      ],
+      "scale": 0.86,
+      "faces": {
+        "shy": "res://NagatoSpire2/images/story/chapter05/oath_face_shy.png",
+        "smile": "res://NagatoSpire2/images/story/chapter05/oath_face_smile.png",
+        "oath_joy": "res://NagatoSpire2/images/story/chapter05/oath_face_oath_joy.png",
+        "surprised": "res://NagatoSpire2/images/story/chapter05/oath_face_surprised.png",
+        "gentle": "res://NagatoSpire2/images/story/chapter05/oath_face_smile.png"
       }
     }
   },
@@ -91,6 +126,18 @@
     },
     "WhisperingEarring": {
       "texture": "res://NagatoSpire2/images/story/props/whispering_earring.png"
+    },
+    "ShatteredEarring": {
+      "texture": "res://NagatoSpire2/images/story/props/shattered_earring.png"
+    },
+    "OfudaSeal": {
+      "texture": "res://NagatoSpire2/images/story/props/ofuda_seal.png"
+    },
+    "TideReverse": {
+      "texture": "res://NagatoSpire2/images/story/props/tide_reverse.png"
+    },
+    "Iai": {
+      "texture": "res://NagatoSpire2/images/story/props/iai_blade.png"
     }
   },
   "scenes": {
@@ -360,7 +407,7 @@
       "voice_style": "dignified",
       "voice_reference": "dignified",
       "caption": "幼さのある澄んだ少女の声。古風で威厳ある重桜の旗艦として、落ち着いて堂々と話す。",
-      "voice_text": "ふっ……これしき空間の揺らぎ、じゅうおうれんごうかんたいきかんたるよを傷つけるには足りん。それよりおぬし、落ちた時、胸元を庇っておったな。骨にべつじょうはないか？",
+      "voice_text": "ふっ……これしき空間の揺らぎ、じゅうおうれんごうかんたいきかんたるよを傷つけるには足りん。それよりおぬし、落ちた時、胸元をかばっておったな。骨にべつじょうはないか？",
       "voice_seconds": 18.369
     },
     {
@@ -399,7 +446,7 @@
       "voice": "ch01_020.ogg",
       "voice_style": "uneasy",
       "voice_reference": "default",
-      "caption": "幼さのある澄んだ少女の声。胸の奥の寂しさや不安をこらえながら、少し小さく控えめに話す。",
+      "caption": "幼さのある澄んだ少女の声。胸の奥の動揺や不安をこらえながら、少し小さく控えめに話す。",
       "voice_text": "波の音も、潮風も、しんぼくの気配すら一切感じられん……ここはいったい、どこなのだ？",
       "voice_seconds": 11.068
     },
@@ -443,7 +490,7 @@
       "voice": "ch01_023.ogg",
       "voice_style": "surprised",
       "voice_reference": "default",
-      "caption": "幼さのある澄んだ少女の声。予想外の事態に短く息を呑んで驚き、すぐ気を引き締める。",
+      "caption": "幼さのある澄んだ少女の声。予想外の事態に短く息を呑んで驚き、胸を高鳴らせる。",
       "voice_text": "こ、この札のようなものは……「たいかんきょほう」？それに「装填」の印だと？よの霊力が、この地の理によって札に変わっておるのか！",
       "props": [
         "BigShipsBigGuns"
@@ -559,7 +606,7 @@
       "voice_style": "dignified",
       "voice_reference": "dignified",
       "caption": "幼さのある澄んだ少女の声。古風で威厳ある重桜の旗艦として、落ち着いて堂々と話す。",
-      "voice_text": "なるほど……「装填」とは、撃ちきれぬ術と砲撃を順々に巨砲弾へ込め、次なる斉射で一気に解き放つ理か。",
+      "voice_text": "なるほど……「装填」とは、撃ちきれぬ術と砲撃を順々に巨砲弾へ込め、次なるせいしゃで一気に解き放つ理か。",
       "voice_seconds": 12.537
     },
     {
@@ -672,7 +719,7 @@
       "voice_style": "battle",
       "voice_reference": "battle",
       "caption": "幼さのある澄んだ少女の声。戦場の旗艦として凛と力強く命じる。鋭く明瞭に。",
-      "voice_text": "ぜんほうもん、斉射っ！じゅうおうの「ビッグセブン」、ここに見参っ！！",
+      "voice_text": "ぜんほうもん、せいしゃっ！じゅうおうの「ビッグセブン」、ここに見参っ！！",
       "props": [
         "BigShipsBigGuns"
       ],
@@ -858,7 +905,7 @@
       "voice_style": "dignified",
       "voice_reference": "dignified",
       "caption": "幼さのある澄んだ少女の声。古風で威厳ある重桜の旗艦として、落ち着いて堂々と話す。",
-      "voice_text": "つまり、空間いへんの元凶を突き止め、じゅうおうの母港へ帰る航路を見出すには、この海なき塔をひたすら上へ切り拓くほかないということか。",
+      "voice_text": "つまり、空間いへんの元凶を突き止め、じゅうおうのぼこうへ帰る航路を見出すには、この海なき塔をひたすら上へ切り拓くほかないということか。",
       "voice_seconds": 14.17
     },
     {
@@ -898,7 +945,7 @@
       "voice_style": "flustered",
       "voice_reference": "default",
       "caption": "幼さのある澄んだ少女の声。不意を突かれて慌て、少し顔を赤らめながら強がって言い返す。短く自然に。",
-      "voice_text": "むぅっっ！だ、誰が高さを合わせよと申した！……こほん。指揮官がそこまで言うのなら、ありがたく好意を受け取ってやろう。",
+      "voice_text": "むぅっ！だ、誰が高さを合わせよと申した！……こほん。指揮官がそこまで言うのなら、ありがたく好意を受け取ってやろう。",
       "voice_seconds": 12.926
     },
     {
@@ -950,7 +997,7 @@
       "voice_style": "dignified",
       "voice_reference": "dignified",
       "caption": "幼さのある澄んだ少女の声。古風で威厳ある重桜の旗艦として、落ち着いて堂々と話す。",
-      "voice_text": "あやかしやまの甘言など取るに足らぬ。よはじゅうおうのみこ、しんぼくの加護を背負う身。よこしまなささやきごときに揺らぐはずがなかろう。",
+      "voice_text": "あやかしやまの甘言など取るに足らぬ。よはじゅうおうのみこ、しんぼくのかごを背負う身。よこしまなささやきごときに揺らぐはずがなかろう。",
       "voice_seconds": 14.899
     },
     {
@@ -990,7 +1037,7 @@
       "voice": "ch01_062.ogg",
       "voice_style": "uneasy",
       "voice_reference": "default",
-      "caption": "幼さのある澄んだ少女の声。胸の奥の寂しさや不安をこらえながら、少し小さく控えめに話す。",
+      "caption": "幼さのある澄んだ少女の声。胸の奥の動揺や不安をこらえながら、少し小さく控えめに話す。",
       "voice_text": "指揮官……先ほどの敵こそ脆かったが、この塔は上へ行くほど、魔物も強くなるのだろうな。",
       "voice_seconds": 10.018
     },
@@ -1019,7 +1066,7 @@
       "voice_style": "dignified",
       "voice_reference": "dignified",
       "caption": "幼さのある澄んだ少女の声。古風で威厳ある重桜の旗艦として、落ち着いて堂々と話す。",
-      "voice_text": "……おぬしにはぎそうも、戦艦の鋼鉄もない。この塔では生身の身、ひとたび傷つけば、命に関わろう。",
+      "voice_text": "……おぬしにはぎそうも、戦艦の鋼鉄もない。この塔ではなまみの身、ひとたび傷つけば、命に関わろう。",
       "voice_seconds": 11.852
     },
     {
@@ -1048,7 +1095,7 @@
       "voice_style": "dignified",
       "voice_reference": "dignified",
       "caption": "幼さのある澄んだ少女の声。古風で威厳ある重桜の旗艦として、落ち着いて堂々と話す。",
-      "voice_text": "ゆえによく聞け、指揮官。最初の一歩を踏み出したその時から、前方にいかなる魔物や災厄が立ち塞がろうと、すべてよが一人で最前に立って退けてみせる。",
+      "voice_text": "ゆえによく聞け、指揮官。最初の一歩を踏み出したその時から、前方にいかなる魔物や災厄が立ち塞がろうと、すべてよが一人で最前に立ってどけてみせる。",
       "voice_seconds": 17.003
     },
     {
@@ -1307,7 +1354,7 @@
       "voice": "ch01_084.ogg",
       "voice_style": "uneasy",
       "voice_reference": "default",
-      "caption": "幼さのある澄んだ少女の声。胸の奥の寂しさや不安をこらえながら、少し小さく控えめに話す。",
+      "caption": "幼さのある澄んだ少女の声。胸の奥の動揺や不安をこらえながら、少し小さく控えめに話す。",
       "voice_text": "……ん？指揮官、今なにか聞こえなかったか？まるで……紙をめくるような音が。",
       "voice_seconds": 10.463
     },

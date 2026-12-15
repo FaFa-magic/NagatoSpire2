@@ -13,11 +13,11 @@
   "NAGATO_PACT_EPOCH.unlockInfo": "{IsRevealed:已使用长门获得 3 次胜利。|使用长门获得 3 次胜利后解锁。}",
   "NAGATO_PACT_EPOCH.unlockText": "第三章 · 原创剧情 / 日语配音",
   "NAGATO_STORM_EPOCH.title": "墨染神威，失控的雷雨",
-  "NAGATO_STORM_EPOCH.description": "缠绕黑炎的神子步步疏离，在焦黑战损的神木与倾盆雷雨之下，藏在低语耳环背后的阴谋即将引爆正面交锋。",
-  "NAGATO_STORM_EPOCH.unlockInfo": "前方的雷云仍笼罩着高塔深处，敬请期待后续更新。",
-  "NAGATO_STORM_EPOCH.unlockText": "第四章 · 敬请期待",
+  "NAGATO_STORM_EPOCH.description": "签下契约后的长门在三层展现令人胆寒的漆黑神威，却步步疏离。你透过牌序异变与腕间黑墨识破了[red]瓦库[/red]第一回合接管的阴谋，暗中备下控序灵牌与那本《联合舰队名册》。\n\n在电闪雷鸣、暴雨倾盆的战损神木水潭前，压抑已久的心结终于轰然炸裂。\n\n点击「阅读剧情」开始第四章。",
+  "NAGATO_STORM_EPOCH.unlockInfo": "{IsRevealed:已使用长门获得 4 次胜利。|使用长门获得 4 次胜利后解锁。}",
+  "NAGATO_STORM_EPOCH.unlockText": "第四章 · 原创剧情 / 日语配音",
   "NAGATO_OATH_EPOCH.title": "破契之局，白樱誓约",
-  "NAGATO_OATH_EPOCH.description": "以恶魔之律粉碎恶魔之契后，藏在胸口许久的答案，将在漫天白樱与破晓晨光中迎来最终归宿。",
-  "NAGATO_OATH_EPOCH.unlockInfo": "前方的白樱仍在高塔尽头静静守候，敬请期待后续更新。",
-  "NAGATO_OATH_EPOCH.unlockText": "第五章 · 敬请期待"
+  "NAGATO_OATH_EPOCH.description": "直面黑炎炮口的赌命破局、以双署《联合舰队名册》当庭反杀[red]瓦库[/red]的契约律法，再由重樱神子亲手以澄明「居合」斩碎低语耳环。\n\n暴雨散尽、朝霞破晓，藏在胸口许久的白色方盒，将在漫天白樱与「御狐的白装束」中迎来终局誓约。\n\n点击「阅读剧情」开始第五章。",
+  "NAGATO_OATH_EPOCH.unlockInfo": "{IsRevealed:已使用长门获得 5 次胜利。|使用长门获得 5 次胜利后解锁。}",
+  "NAGATO_OATH_EPOCH.unlockText": "第五章 · 最终章 / 日语配音 / 互动誓约"
 }

@@ -12,12 +12,12 @@
   "NAGATO_PACT_EPOCH.description": "二層の石橋で強敵に追い詰められた長門を庇い、あなたは深い傷を負って倒れる。\n\n自責と誇りに揺れる深夜の霧の奥、最初の悪魔[red]ヴァクー[/red]が黒炎の羊皮紙と紅き耳飾りを差し出した……。\n\n「物語を読む」から第三章を開始できます。",
   "NAGATO_PACT_EPOCH.unlockInfo": "{IsRevealed:長門で3回勝利済み。|長門で3回勝利すると解放。}",
   "NAGATO_PACT_EPOCH.unlockText": "第三章・オリジナル物語 / 日本語ボイス",
-  "NAGATO_STORM_EPOCH.title": "墨染めの神威、制御不能の雷雨",
-  "NAGATO_STORM_EPOCH.description": "黒炎を纏い遠ざかる神子。焼け爛れた神木と豪雨の下、囁きの裏に潜む罠がついに激突の時を迎える。",
-  "NAGATO_STORM_EPOCH.unlockInfo": "先の雷雲はまだ塔の奥を覆っている。今後の更新をお待ちください。",
-  "NAGATO_STORM_EPOCH.unlockText": "第四章・近日公開",
-  "NAGATO_OATH_EPOCH.title": "破契の盤面、白桜の誓い",
-  "NAGATO_OATH_EPOCH.description": "悪魔の理で悪魔の契りを砕いた先、胸に秘め続けた答えが、舞い散る白桜と暁の光の中で結ばれる。",
-  "NAGATO_OATH_EPOCH.unlockInfo": "白き桜は今も塔の果てで待っている。今後の更新をお待ちください。",
-  "NAGATO_OATH_EPOCH.unlockText": "第五章・近日公開"
+  "NAGATO_STORM_EPOCH.title": "墨染めの神威、暴走の雷雨",
+  "NAGATO_STORM_EPOCH.description": "契約を交わした長門は三層で凄まじい黒炎を振るいながらも、冷たく距離を取り始める。異変を見抜いたあなたは[red]ヴァクー[/red]の企みを看破し、控序の札と『連合艦隊名簿』を胸に秘める。\n\n雷鳴と豪雨が叩きつける焼け爛れた神木の前で、抑え込んでいた想いが遂に激突する。\n\n「物語を読む」から第四章を開始できます。",
+  "NAGATO_STORM_EPOCH.unlockInfo": "{IsRevealed:長門で4回勝利済み。|長門で4回勝利すると解放。}",
+  "NAGATO_STORM_EPOCH.unlockText": "第四章・オリジナル物語 / 日本語ボイス",
+  "NAGATO_OATH_EPOCH.title": "破契の局、白桜の誓い",
+  "NAGATO_OATH_EPOCH.description": "黒炎の砲口へ踏み込む決死の賭け、共署の『連合艦隊名簿』で[red]ヴァクー[/red]自身の契約法理を突き崩し、澄み渡る「居合」が囁きの耳飾りを両断する。\n\n嵐が晴れた暁の下、胸に守り続けた白い小箱が、白桜と『御狐の白装束』の奇跡を呼び起こす。\n\n「物語を読む」から第五章を開始できます。",
+  "NAGATO_OATH_EPOCH.unlockInfo": "{IsRevealed:長門で5回勝利済み。|長門で5回勝利すると解放。}",
+  "NAGATO_OATH_EPOCH.unlockText": "第五章・最終章 / 日本語ボイス / ケッコン演出"
 }

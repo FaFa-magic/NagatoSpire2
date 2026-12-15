@@ -1,0 +1,2753 @@
+{
+  "id": "chapter05",
+  "title": {
+    "zhs": "第五章 · 破契之局，白樱誓约",
+    "jpn": "第五章・破契の局、白桜の誓い",
+    "eng": "Chapter 5 · Shattered Pact, White Sakura Oath"
+  },
+  "voice_root": "res://NagatoSpire2/audio/story/chapter05/",
+  "portrait_profiles": {
+    "default": {
+      "body": "res://NagatoSpire2/images/ui/battle_rewards/changmen_painting.png",
+      "size": [
+        1799,
+        1184
+      ],
+      "face_position": [
+        854,
+        428
+      ],
+      "face_size": [
+        100,
+        99
+      ],
+      "origin": [
+        258,
+        42
+      ],
+      "battle_origin": [
+        120,
+        46
+      ],
+      "scale": 0.78,
+      "faces": {
+        "gentle": "res://NagatoSpire2/images/story/face_gentle.png",
+        "closed": "res://NagatoSpire2/images/story/face_closed.png",
+        "worried": "res://NagatoSpire2/images/story/face_worried.png",
+        "surprised": "res://NagatoSpire2/images/story/face_surprised.png",
+        "shy": "res://NagatoSpire2/images/story/face_shy.png",
+        "smile": "res://NagatoSpire2/images/story/face_smile.png",
+        "angry": "res://NagatoSpire2/images/story/face_angry.png",
+        "corrupted": "res://NagatoSpire2/images/story/face_corrupted.png",
+        "sobbing": "res://NagatoSpire2/images/story/face_sobbing.png",
+        "kamui_angry": "res://NagatoSpire2/images/story/face_kamui_angry.png"
+      }
+    },
+    "unrigged": {
+      "body": "res://NagatoSpire2/images/story/chapter02/nagato_unrigged.png",
+      "size": [
+        1025,
+        1184
+      ],
+      "face_position": [
+        447,
+        174
+      ],
+      "face_size": [
+        138,
+        137
+      ],
+      "origin": [
+        529,
+        26
+      ],
+      "battle_origin": [
+        400,
+        26
+      ],
+      "scale": 0.84,
+      "faces": {
+        "gentle": "res://NagatoSpire2/images/story/face_gentle.png",
+        "closed": "res://NagatoSpire2/images/story/face_closed.png",
+        "worried": "res://NagatoSpire2/images/story/face_worried.png",
+        "surprised": "res://NagatoSpire2/images/story/face_surprised.png",
+        "shy": "res://NagatoSpire2/images/story/face_shy.png",
+        "smile": "res://NagatoSpire2/images/story/face_smile.png",
+        "angry": "res://NagatoSpire2/images/story/face_angry.png",
+        "corrupted": "res://NagatoSpire2/images/story/face_corrupted.png",
+        "sobbing": "res://NagatoSpire2/images/story/face_sobbing.png",
+        "kamui_angry": "res://NagatoSpire2/images/story/face_kamui_angry.png"
+      }
+    },
+    "oath": {
+      "body": "res://NagatoSpire2/images/ui/battle_rewards/changmen_h_painting.png",
+      "size": [
+        1800,
+        1211
+      ],
+      "face_position": [
+        818,
+        650
+      ],
+      "face_size": [
+        140,
+        110
+      ],
+      "origin": [
+        186,
+        -142
+      ],
+      "battle_origin": [
+        186,
+        -142
+      ],
+      "scale": 0.86,
+      "faces": {
+        "shy": "res://NagatoSpire2/images/story/chapter05/oath_face_shy.png",
+        "smile": "res://NagatoSpire2/images/story/chapter05/oath_face_smile.png",
+        "oath_joy": "res://NagatoSpire2/images/story/chapter05/oath_face_oath_joy.png",
+        "surprised": "res://NagatoSpire2/images/story/chapter05/oath_face_surprised.png",
+        "gentle": "res://NagatoSpire2/images/story/chapter05/oath_face_smile.png"
+      }
+    }
+  },
+  "props": {
+    "BigShipsBigGuns": {
+      "texture": "res://NagatoSpire2/images/story/props/big_ships_big_guns.png"
+    },
+    "LongevityCharm": {
+      "texture": "res://NagatoSpire2/images/story/props/longevity_charm.png"
+    },
+    "FleetRegister": {
+      "texture": "res://NagatoSpire2/images/story/props/fleet_register.png"
+    },
+    "WhiteBox": {
+      "texture": "res://NagatoSpire2/images/story/props/white_box.png"
+    },
+    "WhisperingEarring": {
+      "texture": "res://NagatoSpire2/images/story/props/whispering_earring.png"
+    },
+    "ShatteredEarring": {
+      "texture": "res://NagatoSpire2/images/story/props/shattered_earring.png"
+    },
+    "OfudaSeal": {
+      "texture": "res://NagatoSpire2/images/story/props/ofuda_seal.png"
+    },
+    "TideReverse": {
+      "texture": "res://NagatoSpire2/images/story/props/tide_reverse.png"
+    },
+    "Iai": {
+      "texture": "res://NagatoSpire2/images/story/props/iai_blade.png"
+    }
+  },
+  "scenes": {
+    "scarred_sakura_storm_duel": {
+      "background": "res://NagatoSpire2/images/story/chapter04/scarred_sakura_storm.jpg",
+      "profile": "default",
+      "weather": "storm_flames",
+      "cg": false
+    },
+    "cg_black_cannon_open": {
+      "background": "res://NagatoSpire2/images/story/chapter04/cg_black_cannon_lock.jpg",
+      "profile": "default",
+      "weather": "storm_flames",
+      "cg": true
+    },
+    "cg_cannon_deflect": {
+      "background": "res://NagatoSpire2/images/story/chapter05/cg_cannon_deflect.jpg",
+      "profile": "default",
+      "weather": "storm_flames",
+      "cg": true
+    },
+    "scarred_sakura_vakuu_trial": {
+      "background": "res://NagatoSpire2/images/story/chapter05/vakuu_trial_smug.jpg",
+      "profile": "default",
+      "weather": "storm",
+      "cg": false
+    },
+    "vakuu_trial_angry": {
+      "background": "res://NagatoSpire2/images/story/chapter05/vakuu_trial_angry.jpg",
+      "profile": "default",
+      "weather": "storm",
+      "cg": false
+    },
+    "cg_iai_shatter": {
+      "background": "res://NagatoSpire2/images/story/chapter05/cg_iai_shatter.jpg",
+      "profile": "default",
+      "weather": "light_rain",
+      "cg": true
+    },
+    "scarred_sakura_aftermath": {
+      "background": "res://NagatoSpire2/images/story/chapter05/scarred_sakura_rain.jpg",
+      "profile": "unrigged",
+      "weather": "light_rain",
+      "cg": false
+    },
+    "scarred_sakura_dawn": {
+      "background": "res://NagatoSpire2/images/story/chapter05/scarred_sakura_dawn.jpg",
+      "profile": "unrigged",
+      "weather": "none",
+      "cg": false
+    },
+    "oath_ceremony_sakura_pre": {
+      "background": "res://NagatoSpire2/images/story/chapter05/sakura_oath_bloom.jpg",
+      "profile": "unrigged",
+      "weather": "none",
+      "cg": false
+    },
+    "oath_ceremony_sakura": {
+      "background": "res://NagatoSpire2/images/story/chapter05/sakura_oath_bloom.jpg",
+      "profile": "oath",
+      "weather": "none",
+      "cg": false
+    },
+    "dawn_departure": {
+      "background": "res://NagatoSpire2/images/story/chapter05/sakura_oath_bloom.jpg",
+      "profile": "default",
+      "weather": "none",
+      "cg": false
+    },
+    "cg_oath_epilogue": {
+      "background": "res://NagatoSpire2/images/story/chapter05/cg_oath_epilogue.jpg",
+      "profile": "default",
+      "weather": "none",
+      "cg": true
+    }
+  },
+  "lines": [
+    {
+      "id": "ch05_001",
+      "speaker": "narrator",
+      "scene": "cg_black_cannon_open",
+      "text": {
+        "zhs": "黑炎炮口的毁灭光球已蓄至临界！炽热刺目的暗红强光将我全身照得如同白昼，连空气都在恐怖高温里发出玻璃碎裂般的脆响！",
+        "jpn": "黒炎の砲口に渦巻く破滅の光球が臨界点へと達した！目も眩む灼熱の暗紅の光が俺の全身を白昼のように照らし出し、空気さえも凄まじい高熱に悲鳴を上げ、硝子が砕けるような鋭い音を軋ませた！",
+        "eng": "The orb of annihilation swelling inside the black-flamed muzzle reached its critical threshold! Blinding, searing crimson light bathed me like high noon, and even the air shrieked under the monstrous heat with the brittle crackle of shattering glass!"
+      },
+      "expression": "normal",
+      "portrait": true,
+      "effect": "black_flame_blast"
+    },
+    {
+      "id": "ch05_002",
+      "speaker": "narrator",
+      "scene": "cg_black_cannon_open",
+      "text": {
+        "zhs": "三步之遥。手无寸铁。没有半点格挡，也没有退路。",
+        "jpn": "距離、わずか三歩。丸腰。防ぐ術もなければ、退く道もない。",
+        "eng": "Three paces away. Unarmed. No guard to raise, and nowhere left to retreat."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch05_003",
+      "speaker": "narrator",
+      "scene": "cg_black_cannon_open",
+      "text": {
+        "zhs": "我死死盯着黑炎后方那双猩红的眼眸，在炮闩扣下前的最后零点零一秒，迎着死神的锋刃，喊出了那个在营火夜里听她亲口立下的誓言——",
+        "jpn": "俺は黒炎の向こう側に灯る真紅の両目をじっと見据え、引き金が引かれる直前のコンマ一秒、死神の刃を真っ向から見据えたまま、焚き火の夜に彼女が自ら口にしたあの誓いを叫んだ――",
+        "eng": "I locked my gaze onto the crimson eyes behind those black flames, and in the final hundredth of a second before the breech snapped shut, staring straight into the jaws of death, I shouted back the vow she herself had sworn on that campfire night—"
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch05_004",
+      "speaker": "commander",
+      "scene": "cg_black_cannon_open",
+      "text": {
+        "zhs": "长门！！你说过——「面对珍视之人，你的指尖绝无可能真正压下扳机」！你给我看清楚，站在你炮口前面的到底是谁！！",
+        "jpn": "長門！！お前は言ったはずだ――「大切な者を前にして、この指先が引き金を引けるはずがない」と！！よく見ろ、お前の砲口の前に立っているのは誰だ！！",
+        "eng": "Nagato!! You told me yourself—\"Facing someone I hold dear, my fingers could never pull that trigger\"!! Open your eyes and look at who is standing right in front of your guns!!"
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch05_005",
+      "speaker": "narrator",
+      "scene": "cg_black_cannon_open",
+      "text": {
+        "zhs": "轰——！！",
+        "jpn": "轟――っ！！",
+        "eng": "KRAAK—OOM!!"
+      },
+      "expression": "normal",
+      "portrait": true,
+      "effect": "thunder"
+    },
+    {
+      "id": "ch05_006",
+      "speaker": "narrator",
+      "scene": "cg_black_cannon_open",
+      "text": {
+        "zhs": "仿佛一道贯穿九霄的惊雷，狠狠劈开了瓦库死死压在长门神识上的漆黑牢笼！",
+        "jpn": "九天を貫く凄絶な雷鳴のように、その声はヴァクーが長門の神識に被せていた漆黒の牢獄を真っ二つに叩き斬った！",
+        "eng": "Like a thunderbolt cleaving the heavens, my cry tore straight through the pitch-black prison Vakuu had clamped over Nagato's mind!"
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch05_007",
+      "speaker": "narrator",
+      "scene": "cg_black_cannon_open",
+      "text": {
+        "zhs": "那双完全被恶魔掌控的猩红瞳孔，在看清我近在咫尺、毫不躲闪的双眼的刹那，猛地剧烈收缩，骤然裂开两道耀眼刺目的纯粹金芒！",
+        "jpn": "悪魔に完全に支配されていたはずの真紅の瞳が、至近距離で微塵も怯まず立ち尽くす俺の目を捉えた瞬間、激しく収縮し――その奥から、眩いほど純粋な金色の光芒が閃き裂けた！",
+        "eng": "The instant those demon-possessed crimson pupils caught sight of my unflinching eyes mere steps away, they contracted violently—and from deep within them, two streaks of dazzling, pure golden light burst back to life!"
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch05_008",
+      "speaker": "nagato",
+      "scene": "cg_cannon_deflect",
+      "text": {
+        "zhs": "——滚开啊，恶魔！！休想碰指挥官一根汗毛——给吾偏开啊！！",
+        "jpn": "――退けっ、悪魔め！！指揮官に指一本触れさせるものか――逸れろぉぉっ！！",
+        "eng": "—Get back, you fiend!! I won't let you lay a single finger on the Commander—TURN ASIDE!!"
+      },
+      "expression": "surprised",
+      "effect": "cannon_deflect",
+      "voice": "ch05_008.ogg",
+      "voice_style": "furious_shout",
+      "voice_reference": "battle",
+      "caption": "幼さのある澄んだ少女の声。抑えきれない感情が溢れ、切迫して力強く叫ぶ。",
+      "voice_text": "どけっ、悪魔め！！指揮官に指一本触れさせるものか、それろぉぉっ！！",
+      "voice_seconds": 6.809
+    },
+    {
+      "id": "ch05_009",
+      "speaker": "narrator",
+      "scene": "cg_cannon_deflect",
+      "text": {
+        "zhs": "令人灵魂震颤的一幕发生了！",
+        "jpn": "魂を震わせるような一幕が、まさにその場で起きた！",
+        "eng": "A sight that shook the very soul unfolded before my eyes!"
+      },
+      "expression": "normal",
+      "portrait": true,
+      "effect": "flash"
+    },
+    {
+      "id": "ch05_010",
+      "speaker": "narrator",
+      "scene": "cg_cannon_deflect",
+      "text": {
+        "zhs": "无法违抗右臂炮闩机械下压的长门，竟在一声凄厉痛呼里，直接用自己的左手赤手空拳死死攥住了滚烫燃烧着漆黑烈焰的主炮炮管！！",
+        "jpn": "機械のように強制的に引き金を引かれようとする右腕に抗い、長門は悲痛な叫びとともに、己の左の素手で、漆黒の炎を纏い灼けつく主砲の砲身を力任せに握り締めたのだ！！",
+        "eng": "Unable to stop her right arm from mechanically depressing the firing lock, Nagato let out a harrowing cry and clamped her bare left hand straight around the searing, black-flamed barrel of her own main battery!!"
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch05_011",
+      "speaker": "narrator",
+      "scene": "cg_cannon_deflect",
+      "text": {
+        "zhs": "「嗤啦——！」黑炎瞬间灼伤了她白皙的掌心，焦烟与鲜血在暴雨里同时溅开！可她咬破嘴唇、眼角泣血般死不松手，硬生生凭着重樱神子自己的意志，将那门即将离膛的必杀主炮往外侧死命扯偏了整整半尺！！",
+        "jpn": "「ジュッ――！」黒炎が瞬く間に白い掌を焼き爛らせ、焦げた煙と鮮血が豪雨の中へ同時に飛び散る！それでも彼女は唇を噛み割り、血の涙を滲ませながら決して手を離さず、重桜の神子たる己だけの意志で、発射寸前の必殺主砲を無理やり外へと半尺も捩じ曲げてみせた！！",
+        "eng": "With a sickening hiss, the black flames seared her pale palm, sending smoke and bright blood splattering into the storm! Yet biting through her lip, eyes practically weeping blood, she refused to let go—and by the sheer, unbroken will of the Guardian Fox herself, wrenched that fatal salvo half a foot off target at the instant of discharge!!"
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch05_012",
+      "speaker": "narrator",
+      "scene": "cg_cannon_deflect",
+      "text": {
+        "zhs": "轰隆隆隆隆——！！！",
+        "jpn": "ズガァァァァン―――っ！！！",
+        "eng": "KABOOOOOOOM—!!!"
+      },
+      "expression": "normal",
+      "portrait": true,
+      "effect": "cannon_deflect"
+    },
+    {
+      "id": "ch05_013",
+      "speaker": "narrator",
+      "scene": "cg_cannon_deflect",
+      "text": {
+        "zhs": "十倍浓缩的漆黑毁灭光柱擦着我的左颊呼啸掠过！灼热气浪瞬间掀飞了我的军帽、削断额前几缕黑发，紧接着狠狠轰击在我身后十丈外的古老石柱上，将整根石柱轰成漫天飞灰！",
+        "jpn": "十倍に凝縮された漆黒の滅びの光柱が俺の左頬を掠めて轟然と吹き抜けた！灼熱の爆風が軍帽を吹き飛ばし、額の黒髪を数本焼き切った直後、俺の十丈背後に聳えていた太古の石柱へと直撃し、巨大な柱を跡形もなく灰塵へと変えた！",
+        "eng": "A tenfold-compressed pillar of black annihilation roared past my left cheek! The blistering shockwave ripped my cap from my head and sheared stray locks of hair from my brow before slamming into an ancient stone pillar thirty paces behind me, vaporizing the monolith into drifting ash!"
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch05_014",
+      "speaker": "narrator",
+      "scene": "cg_cannon_deflect",
+      "text": {
+        "zhs": "而站在炮口正前三步的我，除了脸颊被气浪擦出一道浅浅血痕外——毫发无损！",
+        "jpn": "そして砲口からわずか三歩前に立っていた俺は、爆風で頬に浅い擦り傷を負っただけで――無傷だった！",
+        "eng": "And I, standing three steps dead ahead of that muzzle, bore nothing more than a shallow graze along my cheek—completely unscathed!"
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch05_015",
+      "speaker": "vakuu",
+      "scene": "cg_cannon_deflect",
+      "text": {
+        "zhs": "什……？！这怎么可能？！「低语耳环」的第一回合绝对接管，居然被一个凡人少女生生扯偏了半尺？！你这蠢货，宁可烧废自己的手也要抗命？！",
+        "jpn": "なっ……！？馬鹿な、あり得ません……！？「囁きの耳飾り」の初手完全掌握が、たかが人間の娘ごときに半尺も逸らされたというのですか！？己の手を焼き潰してまで命に逆らうとは、何という愚か者だ！！",
+        "eng": "Wh—?! Impossible... How could it be?! The Whispering Earring's absolute first-turn takeover was wrenched off course by a mere mortal girl?! You'd burn your own hand to ruin just to defy my command, you wretched fool?!"
+      },
+      "expression": "normal",
+      "portrait": false
+    },
+    {
+      "id": "ch05_016",
+      "speaker": "narrator",
+      "scene": "cg_cannon_deflect",
+      "text": {
+        "zhs": "瓦库优雅从容的声调第一次出现了尖锐的破音！",
+        "jpn": "ヴァクーの優雅で余裕ぶった声色に、初めて甲高い破綻の響きが混じった！",
+        "eng": "For the very first time, Vakuu's poised, velvet voice cracked into a shrill, ragged shriek!"
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch05_017",
+      "speaker": "narrator",
+      "scene": "scarred_sakura_storm_duel",
+      "text": {
+        "zhs": "——而我等的，正是这一秒！",
+        "jpn": "――そして俺が待っていたのは、まさにこの一秒だった！",
+        "eng": "—And that single second was the exact opening I had been waiting for!"
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch05_018",
+      "speaker": "narrator",
+      "scene": "scarred_sakura_storm_duel",
+      "text": {
+        "zhs": "主炮走空、能量见底，标志着瓦库强行接管的「第一回合」在瞬间宣告终结！左耳耳环的妖异紫光被迫熄灭半拍，长门正处于黑炎与神智激烈冲突、无力重整阵脚的唯一空窗！",
+        "jpn": "主砲を外し、霊力も尽きたことで、ヴァクーが強引に奪い取った「第一ターン」は瞬時に終わりを告げた！左耳の耳飾りが放つ妖しい紫光が一拍だけ途絶え、長門は黒炎と意識の激しい激突の狭間で身動きできずにいる――これこそ、二度とない唯一の隙だ！",
+        "eng": "With the main battery spent and its energy bottomed out, the \"First Turn\" Vakuu had forcibly seized came to an abrupt end! The sinister violet gleam in her left earring flickered out for half a beat, leaving Nagato caught in the violent clash between black flame and waking will—my one and only window!"
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch05_019",
+      "speaker": "commander",
+      "scene": "scarred_sakura_storm_duel",
+      "text": {
+        "zhs": "赌赢了！！瓦库，你算尽了牌面和杀伤，却算漏了长门的心！——第二手，给我彻底锁死！！",
+        "jpn": "賭けに勝ったぞ！！ヴァクー、お前は札も火力もすべて計算し尽くしたつもりだろうが、長門の心だけは読み違えたな！――二手目、これで完全に封じ込める！！",
+        "eng": "My gamble paid off!! Vakuu, you calculated every card and every ounce of firepower, yet you misread the one thing that mattered—Nagato's heart! Second move—lock it all down right here!!"
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch05_020",
+      "speaker": "narrator",
+      "scene": "scarred_sakura_storm_duel",
+      "text": {
+        "zhs": "我脚下一蹬，在震天雷声里甩出袖中藏着的最后两张王牌——「神绳结界」与「逆流秘术」！",
+        "jpn": "俺は地を蹴り、轟く雷鳴の中で袖に隠し持っていた最後の二枚の切り札――「注連結界」と「逆流秘術」を放った！",
+        "eng": "I kicked off the flooded stone and, amid the deafening thunder, flung out the final two trump cards hidden in my sleeve—Sacred Boundary and Tide Reversal!"
+      },
+      "expression": "normal",
+      "portrait": true,
+      "effect": "seal_reverse",
+      "props": [
+        "OfudaSeal",
+        "TideReverse"
+      ]
+    },
+    {
+      "id": "ch05_021",
+      "speaker": "commander",
+      "scene": "scarred_sakura_storm_duel",
+      "text": {
+        "zhs": "「神绳结界」——将她身周所有待发黑炎术式全部打上封印！紧接着，「逆流秘术」——把装填与出牌的顺序彻底倒置！！",
+        "jpn": "「注連結界」――彼女の周囲に控えていた黒炎の術式をすべて封印せよ！続いて「逆流秘術」――装填と発動の順序を根底から逆転させる！！",
+        "eng": "Sacred Boundary—seal every primed black-flame art around her! Follow it with Tide Reversal—flip the entire order of loading and drawing upside down!!"
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch05_022",
+      "speaker": "narrator",
+      "scene": "scarred_sakura_storm_duel",
+      "text": {
+        "zhs": "无数条散发着清正神木灵光的洁白注连绳凭空缠绕而出，精准锁死了长门炮塔旁尚未成型的黑炎炮弹！紧接着，空间如潮汐倒卷，她牌组里原本由瓦库排布好的漆黑爆发牌序被整个翻了个底朝天！",
+        "jpn": "清浄な神木の霊光を帯びた無数の白い注連縄が虚空から奔り出し、長門の砲塔脇で形を成しかけていた黒炎砲弾を寸分の狂いもなく縛り上げた！直後、空間が潮の満ち引きのように逆巻き、ヴァクーが彼女のデッキに組み上げていた漆黒の連撃手順が根こそぎひっくり返される！",
+        "eng": "Countless pure white shimenawa ropes glowing with sacred tree light shot from thin air, binding the half-formed black-flame shells beside Nagato's turrets with pinpoint precision! An instant later, space itself surged backward like a reversing tide, upending the entire pitch-black combo sequence Vakuu had stacked inside her deck!"
+      },
+      "expression": "normal",
+      "portrait": true,
+      "effect": "seal_reverse",
+      "props": []
+    },
+    {
+      "id": "ch05_023",
+      "speaker": "narrator",
+      "scene": "scarred_sakura_storm_duel",
+      "text": {
+        "zhs": "「咔嚓！咔嚓！」黑炎装填回路失去泄压出口，瞬间在炮膛内剧烈卡壳反震！长门闷哼一声捂住灼伤的左手踉跄半步，连带着耳畔那对赤红耳环也发出一声不堪重负的尖利哀鸣！",
+        "jpn": "「ガキィッ！バキィッ！」行き場を失った黒炎の装填回路が砲身の内部で激しく詰まり、逆流して爆ぜた！長門は短い呻きを漏らして焼け爛れた左手を庇いながら半歩よろめき、その耳元では真紅の耳飾りもまた、負荷に耐えかねたような甲高い悲鳴を上げた！",
+        "eng": "With a sharp crunch and grind, the black-flame loading circuit choked inside the breech and backfired violently! Nagato let out a muffled groan, clutching her burned left hand as she staggered half a step, while the crimson earring at her ear emitted a shrill, straining whine!"
+      },
+      "expression": "normal",
+      "portrait": true,
+      "effect": "heavy_shake",
+      "props": [
+        "WhisperingEarring"
+      ]
+    },
+    {
+      "id": "ch05_024",
+      "speaker": "nagato",
+      "scene": "scarred_sakura_storm_duel",
+      "text": {
+        "zhs": "唔……炮膛的灵力回路被逆转锁死了……黑炎……调动不起来了……？！指挥官，汝方才什么时候换走了这些控序之牌……！",
+        "jpn": "ぐっ……砲身の霊力回路が逆転して封じられた……黒炎が、動かぬ……！？指揮官、いつの間にそのような札を仕込んでいたのだ……！",
+        "eng": "Ghh...! The spiritual circuits in my barrels—they've been reversed and sealed... The black flames won't respond...?! Commander, when did you prepare cards like those...?!"
+      },
+      "expression": "surprised",
+      "voice": "ch05_024.ogg",
+      "voice_style": "uneasy",
+      "voice_reference": "default",
+      "caption": "幼さのある澄んだ少女の声。胸の奥の動揺や不安をこらえながら、少し小さく控えめに話す。",
+      "voice_text": "ぐっ……ほうしんのれいりょくかいろが逆転して封じられた……こくえんが、動かぬ……！？指揮官、いつの間にそのようなふだをしこんでいたのだ……！",
+      "props": [],
+      "voice_seconds": 15.894
+    },
+    {
+      "id": "ch05_025",
+      "speaker": "commander",
+      "scene": "scarred_sakura_storm_duel",
+      "text": {
+        "zhs": "就在刚才石殿休整的那十分钟里。既然知道瓦库只会拿你当第一回合的炮台，我只要卡死你的装填序、断掉他的遥控，逼得藏头露尾的恶魔自己跳出来——这一局，我就赢了一半！",
+        "jpn": "さっき、石殿の遺跡で休んでいたあの十分間だ。ヴァクーがお前を一ターン目の砲台にしか使えないと分かっていた以上、装填順を詰まらせて遠隔操作を断ち、尻尾を隠した悪魔を自ら引きずり出す――この勝負、俺の半勝ちだ！",
+        "eng": "During those ten minutes we rested in the stone shrine ruins. Once I knew Vakuu could only use you as a first-turn gun platform, all I had to do was jam your loading order, sever his remote leash, and smoke the cowardly fiend out into the open—half this duel is already mine!"
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch05_026",
+      "speaker": "narrator",
+      "scene": "scarred_sakura_storm_duel",
+      "text": {
+        "zhs": "仿佛回应了我的话，水面之上的暴雨骤然静止了一瞬。",
+        "jpn": "俺の言葉に応えるかのように、水面を叩きつけていた豪雨がぴたりと一瞬だけ静止した。",
+        "eng": "As if answering my words, the torrential downpour battering the pool froze midair for a single heartbeat."
+      },
+      "expression": "normal",
+      "portrait": false,
+      "effect": "dark"
+    },
+    {
+      "id": "ch05_027",
+      "speaker": "narrator",
+      "scene": "scarred_sakura_storm_duel",
+      "text": {
+        "zhs": "焦黑神木的阴影剧烈蠕动、撕裂！浓稠的暗红紫雾从中狂涌而出，缓缓凝结成那尊蓝肤四目、头生粗壮弯角、舒展暗红蝠翼、颈悬金冠的巨型恶魔虚影——第一个恶魔 · 瓦库，终于被逼出了真身投影！",
+        "jpn": "黒焦げの神木が落とす影が激しく蠢き、引き裂かれた！濃密な暗紅紫の霧がそこからどっと溢れ出し、青い肌に四つの眼、太く曲がった角と暗紅の蝙蝠翼を持ち、首に金の冠を戴いた巨大な悪魔の虚影へと形を結ぶ――「第一の悪魔」ヴァクーが、ついに正体の投影を現したのだ！",
+        "eng": "The shadow beneath the charred Sacred Sakura writhed and tore wide open! Thick crimson-violet miasma billowed out, coalescing into the towering phantom of a blue-skinned, four-eyed demon with heavy curved horns, dark-red bat wings, and a golden collar—Vakuu, The First Demon, had finally been forced to manifest his true projection!"
+      },
+      "expression": "normal",
+      "portrait": false
+    },
+    {
+      "id": "ch05_028",
+      "speaker": "vakuu",
+      "scene": "scarred_sakura_vakuu_trial",
+      "text": {
+        "zhs": "啪、啪、啪……精彩，真是令人叹为观止的赌徒胆识啊，人类指挥官。用自己的胸口去堵炮管，再卡着我接管权换手的零点五秒逆转牌序……确实让我吃了个不小的闷亏。",
+        "jpn": "パチ、パチ、パチ……見事、実に感服いたしましたよ、人間風情の博徒殿。自らの胸で砲口を塞ぎ、私が指揮権を手放すコンマ五秒を狙って札の順をひっくり返すとは……確かに、手痛い一撃を頂戴しました。",
+        "eng": "Clap, clap, clap... Bravo. Truly breathtaking gambler's nerve, little human. Stopping the barrel with your own chest, then flipping the deck order in the half-second my control changed hands... I must admit, you've dealt me quite the stinging setback."
+      },
+      "expression": "normal",
+      "portrait": false
+    },
+    {
+      "id": "ch05_029",
+      "speaker": "narrator",
+      "scene": "scarred_sakura_vakuu_trial",
+      "text": {
+        "zhs": "瓦库缓缓鼓掌，眼底却已没了半分从容，只剩下被凡人戏耍后阴森冰冷的杀机。",
+        "jpn": "ヴァクーはゆっくりと拍手を送ったが、その眼底にはもはや余裕など微塵もなく、人間に翻弄されたことへの陰湿で氷のように冷たい殺気だけが滾っていた。",
+        "eng": "Vakuu clapped slowly, yet not a shred of poise remained in his four eyes—only the cold, venomous malice of a fiend outplayed by a mortal."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch05_030",
+      "speaker": "vakuu",
+      "scene": "scarred_sakura_vakuu_trial",
+      "text": {
+        "zhs": "可惜呀，你千算万算，却忘了一件最基本的事实——只要契约本身还在，我随时可以收回她的神智，重开下一局！",
+        "jpn": "ですがね、どれだけ知恵を絞ろうと、貴方は一番肝心な事実をお忘れですよ――契約そのものが生きている限り、私はいつでも彼女の神識を奪い返し、次の勝負を始められるのです！",
+        "eng": "Alas, for all your clever scheming, you've overlooked one elementary fact—so long as the pact itself still stands, I can reclaim her mind whenever I please and start the next round anew!"
+      },
+      "expression": "normal",
+      "portrait": false
+    },
+    {
+      "id": "ch05_031",
+      "speaker": "narrator",
+      "scene": "scarred_sakura_vakuu_trial",
+      "text": {
+        "zhs": "瓦库五指一扬！那卷昨夜由长门滴血落款的《墨染契约》轰然在暴雨半空中无限放大，燃着森冷的暗紫恶魔火光，将整片水潭映得一片妖红！",
+        "jpn": "ヴァクーが五指を振り上げた！昨夜、長門が血を落として署名したあの「墨染めの契約」が豪雨の宙で轟然と膨れ上がり、凍てつくような暗紫の魔炎を燃やして、水潭一帯を妖しい紅に染め上げた！",
+        "eng": "Vakuu swept his five claws upward! The Ink-Stained Pact Nagato had signed in blood the night before ballooned violently into the stormy sky, ablaze with frigid dark-violet hellfire that bathed the entire pool in sinister crimson!"
+      },
+      "expression": "normal",
+      "portrait": false,
+      "effect": "dark_pact"
+    },
+    {
+      "id": "ch05_032",
+      "speaker": "vakuu",
+      "scene": "scarred_sakura_vakuu_trial",
+      "text": {
+        "zhs": "小旗舰，你刚才竟敢在我的回合里公然抗命、扯偏炮口，违背了「交出自身配合执契」的承诺呢。",
+        "jpn": "小さな旗艦殿、貴女は先ほど私のターンに公然と命に背き、砲口を逸らして「我が身を委ね、契約の執行に従う」という約定を踏みにじりましたね。",
+        "eng": "Little flagship, you openly defied my command during my own turn and wrenched the barrel aside—violating your solemn promise to surrender yourself and cooperate with the pact's execution."
+      },
+      "expression": "normal",
+      "portrait": false
+    },
+    {
+      "id": "ch05_033",
+      "speaker": "vakuu",
+      "scene": "scarred_sakura_vakuu_trial",
+      "text": {
+        "zhs": "「你不打算完成交易里自己的那一半么？那再来一份契约怎么样？是不是更好一些？」——不，不用你签了，按照末尾违约条款，此刻我便可直接接管你全部的灵魂与神智！",
+        "jpn": "「取引の自分の分をこなす気はないの？ならもう一つ契約を交わそうか。その方がもっと良くなるんじゃない？」――いえ、もう書き直すまでもありません。末尾の違約条項に基づき、今この瞬間を以て、貴女の魂と神識のすべてを私が接収いたしましょう！",
+        "eng": "\"Not planning on holding up your end of the deal? How about another pact? Wouldn't that be even nicer?\"—No, there's no need to trouble yourself with a new signature. By the penalty clause in the fine print, I hereby seize full possession of your soul and mind this very instant!"
+      },
+      "expression": "normal",
+      "portrait": false
+    },
+    {
+      "id": "ch05_034",
+      "speaker": "narrator",
+      "scene": "scarred_sakura_vakuu_trial",
+      "text": {
+        "zhs": "「哗啦啦——！！」长门右腕袖口下的墨色铭文骤然暴涨，化作数条炽热刺骨的漆黑锁链，瞬间勒紧她的双腕与咽喉，硬生生将她往冰冷的水潭里拽跪下去！",
+        "jpn": "「ジャラララッ――！！」長門の右腕、袖口の下に隠れていた墨色の契約紋が凄まじく膨張し、焼けつくように冷たい幾条もの黒鎖となって彼女の両手首と喉元を瞬時に締め上げ、冷たい水潭の中へと無慈悲に引き摺り跪かせた！",
+        "eng": "Chains shrieked and rattled—!! Beneath Nagato's right sleeve, the ink-black runes erupted outward into searing, ice-cold chains that lashed tight around her wrists and throat, dragging her violently down to her knees in the frigid water!"
+      },
+      "expression": "normal",
+      "portrait": true,
+      "effect": "heavy_shake"
+    },
+    {
+      "id": "ch05_035",
+      "speaker": "nagato",
+      "scene": "scarred_sakura_vakuu_trial",
+      "text": {
+        "zhs": "呃啊——！！好痛……灵力要被抽干了……指挥官，别过来！！这恶魔要用违约条文吞噬吾……快退后！！",
+        "jpn": "ぐあっ――！！痛い……霊力が吸われて……指揮官、来るなっ！！この悪魔、違約の罰で余を呑み込む気だ……早く逃げろっ！！",
+        "eng": "Gahh—!! It burns... my spirit is being drained... Commander, stay back!! This fiend means to devour me under the breach penalty... Run while you still can!!"
+      },
+      "expression": "worried",
+      "voice": "ch05_035.ogg",
+      "voice_style": "furious_shout",
+      "voice_reference": "battle",
+      "caption": "幼さのある澄んだ少女の声。抑えきれない感情が溢れ、切迫して力強く叫ぶ。",
+      "voice_text": "ぐあっ！！痛い……霊力が吸われて……指揮官、来るなっ！！この悪魔、いやくの罰でよをのみこむ気だ……早く逃げろっ！！",
+      "voice_seconds": 13.93
+    },
+    {
+      "id": "ch05_036",
+      "speaker": "vakuu",
+      "scene": "scarred_sakura_vakuu_trial",
+      "text": {
+        "zhs": "哈哈哈哈！正是你交易应得的哦！谁让你签字的时候不肯仔细把底部小字读完呢？高塔的规矩就是如此——白纸黑字，契约至上，神明也改不了！",
+        "jpn": "ハハハハ！これこそ貴女が取引で得た当然の報いですよ！署名する時に、末尾の細かな条文まできちんと読み通さなかったのが悪いのですからね？この塔の理とは斯様なもの――白紙に黒字、契約こそが絶対。たとえ神であっても覆せはしないのです！",
+        "eng": "Hahaha! This is precisely the bargain you earned! Who told you not to read the tiny print at the bottom before signing your name? Such is the law of the Spire—black ink on parchment, the pact is absolute, and not even a god can overturn it!"
+      },
+      "expression": "normal",
+      "portrait": false
+    },
+    {
+      "id": "ch05_037",
+      "speaker": "narrator",
+      "scene": "scarred_sakura_vakuu_trial",
+      "text": {
+        "zhs": "瓦库得意洋洋地张开双臂，准备彻底收割这枚挣扎的灵魂。",
+        "jpn": "ヴァクーは勝ち誇ったように両腕を広げ、もがき苦しむその魂を根こそぎ刈り取ろうと構えた。",
+        "eng": "Vakuu spread his arms in smug triumph, poised to reap her struggling soul whole."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch05_038",
+      "speaker": "narrator",
+      "scene": "scarred_sakura_vakuu_trial",
+      "text": {
+        "zhs": "——可就在这时，一道冷静得近乎冰冽的声音，穿透了锁链的铁鸣与暴雨的喧嚣。",
+        "jpn": "――だがその瞬間、氷のように澄み切った一つの冷静な声が、鎖の金属音と豪雨の轟きを真っ直ぐに貫いた。",
+        "eng": "—Yet at that very moment, a voice cold and clear as tempered steel sliced cleanly through the clanking chains and the roar of the rain."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch05_039",
+      "speaker": "commander",
+      "scene": "scarred_sakura_vakuu_trial",
+      "text": {
+        "zhs": "「白纸黑字，契约至上」——说得好啊，瓦库。我还怕你是个不讲规矩的流氓呢。既然你这位「第一个恶魔」最讲契约法理，那就请你睁大眼睛看看……你手上这份，到底是不是一张彻头彻尾的废纸！",
+        "jpn": "「白紙に黒字、契約こそが絶対」――いいことを言うな、ヴァクー。ルールも知らん無頼漢かと思って危うく警戒するところだったぞ。お前ほどの「第一の悪魔」がそこまで契約の法理を重んじるというなら、その目を皿のようにしてよく見てみろ……お前が手にしているそれが、救いようのないただの紙屑かどうかをな！",
+        "eng": "\"Black ink on parchment, the pact is absolute\"—well said, Vakuu. And here I was worried I'd be dealing with a common thug who didn't respect the rules. If The First Demon himself holds contract law in such high esteem, then open those four eyes wide and see whether that scroll in your hand is anything more than worthless scrap paper!"
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch05_040",
+      "speaker": "narrator",
+      "scene": "scarred_sakura_vakuu_trial",
+      "text": {
+        "zhs": "我顶着灼人的紫黑气浪大步踏入黑炎禁圈，径直站到跪地的长门身前，伸手探入右胸内袋——",
+        "jpn": "俺は肌を刺す紫黒の気流を押しのけて黒炎の禁域へと大股で踏み込み、跪く長門のすぐ前へと立ちはだかると、右胸の内ポケットへ手を差し入れた――",
+        "eng": "Pushing straight through the stinging violet-black gale, I strode into the circle of black flames, planted myself directly in front of the kneeling Nagato, and reached into my right breast pocket—"
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch05_041",
+      "speaker": "narrator",
+      "scene": "scarred_sakura_vakuu_trial",
+      "text": {
+        "zhs": "啪！！",
+        "jpn": "パシィッ！！",
+        "eng": "SNAP!!"
+      },
+      "expression": "normal",
+      "portrait": true,
+      "effect": "pact_shatter",
+      "props": [
+        "FleetRegister",
+        "LongevityCharm"
+      ]
+    },
+    {
+      "id": "ch05_042",
+      "speaker": "narrator",
+      "scene": "scarred_sakura_vakuu_trial",
+      "text": {
+        "zhs": "我一把抽出那本带着体温、夹着手工纸垂御守的深蓝《联合舰队名册》，直接翻到墨迹与钢印清晰无比的最后一页，迎着瓦库那张悬浮半空的《墨染契约》狠狠亮了出去！！",
+        "jpn": "俺は体温の残る濃紺の「連合艦隊名簿」とそこに挟まれた手折りの「紙垂の御守」を勢いよく引き抜き、墨跡も押し印もくっきりと刻まれた最終頁を開き放つと、宙に浮かぶヴァクーの「墨染めの契約」へ向けて真っ向から突きつけた！！",
+        "eng": "I whipped out the warm, navy-blue Combined Fleet Register with the hand-folded Shide Omamori tucked inside, snapped it open to the final page bearing clear ink and stamped seal, and thrust it straight up against Vakuu's floating Ink-Stained Pact!!"
+      },
+      "expression": "normal",
+      "portrait": true,
+      "props": [
+        "FleetRegister",
+        "LongevityCharm"
+      ]
+    },
+    {
+      "id": "ch05_043",
+      "speaker": "vakuu",
+      "scene": "scarred_sakura_vakuu_trial",
+      "text": {
+        "zhs": "……哼？一本凡人的破册子，也配拿来和我「第一个恶魔」的灵契相提并论？",
+        "jpn": "……ふん？人間のボロ手帳ごときを、この「第一の悪魔」の霊契と並べて語ろうというのですか？",
+        "eng": "...Hmph? You dare compare some shabby mortal notebook to the soul-pact of The First Demon?"
+      },
+      "expression": "normal",
+      "portrait": false
+    },
+    {
+      "id": "ch05_044",
+      "speaker": "commander",
+      "scene": "scarred_sakura_vakuu_trial",
+      "text": {
+        "zhs": "破册子？你听好了——这是重樱神子亲笔立下、双方共署落印、而且签署时间足足早于你昨晚那份破羊皮纸整整一天的先占契约！",
+        "jpn": "ボロ手帳だと？耳の穴をかっぽじってよく聞け――これは重桜の神子が直々に筆を執り、双方が共署して印を据えた上、お前のその薄汚れた羊皮紙より丸一日も前に結ばれていた先占の契約だ！",
+        "eng": "Shabby notebook? Clean out your ears and listen closely—this was written by the Guardian Fox's own hand, countersigned and sealed by both parties, and executed a full day before your filthy scrap of parchment—a prior, binding contract!"
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch05_045",
+      "speaker": "commander",
+      "scene": "scarred_sakura_vakuu_trial",
+      "text": {
+        "zhs": "一字不漏给我听清楚！！——「重樱联合舰队旗舰长门之身、舰装权柄与归航之命，悉归指挥官直属编制；指挥官之安危与归途，亦由旗舰长门全权承托。双方互为归属，非经共署，不得转授他方！」",
+        "jpn": "一字一句、聞き漏らすなよ！！――「茲に臨時連合艦隊名簿を定む。重桜連合艦隊旗艦・長門の身、艤装の権能、並びに帰航の命は、悉く指揮官の直属に編入す。また指揮官の安寧と帰路は、旗艦長門が全権を以てこれを担うものとする。双方互いに帰属を約し、共署を経ずして他へ譲るべからず！」",
+        "eng": "Catch every single word!!—\"Be it hereby entered in the Provisional Combined Fleet Register: the person of Nagato, Flagship of the Sakura Empire Combined Fleet, together with the authority of her rigging and the charge of her homeward voyage, shall fall wholly under the Commander's direct command; likewise, the Commander's safety and return shall rest solely in Flagship Nagato's keeping. Each belongs unto the other, and neither may be yielded to another save by joint signature!\""
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch05_046",
+      "speaker": "narrator",
+      "scene": "scarred_sakura_vakuu_trial",
+      "text": {
+        "zhs": "轰隆——！！",
+        "jpn": "ゴゴゴゴ――っ！！",
+        "eng": "RUMBLE—CRACK!!"
+      },
+      "expression": "normal",
+      "portrait": true,
+      "effect": "thunder"
+    },
+    {
+      "id": "ch05_047",
+      "speaker": "narrator",
+      "scene": "scarred_sakura_vakuu_trial",
+      "text": {
+        "zhs": "话音落下的那一瞬间，不可思议的异象骤然降临！那枚夹在名册末页、原本歪歪扭扭的重樱「纸垂御守」竟骤然迸发出璀璨无瑕的金白神光，精准照在瓦库悬浮的羊皮契约上！",
+        "jpn": "読み終えたその刹那、信じがたい奇瑞が天より降り注いだ！名簿の末頁に挟まっていた、少し歪で不格好な重桜の「紙垂の御守」が突如として瑕一つない金白の神光を迸らせ、宙に浮かぶヴァクーの羊皮紙を真っ直ぐ射抜いたのだ！",
+        "eng": "The instant the last word fell, an unbelievable miracle struck! The crooked, handmade Shide Omamori tucked into the register's back page erupted with flawless gold-and-white sacred radiance, piercing straight into Vakuu's suspended parchment!"
+      },
+      "expression": "normal",
+      "portrait": true,
+      "effect": "pact_shatter",
+      "props": [
+        "LongevityCharm",
+        "FleetRegister"
+      ]
+    },
+    {
+      "id": "ch05_048",
+      "speaker": "narrator",
+      "scene": "scarred_sakura_vakuu_trial",
+      "text": {
+        "zhs": "原本不可一世的紫黑契约卷轴剧烈震颤起来，「抵押物：重樱旗舰之权柄与长门自身归属」那一行暗金古文竟发出刺耳的撕裂声，爆出一串猩红报错般的法理火花！",
+        "jpn": "先ほどまで威圧感を放っていた紫黒の契約書が激しく震え出し、「担保物件：重桜旗艦の権柄並びに長門自身の帰属」と記された暗金の古文字から耳障りな裂傷音が響き、法理の破綻を告げるかのような真紅の火花が弾け飛んだ！",
+        "eng": "The once-imperial violet-black scroll shuddered violently, and the ancient dark-gold line reading \"Collateral: Authority of the Sakura Empire Flagship and the Person of Nagato\" let out an ear-splitting rip, showering crimson sparks like a shattering legal seal!"
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch05_049",
+      "speaker": "vakuu",
+      "scene": "vakuu_trial_angry",
+      "text": {
+        "zhs": "什……？！这、这是什么鬼东西？！上面怎么会有货真价实的神子血脉印记与双向灵契共鸣？！她早就把自己和旗舰权柄签给你了？！",
+        "jpn": "なっ……！？な、何だこれは！？なぜ正真正銘、神子の血脈印と双方向の霊契共鳴が宿っている！？彼女はとうの昔に己自身も旗艦の権柄も貴様に譲り渡していたというのか！？",
+        "eng": "Wh—?! What sorcery is this?! How does it bear a genuine Guardian Fox blood-seal and two-way spiritual resonance?! She already pledged herself and her flagship authority to you?!"
+      },
+      "expression": "normal",
+      "portrait": false,
+      "effect": "heavy_shake"
+    },
+    {
+      "id": "ch05_050",
+      "speaker": "nagato",
+      "scene": "vakuu_trial_angry",
+      "text": {
+        "zhs": "那、那是……营火夜里吾一时写错的那一页《舰队名册》……？！汝、汝居然一直贴身带在胸口……？！",
+        "jpn": "あ、あれは……焚き火の夜に、余が書き間違えた名簿の頁……！？お、お主、ずっと胸元に持っておったのか……！？",
+        "eng": "Th-that's... the page of the register I miswrote by the campfire...?! Y-you've kept it tucked over your heart this whole time...?!"
+      },
+      "expression": "surprised",
+      "voice": "ch05_050.ogg",
+      "voice_style": "surprised",
+      "voice_reference": "default",
+      "caption": "幼さのある澄んだ少女の声。予想外の事態に短く息を呑んで驚き、胸を高鳴らせる。",
+      "voice_text": "あ、あれは……焚き火の夜に、よが書き間違えためいぼのページ……！？お、おぬし、ずっと胸元に持っておったのか……！？",
+      "props": [
+        "FleetRegister"
+      ],
+      "voice_seconds": 13.887
+    },
+    {
+      "id": "ch05_051",
+      "speaker": "commander",
+      "scene": "vakuu_trial_angry",
+      "text": {
+        "zhs": "第一条，先占归属无效！长门的权柄与自身早有双署先契，未经我共签同意，她根本没有单独处分抵押给你的法理资格！堂堂「第一个恶魔」，居然收了一笔早已押在别人名下的空头典当——传出去，高塔里的先古之民怕是要笑掉大牙吧！",
+        "jpn": "第一条、先占帰属の無効！長門の権柄もその身も、とうに双署の先契で縛られている。俺の共署と同意なくして、彼女にお前へ単独で担保を差し出す法理上の資格など最初から存在しない！天下の「第一の悪魔」が、他人の名義に抵当に入った空手形を後生大事に抱え込んでいたとは――塔の先古の民に知れたら、腹を抱えて笑い転げるだろうな！",
+        "eng": "Point one: your claim of collateral is void! Nagato's authority and person were already bound under a prior joint contract. Without my countersignature and consent, she never held the legal standing to pledge them to you in the first place! Imagine The First Demon himself proudly accepting a worthless second mortgage already signed over to someone else—if the Ancients of this Spire ever found out, they'd laugh themselves sick!"
+      },
+      "expression": "normal",
+      "props": []
+    },
+    {
+      "id": "ch05_052",
+      "speaker": "vakuu",
+      "scene": "vakuu_trial_angry",
+      "text": {
+        "zhs": "闭嘴！！无知凡人休得胡搅蛮缠！！就算先占存疑，她昨晚也亲口承认过是在「完全知情、主动自愿」的条件下落的名！只要她签字时的缔约意愿成立，契约的惩罚效力就依旧有效！",
+        "jpn": "黙れ！！無知な凡人め、屁理屈を並べ立てるな！！たとえ先占に疑義があろうと、彼女は昨夜「すべて承知の上、自らの意志で」名を記したと口にしたのだ！署名時の締約意思が成立している以上、契約の罰則効力は依然として生きている！",
+        "eng": "Silence!! Insolent mortal, spare me your sophistry!! Even if prior title is contested, she herself admitted last night that she signed knowingly and of her own free will! So long as her intent at signing stands, the penalty clause remains fully in force!"
+      },
+      "expression": "normal",
+      "portrait": false
+    },
+    {
+      "id": "ch05_053",
+      "speaker": "commander",
+      "scene": "vakuu_trial_angry",
+      "text": {
+        "zhs": "好，那我就砸烂你的第二条——恶意欺诈与毁损缔约标的！",
+        "jpn": "いいだろう、なら二本目で叩き潰してやる――悪意ある詐欺、ならびに締約目的の毀損だ！",
+        "eng": "Fine—then let's smash your second leg out from under you: malicious fraud, and willful destruction of the contract's sole purpose!"
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch05_054",
+      "speaker": "commander",
+      "scene": "vakuu_trial_angry",
+      "text": {
+        "zhs": "长门昨晚之所以答应跟你交易，唯一的缔约前置目的就是「护我周全，不让我再受半分伤害」！可你隐瞒了底部奴役细则，更在刚才接管第一回合时，蓄意调转炮口企图将她誓死守护的缔约标的轰杀致死！",
+        "jpn": "長門が昨夜お前の取引に応じた唯一の前提目的は、「俺の無事を守り抜き、二度と傷つけさせないこと」だったはずだ！それをお前は末尾の奴隷条項を意図的に隠し、あまつさえ先ほど第一ターンを奪った直後、彼女が命を懸けて守ろうとした契約対象そのものへ主砲を向けて殺そうとしやがった！",
+        "eng": "The single precondition for Nagato agreeing to your deal last night was \"keeping me safe and sparing me from harm\"! Yet you concealed the enslavement fine print, and the moment you hijacked the first turn just now, you deliberately turned her own guns on the very person she contracted to protect, trying to blow me to pieces!"
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch05_055",
+      "speaker": "commander",
+      "scene": "vakuu_trial_angry",
+      "text": {
+        "zhs": "一边欺瞒条款骗取签名，一边亲手毁损客户的唯一缔约标的——瓦库，最先撕毁契约精神、构成根本违约的，根本不是长门，而是你这个恶魔自己！！",
+        "jpn": "条項を偽って署名を騙し取り、客が命懸けで守る唯一の対象を自ら破壊しにかかる――ヴァクー、最初に信義を踏み躙り、根本的違約を犯したのは長門じゃない、お前自身だ！！",
+        "eng": "Luring a signature through deceit, then moving to destroy the sole object your client bargained to protect—Vakuu, the one who shattered the pact in bad faith and committed a fundamental breach wasn't Nagato. It was you!!"
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch05_056",
+      "speaker": "narrator",
+      "scene": "vakuu_trial_angry",
+      "text": {
+        "zhs": "咔嚓——！！",
+        "jpn": "バキィィン――！！",
+        "eng": "CRAAACK—!!"
+      },
+      "expression": "normal",
+      "portrait": true,
+      "effect": "pact_shatter"
+    },
+    {
+      "id": "ch05_057",
+      "speaker": "narrator",
+      "scene": "vakuu_trial_angry",
+      "text": {
+        "zhs": "宛如审判落槌！半空中那卷巨大的紫黑羊皮契约从正中央裂开一道触目惊心的狰狞豁口！捆在长门咽喉与手腕上的漆黑锁链应声崩碎了一大半！",
+        "jpn": "まるで断罪の木槌が下されたかのように！宙に浮かぶ巨大な紫黒の羊皮紙がど真ん中から無残に真っ二つへと引き裂かれた！長門の喉元と手首を締め上げていた漆黒の鎖も、音を立てて大半が砕け散る！",
+        "eng": "Like the strike of a judge's gavel! The colossal violet-black scroll split jaggedly straight down its center! More than half of the pitch-black chains constricting Nagato's throat and wrists shattered into dust on impact!"
+      },
+      "expression": "normal",
+      "portrait": true,
+      "effect": "heavy_shake"
+    },
+    {
+      "id": "ch05_058",
+      "speaker": "vakuu",
+      "scene": "vakuu_trial_angry",
+      "text": {
+        "zhs": "呃啊……！！不可能……我的律法怎么会被一个无魔力的凡人逐条反杀……！该死的臭小子，你以为这就赢了吗？！",
+        "jpn": "ぐああっ……！！あり得ぬ……我が理法が、魔力も持たぬ人間ごときに一つ一つ論破されるだと……！？小癪な小僧め、これで勝ったつもりか！？",
+        "eng": "Gaaah—!! Impossible... My immutable law dismantled piece by piece by a magicless mortal...?! You insolent whelp—do you think this means you've won?!"
+      },
+      "expression": "normal",
+      "portrait": false
+    },
+    {
+      "id": "ch05_059",
+      "speaker": "narrator",
+      "scene": "vakuu_trial_angry",
+      "text": {
+        "zhs": "瓦库彻底撕下了优雅绅士的面具，面目狰狞地双爪猛压虚空，强行燃起最后一道墨黑烈焰灌进那对赤红耳环里！",
+        "jpn": "ヴァクーは優雅な紳士の仮面を完全に脱ぎ捨て、醜悪に顔を歪めながら両爪を虚空へ叩きつけ、最後の一縷となる墨黒の烈火をあの真紅の耳飾りへと無理やり注ぎ込んだ！",
+        "eng": "Vakuu tore off the last shred of his gentleman's mask; snarling in hideous rage, he slammed both claws through the air and poured one final surge of ink-black fire into the crimson earrings!"
+      },
+      "expression": "normal",
+      "portrait": true,
+      "props": [
+        "WhisperingEarring"
+      ],
+      "effect": "dark_pact"
+    },
+    {
+      "id": "ch05_060",
+      "speaker": "vakuu",
+      "scene": "vakuu_trial_angry",
+      "text": {
+        "zhs": "条款裂了又如何？！只要签字者心里还留着哪怕一丝一毫对这股力量的渴望——只要她还害怕变弱、害怕失去你，这枚「低语耳环」就永远不会从她身上脱落！",
+        "jpn": "条文が裂けたところで何になる！？署名者の胸の内にこの力への渇望がわずかでも残っている限り――弱くなることへの恐怖、貴様を失うことへの怯えが消えぬ限り、この「囁きの耳飾り」は決して彼女から外れはしないのだ！",
+        "eng": "What if the parchment tears?! So long as even a spark of craving for my power lingers in the signer's heart—so long as she still fears being weak, still fears losing you—this Whispering Earring will never leave her flesh!"
+      },
+      "expression": "normal",
+      "portrait": false
+    },
+    {
+      "id": "ch05_061",
+      "speaker": "vakuu",
+      "scene": "vakuu_trial_angry",
+      "text": {
+        "zhs": "听着吧，长门！丢掉我的黑炎，你立刻就会变回那个连二层铁骸都打不穿的废物！你真的敢松手吗？！",
+        "jpn": "聞くがいい、長門！我が黒炎を捨てれば、貴女はたちまち第二層の鉄骸すら貫けぬ無力な役立たずに逆戻りだ！本当にそれを手放す覚悟があるのか！？",
+        "eng": "Listen well, Nagato! Cast aside my black flames, and you sink right back into the helpless weakling who couldn't even pierce an iron construct on the second floor! Do you truly dare let go?!"
+      },
+      "expression": "normal",
+      "portrait": false
+    },
+    {
+      "id": "ch05_062",
+      "speaker": "narrator",
+      "scene": "vakuu_trial_angry",
+      "text": {
+        "zhs": "残存的锁链再度发出刺耳的拉扯声。瓦库孤注一掷的反扑像最后一根毒针，狠狠扎进长门摇摇欲坠的胸口。",
+        "jpn": "残った鎖が再び耳障りな音を立てて引き絞られる。ヴァクーの捨て身の反撃は最後の毒針となり、今にも崩れ落ちそうな長門の胸へと深く突き刺さった。",
+        "eng": "The remaining chains groaned tight once more. Vakuu's desperate last lunge struck like a poisoned needle straight into Nagato's faltering heart."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch05_063",
+      "speaker": "narrator",
+      "scene": "vakuu_trial_angry",
+      "text": {
+        "zhs": "整个暴雨夜空，仿佛都在这一秒安静下来，等待着那个单膝跪在积水里的少女做出最终的「抉择」。",
+        "jpn": "豪雨に煙る夜空全体が、まるでこの一瞬だけ息を潜め、水溜まりに片膝をつく少女が下す最後の「決断」を待ち望んでいるかのようだった。",
+        "eng": "The entire storm-swept night seemed to fall dead silent for a single second, waiting on the final choice of the girl kneeling in the dark water."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch05_064",
+      "speaker": "commander",
+      "scene": "vakuu_trial_angry",
+      "text": {
+        "zhs": "我不再看暴跳如雷的恶魔，而是转身蹲下身，在燃烧的墨火边缘伸出双手，坚定地迎上长门剧烈动摇的目光。",
+        "jpn": "俺は逆上する悪魔など一顧だにせず、燃え盛る墨火の縁に身を屈めると、激しく揺れる長門の瞳を真っ直ぐに見据えて両手を差し出した。",
+        "eng": "Paying no further heed to the raving fiend, I crouched at the edge of the ink-black embers, reached out both hands, and met Nagato's wavering golden eyes head-on."
+      },
+      "expression": "normal",
+      "choices": [
+        {
+          "zhs": "「长门，看着我！把恶魔的垃圾力量全部扔掉！我需要的从来不是借来的黑炎怪物，而是原本的你！」",
+          "jpn": "「長門、俺を見ろ！悪魔の紛い物の力なんか全部捨てろ！俺が必要としているのは借り物の黒炎の怪物じゃない、ありのままのお前だ！」",
+          "eng": "\"Nagato, look at me! Throw all of that demon's worthless power away! I never needed some borrowed black-flamed monster—I need you, just as you are!\""
+        },
+        {
+          "zhs": "「你已经为了护我扯偏了主炮，这一局你早就赢过恶魔了！现在，亲手斩断那枚耳环——归队吧，我的旗舰！」",
+          "jpn": "「お前は俺を庇うために主砲を逸らしたんだ、この勝負はお前がとっくに悪魔に勝っている！さあ、その耳飾りを自分の手で斬り裂け――帰還せよ、俺の旗艦！」",
+          "eng": "\"You already wrenched your own guns aside to protect me—you beat that demon fair and square! Now sever that earring with your own hand—return to your post, my Flagship!\""
+        }
+      ]
+    },
+    {
+      "id": "ch05_065",
+      "speaker": "narrator",
+      "scene": "vakuu_trial_angry",
+      "text": {
+        "zhs": "听见我的声音，长门剧烈颤抖的双肩猛然一顿。",
+        "jpn": "俺の声を聞いた瞬間、激しく震えていた長門の両肩がぴたりと止まった。",
+        "eng": "At the sound of my voice, Nagato's violently trembling shoulders stopped dead."
+      },
+      "expression": "normal",
+      "portrait": true,
+      "props": []
+    },
+    {
+      "id": "ch05_066",
+      "speaker": "narrator",
+      "scene": "vakuu_trial_angry",
+      "text": {
+        "zhs": "她抬起头，穿过漫天冰冷雨水，清清楚楚地看见了我脸上被气浪擦出的血痕、看见了我哪怕伤痕累累却始终护在右胸的那本《联合舰队名册》、看见了我眼中没有一丝畏惧与厌弃、唯有炽热信任的光芒。",
+        "jpn": "彼女は顔を上げ、冷たい雨幕の向こうにすべてをはっきりと見た――爆風に掠られた俺の頬の血痕を、傷だらけになりながらも右胸にずっと護り通してきた「連合艦隊名簿」を、そして恐れも厭悪も微塵もなく、ただ熱い信頼だけを宿した俺の眼差しを。",
+        "eng": "She lifted her head and looked straight through the freezing rain—seeing the streak of blood across my cheek, the Combined Fleet Register I had guarded over my chest through every wound, and the fierce, unyielding trust burning in my eyes without a trace of fear or revulsion."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch05_067",
+      "speaker": "narrator",
+      "scene": "vakuu_trial_angry",
+      "text": {
+        "zhs": "最后一缕犹豫，在这一刻如冰雪般彻底融化！",
+        "jpn": "最後のわずかな迷いが、この瞬間、陽だまりの雪のように跡形もなく溶け落ちた！",
+        "eng": "The last sliver of hesitation melted away in that instant like snow in warm sunlight!"
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch05_068",
+      "speaker": "narrator",
+      "scene": "vakuu_trial_angry",
+      "text": {
+        "zhs": "长门眼中残存的最后一丝猩红妖芒轰然退散——那双比星辰还要骄傲澄澈的重樱金瞳，再度璀璨亮起！",
+        "jpn": "長門の瞳の奥に燻っていた最後の真紅の妖光が轟然と退散し――星辰よりもなお誇り高く澄み渡る重桜の金瞳が、再び燦然と輝きを取り戻した！",
+        "eng": "The last lingering trace of sinister crimson fled her eyes—and those golden irises, prouder and clearer than the stars themselves, blazed brightly once more!"
+      },
+      "expression": "normal",
+      "portrait": true,
+      "effect": "flash"
+    },
+    {
+      "id": "ch05_069",
+      "speaker": "nagato",
+      "scene": "vakuu_trial_angry",
+      "text": {
+        "zhs": "……瓦库。你刚才问吾，丢掉你的力量敢不敢松手？",
+        "jpn": "……ヴァクー。貴様は今、その力を手放す覚悟があるかと問うたな？",
+        "eng": "...Vakuu. Just now, you asked whether I have the resolve to let go of your power, didn't you?"
+      },
+      "expression": "angry",
+      "voice": "ch05_069.ogg",
+      "voice_style": "furious_shout",
+      "voice_reference": "battle",
+      "caption": "幼さのある澄んだ少女の声。抑えきれない感情が溢れ、切迫して力強く叫ぶ。",
+      "voice_text": "……ヴァクー。貴様は今、その力を手放す覚悟があるかと問うたな？",
+      "voice_seconds": 7.264
+    },
+    {
+      "id": "ch05_070",
+      "speaker": "nagato",
+      "scene": "vakuu_trial_angry",
+      "text": {
+        "zhs": "听好了，卑劣的恶魔——吾之骄傲，吾之舰队，还有站在吾身旁的这个人，绝不容许你这等邪祟染指半分！！你的黑炎，你的耳环，你的鬼契约——吾全都不屑一顾，通通给吾滚回深渊去吧！！",
+        "jpn": "よく聞け、卑劣なる悪魔め――余の誇りも、余の艦隊も、そして隣に立つこの者も、貴様ごとき邪霊に汚させるものか！！黒炎も、耳飾りも、腐った契約も――すべて叩き返してやる、深淵へ失せろっ！！",
+        "eng": "Listen well, you vile fiend—my pride, my fleet, and the one standing beside me shall never be sullied by a wretch like you!! Take your black flames, your earring, and your rotten pact—I hurl them all back in your face! Crawl back to the abyss!!"
+      },
+      "expression": "angry",
+      "voice": "ch05_070.ogg",
+      "voice_style": "furious_shout",
+      "voice_reference": "battle",
+      "caption": "幼さのある澄んだ少女の声。抑えきれない感情が溢れ、切迫して力強く叫ぶ。",
+      "voice_text": "よく聞け、ひれつなる悪魔め、よの誇りも、よの艦隊も、そして隣に立つこの者も、貴様ごときじゃれいにけがさせるものか！！こくえんも、みみかざりも、腐った契約も、すべて叩き返してやる、しんえんへうせろっ！！",
+      "voice_seconds": 21.424
+    },
+    {
+      "id": "ch05_071",
+      "speaker": "narrator",
+      "scene": "cg_iai_shatter",
+      "text": {
+        "zhs": "长门缓缓站起身，沾着焦痕与血迹的右手稳稳按上了腰间太刀的刀柄。",
+        "jpn": "長門はゆっくりと立ち上がり、焦げ痕と血の滲む右手を腰の太刀の柄へと静かに、しかし揺るぎなく添えた。",
+        "eng": "Nagato rose slowly to her feet and laid her scorched, bloodied right hand steadily upon the hilt of the tachi at her waist."
+      },
+      "expression": "normal",
+      "portrait": true,
+      "effect": "flash"
+    },
+    {
+      "id": "ch05_072",
+      "speaker": "narrator",
+      "scene": "cg_iai_shatter",
+      "text": {
+        "zhs": "她轻轻阖上双眼，长长呼出一口滚烫的白雾。周身狂乱翻腾的漆黑火焰没有再听从恶魔的呼唤，反而被她体内一缕极纯净、极澄澈的樱白神光猛然排开！",
+        "jpn": "そっと瞼を閉じ、熱い白い息を長く吐き出す。全身に狂おしく逆巻いていた漆黒の炎はもはや悪魔の呼び声に応えることなく、彼女の体内に目覚めた一筋の極純なる桜白の神光によって真っ向から押し返されていく！",
+        "eng": "She closed her eyes gently and exhaled a long breath of hot white mist. The mad, churning black flames no longer answered the demon's call—pushed back cleanly by a pure, radiant shaft of sakura-white divine light welling up from within her!"
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch05_073",
+      "speaker": "nagato",
+      "scene": "cg_iai_shatter",
+      "text": {
+        "zhs": "重樱神子·长门，以此澄明一刀，斩断一切迷障与妄契——「居合」！！",
+        "jpn": "重桜の神子・長門、この澄み渡る一閃にて、すべての迷いと偽りの契りを断つ――「居合」っ！！",
+        "eng": "I, Nagato, Guardian Fox of the Sakura Empire, sever all doubt and every false pact with one pure flash—Iai!!"
+      },
+      "expression": "normal",
+      "props": [],
+      "voice": "ch05_073.ogg",
+      "voice_style": "battle",
+      "voice_reference": "battle",
+      "caption": "幼さのある澄んだ少女の声。戦場の旗艦として凛と力強く命じる。鋭く明瞭に。",
+      "voice_text": "じゅうおうのみこ・ながと、このすみわたるいっせんにて、すべての迷いといつわりのちぎりを断つ、「いあい」っ！！",
+      "effect": "iai_shatter",
+      "voice_seconds": 10.08
+    },
+    {
+      "id": "ch05_074",
+      "speaker": "narrator",
+      "scene": "cg_iai_shatter",
+      "text": {
+        "zhs": "刹那间，天地失声！",
+        "jpn": "刹那、天地から一切の音が消えた！",
+        "eng": "In that heartbeat, the entire world fell dead silent!"
+      },
+      "expression": "normal",
+      "portrait": true,
+      "effect": "flash"
+    },
+    {
+      "id": "ch05_075",
+      "speaker": "narrator",
+      "scene": "cg_iai_shatter",
+      "text": {
+        "zhs": "一道清越得宛如破晓樱雪、不掺半分杂质的白金刀光骤然划破漆黑雨幕！长门身形如电，一刀既出——",
+        "jpn": "夜明けの桜雪のように清冽で、一片の濁りもない白金の刀閃が漆黒の雨幕を真っ二つに裂いた！疾風のごとく抜き放たれた長門の一太刀が――",
+        "eng": "A platinum arc of blade-light, pure as dawn snow on cherry blossoms without a speck of blemish, cleaved straight through the black curtain of rain! Moving like lightning, Nagato's single draw—"
+      },
+      "expression": "normal",
+      "portrait": true,
+      "effect": "heavy_shake"
+    },
+    {
+      "id": "ch05_076",
+      "speaker": "narrator",
+      "scene": "cg_iai_shatter",
+      "text": {
+        "zhs": "第一段锋芒贴着她的耳畔精准掠过，「叮」地一声脆响，将那对紧扣耳垂的赤红「低语耳环」凌空劈成碎玉！！",
+        "jpn": "第一の刃筋で彼女の耳元を寸分の狂いもなく掠め、「チィン！」という澄んだ音とともに、耳たぶに食い込んでいた真紅の「囁きの耳飾り」を宙で砕け散る玉屑へと斬り裂いた！！",
+        "eng": "On its first pass skimmed hair-breadth past her ear, shattering the crimson Whispering Earring gripping her lobe into glittering shards with a crisp chime!!"
+      },
+      "expression": "normal",
+      "portrait": true,
+      "props": [
+        "ShatteredEarring"
+      ]
+    },
+    {
+      "id": "ch05_077",
+      "speaker": "narrator",
+      "scene": "cg_iai_shatter",
+      "text": {
+        "zhs": "紧接着第二段刀光直冲云霄，顺着刚才被《舰队名册》撕开的法理裂缝，将半空中那卷庞大的紫黑《墨染契约》一刀两断、斩得粉碎！！",
+        "jpn": "続く第二の閃光が天を衝き、先ほど「連合艦隊名簿」が穿った法理の亀裂へと真っ直ぐ斬り込んで、宙に浮かぶ巨大な紫黒の「墨染めの契約」を一刀両断、木っ端微塵に叩き斬った！！",
+        "eng": "And on its second surge shot straight skyward into the legal fissure torn open by the Combined Fleet Register, cleaving the towering Ink-Stained Pact clean in two and shattering it to pieces!!"
+      },
+      "expression": "normal",
+      "portrait": true,
+      "props": [],
+      "effect": "pact_shatter"
+    },
+    {
+      "id": "ch05_078",
+      "speaker": "vakuu",
+      "scene": "cg_iai_shatter",
+      "text": {
+        "zhs": "不——！！不可能！！我的契约……双契对冲加上缔约者自主剥离……法理反噬竟然全弹回我身上了——呃啊啊啊！！",
+        "jpn": "ば、馬鹿な――！！あり得ぬ！！我が契約が……双契の対衝に、締約者自身の自力剥離まで重なって……法理の反噬がすべて私自身に跳ね返ってくるだと――グアアアアッ！！",
+        "eng": "N-no—!! Impossible!! My pact... a colliding prior vow plus the signer's own severing... the legal backlash is rebounding straight onto me—GAAAAH!!"
+      },
+      "expression": "normal",
+      "portrait": false
+    },
+    {
+      "id": "ch05_079",
+      "speaker": "narrator",
+      "scene": "cg_iai_shatter",
+      "text": {
+        "zhs": "漫天碎裂的羊皮火片如暴雨逆流般狠狠反卷回瓦库身上！不可一世的「第一个恶魔」在刺耳凄厉的尖啸里节节崩解，化作一团狼狈不堪的紫黑浓烟，被高塔法则彻底逐回了无尽深渊！",
+        "jpn": "無数に砕け散った羊皮紙の火片が逆巻く豪雨のようにヴァクー自身へと容赦なく降り注いだ！傲岸不遜だった「第一の悪魔」は耳を劈く断末魔の悲鳴の中で見る見る崩れ去り、醜態を晒した紫黒の濃煙と化して、塔の理そのものによって果てしない深淵へと強制送還された！",
+        "eng": "Countless burning tatters of shattered parchment whipped backward like an inverted hailstorm into Vakuu's own body! The arrogant First Demon fractured piece by piece amid ear-splitting shrieks, collapsing into a pathetic cloud of violet-black smoke banished straight back to the bottomless abyss by the Spire's own law!"
+      },
+      "expression": "normal",
+      "portrait": true,
+      "effect": "flash"
+    },
+    {
+      "id": "ch05_080",
+      "speaker": "narrator",
+      "scene": "cg_iai_shatter",
+      "text": {
+        "zhs": "几乎在同一刹那，长门右腕上那些深烙肌肤的漆黑铭文寸寸崩裂，化作点点微弱的白灰随风消散；缭绕她全身的漆黑火焰、暴涨的恶魔神威、以及那一丝不属于她的疯狂压迫感，如潮水退去般抽离得干干净净，再无半点残留！",
+        "jpn": "ほぼ同じ刹那、長門の右腕に深く焼き付いていた漆黒の契約紋も端からぼろぼろと崩れ落ち、微かな白い灰となって風の中に消えた。全身を包んでいた黒炎も、膨れ上がった悪魔の威圧感も、彼女らしからぬ狂おしい気配も、引き潮のようにきれいさっぱり引き抜かれ、跡形さえも残らなかった！",
+        "eng": "At virtually the same instant, the dark runes branded deep into Nagato's right arm crumbled away inch by inch, drifting off on the wind as faint white ash. The black flames coiling around her, the swollen demonic pressure, and that alien trace of madness ebbed away like a receding tide until not a single vestige remained!"
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch05_081",
+      "speaker": "narrator",
+      "scene": "cg_iai_shatter",
+      "text": {
+        "zhs": "《墨染契约》彻底清除。借来的力量，已彻底归零。",
+        "jpn": "「墨染めの契約」は完全に消滅した。借り物の力もまた、完全に零へと還った。",
+        "eng": "The Ink-Stained Pact was utterly erased. Every ounce of borrowed power had returned to zero."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch05_082",
+      "speaker": "narrator",
+      "scene": "scarred_sakura_aftermath",
+      "text": {
+        "zhs": "惊雷渐远，只剩下仍未停歇的冰冷大雨淅淅沥沥地砸在水面上。",
+        "jpn": "遠雷が遠ざかり、後に残ったのは、なお止むことなく水面を叩き続ける冷たい雨音だけだった。",
+        "eng": "The thunder rolled off into the distance, leaving only the cold rain pattering endlessly across the water."
+      },
+      "expression": "worried",
+      "portrait": true
+    },
+    {
+      "id": "ch05_083",
+      "speaker": "narrator",
+      "scene": "scarred_sakura_aftermath",
+      "text": {
+        "zhs": "骤然失去所有透支与借来的庞大力量，再加上刚才徒手死抓黑炎炮管的剧痛反噬，长门手里的太刀「当啷」一声滑落进水里。她眼前一黑，双膝一软，重重跪倒在冰凉的浅水之中。",
+        "jpn": "無理に借り受け前借りしていた膨大な力を一気に失い、さらに先ほど素手で黒炎の砲身を掴んだ激痛の反動も重なって、長門の手から太刀が「カラン」と水中に滑り落ちた。目の前が暗転し、膝から力が抜けた彼女は、冷たい浅瀬へと力なく崩れ落ちた。",
+        "eng": "Stripped all at once of the vast power she had burned through and borrowed—and hit by the delayed agony of gripping that black-flamed barrel bare-handed—her tachi clattered from her fingers into the water. Darkness swam across her vision, her knees buckled, and she sank heavily into the icy shallows."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch05_084",
+      "speaker": "commander",
+      "scene": "scarred_sakura_aftermath",
+      "text": {
+        "zhs": "长门！！",
+        "jpn": "長門！！",
+        "eng": "Nagato!!"
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch05_085",
+      "speaker": "narrator",
+      "scene": "scarred_sakura_aftermath",
+      "text": {
+        "zhs": "我立刻冲过去单膝跪进泥水里，一把扶住她摇摇欲坠的肩膀，心疼得几乎喘不过气来——她左掌心里是一片触目惊心的焦红烫伤，浑身湿透冷得直打哆嗦。",
+        "jpn": "俺はすぐさま泥水の中へ駆け寄って片膝をつき、崩れ落ちそうなその両肩をしっかりと抱き止めた。胸が張り裂けそうなほど痛んだ――彼女の左の掌は見るも痛ましいほど真っ赤に焼け爛れ、全身ずぶ濡れになって小刻みに震えている。",
+        "eng": "I bolted across the muddied water, dropped to one knee, and caught her collapsing shoulders before she could fall. My chest ached so hard I could scarcely breathe—her left palm was blistered a raw, agonizing crimson, and she was soaked to the bone and shivering violently."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch05_086",
+      "speaker": "narrator",
+      "scene": "scarred_sakura_aftermath",
+      "text": {
+        "zhs": "可还没等我从口袋里摸出剩下的纱布替她裹手，一直低着头的长门肩膀却忽然剧烈颤抖起来——紧接着，她猛地抬起头，通红的双眼里滚落出大颗大颗滚烫的泪珠，双手抓起我的湿衣领，歇斯底里地朝我大吼了出来！",
+        "jpn": "だが俺がポケットから残りの包帯を取り出して手を巻いてやる間もなく、ずっと俯いていた長門の肩が突如として激しく波打ち始めた――次の瞬間、彼女はがばっと顔を上げ、真っ赤に充血した両目から大粒の熱い涙を溢れさせると、俺の濡れた襟元を両手で掴み締め、取り乱したように声を振り絞って叫んだ！",
+        "eng": "Yet before I could even pull the last roll of bandage from my pocket, Nagato's bowed shoulders began to shudder violently—and the next second, she jerked her head up, hot fat tears spilling from her reddened eyes as she seized my drenched collar with both hands and screamed at me with everything she had!"
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch05_087",
+      "speaker": "nagato",
+      "scene": "scarred_sakura_aftermath",
+      "text": {
+        "zhs": "你这个大笨蛋！！大疯子！！你刚才为什么不躲开？！你凭什么撤掉防御直接往我的炮口上冲啊——！！",
+        "jpn": "この大馬鹿者っ！！気が狂ったのか！！さっき、なぜ避けなかった！？どうして守りも捨てて、私の砲口へ飛び込んで来たんだ――！！",
+        "eng": "You utter idiot!! Have you lost your mind?! Why didn't you dodge just now?! Why did you throw away your guard and charge straight into my guns—?!"
+      },
+      "expression": "sobbing",
+      "effect": "shake",
+      "voice": "ch05_087.ogg",
+      "voice_style": "furious_shout",
+      "voice_reference": "battle",
+      "caption": "幼さのある澄んだ少女の声。抑えきれない感情が溢れ、切迫して力強く叫ぶ。",
+      "voice_text": "このおおばかものっ！！気が狂ったのか！！さっき、なぜ避けなかった！？どうして守りも捨てて、私のほうこうへ飛び込んで来たんだっ！！",
+      "voice_seconds": 12.478
+    },
+    {
+      "id": "ch05_088",
+      "speaker": "nagato",
+      "scene": "scarred_sakura_aftermath",
+      "text": {
+        "zhs": "万一……万一我刚才没扯偏炮管怎么办？！万一那一炮真的打在你身上了怎么办？！你要我亲手把你轰成灰烬，然后一个人留在世上怎么活下去啊——！！",
+        "jpn": "もし……もしさっき、砲身を逸らせなかったらどうするつもりだった！？あの一撃がお前に当たっていたら……私に自分の手でお前を殺させて、独りでどうやって生きていけと言うんだっ――！！",
+        "eng": "What if... what if I hadn't managed to wrench the barrel aside?! If that shot had hit you... did you expect me to kill you with my own hands and somehow go on living all alone—?!"
+      },
+      "expression": "sobbing",
+      "voice": "ch05_088.ogg",
+      "voice_style": "furious_shout",
+      "voice_reference": "battle",
+      "caption": "幼さのある澄んだ少女の声。抑えきれない感情が溢れ、切迫して力強く叫ぶ。",
+      "voice_text": "もし……もしさっき、ほうしんをそらせなかったらどうするつもりだった！？あの一撃がお前に当たっていたら……私に自分の手でお前を殺させて、独りでどうやって生きていけと言うんだっ！！",
+      "voice_seconds": 17.019
+    },
+    {
+      "id": "ch05_089",
+      "speaker": "narrator",
+      "scene": "scarred_sakura_aftermath",
+      "text": {
+        "zhs": "她的拳头砸在我湿透的胸口上，一点力气都没有。吼完最后一句，那张一直强撑着威严、逞强、自傲的防线终于彻彻底底地崩塌决堤！",
+        "jpn": "湿った俺の胸を叩くその拳には、もう何の力もこもっていなかった。最後の一言を叫び終えた途端、彼女がこれまで必死に張り続けてきた威厳と強がりとプライドの堤防が、ついに根元から決壊した！",
+        "eng": "There was no strength left at all in the small fists beating against my soaked coat. The moment that last cry tore from her throat, the dam of dignity, bravado, and stubborn pride she had strained so desperately to hold together finally collapsed!"
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch05_090",
+      "speaker": "narrator",
+      "scene": "scarred_sakura_aftermath",
+      "text": {
+        "zhs": "长门整个人扑进冰凉雨雾里，捂着脸发出了撕心裂肺、压抑了太久太久的放声痛哭！",
+        "jpn": "長門は冷たい雨霧の中にそのまま突っ伏し、両手で顔を覆うと、ずっとずっと押し殺し続けてきた胸の底の慟哭を堰を切ったように吐き出して泣きじゃくった！",
+        "eng": "Nagato collapsed forward into the freezing mist, buried her face in her hands, and broke down into ragged, heart-wrenching sobs she had bottled up for far too long!"
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch05_091",
+      "speaker": "nagato",
+      "scene": "scarred_sakura_aftermath",
+      "text": {
+        "zhs": "呜……呜啊啊啊……对不起……我好没用……我真的好没用啊，指挥官……！",
+        "jpn": "うっ……うわぁぁん……ごめんなさい……私、本当に情けなくて……ダメな奴なんだ、指揮官……！",
+        "eng": "Uhh... waaah... I'm sorry... I'm so pathetic... I'm completely useless, Commander...!"
+      },
+      "expression": "sobbing",
+      "voice": "ch05_091.ogg",
+      "voice_style": "sobbing",
+      "voice_reference": "vulnerable",
+      "caption": "幼さのある澄んだ少女の声。強がりが崩れ、涙をこらえきれず声を震わせながら切なく泣きじゃくる。",
+      "voice_text": "うっ……うわぁぁん……ごめんなさい……私、本当になさけなくて……ダメな奴なんだ、指揮官……！",
+      "voice_seconds": 12.787
+    },
+    {
+      "id": "ch05_092",
+      "speaker": "nagato",
+      "scene": "scarred_sakura_aftermath",
+      "text": {
+        "zhs": "我现在什么力量都没有了……连借来的东西也没了，还差点伤到你……我本来就不是什么无敌的大七旗舰……当年把旗舰交给大和的时候，我嘴上装得云淡风轻，其实夜里一个人躺在神木里难过得睡不着觉……",
+        "jpn": "もう強い力なんて何もない……借り物の力も消えて、あなたを傷つけそうになって……私なんて本当は無敵のビッグセブンじゃない……大和に旗艦を譲った時も、平気なふりをして、本当は毎晩寂しくて眠れなかったんだ……！",
+        "eng": "I don't have any great strength left... even that borrowed power is gone, and I nearly hurt you... I was never an invincible Big Seven... Even when I handed flagship duty over to Yamato, I acted like I didn't care, when really I lay awake under the Sacred Sakura every night so lonely I couldn't sleep...!"
+      },
+      "expression": "sobbing",
+      "voice": "ch05_092.ogg",
+      "voice_style": "sobbing",
+      "voice_reference": "vulnerable",
+      "caption": "幼さのある澄んだ少女の声。強がりが崩れ、涙をこらえきれず声を震わせながら切なく泣きじゃくる。",
+      "voice_text": "もう強い力なんて何もない……借り物の力も消えて、あなたを傷つけそうになって……私なんて本当は無敵のビッグセブンじゃない……やまとに旗艦をゆずった時も、平気なふりをして、本当は毎晩寂しくて眠れなかったんだ……！",
+      "voice_seconds": 23.199
+    },
+    {
+      "id": "ch05_093",
+      "speaker": "nagato",
+      "scene": "scarred_sakura_aftermath",
+      "text": {
+        "zhs": "我好害怕……呜……我看着你替我流血、看着你夜里护着那个白盒子温柔地笑，我就怕得浑身发抖……我以为只要我不够强，你就不会再要我了，回到港区以后又会只把我当成高高在上的神子远远敬着……",
+        "jpn": "怖かったんだよ……うぅ……あなたが私のために血を流して、夜中にあの白い箱を大事そうに見て笑っているのを見て、怖くて震えが止まらなくて……私が弱かったら、もう必要ないって置いていかれると思って……！",
+        "eng": "I was scared... hic... Watching you bleed for me, then seeing you smile so gently at that white box in the dead of night, I was so terrified I couldn't stop shaking... I thought if I stayed weak, you wouldn't need me anymore, and back at port you'd only keep me at arm's length as some lofty shrine maiden again...!"
+      },
+      "expression": "sobbing",
+      "voice": "ch05_093.ogg",
+      "voice_style": "sobbing",
+      "voice_reference": "vulnerable",
+      "caption": "幼さのある澄んだ少女の声。強がりが崩れ、涙をこらえきれず声を震わせながら切なく泣きじゃくる。",
+      "voice_text": "怖かったんだよ……うぅ……あなたが私のために血を流して、夜中にあの白い箱を大事そうに見て笑っているのを見て、怖くて震えが止まらなくて……私が弱かったら、もう必要ないって置いていかれると思って……！",
+      "voice_seconds": 23.16
+    },
+    {
+      "id": "ch05_094",
+      "speaker": "nagato",
+      "scene": "scarred_sakura_aftermath",
+      "text": {
+        "zhs": "我真的好讨厌自己这么弱小、这么爱逞强、还这么蠢……呜呜呜……指挥官……我好怕失去你啊……！",
+        "jpn": "こんなに弱くて、意地っ張りで、馬鹿な自分が大嫌いだ……うぅっ……指揮官……あなたを失うのが、何より怖かったんだよ……！",
+        "eng": "I hate myself for being so weak, so stubborn, and so stupid... ughh... Commander... losing you was what scared me most of all...!"
+      },
+      "expression": "sobbing",
+      "voice": "ch05_094.ogg",
+      "voice_style": "sobbing",
+      "voice_reference": "vulnerable",
+      "caption": "幼さのある澄んだ少女の声。強がりが崩れ、涙をこらえきれず声を震わせながら切なく泣きじゃくる。",
+      "voice_text": "こんなに弱くて、いじっぱりで、馬鹿な自分が大嫌いだ……うぅっ……指揮官……あなたを失うのが、何より怖かったんだよ……！",
+      "voice_seconds": 15.485
+    },
+    {
+      "id": "ch05_095",
+      "speaker": "narrator",
+      "scene": "scarred_sakura_aftermath",
+      "text": {
+        "zhs": "再也没有古雅僵硬的「吾」，再也没有端着架子的「汝」。",
+        "jpn": "そこにはもう、古風で堅苦しい「余」もなければ、威厳を取り繕う「お主」もなかった。",
+        "eng": "Gone were the stiff, archaic royal pronouns. Gone was the haughty distance."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch05_096",
+      "speaker": "narrator",
+      "scene": "scarred_sakura_aftermath",
+      "text": {
+        "zhs": "此刻跪在暴雨里泣不成声的，不是高高在上的重樱神子，只是一个背负了太多孤独与重担、笨拙得让人心碎、爱得比谁都拼命的小小女孩。",
+        "jpn": "今この豪雨の中で声を上げて泣き崩れているのは、雲の上の重桜の神子などではない。あまりにも多くの孤独と重荷を背負い込み、胸が張り裂けるほど不器用で、誰よりも必死に愛そうとする、ただ一人の小さな女の子だった。",
+        "eng": "Kneeling in the storm and weeping her heart out was no untouchable Guardian Fox on a pedestal—just a small girl who had shouldered too much loneliness and too heavy a burden, heartbreakingly clumsy, yet loving with everything she had."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch05_097",
+      "speaker": "narrator",
+      "scene": "scarred_sakura_aftermath",
+      "text": {
+        "zhs": "听着她一句句碎成哭腔的真心话，我眼眶也彻底酸热发红——可这一刻，我并没有只是柔声轻哄，而是猛地伸手紧紧握住她颤抖的双肩，红着眼眶、同样扯开嗓子对着大雨狠狠吼了回去！",
+        "jpn": "涙声に途切れながら紡がれる彼女の本音を聞いて、俺の目頭も熱く滲んだ――だがこの瞬間、俺はただ優しく頭を撫でて宥めるのではなく、その震える両肩をぐっと強く掴み直し、目を真っ赤にしたまま、降りしきる大雨へ向かって同じように声を張り上げて怒鳴り返した！",
+        "eng": "Listening to those raw confessions break into sobs made my own eyes burn hot—yet in that moment, I didn't merely pat her head and soothe her. I gripped her trembling shoulders tight, eyes stinging red, and roared straight back into the pouring rain!"
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch05_098",
+      "speaker": "commander",
+      "scene": "scarred_sakura_aftermath",
+      "text": {
+        "zhs": "长门！！你给我抬起头听清楚了——该生气的明明是我才对！！",
+        "jpn": "長門！！顔を上げてよく聞け――怒りたいのはこっちの方だ！！",
+        "eng": "Nagato!! Lift your head and listen to me—if anyone has a right to be furious here, it's me!!"
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch05_099",
+      "speaker": "narrator",
+      "scene": "scarred_sakura_aftermath",
+      "text": {
+        "zhs": "被我罕见地大声一吼，泣不成声的长门猛地一震，顶着满脸泪痕与湿漉漉的发丝呆呆抬起了头。",
+        "jpn": "めったに見せない俺の剣幕に、泣きじゃくっていた長門はびくりと身を震わせ、涙と濡れた髪にまみれた顔のまま呆然と上目遣いに俺を見上げた。",
+        "eng": "Startled by the rare roar in my voice, Nagato flinched hard and blinked up at me through tear-streaked cheeks and rain-plastered strands of hair."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch05_100",
+      "speaker": "commander",
+      "scene": "scarred_sakura_aftermath",
+      "text": {
+        "zhs": "你刚才问我为什么敢拿命冲到你炮口前面？因为我比你自己更相信你！！我百分之百确信，哪怕天塌下来，长门也绝不会朝我开火！！",
+        "jpn": "さっき、俺がなぜ命を張ってお前の砲口の前に飛び込めたかって？お前自身よりも俺の方がお前を信じているからだ！！たとえ天が落ちてきても、長門が俺に向かって引き金を引くはずがないって、百パーセント確信していたからだ！！",
+        "eng": "You asked how I dared stake my life jumping in front of your guns?! Because I believe in you more than you believe in yourself!! Because I knew—one hundred percent—that even if the sky fell down, Nagato would never fire on me!!"
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch05_101",
+      "speaker": "commander",
+      "scene": "scarred_sakura_aftermath",
+      "text": {
+        "zhs": "倒是你啊——你凭什么一个人躲在半夜偷偷跟恶魔签卖身契？！你知不知道今天看见你手腕上全是黑印、看见你眼睛变成猩红的那一秒，我心里有多怕？！我差点以为我真的要永远失去你了！！",
+        "jpn": "それよりお前の方こそどうなんだよ――勝手に夜中に悪魔と身売り契約なんかしやがって！！今日、お前の手首に黒い紋章がびっしり浮かんで、瞳が真紅に染まったのを見た瞬間、俺がどれだけ怖かったと思ってるんだ！？今度こそ本当に、永遠にお前を失うんじゃないかと気が気じゃなかったんだぞ！！",
+        "eng": "What about you?! Sneaking off in the middle of the night to sign your life away to a demon all by yourself?! Do you have any idea how terrified I was today when I saw black runes crawling up your wrist and your eyes turn blood-red?! I thought I was going to lose you forever!!"
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch05_102",
+      "speaker": "commander",
+      "scene": "scarred_sakura_aftermath",
+      "text": {
+        "zhs": "什么「把我活着送出高塔」，什么「哪怕自己变成怪物」——你问过我同不同意吗？！要是没有你一起回去，我一个人走出这座破塔，回到港区还有屁的意义啊！！",
+        "jpn": "何が「お前を生きて塔から出す」だ、何が「自分が怪物になっても構わない」だ――俺がそんなもの望むかどうかも聞かずに勝手なことを抜かすな！！お前と一緒に帰れないなら、俺一人でこのクソッタレな塔を出て母港に帰ったって、何の意味があるんだよ！！",
+        "eng": "\"Get you out of the Spire alive\"—\"even if I turn into a monster\"—did you ever once ask if I'd agree to that?! If you aren't coming back with me, what damn point is there in me walking out of this cursed Spire to Home Port all by myself?!"
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch05_103",
+      "speaker": "narrator",
+      "scene": "scarred_sakura_aftermath",
+      "text": {
+        "zhs": "我吼得声音都在发颤，胸口的伤口因为情绪剧烈起伏扯得生疼，却把藏在心里整整一天的惊惶、后怕与怒气，连同最深沉的在乎，毫无保留地全部倾倒在了她面前！",
+        "jpn": "声が震えるほど俺は怒鳴り続けた。感情の昂りで胸の古傷が引き攣れて痛んだが、丸一日胸の奥に押し込めていた恐怖も、背筋が凍るような後悔も、怒りも、そして何よりも深い想いも――すべてを包み隠さず彼女の前へ叩きつけた！",
+        "eng": "I shouted until my voice cracked, the wound across my chest flaring with every heave of breath—yet I poured every ounce of the terror, cold dread, anger, and sheer, desperate devotion I'd held inside all day straight out before her!"
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch05_104",
+      "speaker": "narrator",
+      "scene": "scarred_sakura_aftermath",
+      "text": {
+        "zhs": "长门彻底呆住了。她大颗的泪珠还挂在发红的眼睫上，嘴唇微微颤动着，仿佛第一次亲眼看见那个总是沉着冷静的指挥官，竟然会为了她急红了眼、失了分寸、怕到声音发抖。",
+        "jpn": "長門は完全に呆気にとられて固まっていた。赤く腫れた睫毛に大粒の涙を溜めたまま、唇をかすかに震わせ、いつも冷静沈着なはずの指揮官が自分のためにここまで取り乱し、声を震わせるほど怖がっていたことを、初めて目の当たりにしたかのように見つめていた。",
+        "eng": "Nagato froze, completely stunned. Huge tears still clinging to her reddened lashes, her lips parted in a tiny tremble as she stared—as though seeing for the very first time that the ever-composed Commander could lose all restraint, grow frantic, and shake with fear for her sake."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch05_105",
+      "speaker": "nagato",
+      "scene": "scarred_sakura_aftermath",
+      "text": {
+        "zhs": "指……指挥官……你……你刚刚是在为了我……害怕得发抖吗……？",
+        "jpn": "し……指揮官……あなた、今……私のために、怖くて震えていたのか……？",
+        "eng": "C... Commander... were you really... shaking with fear just now... because of me...?"
+      },
+      "expression": "sobbing",
+      "voice": "ch05_105.ogg",
+      "voice_style": "sobbing",
+      "voice_reference": "vulnerable",
+      "caption": "幼さのある澄んだ少女の声。強がりが崩れ、涙をこらえきれず声を震わせながら切なく泣きじゃくる。",
+      "voice_text": "し……指揮官……あなた、今……私のために、怖くて震えていたのか……？",
+      "voice_seconds": 10.066
+    },
+    {
+      "id": "ch05_106",
+      "speaker": "commander",
+      "scene": "scarred_sakura_aftermath",
+      "text": {
+        "zhs": "废话！！你差点被恶魔连魂都吞了，我能不怕吗？！……傻瓜。",
+        "jpn": "当たり前だ！！お前が悪魔に魂ごと呑み込まれそうになったんだぞ、怖くないわけがあるか！！……馬鹿野郎。",
+        "eng": "Of course I was!! You were a hair's breadth from having your very soul swallowed by a demon—how could I not be terrified?! ...You fool."
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch05_107",
+      "speaker": "narrator",
+      "scene": "scarred_sakura_aftermath",
+      "text": {
+        "zhs": "吼完所有的话，我再也忍不住，张开双臂把满身雨水、仍在轻轻抽噎的她死死拉进怀里，紧紧按在自己跳动得剧烈无比的胸口上！",
+        "jpn": "言いたいことをすべて吐き出した後、俺はもう我慢できずに両腕を広げ、雨に濡れてまだ小さくしゃくり上げる彼女を力いっぱい胸元へ引き寄せ、激しく脈打つ心臓の上へとぎゅっと抱き締めた！",
+        "eng": "Having shouted everything out, I couldn't hold back a second longer—I threw my arms around her rain-soaked frame, still hiccuping softly, and pulled her tight against my pounding chest!"
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch05_108",
+      "speaker": "commander",
+      "scene": "scarred_sakura_aftermath",
+      "text": {
+        "zhs": "以后不准再瞒着我逞强，不准再拿自己和任何人比，更不准再随便把命往恶魔手里交。听见没有？",
+        "jpn": "これから先、二度と俺に隠れて無茶をするな。二度と自分を他の誰かと比べるな。ましてや自分の命を勝手に悪魔に差し出したりするな。分かったな？",
+        "eng": "From now on, never push yourself in secret behind my back again. Never compare yourself to anyone else. And never, ever hand your life over to a demon again. Do you hear me?"
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch05_109",
+      "speaker": "narrator",
+      "scene": "scarred_sakura_aftermath",
+      "text": {
+        "zhs": "温热的怀抱将冰冷的雨水尽数隔绝。长门僵了不到一秒，随后彻底卸下全身力气，用没有受伤的右手紧紧环住我的后背，把哭得通红的脸深埋进我颈窝里，泣不成声地点了点头。",
+        "jpn": "温かな腕の中が、冷たい雨をすべて遮ってくれた。長門は一秒も経たないうちに全身の力を完全に抜き、怪我をしていない右手で俺の背中を強く抱き返すと、泣き腫らした顔を俺の首筋に深く埋め、声にならない声を漏らしながら何度も頷いた。",
+        "eng": "The warmth of my embrace shut out every drop of freezing rain. Nagato went rigid for barely a second before letting all the tension melt out of her body, wrapping her uninjured right arm tight around my back and burying her tear-flushed face deep into the crook of my neck as she nodded through broken sobs."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch05_110",
+      "speaker": "nagato",
+      "scene": "scarred_sakura_aftermath",
+      "text": {
+        "zhs": "嗯……嗯……！我听见了……再也不敢了……对不起，指挥官……呜……对不起……",
+        "jpn": "うん……うんっ……！わかった……もう二度としない……ごめんなさい、指揮官……うぅっ……ごめんなさい……。",
+        "eng": "Mhm... mhm...! I promise... I won't ever do it again... I'm sorry, Commander... ughh... I'm so sorry..."
+      },
+      "expression": "sobbing",
+      "voice": "ch05_110.ogg",
+      "voice_style": "sobbing",
+      "voice_reference": "vulnerable",
+      "caption": "幼さのある澄んだ少女の声。強がりが崩れ、涙をこらえきれず声を震わせながら切なく泣きじゃくる。",
+      "voice_text": "うん……うんっ……！わかった……もう二度としない……ごめんなさい、指揮官……うぅっ……ごめんなさい……。",
+      "voice_seconds": 14.432
+    },
+    {
+      "id": "ch05_111",
+      "speaker": "narrator",
+      "scene": "scarred_sakura_aftermath",
+      "text": {
+        "zhs": "这一抱仿佛耗尽了所有的力气，却又填满了过去无数个孤独日夜里空荡荡的缺口。",
+        "jpn": "その抱擁は、ありったけの体力を奪い去るほど強かったが、同時にこれまで幾千もの孤独な夜にぽっかりと空いていた心の隙間を余すところなく満たしてくれた。",
+        "eng": "That embrace seemed to drain every last drop of strength from us both—yet at the same time, it filled the hollow ache left behind by countless lonely nights."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch05_112",
+      "speaker": "narrator",
+      "scene": "scarred_sakura_aftermath",
+      "text": {
+        "zhs": "耳边狂虐的雷声彻底停歇了。冰冷的瓢泼大雨渐渐收小，化作淅淅沥沥的细雨轻吻着平静下来的水面。",
+        "jpn": "耳元で荒れ狂っていた雷鳴は完全に鳴り止んだ。凍えるような土砂降りの雨もいつしか弱まり、静まり返った水面を優しく口づけるような細い慈雨へと変わっていた。",
+        "eng": "The raging thunder overhead had fallen completely silent. Even the biting downpour gradually softened into a gentle drizzle kissing the calm surface of the water."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch05_113",
+      "speaker": "narrator",
+      "scene": "scarred_sakura_dawn",
+      "text": {
+        "zhs": "铅灰色的厚重阴云从天穹正中缓缓裂开一道缝隙。一束柔和温暖的破晓金光穿透薄雾，轻轻洒在焦黑神木与倒映着天光的静谧水潭上。",
+        "jpn": "鉛色の厚い雲が天の真ん中からゆっくりと裂け始める。柔らかな温もりを帯びた夜明けの金光が薄霧を貫き、黒焦げの神木と天の光を映す静謐な水潭へとそっと降り注いだ。",
+        "eng": "Thick leaden clouds parted slowly down the center of the sky. A warm shaft of golden dawn pierced the mist, falling gently over the scarred Sacred Sakura and the tranquil pool mirroring the morning light."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch05_114",
+      "speaker": "narrator",
+      "scene": "scarred_sakura_dawn",
+      "text": {
+        "zhs": "我先小心翼翼撕开干净的急救纱布，替长门把被黑炎烫伤的左手掌轻轻上药包扎好。她红着眼圈一动不动地任我牵着，偶尔还止不住轻轻抽搭一下鼻子，哪还有半点半小时前毁天灭地的黑炎气势。",
+        "jpn": "俺はまず清潔な救急包帯を丁寧に裂き、黒炎で火傷した長門の左の掌に薬を塗って優しく巻き直してやった。彼女は目元を赤くしたまま大人しく俺に手を預け、時折まだ小さく鼻を啜るだけで、つい三十分前まで天を焼くかのごとく黒炎を纏っていた面影はどこにもなかった。",
+        "eng": "First, I carefully tore open clean bandages, applied salve to Nagato's burned left palm, and wrapped it gently. Red-eyed and docile, she let me tend her hand without moving, only giving a tiny sniffle now and then—nothing left of the girl who had wielded world-scourging black flames half an hour ago."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch05_115",
+      "speaker": "commander",
+      "scene": "scarred_sakura_dawn",
+      "text": {
+        "zhs": "好了，等回到港区我再让明石和女灶神帮你彻底消掉疤痕。不过在走出这座塔之前——还有一件天大的误会，我现在就得给你解开。",
+        "jpn": "よし、母港へ帰ったら明石とヴェスタルに頼んで傷痕も綺麗に治してもらおう。だがこの塔を出る前に――どうしても今ここで解いておかねばならない、途方もない誤解が一つある。",
+        "eng": "There. Once we're back at Home Port, I'll have Akashi and Vestal heal it completely without leaving a scar. Before we step out of this Spire, though—there's one massive misunderstanding I have to clear up right here and now."
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch05_116",
+      "speaker": "nagato",
+      "scene": "scarred_sakura_dawn",
+      "text": {
+        "zhs": "误、误会……？指的莫非是……方才我胡言乱语说的那个……",
+        "jpn": "ご、誤解……？まさか、さっき私が口走った、あの……。",
+        "eng": "M-misunderstanding...? You can't mean... what I blurted out just now, that..."
+      },
+      "expression": "shy",
+      "voice": "ch05_116.ogg",
+      "voice_style": "uneasy",
+      "voice_reference": "default",
+      "caption": "幼さのある澄んだ少女の声。胸の奥の動揺や不安をこらえながら、少し小さく控えめに話す。",
+      "voice_text": "ご、誤解……？まさか、さっき私が口走った、あの……。",
+      "voice_seconds": 7.44
+    },
+    {
+      "id": "ch05_117",
+      "speaker": "narrator",
+      "scene": "scarred_sakura_dawn",
+      "text": {
+        "zhs": "她一想起刚才在暴雨里大吼出「你怀里白盒子装着别人」的丢人场面，哭红的脸颊瞬间又涨起一阵羞窘的绯红，两只湿漉漉的狐耳恨不得当场叠起来藏进头发里。",
+        "jpn": "豪雨の中で「胸の白い箱に別の誰かのものを入れている」などと思い切り叫んでしまった恥ずかしい場面を思い出したのだろう。泣き腫らしたばかりの頬がたちまち羞恥の朱に染まり、濡れた狐耳も今すぐ髪の中に折り畳んで隠してしまいたそうにぴくぴくと震えた。",
+        "eng": "The moment she remembered screaming about \"that white box for someone else\" in the middle of the storm, her tear-stained cheeks flushed bright scarlet, and her damp fox ears twitched as if wishing they could fold up and vanish into her hair."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch05_118",
+      "speaker": "commander",
+      "scene": "scarred_sakura_dawn",
+      "text": {
+        "zhs": "没错，就是你念叨了整整三天的左胸内袋。本来我想忍到回到重樱樱花树下再拿出来的——可再藏下去，某只爱胡思乱想的小狐狸怕是要急得把整座高塔都拆了。",
+        "jpn": "その通り、お前が丸三日も気にしていた左胸の内ポケットのことだ。本当は重桜の桜並木の下へ帰ってから渡すつもりで我慢していたんだが――これ以上隠していたら、考えすぎの小さな狐が塔ごとひっくり返しかねないからな。",
+        "eng": "Yes, that exact left breast pocket you've been fretting over for three whole days. I'd meant to hold out until we were back beneath the cherry trees of the Sakura Empire—but if I keep hiding it any longer, a certain overthinking little fox might tear the whole Spire down."
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch05_119",
+      "speaker": "narrator",
+      "scene": "scarred_sakura_dawn",
+      "text": {
+        "zhs": "我解开湿透的军装扣子，从最贴近心脏的左胸内袋里，郑重取出了那个用两层棉布手帕细心包裹着、历经坠塔、血战、黑炎与暴雨依然干爽无损的白色丝绒方盒。",
+        "jpn": "俺は濡れた軍服のボタンを外し、心臓に最も近い左胸の内ポケットから、二重の木綿のハンカチで大事に包まれた――塔への落下も、血戦も、黒炎も、豪雨も潜り抜けてなお汚れ一つない――純白のベルベットの小箱を恭しく取り出した。",
+        "eng": "Unbuttoning my damp coat, I reached into the left breast pocket closest to my heart and solemnly drew out a bundle wrapped in two layers of cotton handkerchief—having survived our fall into the Spire, bloody battles, black flames, and torrential rain completely unscathed—revealing an immaculate white velvet box."
+      },
+      "expression": "normal",
+      "portrait": true,
+      "oath_stage": "ringbox_closed"
+    },
+    {
+      "id": "ch05_120",
+      "speaker": "narrator",
+      "scene": "scarred_sakura_dawn",
+      "text": {
+        "zhs": "长门呼吸一瞬间停住了。她睁大湿润清澈的金色瞳孔，一眨不眨地盯着我掌心里那只精致素雅的白色方盒，喉咙仿佛被什么堵住般发不出声音。",
+        "jpn": "長門の呼吸が一瞬で止まった。涙に潤んだ澄んだ金色の瞳をいっぱいに見開き、俺の掌に乗る上品で清らかな白い小箱を瞬きもせず見つめたまま、喉が詰まったように声が出せなくなっている。",
+        "eng": "Nagato's breath caught in an instant. Her clear, tear-washed golden eyes went wide, staring unblinkingly at the delicate white box resting in my palm as though the words had lodged in her throat."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch05_121",
+      "speaker": "commander",
+      "scene": "scarred_sakura_dawn",
+      "text": {
+        "zhs": "进塔前的那个黄昏，我在港区樱林石阶上就说过——巡查结束后，有一样东西想亲手交给你。",
+        "jpn": "塔に落ちる直前のあの夕暮れ、母港の桜林の石段で言っただろう――見回りが終わったら、お前に直接手渡したいものがある、と。",
+        "eng": "That twilight just before we fell into the Spire, on the stone steps of the port's cherry grove, I told you—once patrol ended, there was something I wanted to give you with my own hands."
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch05_122",
+      "speaker": "narrator",
+      "scene": "scarred_sakura_dawn",
+      "text": {
+        "zhs": "当着她的面，我缓缓揭开手帕，轻轻弹开了白色丝绒盒的搭扣。",
+        "jpn": "彼女の前で、俺はゆっくりとハンカチを解き、白いベルベットの小箱の留め金をそっと弾いた。",
+        "eng": "Right before her eyes, I slowly unwrapped the handkerchief and gently clicked open the clasp of the white velvet box."
+      },
+      "expression": "normal",
+      "portrait": true,
+      "effect": "flash",
+      "oath_stage": "ringbox_open"
+    },
+    {
+      "id": "ch05_123",
+      "speaker": "narrator",
+      "scene": "scarred_sakura_dawn",
+      "text": {
+        "zhs": "破晓晨光恰好落在丝绒衬垫正中——一枚雕着极细金樱花纹、澄澈温润得仿佛盛着一捧春光的誓约之戒，正静静躺在盒中，折射出耀眼夺目的微光！",
+        "jpn": "夜明けの朝日が、ベルベットの中敷きのちょうど真ん中を照らし出す――繊細な金の桜紋が刻まれ、一掬いの春光を閉じ込めたように澄み渡る「ケッコンの指輪」が箱の中で静かに佇み、眩いばかりの煌めきを放っていた！",
+        "eng": "Dawn sunlight fell squarely across the center of the velvet cushion—where an Oath Ring engraved with delicate golden sakura filigree, luminous as a cupped handful of spring sunshine, rested in quiet splendor, catching the light in a breathtaking shimmer!"
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch05_124",
+      "speaker": "nagato",
+      "scene": "scarred_sakura_dawn",
+      "text": {
+        "zhs": "……欸……？！这、这是……誓约之戒……？！",
+        "jpn": "……えっ……！？こ、これは……ケッコンの指輪……！？",
+        "eng": "...Eh...?! Th-this is... an Oath Ring...?!"
+      },
+      "expression": "surprised",
+      "voice": "ch05_124.ogg",
+      "voice_style": "surprised",
+      "voice_reference": "default",
+      "caption": "幼さのある澄んだ少女の声。予想外の事態に短く息を呑んで驚き、胸を高鳴らせる。",
+      "voice_text": "……えっ……！？こ、これは……ケッコンの指輪……！？",
+      "voice_seconds": 4.738
+    },
+    {
+      "id": "ch05_125",
+      "speaker": "nagato",
+      "scene": "scarred_sakura_dawn",
+      "text": {
+        "zhs": "从坠塔那天起……你拼命护在心口、连替我挡刀吐血时都没松手的那个盒子……里面装的、从头到尾都是……给我的……？！",
+        "jpn": "塔へ落ちたあの日から……あなたが胸元で必死に守り続けていた小箱の中身は……最初からずっと……私に贈るためのものだったのか……！？",
+        "eng": "From the very day we fell into the Spire... the box you guarded so desperately against your heart... was meant for me... from the very beginning...?!"
+      },
+      "expression": "surprised",
+      "voice": "ch05_125.ogg",
+      "voice_style": "shy",
+      "voice_reference": "default",
+      "caption": "幼さのある澄んだ少女の声。古風な威厳を保とうとしながらも照れて少し声色が柔らかくなる。自然で可愛らしく。",
+      "voice_text": "塔へ落ちたあの日から……あなたが胸元で必死に守り続けていた小箱の中身は……最初からずっと……私に贈るためのものだったのか……！？",
+      "voice_seconds": 14.557
+    },
+    {
+      "id": "ch05_126",
+      "speaker": "commander",
+      "scene": "scarred_sakura_dawn",
+      "text": {
+        "zhs": "除了你，还能有谁？",
+        "jpn": "お前以外に、誰がいるというんだ？",
+        "eng": "Who else in the world could it ever be for?"
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch05_127",
+      "speaker": "commander",
+      "scene": "scarred_sakura_dawn",
+      "text": {
+        "zhs": "长门，你刚才问我，如果你不再是最强的旗舰，如果卸下舰装后只剩下普通的你，我还会不会需要你。现在我把答案原原本本告诉你——",
+        "jpn": "長門、お前はさっき俺に聞いたな。もし最強の旗艦ではなくなったら、艤装を下ろしてただの自分に戻ったら、俺はまだお前を必要としてくれるのかと。今、その答えをはっきりと伝えておこう――",
+        "eng": "Nagato, a moment ago you asked me whether I would still need you if you were no longer the strongest flagship—if you set down your rigging and were just yourself. Let me give you the honest answer right here—"
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch05_128",
+      "speaker": "commander",
+      "scene": "scarred_sakura_dawn",
+      "text": {
+        "zhs": "我爱的从来不是高高在上、让所有人只敢敬畏不敢靠近的「重樱神子雕像」。我喜欢的，是明明自己也紧张得要命、却还是第一时间挡在我前面按一下右鬓金簪的长门；",
+        "jpn": "俺が愛しているのは、雲の上で皆に畏れられ、誰も近づけない「重桜の神子の彫像」なんかじゃない。俺が好きなのは、自分だって緊張で胸がいっぱいなはずなのに、真っ先に俺の前に飛び出して右鬢の金簪を確かめる長門だ。",
+        "eng": "I never fell in love with some untouchable statue of the Guardian Fox set high above everyone in fear and awe. The one I love is the Nagato who steps straight in front of me and touches the golden hairpin at her right temple even when she's every bit as nervous herself;"
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch05_129",
+      "speaker": "commander",
+      "scene": "scarred_sakura_dawn",
+      "text": {
+        "zhs": "是营火旁为了替我试毒烫得咬到舌头、红着脸求我别告诉陆奥的长门；是歪歪扭扭替我折纸垂御守、又在《舰队名册》上气急败坏把自己签给我的长门；更是哪怕被恶魔锁住身躯，也宁可烧伤自己双手、绝不让我受半分伤害的你。",
+        "jpn": "焚き火の傍らで俺のために毒見をして舌を火傷し、顔を真っ赤にして陸奥には内緒だと頼んでくる長門であり、不器用な指先で紙垂の御守を折り、「連合艦隊名簿」に慌てふためいて自分の身を俺へ預けてしまった長門であり――そして何より、悪魔に身を縛られようと、己の両手を焼き爛らせても俺に傷一つ負わせまいとしてくれた、お前自身なんだ。",
+        "eng": "the Nagato who burned her tongue tasting food for poison by the campfire and begged me blushing not to tell Mutsu; the Nagato who folded a crooked Shide Omamori and flusteredly signed herself over to me in the Combined Fleet Register; and above all, you—who even bound in demonic chains chose to scorch your own hands rather than let me suffer a scratch."
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch05_130",
+      "speaker": "commander",
+      "scene": "scarred_sakura_dawn",
+      "text": {
+        "zhs": "晨风轻拂过平静的水面，我托起装着誓约之戒的丝绒盒，无比认真地望着眼眶再度湿润的她。",
+        "jpn": "朝の微風が穏やかな水面を撫でていく。俺はケッコンの指輪を収めた白い小箱を両手で捧げ持ち、再び涙で潤み始めた彼女の瞳を真っ直ぐに見つめた。",
+        "eng": "A gentle morning breeze brushed across the calm pool. Lifting the velvet box holding the Oath Ring, I looked earnestly into her eyes, shimmering with fresh tears once more."
+      },
+      "expression": "normal",
+      "choices": [
+        {
+          "zhs": "「不用再被所有人畏惧了，长门。从今往后，只做我一个人的珍宝，好不好？」",
+          "jpn": "「もう誰からも畏れられる必要なんてないんだ、長門。これからは、俺だけの大切な宝物になってくれないか？」",
+          "eng": "\"You don't ever have to be feared by anyone again, Nagato. From now on, won't you be my one and only treasure?\""
+        },
+        {
+          "zhs": "「我不要你一个人扛起全世界。我想牵着你的手，作为平等的伴侣，一起走完往后余生的每一程。」",
+          "jpn": "「お前に一人で世界を背負わせたりしない。対等な伴侶として手を取り合い、これからの人生のすべてを一緒に歩んでいきたいんだ。」",
+          "eng": "\"I don't want you carrying the whole world alone. I want to hold your hand as equals, as partners, and walk every step of the rest of our lives together.\""
+        }
+      ]
+    },
+    {
+      "id": "ch05_131",
+      "speaker": "narrator",
+      "scene": "scarred_sakura_dawn",
+      "text": {
+        "zhs": "长门怔怔地望着我，又低下头凝视着丝绒盒里熠熠生辉的指环。",
+        "jpn": "長門は呆然と俺を見つめ、それから視線を落として、ベルベットの箱の中で燦然と輝く指輪をじっと見つめた。",
+        "eng": "Nagato stared at me in a daze, then lowered her gaze to the ring gleaming softly inside the velvet box."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch05_132",
+      "speaker": "narrator",
+      "scene": "scarred_sakura_dawn",
+      "text": {
+        "zhs": "压在她心底多年的孤独、自交出旗舰之位起的微酸空落、坠入高塔以来的倔强与恐惧——在这一刻，终于被清晨最温暖的光彻底融解成了满满的滚烫酸甜！",
+        "jpn": "長い年月の間彼女の胸の奥に積み重なっていた孤独も、旗艦を譲ったあの日からの微かな寂しさも、塔へ落ちてからの強がりと恐怖も――すべてがこの瞬間、夜明けの最も柔らかな光によって溶かされ、胸いっぱいの熱く甘酸っぱい想いへと変わっていった！",
+        "eng": "The years of solitude weighed down in her chest, the bittersweet ache since stepping down as flagship, all the stubbornness and terror since falling into the Spire—everything melted under that tender dawn light into an overwhelming, bittersweet warmth!"
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch05_133",
+      "speaker": "narrator",
+      "scene": "scarred_sakura_dawn",
+      "text": {
+        "zhs": "她的眼泪又落了下来，可这一次，唇角却控制不住地扬起了一抹明媚得令人移不开眼的笑容！",
+        "jpn": "彼女の頬を再び涙が伝い落ちた。だが今度は、その口元から、目を奪われるほど晴れやかで眩しい笑顔が抑えきれないように綻んでいた！",
+        "eng": "Tears spilled down her cheeks once again—yet this time, her lips curved uncontrollably into a smile so radiant it stole the breath away!"
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch05_134",
+      "speaker": "nagato",
+      "scene": "scarred_sakura_dawn",
+      "text": {
+        "zhs": "……要被一个人视作珍宝……就足够了吗……？",
+        "jpn": "……たった一人の大切な宝物になるだけで、いいのだな……？",
+        "eng": "...Is being just one person's cherished treasure... truly enough...?"
+      },
+      "expression": "sobbing",
+      "voice": "ch05_134.ogg",
+      "voice_style": "sobbing",
+      "voice_reference": "vulnerable",
+      "caption": "幼さのある澄んだ少女の声。強がりが崩れ、涙をこらえきれず声を震わせながら切なく泣きじゃくる。",
+      "voice_text": "……たった一人の大切な宝物になるだけで、いいのだな……？",
+      "voice_seconds": 7.19
+    },
+    {
+      "id": "ch05_135",
+      "speaker": "nagato",
+      "scene": "scarred_sakura_dawn",
+      "text": {
+        "zhs": "呜……是汝硬把吾从孤寂的神木里拉出来的，也是汝把吾从恶魔手里抢回来的，汝可得对吾负起全部责任才行……！",
+        "jpn": "うぅ……余を寂しい神木から無理やり引っ張り出したのも、悪魔の手から奪い返したのもお主だ。ちゃんと責任を取ってもらうからな……！",
+        "eng": "Nghh... You're the one who dragged me out from beneath that lonely Sacred Sakura, and the one who tore me back from a demon's grasp. You'd better take full responsibility for me...!"
+      },
+      "expression": "shy",
+      "voice": "ch05_135.ogg",
+      "voice_style": "shy",
+      "voice_reference": "default",
+      "caption": "幼さのある澄んだ少女の声。古風な威厳を保とうとしながらも照れて少し声色が柔らかくなる。自然で可愛らしく。",
+      "voice_text": "うぅ……よを寂しいしんぼくから無理やり引っ張り出したのも、悪魔の手から奪い返したのもおぬしだ。ちゃんと責任を取ってもらうからな……！",
+      "voice_seconds": 15.341
+    },
+    {
+      "id": "ch05_136",
+      "speaker": "nagato",
+      "scene": "scarred_sakura_dawn",
+      "text": {
+        "zhs": "所以……那个，就是说……我、吾命令汝——从今日起，永远将吾视作汝唯一的宝物！！……不、不行吗？",
+        "jpn": "だから……その、つまり……わ、余はお主に命じる――今日よりずっと、余をお主の宝物として大切にするのだ！！……だ、だめか？",
+        "eng": "So... well, what I mean is... I—I command you—from this day onward, cherish me forever as your one and only treasure!! ...I-is that alright?"
+      },
+      "expression": "smile",
+      "voice": "ch05_136.ogg",
+      "voice_style": "oath_joy",
+      "voice_reference": "default",
+      "caption": "幼さのある澄んだ少女の声。満ち足りた幸福と深い愛情を込め、穏やかに微笑みながら凛として語りかける。",
+      "voice_text": "だから……その、つまり……わ、よはおぬしに命じる、今日よりずっと、よをおぬしの宝物として大切にするのだ！！……だ、だめか？",
+      "voice_seconds": 18.216
+    },
+    {
+      "id": "ch05_137",
+      "speaker": "commander",
+      "scene": "scarred_sakura_dawn",
+      "text": {
+        "zhs": "遵命，我的旗舰大人。绝无二言。",
+        "jpn": "仰せのままに、我が旗艦殿。二言は決してない。",
+        "eng": "Your command is law, my Flagship. Never a second word."
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch05_138",
+      "speaker": "commander",
+      "scene": "scarred_sakura_dawn",
+      "text": {
+        "zhs": "这里没有重樱本殿的雅乐，也没有陆奥撒下的祝花。但我已经不想再多等哪怕一秒了——长门，你愿意就在这里收下这枚誓约之戒，成为我的伴侣吗？",
+        "jpn": "ここには重桜本殿の雅楽もなければ、陸奥が撒く祝いの花もない。それでも、もう一秒たりとも待ちたくはない――長門、今この場でこのケッコンの指輪を受け取り、俺の伴侶になってくれるか？",
+        "eng": "There's no ceremonial music from the main shrine here, and no Mutsu tossing celebratory petals. Even so, I don't want to wait another second—Nagato, will you accept this Oath Ring right here and become my partner?"
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch05_139",
+      "speaker": "narrator",
+      "scene": "scarred_sakura_dawn",
+      "text": {
+        "zhs": "没有半分犹豫。长门用力擦去脸颊上的泪水，昂起小脸，金色的眼眸里盛满了前所未有的璀璨星河，重重地点了点头！",
+        "jpn": "一分の迷いもなかった。長門は頬の涙を力強く拭うと、顔をきりっと上げ、これまでにないほど眩い星の海を宿した金色の瞳で、何度も力強く頷いた！",
+        "eng": "Not a shred of hesitation. Brushing the tears from her cheeks, Nagato lifted her face, golden eyes brimming with a sea of stars brighter than ever before, and nodded firmly!"
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch05_140",
+      "speaker": "nagato",
+      "scene": "scarred_sakura_dawn",
+      "text": {
+        "zhs": "嗯！！我愿意——吾无比欢喜地接受汝的誓约，指挥官！！",
+        "jpn": "うむっ！！喜んで――余は喜んで、お主の誓いを受け入れよう、指揮官っ！！",
+        "eng": "Mhm!! Gladly—I gladly accept your vow, Commander!!"
+      },
+      "expression": "smile",
+      "voice": "ch05_140.ogg",
+      "voice_style": "oath_joy",
+      "voice_reference": "default",
+      "caption": "幼さのある澄んだ少女の声。満ち足りた幸福と深い愛情を込め、穏やかに微笑みながら凛として語りかける。",
+      "voice_text": "うむっ！！喜んで、よは喜んで、おぬしの誓いを受け入れよう、指揮官っ！！",
+      "oath_stage": "clear_ringbox",
+      "voice_seconds": 10.496
+    },
+    {
+      "id": "ch05_141",
+      "speaker": "narrator",
+      "scene": "oath_ceremony_sakura_pre",
+      "text": {
+        "zhs": "就在她笑着应诺的刹那，奇迹降临在这座无海的高塔之中！",
+        "jpn": "彼女が微笑みながら応じたその瞬間、海のないこの塔の中に、真なる奇跡が舞い降りた！",
+        "eng": "The instant she smiled and gave her answer, a miracle descended upon this sea-less Spire!"
+      },
+      "expression": "normal",
+      "portrait": false,
+      "effect": "flash",
+      "oath_stage": "sakura_miracle"
+    },
+    {
+      "id": "ch05_142",
+      "speaker": "narrator",
+      "scene": "oath_ceremony_sakura_pre",
+      "text": {
+        "zhs": "一圈温暖圣洁的纯白神光自丝绒盒与两人交叠的掌心同时荡漾开来！",
+        "jpn": "温かく聖なる純白の神光が、ベルベットの小箱と重なり合った二人の掌から同時に波紋となって広がっていく！",
+        "eng": "Rings of warm, hallowed white light rippled outward all at once from the velvet box and our joined palms!"
+      },
+      "expression": "normal",
+      "portrait": false
+    },
+    {
+      "id": "ch05_143",
+      "speaker": "narrator",
+      "scene": "oath_ceremony_sakura_pre",
+      "text": {
+        "zhs": "身后那棵曾被雷火焚得焦黑开裂的巨型枯木，竟在清澈晨风中发出一阵轻柔嗡鸣——干枯焦裂的树皮纷纷剥落化作金尘，无数饱满莹白的花苞沿着参天巨枝瞬息绽放！！",
+        "jpn": "背後に聳えていた、雷火に焼かれ黒く裂けていた巨大な枯木が、清らかな朝風の中で柔らかな鳴動を響かせた――乾き焦げた樹皮が金色の塵となって剥がれ落ちると同時に、無数の艶やかな白い蕾が天を衝く巨枝の隅々まで瞬く間に咲き誇ったのだ！！",
+        "eng": "Behind us, the towering dead tree charred and split by lightning hummed softly in the crisp morning breeze—burnt bark flaking away into golden dust as countless luminous white buds burst into bloom along every bough in the blink of an eye!!"
+      },
+      "expression": "normal",
+      "portrait": false,
+      "effect": "flash"
+    },
+    {
+      "id": "ch05_144",
+      "speaker": "narrator",
+      "scene": "oath_ceremony_sakura_pre",
+      "text": {
+        "zhs": "不过眨眼之间，原本阴森压抑的雷雨战场化作了盛大无双的纯白樱海！成千上万片皎洁如雪的樱花瓣乘着温暖朝霞漫天飘落，在水镜般清澈的潭面上荡开一圈圈淡金涟漪。",
+        "jpn": "瞬く間に、陰鬱で重苦しかった雷雨の戦場は、世にも壮麗な純白の桜海へと姿を変えた！雪のように清らかな何万もの桜の花びらが温かい朝焼けに乗って空いっぱいに舞い降り、水鏡のように澄んだ水面に淡い金色の波紋を幾重にも描き出す。",
+        "eng": "In a single breath, that grim, storm-scarred battlefield transformed into a breathtaking sea of pure white sakura! Tens of thousands of snow-white petals drifted across the warm sunrise, painting delicate golden ripples across the mirror-still water."
+      },
+      "expression": "normal",
+      "portrait": false,
+      "oath_stage": "sakura_petals"
+    },
+    {
+      "id": "ch05_145",
+      "speaker": "narrator",
+      "scene": "oath_ceremony_sakura_pre",
+      "text": {
+        "zhs": "清脆澄澈的神乐铃声与悠远庄严的晨钟跨越层层云海隐隐传来，仿佛连遥远港区的重樱神木，都在此刻隔着万千时空为这场誓约降下了最温柔的祝福。",
+        "jpn": "澄み渡る神楽鈴の響きと悠遠で厳かな明けの鐘の音が幾重もの雲海を越えて仄かに響き渡り、まるで遥か母港の重桜の神木までもが、千万の時空を隔ててこの誓いに最も優しい祝福を授けているかのようだった。",
+        "eng": "The crisp chime of kagura bells and the distant, solemn toll of morning temple bells echoed faintly through banks of cloud—as though even the Sacred Sakura far away at Home Port were sending its gentlest blessing across time and space for this oath."
+      },
+      "expression": "normal",
+      "portrait": false
+    },
+    {
+      "id": "ch05_146",
+      "speaker": "narrator",
+      "scene": "oath_ceremony_sakura",
+      "text": {
+        "zhs": "圣洁的樱光轻柔包裹住眼前的少女。浸湿受损的红白战装在流光中悄然褪去，取而代之的，是一袭如初雪般纯洁华美、缀着雅致金纹与绯红绳结的重樱白无垢花嫁礼装——「御狐的白装束」！",
+        "jpn": "聖なる桜の光が目の前の少女をそっと包み込む。濡れて傷んでいた紅白の巫女戦装束が光の粒となって解け落ち、代わりに現れたのは、初雪のように清純で華麗な、雅やかな金紋と緋色の組み紐をあしらった重桜の白無垢の花嫁衣装――「御狐の白装束」だった！",
+        "eng": "Sacred sakura light wrapped softly around the girl before me. Her drenched, tattered crimson-and-white battle vestments dissolved into motes of light, giving way to snow-pure Sakura Empire white shiromuku bridal attire adorned with refined gold embroidery and vermilion cords—the Great Fox's White Gown!"
+      },
+      "expression": "normal",
+      "portrait": true,
+      "effect": "flash"
+    },
+    {
+      "id": "ch05_147",
+      "speaker": "narrator",
+      "scene": "oath_ceremony_sakura",
+      "text": {
+        "zhs": "她立在纷飞的白樱雪中，漆黑长发垂落白衣肩头，标志性的金色花饰在朝霞下熠熠生辉，连两只黑狐耳都在柔和圣光里轻轻一颤，美得令人屏住呼吸。",
+        "jpn": "舞い散る白桜の吹雪の中に佇む彼女は、艶やかな黒髪を白無垢の肩に垂らし、お馴染みの黄金の花飾りを朝日に煌めかせ、二本の黒い狐耳さえも柔らかな聖光の中で愛らしくぴくりと震わせており――息を呑むほど美しい姿だった。",
+        "eng": "Standing amidst the flurry of white sakura petals, dark hair cascading over ivory shoulders, her signature golden floral hairpins gleaming in the morning sun and even her twin black fox ears quivering faintly in the hallowed glow—she was so stunning it took my breath away."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch05_148",
+      "speaker": "nagato",
+      "scene": "oath_ceremony_sakura",
+      "text": {
+        "zhs": "啊……神木重新绽放了……连这身白无垢也……指挥官，这就是……只属于你我二人的奇迹吗？",
+        "jpn": "あっ……神木が再び咲き誇って……この白無垢まで……指揮官、これが……余とお主だけの奇跡なのだな？",
+        "eng": "Ah... the Sacred Sakura has bloomed anew... and even this white shiromuku... Commander, is this... a miracle meant only for you and me?"
+      },
+      "expression": "surprised",
+      "voice": "ch05_148.ogg",
+      "voice_style": "shy",
+      "voice_reference": "default",
+      "caption": "幼さのある澄んだ少女の声。古風な威厳を保とうとしながらも照れて少し声色が柔らかくなる。自然で可愛らしく。",
+      "voice_text": "あっ……しんぼくが再び咲き誇って……このしろむくまで……指揮官、これが……よとおぬしだけの奇跡なのだな？",
+      "voice_seconds": 15.804
+    },
+    {
+      "id": "ch05_149",
+      "speaker": "commander",
+      "scene": "oath_ceremony_sakura",
+      "text": {
+        "zhs": "真美啊，长门。比我在港区樱林里想象过的还要耀眼十倍。",
+        "jpn": "本当に綺麗だ、長門。母港の桜林で俺が思い描いていたよりも、十倍は眩しい。",
+        "eng": "You're breathtaking, Nagato. Ten times more radiant than I ever imagined back in the cherry grove at Home Port."
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch05_150",
+      "speaker": "nagato",
+      "scene": "oath_ceremony_sakura",
+      "text": {
+        "zhs": "唔……明明方才还那么凶地吼过吾，现在又说这种让人害羞的话……真是拿汝没办法。",
+        "jpn": "むぅ……さっきあんなに強く叱ったくせに、今度はそんな照れくさいことを……本当に敵わぬな、お主には。",
+        "eng": "Mmph... After scolding me so fiercely a moment ago, now you say something so embarrassing... I truly am no match for you."
+      },
+      "expression": "shy",
+      "voice": "ch05_150.ogg",
+      "voice_style": "shy",
+      "voice_reference": "default",
+      "caption": "幼さのある澄んだ少女の声。古風な威厳を保とうとしながらも照れて少し声色が柔らかくなる。自然で可愛らしく。",
+      "voice_text": "むぅ……さっきあんなに強く叱ったくせに、今度はそんな照れくさいことを……本当にかなわぬな、おぬしには。",
+      "voice_seconds": 13.099
+    },
+    {
+      "id": "ch05_151",
+      "speaker": "narrator",
+      "scene": "oath_ceremony_sakura",
+      "text": {
+        "zhs": "一卷由纯白光纹与重樱徽记织成的《誓约之书》在两人之间静静舒展。这一次，纸上没有恶魔冷酷的交易条款，也没有任何索取与束缚——只有两行等待彼此亲笔写下未来的空白名栏。",
+        "jpn": "純白の光紋と重桜の紋章が織りなす一巻の「誓約の書」が二人の間に静かに広がる。今度の紙面には悪魔の冷酷な取引条項も、いかなる搾取も束縛もない――あるのはただ、互いに自らの筆で未来を記すための二つの空白の署名欄だけだった。",
+        "eng": "An Oath Certificate woven of pure white light and Sakura Empire crests unfurled quietly between us. This time, the parchment held no cold demonic clauses, no extortion, and no chains—only two blank lines waiting for our own hands to write the future together."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch05_152",
+      "speaker": "commander",
+      "scene": "oath_ceremony_sakura",
+      "text": {
+        "zhs": "把左手借给我吧，长门。这次，我绝对不会弄疼你的伤处。",
+        "jpn": "左手を貸してくれるか、長門。今度は絶対に傷を痛めたりはしない。",
+        "eng": "Will you give me your left hand, Nagato? I promise I won't hurt your bandage this time."
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch05_153",
+      "speaker": "narrator",
+      "scene": "oath_ceremony_sakura",
+      "text": {
+        "zhs": "长门轻轻呼出一口气，将缠着洁白纱布的左手郑重抬起，缓缓放进我的掌心。",
+        "jpn": "長門は小さく息を吐き、真っ白な包帯を巻いた左手を恭しく差し出して、ゆっくりと俺の掌へと預けた。",
+        "eng": "Nagato let out a soft breath and solemnly lifted her neatly bandaged left hand, placing it gently into my palm."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch05_154",
+      "speaker": "narrator",
+      "scene": "oath_ceremony_sakura",
+      "text": {
+        "zhs": "她的指尖还有一点点紧张的微凉，却再没有半分退缩与迷茫。",
+        "jpn": "その指先はまだ緊張からかほんの少し冷たかったが、もはや微塵の後退も迷いもなかった。",
+        "eng": "Her fingertips were still a touch cool from nerves, yet there was no longer an ounce of hesitation or doubt."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch05_155",
+      "speaker": "nagato",
+      "scene": "oath_ceremony_sakura",
+      "text": {
+        "zhs": "……好奇怪。面对千军万马时吾都不曾手抖，可此刻把手交给汝，心却跳得快要从胸口跃出来了……",
+        "jpn": "……不思議なものだな。万の敵を前にしても震えなかったというのに、今お主に手を預けただけで、胸の鼓動が止まらぬ……。",
+        "eng": "...How strange. I never trembled before ten thousand foes, yet merely placing my hand in yours now has my heart racing without end..."
+      },
+      "expression": "shy",
+      "voice": "ch05_155.ogg",
+      "voice_style": "shy",
+      "voice_reference": "default",
+      "caption": "幼さのある澄んだ少女の声。古風な威厳を保とうとしながらも照れて少し声色が柔らかくなる。自然で可愛らしく。",
+      "voice_text": "……不思議なものだな。まんのてきを前にしても震えなかったというのに、今おぬしに手を預けただけで、胸のこどうが止まらぬ……。",
+      "voice_seconds": 14.637
+    },
+    {
+      "id": "ch05_156",
+      "speaker": "commander",
+      "scene": "oath_ceremony_sakura",
+      "text": {
+        "zhs": "正好，我也是。那我们就一起深呼吸——准备好了吗？",
+        "jpn": "奇遇だな、俺も同じだよ。それじゃ一緒に深呼吸しようか――準備はいいか？",
+        "eng": "Funny—mine's doing the exact same thing. Let's take a deep breath together, then—ready?"
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch05_157",
+      "speaker": "nagato",
+      "scene": "oath_ceremony_sakura",
+      "text": {
+        "zhs": "嗯……请为吾戴上吧，指挥官。",
+        "jpn": "うむ……頼むぞ、指揮官。",
+        "eng": "Mhm... I'm ready, Commander."
+      },
+      "expression": "smile",
+      "voice": "ch05_157.ogg",
+      "voice_style": "oath_joy",
+      "voice_reference": "default",
+      "caption": "幼さのある澄んだ少女の声。満ち足りた幸福と深い愛情を込め、穏やかに微笑みながら凛として語りかける。",
+      "voice_text": "うむ……頼むぞ、指揮官。",
+      "voice_seconds": 3.499
+    },
+    {
+      "id": "ch05_158",
+      "speaker": "narrator",
+      "scene": "oath_ceremony_sakura",
+      "text": {
+        "zhs": "我从丝绒盒中小心翼翼拈起那枚折射着破晓樱光的誓约之戒。满天飘落的纯白花瓣仿佛都在此刻放慢了流速，天地之间唯余彼此清澈的交汇视线。",
+        "jpn": "俺はベルベットの小箱から、夜明けの桜光を映して輝くケッコンの指輪をそっと摘み上げた。空を舞い落ちる純白の花びらさえもこの瞬間に流速を緩めたかのようで、天地の中にはただ清らかに交わる二人の視線だけが残された。",
+        "eng": "I delicately lifted the Oath Ring gleaming with dawn sakura light from the velvet box. Even the snow-white petals drifting through the air seemed to slow in that moment, leaving nothing in heaven or earth save our clear gazes meeting."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch05_159",
+      "speaker": "commander",
+      "scene": "oath_ceremony_sakura",
+      "text": {
+        "zhs": "在漫天白樱、破晓晨辉与悠扬的神乐铃声之中，我轻轻托起长门纤细的左手无名指。",
+        "jpn": "舞い散る白桜と夜明けの朝陽、そして悠揚たる神楽鈴の音色の中で、俺は長門の華奢な左手の薬指をそっと掬い上げた。",
+        "eng": "Amidst swirling white blossoms, golden dawn, and the lingering resonance of kagura bells, I gently cradled the slender ring finger of Nagato's left hand."
+      },
+      "expression": "normal",
+      "choices": [
+        {
+          "zhs": "缓缓将誓约之戒推入她的无名指指根，与她在《誓约之书》上共同落款。",
+          "jpn": "ケッコンの指輪を彼女の薬指の根元へとゆっくり押し込み、ともに「誓約の書」へ名を記す。",
+          "eng": "Gently slide the Oath Ring down to the base of her ring finger and sign the Oath Certificate together."
+        },
+        {
+          "zhs": "低头轻吻过她缠着纱布的手背，再将誓约之戒稳稳戴在她的无名指上。",
+          "jpn": "包帯を巻かれた彼女の手の甲にそっと口づけを落としてから、薬指へしっかりとケッコンの指輪を嵌める。",
+          "eng": "Bow to press a tender kiss to the back of her bandaged hand, then slip the Oath Ring steadily onto her ring finger."
+        }
+      ]
+    },
+    {
+      "id": "ch05_160",
+      "speaker": "narrator",
+      "scene": "oath_ceremony_sakura",
+      "text": {
+        "zhs": "温润闪耀的戒圈沿着无名指缓缓滑落，严丝合缝地稳稳停在了指根。",
+        "jpn": "温かく煌めく指輪が薬指を滑らかに滑り落ち、ぴたりと指の根元に収まった。",
+        "eng": "The warm, gleaming band slid smoothly down her ring finger and settled into a perfect fit at its base."
+      },
+      "expression": "normal",
+      "portrait": false,
+      "effect": "flash",
+      "oath_stage": "ring_wear_interactive"
+    },
+    {
+      "id": "ch05_161",
+      "speaker": "narrator",
+      "scene": "oath_ceremony_sakura",
+      "text": {
+        "zhs": "戒圈落定的刹那，清越宏亮的神社大钟轰然鸣响！无穷无尽的纯白樱花与金色光尘自两人交握的指尖向四面八方轰然盛放，虚空中的《誓约之书》随之一笔一划刻下金辉璀璨的两个名字，与我胸口那本《联合舰队名册》遥相呼应，永不磨灭！",
+        "jpn": "指輪が嵌まったその刹那、澄み渡る神社の大鐘が荘厳に鳴り響いた！果てしない純白の桜と金色の光塵が重なり合った二人の指先から四方八方へと一斉に咲き放たれ、宙の「誓約の書」には黄金に輝く二つの名が一筆一筆刻み込まれ、俺の胸元の「連合艦隊名簿」と遥かに呼応し合い、永遠に朽ちぬ絆を結んだ！",
+        "eng": "The instant the ring settled into place, the clear, majestic bell of the shrine tolled across the sky! Endless cascades of white sakura and golden motes bloomed outward from our joined fingertips, while two luminous golden names inscribed themselves stroke by stroke onto the floating Oath Certificate—echoing the Combined Fleet Register over my heart in an unbreakable bond!"
+      },
+      "expression": "oath_joy",
+      "portrait": true,
+      "effect": "flash"
+    },
+    {
+      "id": "ch05_162",
+      "speaker": "narrator",
+      "scene": "oath_ceremony_sakura",
+      "text": {
+        "zhs": "微风裹着浓淡相宜的樱花清香拂过面颊，将过去三日所有的阴冷、血腥与黑炎残留彻底洗净。",
+        "jpn": "程よく甘やかな桜の清香を運ぶ微風が頬を撫で、この三日間に染み付いていた陰鬱な冷気も、血の匂いも、黒炎の残り香も残らず洗い流していく。",
+        "eng": "A gentle breeze laden with the crisp sweetness of cherry blossoms brushed our cheeks, washing away every lingering trace of the past three days' chill, blood, and black-flame ash."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch05_163",
+      "speaker": "narrator",
+      "scene": "oath_ceremony_sakura",
+      "text": {
+        "zhs": "长门微微抬起左手，迎着金色朝霞凝望无名指上那枚闪烁微光的指环。一滴幸福得发烫的泪珠悄悄滑出眼角，却很快化作了她唇边前所未有明媚动人的笑颜。",
+        "jpn": "長門は左手をそっと掲げ、金色の朝焼けに透かして薬指に光る指輪をじっと見つめた。幸福に溢れた熱い一滴の涙が目尻からそっと零れ落ちたが、それはたちまち、かつて見たこともないほど晴れやかで愛おしい微笑みへと変わった。",
+        "eng": "Nagato raised her left hand slightly, gazing through the golden sunrise at the ring shining on her finger. A single warm tear of pure happiness slipped from the corner of her eye, melting swiftly into the brightest, loveliest smile I had ever seen."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch05_164",
+      "speaker": "nagato",
+      "scene": "oath_ceremony_sakura",
+      "text": {
+        "zhs": "……真的戴上去了呢。贴在指根上，暖洋洋的……比任何神木的加护都要令人安心。",
+        "jpn": "……本当に、はめてくれたのだな。指に触れる温もりが……どんな神木の加護よりも心を満たしてくれる。",
+        "eng": "...You really put it on me. The warmth against my finger... fills my heart more than any blessing of the Sacred Sakura ever could."
+      },
+      "expression": "oath_joy",
+      "voice": "ch05_164.ogg",
+      "voice_style": "oath_joy",
+      "voice_reference": "default",
+      "caption": "幼さのある澄んだ少女の声。満ち足りた幸福と深い愛情を込め、穏やかに微笑みながら凛として語りかける。",
+      "voice_text": "……本当に、はめてくれたのだな。指に触れる温もりが……どんなしんぼくのかごよりも心を満たしてくれる。",
+      "voice_seconds": 13.085
+    },
+    {
+      "id": "ch05_165",
+      "speaker": "narrator",
+      "scene": "oath_ceremony_sakura",
+      "text": {
+        "zhs": "她缓缓抬眸，金色的瞳孔亮如朝阳，向我展露出最庄重、也最毫无保留的深情微笑。",
+        "jpn": "彼女はゆっくりと顔を上げ、朝日のように輝く金色の瞳を俺へ向け、最も厳かで、同時に何一つ隠すことのない深い愛情を込めた微笑みを返してくれた。",
+        "eng": "She lifted her eyes slowly, golden pupils shining like the morning sun, and offered me a smile at once solemn and brimming with unreserved, heartfelt devotion."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch05_166",
+      "speaker": "nagato",
+      "scene": "oath_ceremony_sakura",
+      "text": {
+        "zhs": "若战争的彼端，不是毁灭，而是与汝一同迎来的未来的话……这一次，吾便能毫无迷茫地挥舞这双手了吧。",
+        "jpn": "もし、戦の果てにあるのが破滅ではなく、お主と共に迎える未来であるならば……今度こそ、余は迷うことなくこの手を振るえるだろう。",
+        "eng": "If what lies beyond the end of battle is not ruin, but a future greeted beside you... then this time, I can swing this sword without a trace of doubt."
+      },
+      "expression": "oath_joy",
+      "voice": "ch05_166.ogg",
+      "voice_style": "oath_joy",
+      "voice_reference": "default",
+      "caption": "幼さのある澄んだ少女の声。満ち足りた幸福と深い愛情を込め、穏やかに微笑みながら凛として語りかける。",
+      "voice_text": "もし、いくさのはてにあるのが破滅ではなく、おぬしと共に迎える未来であるならば……今度こそ、よは迷うことなくこの手を振るえるだろう。",
+      "voice_seconds": 16.124
+    },
+    {
+      "id": "ch05_167",
+      "speaker": "nagato",
+      "scene": "oath_ceremony_sakura",
+      "text": {
+        "zhs": "从今以后，吾的命运，便与汝紧紧相连了——请多多指教了，吾唯一的伴侣，指挥官！",
+        "jpn": "これより先、余の運命は、お主と固く結ばれた――末永くよろしく頼むぞ、余のただ一人の伴侶、指揮官っ！",
+        "eng": "From this day forth, my fate is bound fast to yours—stay by my side forevermore, my one and only partner, Commander!"
+      },
+      "expression": "oath_joy",
+      "voice": "ch05_167.ogg",
+      "voice_style": "oath_joy",
+      "voice_reference": "default",
+      "caption": "幼さのある澄んだ少女の声。満ち足りた幸福と深い愛情を込め、穏やかに微笑みながら凛として語りかける。",
+      "voice_text": "これより先、よの運命は、おぬしと固く結ばれた、すえながくよろしく頼むぞ、よのただ一人のはんりょ、指揮官っ！",
+      "voice_seconds": 14.085
+    },
+    {
+      "id": "ch05_168",
+      "speaker": "narrator",
+      "scene": "oath_ceremony_sakura",
+      "text": {
+        "zhs": "话音落下，她微微踮起脚尖，主动凑近到我耳畔。白无垢洁白的袖口轻拂过我脸颊，带着一阵淡淡的樱花暖香。",
+        "jpn": "言い終えるなり、彼女は少し背伸びをして俺の耳元へと顔を寄せた。白無垢の清らかな袖口が俺の頬をかすめ、柔らかな桜の温かな香りがふわりと漂った。",
+        "eng": "As her words faded, she rose lightly on tiptoe and leaned close to my ear. The crisp ivory sleeve of her shiromuku brushed my cheek, carrying the faint, warm fragrance of sakura."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch05_169",
+      "speaker": "nagato",
+      "scene": "oath_ceremony_sakura",
+      "text": {
+        "zhs": "……还有一件事，只悄悄告诉汝一个人。以后无论是回港区也好，还是在这座塔里也好……若是吾又不小心逞强了，汝就像今天这样，用力把吾拉回怀里吧。",
+        "jpn": "……もう一つだけ、お主にだけこっそり教えておこう。これから母港へ帰っても、この塔の中でも……もし余がまた意地を張ってしまったら、今日みたいに、ぎゅっと抱き寄せて止めてくれ。",
+        "eng": "...Just one more thing, a secret for your ears alone. Even after we return to Home Port, or anywhere inside this Spire... if I ever start being stubborn again, pull me tight into your arms and stop me, just like today."
+      },
+      "expression": "shy",
+      "voice": "ch05_169.ogg",
+      "voice_style": "whisper",
+      "voice_reference": "default",
+      "caption": "幼さのある澄んだ少女の声。静かに寄り添い、心の奥の本音をそっと優しくささやく。",
+      "voice_text": "……もう一つだけ、おぬしにだけこっそり教えておこう。これからぼこうへ帰っても、この塔の中でも……もしよがまた意地を張ってしまったら、今日みたいに、ぎゅっと抱き寄せて止めてくれ。",
+      "voice_seconds": 19.94
+    },
+    {
+      "id": "ch05_170",
+      "speaker": "commander",
+      "scene": "oath_ceremony_sakura",
+      "text": {
+        "zhs": "一言为定。不过可不许再喊我「无礼之徒」了。",
+        "jpn": "約束だ。ただし、もう俺のことを「無礼者」呼ばわりするのは禁止だからな。",
+        "eng": "It's a deal. Though you're not allowed to call me \"insolent\" anymore."
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch05_171",
+      "speaker": "nagato",
+      "scene": "oath_ceremony_sakura",
+      "text": {
+        "zhs": "哼哼……那便要看指挥官有没有乘机乱摸吾的耳朵了！……不过，若是汝的话，偶尔摸一下……也不是不可以啦。",
+        "jpn": "ふふ……それは指揮官が隙を見て余の耳に触れぬかどうか次第よ！……まあ、お主になら、たまにならば……許してやらぬこともないがな。",
+        "eng": "Hehe... That depends on whether the Commander tries sneaking a touch at my ears! ...Well, if it's you, then once in a while... I suppose I might allow it."
+      },
+      "expression": "smile",
+      "voice": "ch05_171.ogg",
+      "voice_style": "shy",
+      "voice_reference": "default",
+      "caption": "幼さのある澄んだ少女の声。古風な威厳を保とうとしながらも照れて少し声色が柔らかくなる。自然で可愛らしく。",
+      "voice_text": "ふふ……それは指揮官がすきをみてよの耳に触れぬかどうか次第よ！……まあ、おぬしになら、たまにならば……許してやらぬこともないがな。",
+      "voice_seconds": 16.917
+    },
+    {
+      "id": "ch05_172",
+      "speaker": "narrator",
+      "scene": "oath_ceremony_sakura",
+      "text": {
+        "zhs": "我忍不住笑出声，伸手极轻极柔地顺着她的黑发揉了揉发顶。这次她没有炸毛躲开，只是眯起弯弯的金色眼眸，像一只终于找到归宿的小狐狸般，轻轻往我掌心里蹭了蹭。",
+        "jpn": "俺は思わず吹き出し、そっと伸ばした手で彼女の黒髪の頭頂部を極めて優しく撫でた。今度は毛を逆立てて飛び退くこともなく、彼女は金色の目を三日月のように細め、ついに安住の地を見つけた子狐のように、俺の掌へと軽く頭を擦り寄せてきた。",
+        "eng": "I couldn't help laughing aloud as I reached out and stroked the crown of her dark hair with the gentlest touch. This time she didn't bristle or shy away—instead, she narrowed her golden eyes into happy crescents and leaned softly into my palm like a little fox who had finally found her home."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch05_173",
+      "speaker": "narrator",
+      "scene": "dawn_departure",
+      "text": {
+        "zhs": "不知何时，盛放的神木树干中央缓缓浮现出一扇通往高塔最终尽头的光洁石门。柔和的晨曦正顺着门缝流淌而出，空气里甚至隐隐飘来了一丝久违的海风咸香。",
+        "jpn": "いつの間にか、満開に咲き誇る神木の幹の中央に、塔の最果てへと続く滑らかな光の石扉が浮かび上がっていた。柔らかな朝日が扉の隙間から溢れ出し、空気の中にさえ、どこか懐かしい潮風の塩気がほのかに混じり始めていた。",
+        "eng": "Before we knew it, a smooth, luminous stone doorway leading toward the Spire's final summit had surfaced in the heart of the blossoming Sacred Sakura's trunk. Gentle morning sunlight spilled through the parting threshold, and even the air carried a faint, long-missed hint of salty sea breeze."
+      },
+      "expression": "normal",
+      "portrait": false,
+      "oath_stage": "oath_end"
+    },
+    {
+      "id": "ch05_174",
+      "speaker": "narrator",
+      "scene": "dawn_departure",
+      "text": {
+        "zhs": "纯白的花嫁微光轻柔沉淀，化作一圈淡淡的樱色星辉缠绕在长门无名指的誓约之戒上。重樱战列舰装再次于她身后从容展开——",
+        "jpn": "純白の花嫁衣装の淡い光が静かに収まり、長門の薬指に嵌まるケッコンの指輪を包む淡い桜色の星輝へと姿を変える。重桜戦艦の艤装が、再び彼女の背後で悠然と展開された――",
+        "eng": "The soft bridal radiance settled gently, condensing into a pale sakura-colored starlight circling the Oath Ring on Nagato's finger. Behind her, the rigging of a Sakura Empire battleship unfurled once more with serene majesty—"
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch05_175",
+      "speaker": "narrator",
+      "scene": "dawn_departure",
+      "text": {
+        "zhs": "这一次，炮塔上没有半分黑炎，没有半分恶魔的阴霾。纯净澄澈的樱色神火在炮口静静流转，其威严与光明，竟比借来恶魔之力时还要堂皇、还要浩瀚十倍！",
+        "jpn": "今度こそ、その砲塔に黒炎は微塵もなく、悪魔の暗い影も一切ない。清浄で澄み渡った桜色の神火が砲口で静かに揺らめき、その威厳と神々しさは、悪魔の力を借りていた時よりもなお堂々として、十倍も広大だった！",
+        "eng": "This time, not a wisp of black flame touched her turrets, nor any shadow of a demon's blight. Pure, translucent sakura-tinted sacred fire shimmered calmly along the muzzles—its dignity and brilliance ten times grander and more awe-inspiring than anything borrowed from the fiend!"
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch05_176",
+      "speaker": "nagato",
+      "scene": "dawn_departure",
+      "text": {
+        "zhs": "真是不可思议……恶魔的契约与力量分明已经彻底清零了，可吾握紧双拳的时候，却觉得此刻的自己比以往任何时候都要强大、都要轻快。",
+        "jpn": "不思議なことだな……悪魔の契約も力も跡形なく消えたはずなのに、今こうして拳を握ると、これまでのどの時よりも強く、軽やかに感じる。",
+        "eng": "It truly is strange... Even though the demon's pact and power have vanished without a trace, clenching my fists right now makes me feel stronger and lighter than I ever have before."
+      },
+      "expression": "normal",
+      "voice": "ch05_176.ogg",
+      "voice_style": "gentle",
+      "voice_reference": "default",
+      "caption": "幼さのある澄んだ少女の声。肩の力を抜き、信頼する指揮官へ穏やかで温かく語りかける。",
+      "voice_text": "不思議なことだな……悪魔の契約も力もあとかたなく消えたはずなのに、今こうして拳を握ると、これまでのどの時よりも強く、軽やかに感じる。",
+      "voice_seconds": 16.555
+    },
+    {
+      "id": "ch05_177",
+      "speaker": "commander",
+      "scene": "dawn_departure",
+      "text": {
+        "zhs": "因为以前你挥炮的时候，心里装的是害怕和孤单；而现在，你心里装的是想要一起回去的未来。",
+        "jpn": "以前は砲を振るうたび、心の中は恐怖と孤独でいっぱいだったからさ。だが今のその胸にあるのは、二人で一緒に帰りたい未来だからな。",
+        "eng": "Because before, whenever you swung your guns, your heart was filled with fear and loneliness. Now, what fills your heart is the future we want to go home to together."
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch05_178",
+      "speaker": "nagato",
+      "scene": "dawn_departure",
+      "text": {
+        "zhs": "嗯！回去以后，先把陆奥那丫头偷偷藏的点心匣清点一遍，再带汝去神木下喝一壶不会烫到舌头的真正好茶！",
+        "jpn": "うむ！帰ったらまず、陸奥が隠し持っている菓子箱を検めて――それから神木の下で、舌を火傷せぬ極上の茶を二人で楽しもう！",
+        "eng": "Mhm! Once we get back, first I'll inspect that candy box Mutsu keeps hidden away—and then beneath the Sacred Sakura, let's enjoy the finest tea together, without burning our tongues!"
+      },
+      "expression": "smile",
+      "voice": "ch05_178.ogg",
+      "voice_style": "gentle",
+      "voice_reference": "default",
+      "caption": "幼さのある澄んだ少女の声。肩の力を抜き、信頼する指揮官へ穏やかで温かく語りかける。",
+      "voice_text": "うむ！帰ったらまず、むつが隠し持っている菓子箱をあらためて、それからしんぼくの下で、舌をやけどせぬ極上の茶を二人で楽しもう！",
+      "voice_seconds": 14.27
+    },
+    {
+      "id": "ch05_179",
+      "speaker": "commander",
+      "scene": "dawn_departure",
+      "text": {
+        "zhs": "那我们可得先打通前面这扇门才行。牌组整理好了吗，长门？",
+        "jpn": "そのためにも、まずは目の前のこの扉を突破しないとな。デッキの準備はできているか、長門？",
+        "eng": "To do that, we'll have to break through the door ahead of us first. Is your deck all set, Nagato?"
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch05_180",
+      "speaker": "nagato",
+      "scene": "dawn_departure",
+      "text": {
+        "zhs": "早已整备完毕！而且从今往后，装填的顺序、攻守的抉择——吾不再独断专行，也不再把汝远远推在身后。",
+        "jpn": "とっくに整っておる！それにこれからは、装填の順も、攻守の選択も――もう余一人で抱え込みはせぬし、お主を後ろへ押しやりもしない。",
+        "eng": "Ready and waiting! And from here on out, whether it's loading order or choosing between offense and defense—I won't shoulder it all alone anymore, nor push you behind me."
+      },
+      "expression": "normal",
+      "voice": "ch05_180.ogg",
+      "voice_style": "dignified",
+      "voice_reference": "dignified",
+      "caption": "幼さのある澄んだ少女の声。古風で威厳ある重桜の旗艦として、落ち着いて堂々と話す。",
+      "voice_text": "とっくに整っておる！それにこれからは、装填の順も、こうしゅの選択も、もうよひとりで抱え込みはせぬし、おぬしを後ろへ押しやりもしない。",
+      "voice_seconds": 14.801
+    },
+    {
+      "id": "ch05_181",
+      "speaker": "narrator",
+      "scene": "cg_oath_epilogue",
+      "text": {
+        "zhs": "她转过身，自然而然地向我伸出戴着誓约之戒的左手。",
+        "jpn": "彼女は振り返り、ケッコンの指輪が輝く左手をごく自然に俺へと差し出した。",
+        "eng": "She turned toward me and naturally held out her left hand, the Oath Ring catching the light."
+      },
+      "expression": "normal",
+      "portrait": true,
+      "effect": "flash"
+    },
+    {
+      "id": "ch05_182",
+      "speaker": "nagato",
+      "scene": "cg_oath_epilogue",
+      "text": {
+        "zhs": "牵紧吾的手吧，指挥官。高塔的尽头就在门后——这一次，让我们以联合舰队旗舰与指挥官、以彼此誓约伴侣的身份，一起堂堂正正地打回大海去！",
+        "jpn": "余の手をしっかり握れ、指揮官。塔の果てはその扉の先だ――今度こそ、連合艦隊旗艦と指揮官として、そして誓いを結んだ伴侶として、二人で堂々と海へ帰ろうっ！",
+        "eng": "Hold my hand tight, Commander. The Spire's summit lies right beyond that door—this time, as Flagship of the Combined Fleet and Commander, and as partners bound by oath, let's fight our way proudly back to the sea together!"
+      },
+      "expression": "smile",
+      "voice": "ch05_182.ogg",
+      "voice_style": "oath_joy",
+      "voice_reference": "default",
+      "caption": "幼さのある澄んだ少女の声。満ち足りた幸福と深い愛情を込め、穏やかに微笑みながら凛として語りかける。",
+      "voice_text": "よの手をしっかり握れ、指揮官。塔の果てはその扉の先だ、今度こそ、れんごうかんたいきかんと指揮官として、そして誓いを結んだはんりょとして、二人で堂々と海へ帰ろうっ！",
+      "voice_seconds": 19.034
+    },
+    {
+      "id": "ch05_183",
+      "speaker": "narrator",
+      "scene": "cg_oath_epilogue",
+      "text": {
+        "zhs": "我笑着握紧那只温热而不再颤抖的手，手指穿过她纤细的指缝，稳稳十指相扣。",
+        "jpn": "俺は微笑んでその温かく震えのない手を握り締め、彼女の華奢な指の隙間へ自分の指を絡めて、しっかりと恋人繋ぎで握り返した。",
+        "eng": "Smiling, I took that warm, steady hand, laced my fingers through her slender ones, and held fast."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch05_184",
+      "speaker": "narrator",
+      "scene": "cg_oath_epilogue",
+      "text": {
+        "zhs": "右胸内袋里，双署的《联合舰队名册》与歪歪扭扭的纸垂御守安然贴着心跳；两人交握的指间，誓约之戒在朝霞下泛起温柔澄明的光泽。",
+        "jpn": "右胸の内ポケットでは、共署を交わした「連合艦隊名簿」と不格好な「紙垂の御守」が心臓の鼓動に寄り添い、繋ぎ合った二人の指の間では、ケッコンの指輪が朝焼けを受けて優しく澄んだ光を放っていた。",
+        "eng": "Inside my right breast pocket, the jointly signed Combined Fleet Register and crooked Shide Omamori rested peacefully over my heartbeat; between our interlocked fingers, the Oath Ring glowed with a soft, clear luster in the morning light."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch05_185",
+      "speaker": "narrator",
+      "scene": "cg_oath_epilogue",
+      "text": {
+        "zhs": "身后，复苏的重樱神木花开如雪，昔日的雷雨与黑炎已彻底成为过眼云烟。",
+        "jpn": "背後では蘇った重桜の神木が雪のごとく花を咲かせ、かつての雷雨も黒炎も、もはや過ぎ去った夢の跡となっていた。",
+        "eng": "Behind us, the reborn Sacred Sakura bloomed like drifting snow, the storms and black flames of yesteryear faded into distant echoes."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch05_186",
+      "speaker": "narrator",
+      "scene": "cg_oath_epilogue",
+      "text": {
+        "zhs": "而前方敞开的光门之中，风声渐起，浪潮仿佛已在云海尽头呼唤着归航的船影。",
+        "jpn": "そして前方に開かれた光の扉の奥からは風の音が立ち昇り、雲海の彼方で潮騒がすでに帰還の艦影を呼び寄せているかのようだった。",
+        "eng": "And beyond the open doorway of light ahead, a rising wind stirred—as if the ocean waves beyond the sea of clouds were already calling our returning silhouettes home."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch05_187",
+      "speaker": "commander",
+      "scene": "cg_oath_epilogue",
+      "text": {
+        "zhs": "走吧，长门——我们回家。",
+        "jpn": "行こう、長門――俺たちの家へ帰ろう。",
+        "eng": "Let's go, Nagato—let's go home."
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch05_188",
+      "speaker": "nagato",
+      "scene": "cg_oath_epilogue",
+      "text": {
+        "zhs": "嗯——吾之所向，即汝之所在。出航吧，指挥官！",
+        "jpn": "うむ――余の進む先こそ、お主の在る場所。出航だ、指揮官っ！",
+        "eng": "Mhm—wherever I set course, there you shall be. Weigh anchor, Commander!"
+      },
+      "expression": "smile",
+      "voice": "ch05_188.ogg",
+      "voice_style": "gentle",
+      "voice_reference": "default",
+      "caption": "幼さのある澄んだ少女の声。肩の力を抜き、信頼する指揮官へ穏やかで温かく語りかける。",
+      "voice_text": "うむ、よの進む先こそ、おぬしの在る場所。しゅっこうだ、指揮官っ！",
+      "voice_seconds": 7.937
+    },
+    {
+      "id": "ch05_189",
+      "speaker": "narrator",
+      "scene": "cg_oath_epilogue",
+      "text": {
+        "zhs": "两道并肩而行的身影沐浴在破晓的纯白樱雪之中，毫无迷茫地迈入了通往高塔终局与蔚蓝大海的光芒深处。",
+        "jpn": "肩を並べて歩み出す二つの影は、夜明けの純白の桜雪を全身に浴びながら、何の迷いもなく塔の終局と蒼き大海へ続く光の奥へと踏み出した。",
+        "eng": "Bathed in pure white dawn sakura snow, our two silhouettes stepped forward side by side without a shred of hesitation into the radiance leading toward the Spire's end and the boundless blue sea."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch05_190",
+      "speaker": "narrator",
+      "scene": "cg_oath_epilogue",
+      "text": {
+        "zhs": "（第五章 · 完）\n（长门时间线五章单元剧 · 终）",
+        "jpn": "（第五章・完）\n（長門編五章連作ストーリー・終）",
+        "eng": "(End of Chapter 5)\n(Nagato Five-Chapter Storyline — Fin)"
+      },
+      "expression": "normal",
+      "portrait": false,
+      "end_chapter": true
+    }
+  ]
+}

@@ -200,8 +200,7 @@ internal static class NagatoStoryProgress
 	}
 
 	/// <summary>
-	/// Each victory as Nagato (across any skin) unlocks one playable chapter (Chapters 1..3 currently live).
-	/// Chapters 4..5 stay locked until their episodes are released.
+	/// Each victory as Nagato (across any skin) unlocks one playable chapter (Chapters 1..5).
 	/// </summary>
 	public static int GetUnlockedCount()
 	{
@@ -576,7 +575,9 @@ internal static class NagatoStoryView
 	[
 		NagatoArrivalEpoch.EpochId,
 		NagatoCampfireEpoch.EpochId,
-		NagatoPactEpoch.EpochId
+		NagatoPactEpoch.EpochId,
+		NagatoStormEpoch.EpochId,
+		NagatoOathEpoch.EpochId
 	];
 
 	public static readonly string[] AllEpochIds =
@@ -592,7 +593,9 @@ internal static class NagatoStoryView
 	{
 		[NagatoArrivalEpoch.EpochId] = "chapter01",
 		[NagatoCampfireEpoch.EpochId] = "chapter02",
-		[NagatoPactEpoch.EpochId] = "chapter03"
+		[NagatoPactEpoch.EpochId] = "chapter03",
+		[NagatoStormEpoch.EpochId] = "chapter04",
+		[NagatoOathEpoch.EpochId] = "chapter05"
 	};
 
 	public static void Attach(NEpochInspectScreen inspector, EpochModel epoch, bool playRevealFade = false)

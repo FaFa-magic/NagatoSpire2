@@ -12,12 +12,12 @@
   "NAGATO_PACT_EPOCH.description": "An Act 2 ambush shatters Nagato's overconfident rush, leaving you gravely wounded after taking a fatal blow in her stead.\n\nAlone in the midnight mist, guilt and pride draw the Guardian Fox before [red]Vakuu[/red]—who unveils a burning contract and crimson whispering earrings.\n\nClick \"Read Story\" to begin Chapter 3.",
   "NAGATO_PACT_EPOCH.unlockInfo": "{IsRevealed:Won 3 runs as Nagato.|Win 3 runs as Nagato to unlock.}",
   "NAGATO_PACT_EPOCH.unlockText": "Chapter 3 · Original Story / Japanese Voice",
-  "NAGATO_STORM_EPOCH.title": "Ink-Stained Might, Runaway Storm",
-  "NAGATO_STORM_EPOCH.description": "Wrapped in dark flame and cold distance, Nagato marches toward a scarred Sacred Sakura beneath pouring rain and thunder—where hidden whispers ignite open confrontation.",
-  "NAGATO_STORM_EPOCH.unlockInfo": "Storm clouds still veil the upper Spire. Coming in a future update.",
-  "NAGATO_STORM_EPOCH.unlockText": "Chapter 4 · Coming Soon",
+  "NAGATO_STORM_EPOCH.title": "Ink-Stained Kamui, Storm Unbound",
+  "NAGATO_STORM_EPOCH.description": "Clad in black flames, Nagato sweeps through Act 3 while pushing you away. Reading her altered card order and ink-bound wrist, you uncover [red]Vakuu[/red]'s turn-one seizure and quietly ready control cards alongside the Combined Fleet Register.\n\nBeneath thunder and pouring rain at the scarred Sacred Sakura, every buried fear erupts.\n\nClick \"Read Story\" to begin Chapter 4.",
+  "NAGATO_STORM_EPOCH.unlockInfo": "{IsRevealed:Won 4 runs as Nagato.|Win 4 runs as Nagato to unlock.}",
+  "NAGATO_STORM_EPOCH.unlockText": "Chapter 4 · Original Story / Japanese Voice",
   "NAGATO_OATH_EPOCH.title": "Shattered Pact, White Sakura Oath",
-  "NAGATO_OATH_EPOCH.description": "Once the demon's own contract law turns against him, the answer guarded close to the heart finally blooms beneath falling white cherry blossoms.",
-  "NAGATO_OATH_EPOCH.unlockInfo": "White blossoms await at the end of the Spire. Coming in a future update.",
-  "NAGATO_OATH_EPOCH.unlockText": "Chapter 5 · Coming Soon"
+  "NAGATO_OATH_EPOCH.description": "Stepping straight into the black-flame cannon, you break [red]Vakuu[/red]'s own pact law with the co-signed Fleet Register—and Nagato cleaves the Whispering Earring with one luminous Iai.\n\nAs dawn clears the storm, the white velvet box awakens blooming cherry blossoms and the Great Fox's White Gown.\n\nClick \"Read Story\" to begin Chapter 5.",
+  "NAGATO_OATH_EPOCH.unlockInfo": "{IsRevealed:Won 5 runs as Nagato.|Win 5 runs as Nagato to unlock.}",
+  "NAGATO_OATH_EPOCH.unlockText": "Chapter 5 · Finale / Japanese Voice / Interactive Oath"
 }

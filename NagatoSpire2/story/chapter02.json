@@ -38,7 +38,9 @@
         "shy": "res://NagatoSpire2/images/story/face_shy.png",
         "smile": "res://NagatoSpire2/images/story/face_smile.png",
         "angry": "res://NagatoSpire2/images/story/face_angry.png",
-        "corrupted": "res://NagatoSpire2/images/story/face_corrupted.png"
+        "corrupted": "res://NagatoSpire2/images/story/face_corrupted.png",
+        "sobbing": "res://NagatoSpire2/images/story/face_sobbing.png",
+        "kamui_angry": "res://NagatoSpire2/images/story/face_kamui_angry.png"
       }
     },
     "unrigged": {
@@ -72,7 +74,40 @@
         "shy": "res://NagatoSpire2/images/story/face_shy.png",
         "smile": "res://NagatoSpire2/images/story/face_smile.png",
         "angry": "res://NagatoSpire2/images/story/face_angry.png",
-        "corrupted": "res://NagatoSpire2/images/story/face_corrupted.png"
+        "corrupted": "res://NagatoSpire2/images/story/face_corrupted.png",
+        "sobbing": "res://NagatoSpire2/images/story/face_sobbing.png",
+        "kamui_angry": "res://NagatoSpire2/images/story/face_kamui_angry.png"
+      }
+    },
+    "oath": {
+      "body": "res://NagatoSpire2/images/ui/battle_rewards/changmen_h_painting.png",
+      "size": [
+        1800,
+        1211
+      ],
+      "face_position": [
+        818,
+        650
+      ],
+      "face_size": [
+        140,
+        110
+      ],
+      "origin": [
+        186,
+        -142
+      ],
+      "battle_origin": [
+        186,
+        -142
+      ],
+      "scale": 0.86,
+      "faces": {
+        "shy": "res://NagatoSpire2/images/story/chapter05/oath_face_shy.png",
+        "smile": "res://NagatoSpire2/images/story/chapter05/oath_face_smile.png",
+        "oath_joy": "res://NagatoSpire2/images/story/chapter05/oath_face_oath_joy.png",
+        "surprised": "res://NagatoSpire2/images/story/chapter05/oath_face_surprised.png",
+        "gentle": "res://NagatoSpire2/images/story/chapter05/oath_face_smile.png"
       }
     }
   },
@@ -91,6 +126,18 @@
     },
     "WhisperingEarring": {
       "texture": "res://NagatoSpire2/images/story/props/whispering_earring.png"
+    },
+    "ShatteredEarring": {
+      "texture": "res://NagatoSpire2/images/story/props/shattered_earring.png"
+    },
+    "OfudaSeal": {
+      "texture": "res://NagatoSpire2/images/story/props/ofuda_seal.png"
+    },
+    "TideReverse": {
+      "texture": "res://NagatoSpire2/images/story/props/tide_reverse.png"
+    },
+    "Iai": {
+      "texture": "res://NagatoSpire2/images/story/props/iai_blade.png"
     }
   },
   "scenes": {
@@ -354,8 +401,8 @@
       "voice": "ch02_017.ogg",
       "voice_style": "uneasy",
       "voice_reference": "default",
-      "caption": "幼さのある澄んだ少女の声。胸の奥の寂しさや不安をこらえながら、少し小さく控えめに話す。",
-      "voice_text": "ただ……こうして重き鋼を降ろすたび、胸の奥に言い知れぬ寂しさが湧くのだ……母港で、れんごうかんたい旗艦の座をやまとに譲ったあの時のように。",
+      "caption": "幼さのある澄んだ少女の声。胸の奥の動揺や不安をこらえながら、少し小さく控えめに話す。",
+      "voice_text": "ただ……こうして重き鋼を降ろすたび、胸の奥に言い知れぬ寂しさが湧くのだ……ぼこうで、れんごうかんたいきかんの座をやまとにゆずったあの時のように。",
       "voice_seconds": 16.996
     },
     {
@@ -678,7 +725,7 @@
       "voice": "ch02_040.ogg",
       "voice_style": "uneasy",
       "voice_reference": "default",
-      "caption": "幼さのある澄んだ少女の声。胸の奥の寂しさや不安をこらえながら、少し小さく控えめに話す。",
+      "caption": "幼さのある澄んだ少女の声。胸の奥の動揺や不安をこらえながら、少し小さく控えめに話す。",
       "voice_text": "実を言えば……よは争いが嫌いなのだ。砲撃を命じ、硝煙が海を覆うたび、胸の奥が冷たくなる。だが、あの時のよには……他に選ぶ道がなかった。よが砲を掲げねば、誰もじゅうおうを守れぬゆえ。",
       "voice_seconds": 24.8
     },
@@ -724,7 +771,7 @@
       "voice_style": "dignified",
       "voice_reference": "dignified",
       "caption": "幼さのある澄んだ少女の声。古風で威厳ある重桜の旗艦として、落ち着いて堂々と話す。",
-      "voice_text": "この砲口がいかに強大な破壊の力を宿そうとも、それは守るためにのみ在る。大切な仲間、そしておぬしに向けて、よの指が引き金を引くことなど、天地がひっくり返ろうと有り得ぬ。",
+      "voice_text": "このほうこうがいかに強大な破壊の力を宿そうとも、それは守るためにのみ在る。大切な仲間、そしておぬしに向けて、よの指が引き金を引くことなど、天地がひっくり返ろうと有り得ぬ。",
       "voice_seconds": 18.571
     },
     {
@@ -823,7 +870,7 @@
       "voice_style": "shy",
       "voice_reference": "default",
       "caption": "幼さのある澄んだ少女の声。古風な威厳を保とうとしながらも照れて少し声色が柔らかくなる。自然で可愛らしく。",
-      "voice_text": "こ、このおまもりはよが先ほど焚き火の明かりで折ったものだ。社の品ほど整ってはおらぬが、よののりとと加護を込めてある。鋼の鎧を持たぬおぬしゆえ、肌身離さず持っておれ！",
+      "voice_text": "こ、このおまもりはよが先ほど焚き火の明かりで折ったものだ。社の品ほど整ってはおらぬが、よののりととかごを込めてある。鋼の鎧を持たぬおぬしゆえ、肌身離さず持っておれ！",
       "voice_seconds": 21.772
     },
     {
@@ -968,7 +1015,7 @@
       "voice_style": "flustered",
       "voice_reference": "default",
       "caption": "幼さのある澄んだ少女の声。不意を突かれて慌て、少し顔を赤らめながら強がって言い返す。短く自然に。",
-      "voice_text": "なっっ！？ま、待て！急いで書いたゆえ……な、なぜ「よの身」まで書き込んでしまったのだ！？返せ、書き直すっっ！",
+      "voice_text": "なっ！？ま、待て！急いで書いたゆえ……な、なぜ「よの身」まで書き込んでしまったのだ！？返せ、書き直すっ！",
       "voice_seconds": 11.59
     },
     {
@@ -1227,8 +1274,8 @@
       "voice": "ch02_078.ogg",
       "voice_style": "uneasy",
       "voice_reference": "default",
-      "caption": "幼さのある澄んだ少女の声。胸の奥の寂しさや不安をこらえながら、少し小さく控えめに話す。",
-      "voice_text": "……塔へ落ちた折、肘を擦りむいてまで必死に庇っておったあの白い小箱……おぬしにとって、あれほど大切な品であったか。",
+      "caption": "幼さのある澄んだ少女の声。胸の奥の動揺や不安をこらえながら、少し小さく控えめに話す。",
+      "voice_text": "……塔へ落ちた折、肘を擦りむいてまで必死にかばっておったあの白い小箱……おぬしにとって、あれほど大切な品であったか。",
       "voice_seconds": 13.773
     },
     {
@@ -1244,8 +1291,8 @@
       "voice": "ch02_079.ogg",
       "voice_style": "uneasy",
       "voice_reference": "default",
-      "caption": "幼さのある澄んだ少女の声。胸の奥の寂しさや不安をこらえながら、少し小さく控えめに話す。",
-      "voice_text": "母港には、余よりも大人びて、強く、おぬしの隣に相応しい仲間が大勢おるのだろう……やまとのように頼もしく、よのように不器用に舌を噛んだりせぬ者たちが。",
+      "caption": "幼さのある澄んだ少女の声。胸の奥の動揺や不安をこらえながら、少し小さく控えめに話す。",
+      "voice_text": "ぼこうには、余よりも大人びて、強く、おぬしの隣に相応しい仲間が大勢おるのだろう……やまとのように頼もしく、よのように不器用に舌を噛んだりせぬ者たちが。",
       "voice_seconds": 18.409
     },
     {
@@ -1261,7 +1308,7 @@
       "voice": "ch02_080.ogg",
       "voice_style": "uneasy",
       "voice_reference": "default",
-      "caption": "幼さのある澄んだ少女の声。胸の奥の寂しさや不安をこらえながら、少し小さく控えめに話す。",
+      "caption": "幼さのある澄んだ少女の声。胸の奥の動揺や不安をこらえながら、少し小さく控えめに話す。",
       "voice_text": "塔を出たら話すと、おぬしは言ったな……もしや、ここを抜け出して港へ帰れば、もはや唯一の旗艦ではない古きみこなど、再び遠巻きに仰がれるだけの存在に戻ってしまうのではないか……？",
       "voice_seconds": 19.715
     },
@@ -1320,7 +1367,7 @@
       "voice_style": "cold_pride",
       "voice_reference": "dignified",
       "caption": "幼さのある澄んだ少女の声。意地を張って少し硬く冷ややかな口調で突き放すように話す。",
-      "voice_text": "さすれば、母港で何が待っていようと、よは二度とあの時のように、自分の居場所を誰にも譲りはせぬ！",
+      "voice_text": "さすれば、ぼこうで何が待っていようと、よは二度とあの時のように、自分の居場所を誰にも譲りはせぬ！",
       "voice_seconds": 10.814
     },
     {
