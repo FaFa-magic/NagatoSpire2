@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[node name="TaihouMetaElite" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="Taihou" type="Marker2D" parent="."]
+position = Vector2(1410, 734)
+
+[node name="Port" type="Marker2D" parent="."]
+position = Vector2(1100, 475)
+
+[node name="Starboard" type="Marker2D" parent="."]
+position = Vector2(1720, 475)
+
+[node name="PortReserve" type="Marker2D" parent="."]
+position = Vector2(1050, 736)
+
+[node name="StarboardReserve" type="Marker2D" parent="."]
+position = Vector2(1770, 736)

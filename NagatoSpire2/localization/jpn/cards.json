@@ -235,6 +235,8 @@
   "NAGATO_SPIRE2_CARD_RECONNAISSANCE_IN_FORCE_SEARCH.title": "威力偵察・索敵",
   "NAGATO_SPIRE2_CARD_RECONNAISSANCE_IN_FORCE_SEARCH.description": "[gold]山札[/gold]のカード1枚を山札の一番上に置く。",
   "NAGATO_SPIRE2_CARD_RECONNAISSANCE_IN_FORCE_SEARCH.selectionScreenPrompt": "山札の一番上に置くカードを1枚選ぶ",
+  "NAGATO_SPIRE2_CARD_RED_SPIDER_LILY.title": "彼岸花",
+  "NAGATO_SPIRE2_CARD_RED_SPIDER_LILY.description": "手札にある間、受けるダメージが20%増加する。",
   "NAGATO_SPIRE2_CARD_SHELL.title": "砲弾",
   "NAGATO_SPIRE2_CARD_SHELL.description": "{HasContents:cond:以下のカードを順にプレイする：\n{Cards}|(装填待ち)}",
   "NAGATO_SPIRE2_CARD_SHELL_BODY.title": "弾身",

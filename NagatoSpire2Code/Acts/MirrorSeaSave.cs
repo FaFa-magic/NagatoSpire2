@@ -33,10 +33,11 @@ public static class MirrorSeaSave
         rooms.BossId ??= MirrorSea.Boss.Id;
         rooms.AncientId ??= MirrorSea.MirrorAncient.Id;
 
-        if (rooms.EliteEncounterIds.Count == 0
-            && (save.SavedMap == null || save.SavedMap.Points.Any(p => p.PointType == MapPointType.Elite)))
+        if (rooms.EliteEncounterIds.Count > 0 || save.SavedMap == null
+            || save.SavedMap.Points.Any(p => p.PointType == MapPointType.Elite))
         {
-            rooms.EliteEncounterIds.AddRange(MirrorSea.InitialEliteEncounters.Select(e => e.Id));
+            var elites = MirrorSea.InitialEliteEncounters.Select(e => e.Id).ToArray();
+            rooms.EliteEncounterIds = rooms.EliteEncounterIds.Where(elites.Contains).Union(elites).ToList();
         }
 
         if (rooms.EventIds.Count == 0

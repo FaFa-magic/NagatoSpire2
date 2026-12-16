@@ -235,6 +235,8 @@
   "NAGATO_SPIRE2_CARD_RECONNAISSANCE_IN_FORCE_SEARCH.title": "Reconnaissance: Search",
   "NAGATO_SPIRE2_CARD_RECONNAISSANCE_IN_FORCE_SEARCH.description": "Put a card from your [gold]draw pile[/gold] on top of it.",
   "NAGATO_SPIRE2_CARD_RECONNAISSANCE_IN_FORCE_SEARCH.selectionScreenPrompt": "Choose a card to put on top of your draw pile",
+  "NAGATO_SPIRE2_CARD_RED_SPIDER_LILY.title": "Red Spider Lily",
+  "NAGATO_SPIRE2_CARD_RED_SPIDER_LILY.description": "While in your hand, take 20% more damage.",
   "NAGATO_SPIRE2_CARD_SHELL.title": "Shell",
   "NAGATO_SPIRE2_CARD_SHELL.description": "{HasContents:cond:Play these cards in order:\n{Cards}|(Awaiting loading)}",
   "NAGATO_SPIRE2_CARD_SHELL_BODY.title": "Shell Body",

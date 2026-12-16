@@ -4,5 +4,7 @@
   "NAGATO_SPIRE2_ENCOUNTER_MIRROR_SEA_BOSS_ENCOUNTER.title": "Nagato META",
   "NAGATO_SPIRE2_ENCOUNTER_MIRROR_SEA_BOSS_ENCOUNTER.loss": "{character} was lost within the crimson vortex of the Mirror Sea.",
   "NAGATO_SPIRE2_ENCOUNTER_YUUDACHI_META_ELITE.title": "Yuudachi META",
-  "NAGATO_SPIRE2_ENCOUNTER_YUUDACHI_META_ELITE.loss": "{character} fell to the claws of Yuudachi META."
+  "NAGATO_SPIRE2_ENCOUNTER_YUUDACHI_META_ELITE.loss": "{character} fell to the claws of Yuudachi META.",
+  "NAGATO_SPIRE2_ENCOUNTER_TAIHOU_META_ELITE.title": "Taihou META",
+  "NAGATO_SPIRE2_ENCOUNTER_TAIHOU_META_ELITE.loss": "{character} perished among Taihou META’s red spider lilies."
 }

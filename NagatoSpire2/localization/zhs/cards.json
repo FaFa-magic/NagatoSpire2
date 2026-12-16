@@ -235,6 +235,8 @@
   "NAGATO_SPIRE2_CARD_RECONNAISSANCE_IN_FORCE_SEARCH.title": "威力侦察·索敌",
   "NAGATO_SPIRE2_CARD_RECONNAISSANCE_IN_FORCE_SEARCH.description": "选择[gold]抽牌堆[/gold]的1张牌放到抽牌堆顶。",
   "NAGATO_SPIRE2_CARD_RECONNAISSANCE_IN_FORCE_SEARCH.selectionScreenPrompt": "选择1张牌放到抽牌堆顶",
+  "NAGATO_SPIRE2_CARD_RED_SPIDER_LILY.title": "彼岸花",
+  "NAGATO_SPIRE2_CARD_RED_SPIDER_LILY.description": "此牌在手牌中时，你受到的伤害增加20%。",
   "NAGATO_SPIRE2_CARD_SHELL.title": "炮弹",
   "NAGATO_SPIRE2_CARD_SHELL.description": "{HasContents:cond:依次打出以下卡牌：\n{Cards}|(待装填)}",
   "NAGATO_SPIRE2_CARD_SHELL_BODY.title": "弹身",

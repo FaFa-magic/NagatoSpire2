@@ -3,7 +3,6 @@ using MegaCrit.Sts2.Core.Extensions;
 using MegaCrit.Sts2.Core.Map;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Acts;
-using MegaCrit.Sts2.Core.Models.Encounters;
 using MegaCrit.Sts2.Core.Models.Events;
 using MegaCrit.Sts2.Core.Random;
 using MegaCrit.Sts2.Core.Runs;
@@ -41,10 +40,8 @@ public sealed class MirrorSea : ModActTemplate
 
     public static IEnumerable<EncounterModel> InitialEliteEncounters =>
     [
-        ModelDb.Encounter<DecimillipedeElite>(),
-        ModelDb.Encounter<EntomancerElite>(),
-        ModelDb.Encounter<InfestedPrismsElite>(),
-        ModelDb.Encounter<YuudachiMetaElite>()
+        ModelDb.Encounter<YuudachiMetaElite>(),
+        ModelDb.Encounter<TaihouMetaElite>()
     ];
 
     public static IEnumerable<EventModel> PoolEvents =>
