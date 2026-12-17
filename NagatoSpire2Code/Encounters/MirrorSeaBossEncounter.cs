@@ -17,16 +17,15 @@ public sealed class MirrorSeaBossEncounter : ModEncounterTemplate
     public override string BossNodePath => MirrorSea.MapAssetDirectory + "nagato_meta_node_icon";
     public override MegaSkeletonDataResource? BossNodeSpineResource => null;
 
-    // Single shared icon file reused for both Boss and Ancient nodes / HUD / Run History.
     public override EncounterAssetProfile AssetProfile => new(
-        BackgroundScenePath: MirrorSea.CombatBackgroundScenePath,
+        BackgroundScenePath: "res://NagatoSpire2/scenes/backgrounds/moonlit_passage/moonlit_passage.tscn",
         BackgroundLayersDirectoryPath: MirrorSea.CombatBackgroundLayersDirectory,
         MapNodeAssetPaths: [MirrorSea.SharedNodeIconPath],
         RunHistoryIconPath: MirrorSea.SharedNodeIconPath,
         RunHistoryIconOutlinePath: MirrorSea.SharedNodeIconPath);
 
-    public override IEnumerable<MonsterModel> AllPossibleMonsters => [ModelDb.Monster<NagatoBoss>()];
+    public override IEnumerable<MonsterModel> AllPossibleMonsters => [ModelDb.Monster<NagatoMeta>()];
 
     protected override IReadOnlyList<(MonsterModel, string?)> GenerateMonsters() =>
-        [(ModelDb.Monster<NagatoBoss>().ToMutable(), null)];
+        [(ModelDb.Monster<NagatoMeta>().ToMutable(), null)];
 }

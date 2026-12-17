@@ -2,6 +2,7 @@ using Godot;
 using NagatoSpire2.NagatoSpire2Code.Audio;
 using NagatoSpire2.NagatoSpire2Code.Configs;
 using NagatoSpire2.NagatoSpire2Code.Nodes.Ui;
+using NagatoSpire2.NagatoSpire2Code.Nodes.Vfx;
 using MegaCrit.Sts2.Core.Animation;
 using MegaCrit.Sts2.Core.Bindings.MegaSpine;
 using MegaCrit.Sts2.Core.Entities.Characters;
@@ -94,6 +95,7 @@ public class NagatoCharacter : ModCharacterTemplate<NagatoCardPool, NagatoRelicP
 		.. base.ExtraAssetPaths,
 		SpeechBubbleTexturePath,
 		.. NNagatoLoadingButton.AssetPaths,
+		.. NSakuraBarrageVfx.AssetPaths,
 		NLoadingShellArt.AtlasPath,
 		NLoadingShellArt.GroundPath,
 		NNagatoLoadingPileFrame.CornerTexturePath
@@ -121,8 +123,9 @@ public class NagatoCharacter : ModCharacterTemplate<NagatoCardPool, NagatoRelicP
 		return visuals;
 	}
 
-	protected override CreatureAnimator? SetupCustomCreatureAnimator(MegaSprite controller) =>
-		ModAnimStateMachines.Standard(
+	protected override CreatureAnimator? SetupCustomCreatureAnimator(MegaSprite controller)
+	{
+		var animator = ModAnimStateMachines.Standard(
 			controller,
 			idleName: "normal",
 			deadName: "dead",
@@ -130,6 +133,9 @@ public class NagatoCharacter : ModCharacterTemplate<NagatoCardPool, NagatoRelicP
 			attackName: "attack",
 			castName: "attack_left",
 			relaxedName: "sleep");
+		animator.AddAnyState("Pursue", new AnimState("move", isLooping: true));
+		return animator;
+	}
 
 	public override List<string> GetArchitectAttackVfx() =>
 	[

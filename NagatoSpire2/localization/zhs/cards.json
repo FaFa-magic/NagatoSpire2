@@ -230,6 +230,8 @@
   "NAGATO_SPIRE2_CARD_OPENING_BROADSIDE.description": "对所有敌人造成{Damage:diff()}点伤害。",
   "NAGATO_SPIRE2_CARD_OPENING_CONCENTRATION.title": "开战·集火",
   "NAGATO_SPIRE2_CARD_OPENING_CONCENTRATION.description": "造成{Damage:diff()}点伤害。",
+  "NAGATO_SPIRE2_CARD_PURSUIT.title": "追击",
+  "NAGATO_SPIRE2_CARD_PURSUIT.description": "向前一步。\n这张牌的耗能增加{Energy:energyIcons()}。",
   "NAGATO_SPIRE2_CARD_RECONNAISSANCE_IN_FORCE_DRAW.title": "威力侦察·情报",
   "NAGATO_SPIRE2_CARD_RECONNAISSANCE_IN_FORCE_DRAW.description": "抽{Cards:diff()}张牌。",
   "NAGATO_SPIRE2_CARD_RECONNAISSANCE_IN_FORCE_SEARCH.title": "威力侦察·索敌",

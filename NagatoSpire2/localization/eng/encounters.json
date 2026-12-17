@@ -6,5 +6,7 @@
   "NAGATO_SPIRE2_ENCOUNTER_YUUDACHI_META_ELITE.title": "Yuudachi META",
   "NAGATO_SPIRE2_ENCOUNTER_YUUDACHI_META_ELITE.loss": "{character} fell to the claws of Yuudachi META.",
   "NAGATO_SPIRE2_ENCOUNTER_TAIHOU_META_ELITE.title": "Taihou META",
-  "NAGATO_SPIRE2_ENCOUNTER_TAIHOU_META_ELITE.loss": "{character} perished among Taihou META’s red spider lilies."
+  "NAGATO_SPIRE2_ENCOUNTER_TAIHOU_META_ELITE.loss": "{character} perished among Taihou META’s red spider lilies.",
+  "NAGATO_SPIRE2_ENCOUNTER_KAWAKAZE_META_ELITE.title": "Kawakaze META",
+  "NAGATO_SPIRE2_ENCOUNTER_KAWAKAZE_META_ELITE.loss": "{character} fell to Kawakaze META’s moonlit blade."
 }

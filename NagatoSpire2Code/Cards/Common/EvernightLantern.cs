@@ -6,6 +6,7 @@ using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
+using NagatoSpire2.NagatoSpire2Code.Afflictions;
 
 namespace NagatoSpire2.NagatoSpire2Code.Cards.Common;
 
@@ -30,6 +31,7 @@ public sealed class EvernightLantern() : NagatoCardModel(1, CardType.Skill, Card
 	public override async Task AfterCardDrawn(PlayerChoiceContext choiceContext, CardModel card, bool fromHandDraw)
 	{
 		if (card != this ||
+			Affliction is Sealed ||
 			Owner.PlayerCombatState is not { } state ||
 			Pile != state.Hand ||
 			HasBeenRemovedFromState ||

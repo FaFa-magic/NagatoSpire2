@@ -6,5 +6,7 @@
   "NAGATO_SPIRE2_ENCOUNTER_YUUDACHI_META_ELITE.title": "夕立·Meta",
   "NAGATO_SPIRE2_ENCOUNTER_YUUDACHI_META_ELITE.loss": "{character}倒在了夕立·Meta的利爪下。",
   "NAGATO_SPIRE2_ENCOUNTER_TAIHOU_META_ELITE.title": "大凤·Meta",
-  "NAGATO_SPIRE2_ENCOUNTER_TAIHOU_META_ELITE.loss": "{character}葬身于大凤·Meta盛放的彼岸花海。"
+  "NAGATO_SPIRE2_ENCOUNTER_TAIHOU_META_ELITE.loss": "{character}葬身于大凤·Meta盛放的彼岸花海。",
+  "NAGATO_SPIRE2_ENCOUNTER_KAWAKAZE_META_ELITE.title": "江风·Meta",
+  "NAGATO_SPIRE2_ENCOUNTER_KAWAKAZE_META_ELITE.loss": "{character}倒在了江风·Meta的月下斩击中。"
 }

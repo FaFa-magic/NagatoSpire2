@@ -68,9 +68,7 @@ public static class NagatoSakuraBarrageCmd
 
 		async Task Advance(float next)
 		{
-			if (GodotObject.IsInstanceValid(vfx))
-				vfx!.AdvanceTo(next);
-			float duration = Math.Max(0f, next - time);
+			float duration = GodotObject.IsInstanceValid(vfx) ? vfx!.AdvanceTo(next) : next - time;
 			if (duration > 0f)
 				await Cmd.CustomScaledWait(duration, duration);
 			if (GodotObject.IsInstanceValid(vfx))
@@ -123,10 +121,10 @@ public static class NagatoSakuraBarrageCmd
 			NCombatRoom.Instance is not { } room)
 			return null;
 		var vfx = new NSakuraBarrageVfx();
-		room.CombatVfxContainer.AddChild(vfx);
 		vfx.Initialize(shots,
 			() => GodotObject.IsInstanceValid(room) && NCombatRoom.Instance == room && !player.Creature.IsDead &&
 				!CombatManager.Instance.IsOverOrEnding);
+		room.CombatVfxContainer.AddChild(vfx);
 		return vfx;
 	}
 }

@@ -13,14 +13,12 @@ public static class InkStainedSteelSakuraSave
 {
     public static void NormalizeRun(SerializableRun save)
     {
-        if (save.GameMode == GameMode.Blitz)
+        int fourth = save.Acts.FindIndex(act => act.Id == ModelDb.GetId<InkStainedSteelSakura>());
+        if (fourth > save.CurrentActIndex)
         {
-            int fourth = save.Acts.FindIndex(act => act.Id == ModelDb.GetId<InkStainedSteelSakura>());
-            if (fourth > save.CurrentActIndex)
-            {
+            RestoreGloryBosses(save);
+            if (save.GameMode == GameMode.Blitz)
                 save.Acts.RemoveAt(fourth);
-                RestoreBlitzBosses(save);
-            }
         }
 
         foreach (SerializableActModel act in save.Acts)
@@ -31,11 +29,15 @@ public static class InkStainedSteelSakuraSave
             room.EncounterId = InkStainedSteelSakura.Boss.Id;
     }
 
-    private static void RestoreBlitzBosses(SerializableRun save)
+    private static void RestoreGloryBosses(SerializableRun save)
     {
-        SerializableActModel? glory = save.Acts.LastOrDefault(act => act.Id == ModelDb.GetId<Glory>());
-        if (glory?.SerializableRooms is not { BossEncountersVisited: 0, SecondBossId: not null } rooms
-            || glory.SavedMap?.SecondBossPoint is { } boss && save.VisitedMapCoords.Contains(boss.Coord))
+        int index = save.Acts.FindLastIndex(act => act.Id == ModelDb.GetId<Glory>());
+        if (index < 0 || index < save.CurrentActIndex)
+            return;
+
+        SerializableActModel glory = save.Acts[index];
+        if (glory.SerializableRooms is not { BossEncountersVisited: < 2, SecondBossId: not null } rooms
+            || index == save.CurrentActIndex && glory.SavedMap?.SecondBossPoint is { } boss && save.VisitedMapCoords.Contains(boss.Coord))
             return;
 
         int level = AscensionManager.ClampToMode(save.GameMode, save.Ascension);

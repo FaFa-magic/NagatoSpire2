@@ -1,4 +1,5 @@
 using Godot;
+using MegaCrit.Sts2.Core.Assets;
 using NagatoSpire2.NagatoSpire2Code.Combat;
 using NVector = System.Numerics.Vector2;
 
@@ -7,6 +8,14 @@ namespace NagatoSpire2.NagatoSpire2Code.Nodes.Vfx;
 public partial class NSakuraBarrageVfx : Node2D
 {
 	private const string ArtPath = "res://NagatoSpire2/images/vfx/sakura_barrage/";
+	private const string SmallPath = ArtPath + "chuantoudan.png";
+	private const string LargePath = ArtPath + "kuashetuowei.png";
+	private const string GlowPath = ArtPath + "glow.png";
+	private const string TrailPath = ArtPath + "rocket_tail.png";
+	private const string SmokePath = ArtPath + "smoke.png";
+	private const int TrailSegments = 16;
+	public static IEnumerable<string> AssetPaths => [SmallPath, LargePath, GlowPath, TrailPath, SmokePath];
+
 	private static readonly Color GlowColor = new(1f, 180f / 255f, 68f / 255f);
 	private static readonly Color[] TrailColors =
 	[
@@ -15,13 +24,14 @@ public partial class NSakuraBarrageVfx : Node2D
 	];
 	private SakuraBarragePattern.Projectile[] _shots = [];
 	private bool[] _spent = [];
-	private Texture2D _small = null!;
-	private Texture2D _large = null!;
-	private Texture2D _glow = null!;
-	private Texture2D _trail = null!;
-	private Texture2D _smoke = null!;
-	private float _time;
+	private QuadBatch _small = null!;
+	private QuadBatch _large = null!;
+	private QuadBatch _glow = null!;
+	private QuadBatch _trail = null!;
+	private QuadBatch _smoke = null!;
+	private float _elapsed;
 	private float _deadline;
+	private float PlaybackTime => Math.Min(_elapsed, _deadline);
 	private Func<bool>? _active;
 
 	public override void _Ready()
@@ -31,11 +41,6 @@ public partial class NSakuraBarrageVfx : Node2D
 		{
 			BlendMode = CanvasItemMaterial.BlendModeEnum.Add, LightMode = CanvasItemMaterial.LightModeEnum.Unshaded
 		};
-		_small = ResourceLoader.Load<Texture2D>(ArtPath + "chuantoudan.png");
-		_large = ResourceLoader.Load<Texture2D>(ArtPath + "kuashetuowei.png");
-		_glow = ResourceLoader.Load<Texture2D>(ArtPath + "glow.png");
-		_trail = ResourceLoader.Load<Texture2D>(ArtPath + "rocket_tail.png");
-		_smoke = ResourceLoader.Load<Texture2D>(ArtPath + "smoke.png");
 	}
 
 	public void Initialize(SakuraBarragePattern.Projectile[] shots, Func<bool> active)
@@ -43,10 +48,28 @@ public partial class NSakuraBarrageVfx : Node2D
 		_shots = shots;
 		_spent = new bool[shots.Length];
 		_active = active;
+		int large = shots.Count(shot => shot.Large);
+		int small = shots.Length - large;
+		_small = new QuadBatch(SmallPath, small);
+		_large = new QuadBatch(LargePath, large);
+		_glow = new QuadBatch(GlowPath, small * 3 + large * 5);
+		_trail = new QuadBatch(TrailPath, large * TrailSegments);
+		_smoke = new QuadBatch(SmokePath, large * 14);
 	}
 
-	public void AdvanceTo(float time) => _deadline = time;
-	public void SnapTo(float time) { _time = time; _deadline = time; QueueRedraw(); }
+	public float AdvanceTo(float time)
+	{
+		_deadline = time;
+		return time - _elapsed;
+	}
+
+	public void SnapTo(float time)
+	{
+		_elapsed = Math.Max(_elapsed, time);
+		_deadline = time;
+		QueueRedraw();
+	}
+
 	public void Impact(int index) { _spent[index] = true; QueueRedraw(); }
 
 	public override void _Process(double delta)
@@ -56,16 +79,10 @@ public partial class NSakuraBarrageVfx : Node2D
 			QueueFree();
 			return;
 		}
-		_time = Math.Min(_deadline, _time + (float)delta);
+		if (_elapsed >= _deadline)
+			return;
+		_elapsed += (float)delta;
 		QueueRedraw();
-	}
-
-	private Vector2 Project(NVector point)
-	{
-		var viewport = GetViewportRect();
-		return GetGlobalTransformWithCanvas().AffineInverse() *
-			(viewport.Position + new Vector2(point.X / SakuraBarragePattern.Width * viewport.Size.X,
-				point.Y / SakuraBarragePattern.Height * viewport.Size.Y));
 	}
 
 	private static NVector GroundOffset(NVector direction, float x, float y = 0f, float z = 0f) =>
@@ -75,62 +92,68 @@ public partial class NSakuraBarrageVfx : Node2D
 
 	public override void _Draw()
 	{
+		var viewport = GetViewportRect();
+		var projection = new Transform2D(Vector2.Right * (viewport.Size.X / SakuraBarragePattern.Width),
+			Vector2.Down * (viewport.Size.Y / SakuraBarragePattern.Height), viewport.Position);
+		DrawSetTransformMatrix(GetGlobalTransformWithCanvas().AffineInverse() * projection);
+		float time = PlaybackTime;
 		foreach (var shot in _shots)
 		{
-			if (_spent[shot.Index] || _time < shot.SpawnTime || _time > shot.EndTime)
+			if (_spent[shot.Index] || time < shot.SpawnTime || time > shot.EndTime)
 				continue;
-			var direction = shot.DirectionAt(_time);
-			var center = shot.PositionAt(_time);
+			var direction = shot.DirectionAt(time);
+			var center = shot.PositionAt(time);
 			if (shot.Large)
 			{
-				DrawTrail(shot);
-				DrawSmoke(shot);
+				DrawTrail(shot, time);
+				DrawSmoke(shot, time);
 				DrawQuad(_large, center, GroundOffset(direction, 1.2f * 7.5850897f * 0.5f),
 					GroundOffset(direction, 0f, 0.4f * 9.752268f * 0.5f), Colors.White);
 			}
 			else
 				DrawQuad(_small, center, GroundOffset(direction, 4f), GroundOffset(direction, 0f, 0.6f),
 					new Color(2f, 2f, 2f, 2f));
-			DrawGlow(shot);
+			DrawGlow(shot, time, center, direction);
 		}
+		var canvas = GetCanvasItem();
+		_trail.Flush(canvas);
+		_smoke.Flush(canvas);
+		_large.Flush(canvas);
+		_small.Flush(canvas);
+		_glow.Flush(canvas);
 	}
 
-	private void DrawQuad(Texture2D texture, NVector center, NVector horizontal, NVector vertical, Color color)
-	{
-		Vector2[] points = [Project(center - horizontal + vertical), Project(center + horizontal + vertical),
-			Project(center + horizontal - vertical), Project(center - horizontal - vertical)];
-		Vector2[] uv = [new(0f, 0f), new(1f, 0f), new(1f, 1f), new(0f, 1f)];
-		DrawPolygon(points, new Color[] { color }, uv, texture);
-	}
+	private static void DrawQuad(QuadBatch batch, NVector center, NVector horizontal, NVector vertical, Color color) =>
+		batch.Add(center - horizontal + vertical, center + horizontal + vertical,
+			center + horizontal - vertical, center - horizontal - vertical, color, color);
 
-	private void DrawGlow(SakuraBarragePattern.Projectile shot)
+	private void DrawGlow(SakuraBarragePattern.Projectile shot, float time, NVector position, NVector direction)
 	{
 		float lifetime = shot.Large ? 1f : 0.6f;
-		int latest = (int)((_time - shot.SpawnTime) * 4f);
+		var along = NVector.Normalize(GroundOffset(direction, shot.Large ? -1f : 1f));
+		var across = new NVector(-along.Y, along.X);
+		int latest = (int)((time - shot.SpawnTime) * 4f);
 		for (int i = Math.Max(0, latest - (int)MathF.Ceiling(lifetime * 4f)); i <= latest; i++)
 		{
-			float age = _time - shot.SpawnTime - i / 4f;
-			if (age < 0f || age >= lifetime)
+			float age = time - shot.SpawnTime - i / 4f;
+			if (age <= 0f || age >= lifetime)
 				continue;
 			float t = age / lifetime;
 			float size = (shot.Large ? 1.09f : 1.9f) * 3f * Growth(t);
-			var direction = shot.DirectionAt(_time);
-			var center = shot.PositionAt(_time) + GroundOffset(direction, shot.Large ? -2.93f - age : 5.81f + age);
-			var along = NVector.Normalize(GroundOffset(direction, shot.Large ? -1f : 1f));
-			var across = new NVector(-along.Y, along.X);
+			var center = position + GroundOffset(direction, shot.Large ? -2.93f - age : 5.81f + age);
 			float radius = size * SakuraBarragePattern.WorldToPixels * 0.5f;
 			float alpha = Fade(t, 11165f / 65535f, 1f, 27767f / 65535f, 100f / 255f);
 			DrawQuad(_glow, center, along * radius * (shot.Large ? 1f : 2.5f), across * radius, GlowColor with { A = alpha });
 		}
 	}
 
-	private void DrawSmoke(SakuraBarragePattern.Projectile shot)
+	private void DrawSmoke(SakuraBarragePattern.Projectile shot, float time)
 	{
-		int latest = (int)((_time - shot.SpawnTime) * 25f);
+		int latest = (int)((time - shot.SpawnTime) * 25f);
 		for (int i = Math.Max(0, latest - 13); i <= latest; i++)
 		{
 			float emitted = shot.SpawnTime + i / 25f;
-			float age = _time - emitted;
+			float age = time - emitted;
 			if (age < 0f || age >= 0.5f)
 				continue;
 			var center = shot.PositionAt(emitted) + GroundOffset(shot.DirectionAt(emitted), -1.57f, -0.07f);
@@ -141,18 +164,18 @@ public partial class NSakuraBarrageVfx : Node2D
 		}
 	}
 
-	private void DrawTrail(SakuraBarragePattern.Projectile shot)
+	private void DrawTrail(SakuraBarragePattern.Projectile shot, float time)
 	{
-		for (int i = 0; i < 16; i++)
+		var first = shot.PositionAt(time) + GroundOffset(shot.DirectionAt(time), -0.81f);
+		for (int i = 0; i < TrailSegments; i++)
 		{
-			float t0 = i / 16f;
-			float t1 = (i + 1) / 16f;
-			float time0 = _time - t0 * 0.4f;
-			float time1 = _time - t1 * 0.4f;
-			if (time0 < shot.SpawnTime)
+			float t0 = (float)i / TrailSegments;
+			float t1 = (float)(i + 1) / TrailSegments;
+			float time0 = time - t0 * 0.4f;
+			float time1 = time - t1 * 0.4f;
+			if (time0 <= shot.SpawnTime)
 				break;
 			time1 = Math.Max(time1, shot.SpawnTime);
-			var first = shot.PositionAt(time0) + GroundOffset(shot.DirectionAt(time0), -0.81f);
 			var second = shot.PositionAt(time1) + GroundOffset(shot.DirectionAt(time1), -0.81f);
 			var delta = first - second;
 			if (delta.LengthSquared() < 0.0001f)
@@ -160,9 +183,60 @@ public partial class NSakuraBarrageVfx : Node2D
 			var normal = NVector.Normalize(new NVector(-delta.Y, delta.X)) * (0.6f * SakuraBarragePattern.WorldToPixels);
 			var a = normal * (1f - Smooth(t0));
 			var b = normal * (1f - Smooth(t1));
-			DrawPolygon(new Vector2[] { Project(first + a), Project(second + b), Project(second - b), Project(first - a) },
-				new Color[] { TrailColor(t0), TrailColor(t1), TrailColor(t1), TrailColor(t0) },
-				new Vector2[] { new(t0, 0f), new(t1, 0f), new(t1, 1f), new(t0, 1f) }, _trail);
+			_trail.Add(first + a, second + b, second - b, first - a, TrailColor(t0), TrailColor(t1), t0, t1);
+			first = second;
+		}
+	}
+
+	private sealed class QuadBatch
+	{
+		private readonly Texture2D _texture;
+		private readonly int[] _indices;
+		private readonly Vector2[] _vertices;
+		private readonly Vector2[] _uv;
+		private readonly Color[] _colors;
+		private int _count;
+
+		public QuadBatch(string path, int capacity)
+		{
+			_texture = PreloadManager.Cache.GetTexture2D(path);
+			_indices = new int[capacity * 6];
+			_vertices = new Vector2[capacity * 4];
+			_uv = new Vector2[capacity * 4];
+			_colors = new Color[capacity * 4];
+			for (int i = 0, v = 0; i < _indices.Length; i += 6, v += 4)
+			{
+				_indices[i] = _indices[i + 3] = v;
+				_indices[i + 1] = v + 1;
+				_indices[i + 2] = _indices[i + 4] = v + 2;
+				_indices[i + 5] = v + 3;
+			}
+		}
+
+		public void Add(NVector a, NVector b, NVector c, NVector d, Color start, Color end, float u0 = 0f, float u1 = 1f)
+		{
+			int v = _count++ * 4;
+			_vertices[v] = new(a.X, a.Y);
+			_vertices[v + 1] = new(b.X, b.Y);
+			_vertices[v + 2] = new(c.X, c.Y);
+			_vertices[v + 3] = new(d.X, d.Y);
+			_colors[v] = _colors[v + 3] = start;
+			_colors[v + 1] = _colors[v + 2] = end;
+			_uv[v] = new(u0, 0);
+			_uv[v + 1] = new(u1, 0);
+			_uv[v + 2] = new(u1, 1);
+			_uv[v + 3] = new(u0, 1);
+		}
+
+		public void Flush(Rid canvas)
+		{
+			if (_count == 0)
+				return;
+			int length = _count * 4;
+			RenderingServer.CanvasItemAddTriangleArray(canvas, _indices.AsSpan(0, _count * 6),
+				_vertices.AsSpan(0, length), _colors.AsSpan(0, length), _uv.AsSpan(0, length),
+				default, default, _texture.GetRid(), -1);
+			_count = 0;
 		}
 	}
 

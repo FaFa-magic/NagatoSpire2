@@ -41,7 +41,8 @@ public sealed class MirrorSea : ModActTemplate
     public static IEnumerable<EncounterModel> InitialEliteEncounters =>
     [
         ModelDb.Encounter<YuudachiMetaElite>(),
-        ModelDb.Encounter<TaihouMetaElite>()
+        ModelDb.Encounter<TaihouMetaElite>(),
+        ModelDb.Encounter<KawakazeMetaElite>()
     ];
 
     public static IEnumerable<EventModel> PoolEvents =>

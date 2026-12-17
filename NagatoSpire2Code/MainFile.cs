@@ -103,6 +103,7 @@ public static class MainFile
 		actPatcher.RegisterPatch<MirrorSeaMerchantInventoryPatch>();
 		actPatcher.RegisterPatch<MirrorSeaRemovalDescriptionPatch>();
 		actPatcher.RegisterPatch<CrimsonReversalHealPatch>();
+		actPatcher.RegisterPatch<VanishingTideTargetPatch>();
 		if (!actPatcher.PatchAll())
 			throw new InvalidOperationException("Critical Nagato act patches failed.");
 

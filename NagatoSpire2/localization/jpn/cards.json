@@ -230,6 +230,8 @@
   "NAGATO_SPIRE2_CARD_OPENING_BROADSIDE.description": "敵全体に{Damage:diff()}ダメージを与える。",
   "NAGATO_SPIRE2_CARD_OPENING_CONCENTRATION.title": "開戦・集中射撃",
   "NAGATO_SPIRE2_CARD_OPENING_CONCENTRATION.description": "{Damage:diff()}ダメージを与える。",
+  "NAGATO_SPIRE2_CARD_PURSUIT.title": "追撃",
+  "NAGATO_SPIRE2_CARD_PURSUIT.description": "1歩前進する。\nこのカードのコストが{Energy:energyIcons()}増加する。",
   "NAGATO_SPIRE2_CARD_RECONNAISSANCE_IN_FORCE_DRAW.title": "威力偵察・情報",
   "NAGATO_SPIRE2_CARD_RECONNAISSANCE_IN_FORCE_DRAW.description": "カードを{Cards:diff()}枚引く。",
   "NAGATO_SPIRE2_CARD_RECONNAISSANCE_IN_FORCE_SEARCH.title": "威力偵察・索敵",

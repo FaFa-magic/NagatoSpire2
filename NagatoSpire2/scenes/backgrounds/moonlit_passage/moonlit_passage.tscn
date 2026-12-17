@@ -1,0 +1,50 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://NagatoSpire2Code/Nodes/Backgrounds/NMoonlitPassage.cs" id="1_stage"]
+[ext_resource type="Texture2D" path="res://NagatoSpire2/images/backgrounds/moonlit_passage/eclipse.png" id="2_sky"]
+[ext_resource type="Texture2D" path="res://NagatoSpire2/images/backgrounds/moonlit_passage/shrine.png" id="3_shrine"]
+[ext_resource type="Texture2D" path="res://NagatoSpire2/images/backgrounds/moonlit_passage/gate.png" id="4_gate"]
+[ext_resource type="Texture2D" path="res://NagatoSpire2/images/backgrounds/moonlit_passage/bough.png" id="5_sakura"]
+[ext_resource type="Shader" path="res://NagatoSpire2/shaders/moonlit_passage/mirror.gdshader" id="6_mirror"]
+[ext_resource type="Shader" path="res://NagatoSpire2/shaders/moonlit_passage/lacquer.gdshader" id="7_floor"]
+[ext_resource type="Shader" path="res://NagatoSpire2/shaders/moonlit_passage/cutout.gdshader" id="8_paper"]
+
+[sub_resource type="ShaderMaterial" id="Mirror"]
+resource_local_to_scene = true
+shader = ExtResource("6_mirror")
+
+[sub_resource type="ViewportTexture" id="WorldImage"]
+viewport_path = NodePath("Diorama")
+
+[node name="MoonlitPassage" type="Control"]
+mouse_filter = 2
+script = ExtResource("1_stage")
+Sky = ExtResource("2_sky")
+Shrine = ExtResource("3_shrine")
+Gate = ExtResource("4_gate")
+Bough = ExtResource("5_sakura")
+FloorShader = ExtResource("7_floor")
+PaperShader = ExtResource("8_paper")
+
+[node name="Diorama" type="SubViewport" parent="."]
+own_world_3d = true
+transparent_bg = true
+handle_input_locally = false
+gui_disable_input = true
+size = Vector2i(1920, 1080)
+render_target_update_mode = 2
+
+[node name="Camera" type="Camera3D" parent="Diorama"]
+current = true
+fov = 53.1301
+near = 0.5
+far = 500.0
+
+[node name="Mirror" type="Sprite2D" parent="."]
+show_behind_parent = true
+material = SubResource("Mirror")
+scale = Vector2(1.2, 1.2)
+texture = SubResource("WorldImage")
+
+[node name="Foreground" type="Control" parent="."]
+mouse_filter = 2

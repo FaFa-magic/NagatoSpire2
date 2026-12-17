@@ -230,6 +230,8 @@
   "NAGATO_SPIRE2_CARD_OPENING_BROADSIDE.description": "Deal {Damage:diff()} damage to ALL enemies.",
   "NAGATO_SPIRE2_CARD_OPENING_CONCENTRATION.title": "Opening Concentration",
   "NAGATO_SPIRE2_CARD_OPENING_CONCENTRATION.description": "Deal {Damage:diff()} damage.",
+  "NAGATO_SPIRE2_CARD_PURSUIT.title": "Pursuit",
+  "NAGATO_SPIRE2_CARD_PURSUIT.description": "Advance 1 step.\nIncrease this card’s cost by {Energy:energyIcons()}.",
   "NAGATO_SPIRE2_CARD_RECONNAISSANCE_IN_FORCE_DRAW.title": "Reconnaissance: Intel",
   "NAGATO_SPIRE2_CARD_RECONNAISSANCE_IN_FORCE_DRAW.description": "Draw {Cards:diff()} card.",
   "NAGATO_SPIRE2_CARD_RECONNAISSANCE_IN_FORCE_SEARCH.title": "Reconnaissance: Search",

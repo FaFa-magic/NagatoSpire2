@@ -1,4 +1,7 @@
 {
+  "NAGATO_SPIRE2_AFFLICTION_BLOODTIDE.description": "プレイした時、敵全体のHPを[blue]{Amount}[/blue]回復する。",
+  "NAGATO_SPIRE2_AFFLICTION_BLOODTIDE.extraCardText": "敵全体のHPを{Amount}回復する。",
+  "NAGATO_SPIRE2_AFFLICTION_BLOODTIDE.title": "血潮",
   "NAGATO_SPIRE2_AFFLICTION_SEALED.cardText": "[purple]封印[/purple]",
   "NAGATO_SPIRE2_AFFLICTION_SEALED.description": "手動でプレイできない。\n引いた時、自動プレイして[gold]廃棄[/gold]する。",
   "NAGATO_SPIRE2_AFFLICTION_SEALED.extraCardText": "封印",

@@ -46,18 +46,9 @@ public static class InkStainedSteelSakuraRun
             || !Data.TryGet(runState, out var data) || !data.Enabled)
             return;
 
-        ActModel? thirdAct = runState.Acts.LastOrDefault(act => act.Index == 2);
-        if (thirdAct == null)
+        if (!runState.Acts.Any(act => act.Index == 2))
             return;
 
-        if (thirdAct.SecondBossEncounter == null)
-        {
-            EncounterModel[] bosses = thirdAct.AllBossEncounters
-                .Where(encounter => encounter.Id != thirdAct.BossEncounter.Id).ToArray();
-            if (bosses.Length == 0)
-                return;
-            thirdAct.SetSecondBossEncounter(runState.Rng.UpFront.NextItem(bosses));
-        }
         SetActs(runState, [.. runState.Acts, InkStainedSteelSakura.CreateForRun()]);
     }
 
