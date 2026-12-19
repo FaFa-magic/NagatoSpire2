@@ -17,7 +17,7 @@ public sealed class ResonantSalvo() : NagatoCardModel(0, CardType.Attack, CardRa
 
 	protected override IEnumerable<DynamicVar> CanonicalVars =>
 	[
-		new DamageVar(7m, ValueProp.Move),
+		new DamageVar(8m, ValueProp.Move),
 		new EnergyVar(1)
 	];
 

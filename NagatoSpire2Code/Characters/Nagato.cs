@@ -6,6 +6,7 @@ using NagatoSpire2.NagatoSpire2Code.Nodes.Vfx;
 using MegaCrit.Sts2.Core.Animation;
 using MegaCrit.Sts2.Core.Bindings.MegaSpine;
 using MegaCrit.Sts2.Core.Entities.Characters;
+using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Nodes.Combat;
 using STS2RitsuLib.Interop.AutoRegistration;
 using STS2RitsuLib.Scaffolding.Characters;
@@ -94,6 +95,8 @@ public class NagatoCharacter : ModCharacterTemplate<NagatoCardPool, NagatoRelicP
 	[
 		.. base.ExtraAssetPaths,
 		SpeechBubbleTexturePath,
+		ModelDb.CardPool<NagatoCardPool>().TextEnergyIconPath,
+		ModelDb.CardPool<NagatoCardPool>().BigEnergyIconPath,
 		.. NNagatoLoadingButton.AssetPaths,
 		.. NSakuraBarrageVfx.AssetPaths,
 		NLoadingShellArt.AtlasPath,

@@ -1,5 +1,4 @@
 using Godot;
-using MegaCrit.Sts2.Core.Assets;
 using MegaCrit.Sts2.Core.Bindings.MegaSpine;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Platform;
@@ -23,7 +22,7 @@ public partial class NNagatoFlagshipCandidate : NClickableControl
 
 	private Player _player = null!;
 	private Node2D _artPivot = null!;
-	private NMerchantCharacter _art = null!;
+	private NMerchantCharacter? _art;
 	private TextureRect _groundShadow = null!;
 	private TextureRect _focusGlow = null!;
 	private Label _nameLabel = null!;
@@ -76,9 +75,29 @@ public partial class NNagatoFlagshipCandidate : NClickableControl
 		_artPivot = new Node2D { Position = new Vector2(CandidateWidth * 0.5f, FootAnchorY) };
 		AddChild(_artPivot);
 
-		_art = PreloadManager.Cache.GetScene(_player.Character.MerchantAnimPath).Instantiate<NMerchantCharacter>();
-		_artPivot.AddChild(_art);
-		_art.Position = Vector2.Zero;
+		var path = _player.Character.MerchantAnimPath;
+		var scene = ResourceLoader.Exists(path, "PackedScene") ? ResourceLoader.Load<PackedScene>(path) : null;
+		var node = scene?.CanInstantiate() == true ? scene.Instantiate() : null;
+		if (node is NMerchantCharacter merchant)
+		{
+			_art = merchant;
+			_artPivot.AddChild(merchant);
+			merchant.Position = Vector2.Zero;
+		}
+		else
+		{
+			node?.QueueFree();
+			_artPivot.AddChild(new TextureRect
+			{
+				Texture = _player.Character.IconTexture,
+				Position = new Vector2(-100f, -210f),
+				Size = new Vector2(200f, 200f),
+				ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
+				StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
+				MouseFilter = MouseFilterEnum.Ignore
+			});
+			SetProcess(false);
+		}
 
 		_nameLabel = new Label
 		{
@@ -128,7 +147,7 @@ public partial class NNagatoFlagshipCandidate : NClickableControl
 	public override void _Process(double delta)
 	{
 		_age += (float)delta;
-		if (_age < 0.08f)
+		if (_art == null || _age < 0.08f)
 			return;
 		Rect2? bounds = null;
 		foreach (var node in _art.FindChildren("*", "SpineSprite", true, false).OfType<Node2D>())

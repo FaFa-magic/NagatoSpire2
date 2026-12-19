@@ -12,12 +12,12 @@ using NagatoSpire2.NagatoSpire2Code.Nodes.Vfx;
 
 namespace NagatoSpire2.NagatoSpire2Code.Cards.Rare;
 
-public sealed class SoulbindingTorii() : NagatoCardModel(2, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy)
+public sealed class SoulbindingTorii() : NagatoCardModel(2, CardType.Attack, CardRarity.Rare, TargetType.AllEnemies)
 {
 	protected override IEnumerable<DynamicVar> CanonicalVars =>
 	[
 		new CalculationBaseVar(0m),
-		new ExtraDamageVar(5m),
+		new ExtraDamageVar(6m),
 		new CalculatedDamageVar(ValueProp.Move).WithMultiplier((card, _) => CountSealedCards(card))
 	];
 
@@ -32,8 +32,6 @@ public sealed class SoulbindingTorii() : NagatoCardModel(2, CardType.Attack, Car
 
 	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
 	{
-		ArgumentNullException.ThrowIfNull(cardPlay.Target, nameof(cardPlay.Target));
-
 		if (CombatState is not { } combatState || Owner.PlayerCombatState is not { } state ||
 			CombatManager.Instance.IsOverOrEnding || Owner.Creature.IsDead)
 			return;
@@ -59,9 +57,8 @@ public sealed class SoulbindingTorii() : NagatoCardModel(2, CardType.Attack, Car
 
 		await DamageCmd.Attack(DynamicVars.CalculatedDamage)
 			.FromCard(this, cardPlay)
-			.Targeting(cardPlay.Target)
-			.BeforeDamage(() =>
-				NagatoSoulbindingToriiVfx.Play(Owner.Creature, cardPlay.Target, CountSealedCards(this)))
+			.TargetingAllOpponents(combatState)
+			.BeforeDamage(() => NagatoSoulbindingToriiVfx.Play(Owner.Creature, CountSealedCards(this)))
 			.Execute(choiceContext);
 	}
 

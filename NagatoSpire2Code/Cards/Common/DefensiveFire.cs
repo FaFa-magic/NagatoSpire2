@@ -15,7 +15,7 @@ public sealed class DefensiveFire() : NagatoCardModel(1, CardType.Skill, CardRar
 {
 	public override bool GainsBlock => true;
 
-	protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(8m, ValueProp.Move)];
+	protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(9m, ValueProp.Move)];
 
 	protected override IEnumerable<IHoverTip> AdditionalHoverTips => [NagatoHoverTips.Loading];
 

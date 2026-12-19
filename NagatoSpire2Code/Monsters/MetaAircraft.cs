@@ -20,7 +20,7 @@ public sealed class MetaAircraft : ModMonsterTemplate
 {
     private const string VisualsScenePath = "res://NagatoSpire2/scenes/monsters/meta_aircraft.tscn";
     private int StrafeDamage => AscensionHelper.GetValueIfAscension(AscensionLevel.DeadlyEnemies, 6, 5);
-    private int DiveDamage => AscensionHelper.GetValueIfAscension(AscensionLevel.DeadlyEnemies, 25, 22);
+    private int DiveDamage => AscensionHelper.GetValueIfAscension(AscensionLevel.DeadlyEnemies, 22, 20);
 
     public override int MinInitialHp => AscensionHelper.GetValueIfAscension(AscensionLevel.ToughEnemies, 35, 30);
     public override int MaxInitialHp => MinInitialHp;

@@ -146,17 +146,18 @@ public static class SakuraBarragePattern
 		return boxes.ToArray();
 	}
 
-	private static Projectile[] CreateFor(IReadOnlyList<Bounds> targets)
+	private static Projectile[] CreateFor(IReadOnlyList<Bounds> targets, IReadOnlySet<uint> minions)
 	{
-		var middle = targets.OrderBy(box => (box.Top + box.Bottom) * 0.5f).ElementAt(targets.Count / 2);
-		return Create(Math.Clamp((middle.Top + middle.Bottom) * 0.5f, 280f, 780f));
+		var heights = targets.Where(box => !minions.Contains(box.CreatureId))
+			.Select(box => (box.Top + box.Bottom) * 0.5f).Order().ToArray();
+		return Create(heights.Length == 0 ? Height / 2f : Math.Clamp(heights[heights.Length / 2], 280f, 780f));
 	}
 
-	public static List<int> EncodePlan(IReadOnlyList<Bounds> targets)
+	public static List<int> EncodePlan(IReadOnlyList<Bounds> targets, IReadOnlySet<uint> minions)
 	{
 		var data = Encode(targets);
 		var boxes = Decode(data, targets.Select(box => box.CreatureId).ToArray());
-		var contacts = FindContacts(CreateFor(boxes), boxes);
+		var contacts = FindContacts(CreateFor(boxes, minions), boxes);
 		data[0] = 2;
 		data.Add(contacts.Length);
 		foreach (var contact in contacts)
@@ -165,7 +166,7 @@ public static class SakuraBarragePattern
 		return data;
 	}
 
-	public static Plan DecodePlan(IReadOnlyList<int> data, IReadOnlyCollection<uint> expectedIds)
+	public static Plan DecodePlan(IReadOnlyList<int> data, IReadOnlyCollection<uint> expectedIds, IReadOnlySet<uint> minions)
 	{
 		if (data.Count < 3 || data[0] != 2 || data[1] <= 0 || data[1] != expectedIds.Count || 2L + data[1] * 5L >= data.Count)
 			throw new InvalidDataException("Invalid BIG SEVEN barrage plan.");
@@ -175,7 +176,7 @@ public static class SakuraBarragePattern
 		var geometry = data.Take(header).ToArray();
 		geometry[0] = 1;
 		var boxes = Decode(geometry, expectedIds);
-		var shots = CreateFor(boxes);
+		var shots = CreateFor(boxes, minions);
 		var contacts = new List<Contact>(data[header]);
 		var pairs = new HashSet<(int, uint)>();
 		for (int i = header + 1; i < data.Count; i += 5)

@@ -36,7 +36,7 @@ public sealed class UndyingEmbers() : NagatoCardModel(0, CardType.Attack, CardRa
 	{
 		if (player == Owner && Pile?.Type == PileType.Exhaust &&
 			!CombatManager.Instance.IsOverOrEnding && !Owner.Creature.IsDead)
-			await NagatoLoadingPile.Load(choiceContext, this);
+			await NagatoLoadingPile.Load(choiceContext, CreateClone(), generated: true);
 	}
 
 	protected override void OnUpgrade() => AddKeyword(NagatoKeywords.Readiness);

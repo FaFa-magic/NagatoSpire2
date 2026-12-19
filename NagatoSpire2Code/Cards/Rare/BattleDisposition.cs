@@ -4,7 +4,7 @@ using NagatoSpire2.NagatoSpire2Code.Commands;
 
 namespace NagatoSpire2.NagatoSpire2Code.Cards.Rare;
 
-public sealed class BattleDisposition() : NagatoCardModel(1, CardType.Skill, CardRarity.Rare, TargetType.Self)
+public sealed class BattleDisposition() : NagatoCardModel(0, CardType.Skill, CardRarity.Rare, TargetType.Self)
 {
 	public override IEnumerable<CardKeyword> CanonicalKeywords =>
 	[

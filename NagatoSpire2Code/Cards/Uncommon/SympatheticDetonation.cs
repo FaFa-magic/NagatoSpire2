@@ -13,7 +13,7 @@ public sealed class SympatheticDetonation() : NagatoCardModel(1, CardType.Attack
 	protected override IEnumerable<DynamicVar> CanonicalVars =>
 	[
 		new DamageVar(9m, ValueProp.Move),
-		new IntVar("DamagePercent", 50)
+		new PowerVar<SympatheticDetonationPower>(2m)
 	];
 
 	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
@@ -29,10 +29,9 @@ public sealed class SympatheticDetonation() : NagatoCardModel(1, CardType.Attack
 		if (CombatManager.Instance.IsOverOrEnding || Owner.Creature.IsDead || !cardPlay.Target.IsHittable)
 			return;
 
-		var power = await PowerCmd.Apply<SympatheticDetonationPower>(choiceContext, cardPlay.Target, 1m, Owner.Creature, this);
-		if (power != null)
-			power.DamagePercent = Math.Max(power.DamagePercent, DynamicVars["DamagePercent"].IntValue);
+		await PowerCmd.Apply<SympatheticDetonationPower>(choiceContext, cardPlay.Target,
+			DynamicVars["SympatheticDetonationPower"].BaseValue, Owner.Creature, this);
 	}
 
-	protected override void OnUpgrade() => DynamicVars["DamagePercent"].UpgradeValueBy(25m);
+	protected override void OnUpgrade() => DynamicVars["SympatheticDetonationPower"].UpgradeValueBy(1m);
 }

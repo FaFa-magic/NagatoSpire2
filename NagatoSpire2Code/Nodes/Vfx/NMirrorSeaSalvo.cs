@@ -18,7 +18,7 @@ public partial class NMirrorSeaSalvo : Node2D
             return null;
 
         var origin = attacker.VfxSpawnPosition;
-        if (source.Powers.OfType<VanishingTidePower>().Any(p => p.Offscreen && p.IsVisible))
+        if (VanishingTidePower.ForLocalPlayer(source)?.Offscreen == true)
             origin += new Vector2(580, -135);
 
         return new NMirrorSeaSalvo

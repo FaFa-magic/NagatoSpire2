@@ -6,6 +6,7 @@ using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Helpers;
+using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
 using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.Core.Saves;
@@ -80,13 +81,14 @@ public static class NagatoSakuraBarrageCmd
 	private static async Task<SakuraBarragePattern.Plan> SynchronizePlan(Player player, Creature[] targets)
 	{
 		var ids = targets.Select(target => target.CombatId!.Value).ToArray();
+		var minions = targets.Where(target => target.HasPower<MinionPower>()).Select(target => target.CombatId!.Value).ToHashSet();
+		List<int> BuildPlan() => SakuraBarragePattern.EncodePlan(CaptureBounds(targets), minions);
 		if (TestMode.IsOn && RunManager.Instance.PlayerChoiceSynchronizer == null)
-			return SakuraBarragePattern.DecodePlan(SakuraBarragePattern.EncodePlan(CaptureBounds(targets)), ids);
+			return SakuraBarragePattern.DecodePlan(BuildPlan(), ids, minions);
 		var synchronizer = RunManager.Instance.PlayerChoiceSynchronizer;
 		uint choiceId = synchronizer.ReserveChoiceId(player);
-		var data = await NagatoHostChoiceSync.Resolve(player, choiceId,
-			() => Task.FromResult(SakuraBarragePattern.EncodePlan(CaptureBounds(targets))));
-		return SakuraBarragePattern.DecodePlan(data, ids);
+		var data = await NagatoHostChoiceSync.Resolve(player, choiceId, () => Task.FromResult(BuildPlan()));
+		return SakuraBarragePattern.DecodePlan(data, ids, minions);
 	}
 
 	private static SakuraBarragePattern.Bounds[] CaptureBounds(Creature[] targets)

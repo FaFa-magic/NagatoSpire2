@@ -165,6 +165,7 @@ public static class MainFile
 			throw new InvalidOperationException("Critical Nagato Spine patches failed.");
 
 		var loadingPatcher = RitsuLibFramework.CreatePatcher(ModId, "nagato_loading_patches");
+		loadingPatcher.RegisterPatch<NagatoLoadingPatches.PowerExhaustPatch>();
 		loadingPatcher.RegisterPatch<NagatoLoadingPatches.DrawPatch>();
 		loadingPatcher.RegisterPatch<NagatoLoadingPatches.PlayPatch>();
 		loadingPatcher.RegisterPatch<NagatoLoadingPatches.ReadyPatch>();

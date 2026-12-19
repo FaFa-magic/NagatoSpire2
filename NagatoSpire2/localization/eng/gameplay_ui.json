@@ -23,7 +23,7 @@
   "NAGATO_ORDER.selected": "Position {Position} selected · Choose another to swap, or select again to cancel",
   "NAGATO_ORDER.status": "Deploy {Count} cards · {State}",
   "NAGATO_ORDER.undo": "Undo",
-  "NAGATO_SPIRE2_REWARD_CARD_SEAL": "Seal a card",
-  "NAGATO_SPIRE2_REWARD_CARD_SEAL.selectionScreenPrompt": "Choose a card to Seal",
+  "NAGATO_SPIRE2_REWARD_CARD_SEAL": "Seal a card and enchant it with Swift 1",
+  "NAGATO_SPIRE2_REWARD_CARD_SEAL.selectionScreenPrompt": "Choose a card to Seal and enchant with Swift 1",
   "NAGATO_SPIRE2_REWARD_CARD_UPGRADE": "Upgrade a card"
 }

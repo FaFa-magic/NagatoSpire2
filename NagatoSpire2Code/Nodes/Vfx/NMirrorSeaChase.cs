@@ -78,7 +78,8 @@ public partial class NMirrorSeaChase : Node2D
             var origin = _origins[actor];
             if (actor == _boss)
             {
-                motions.Add((actor, actor.Position, origin + Vector2.Right * (local.Distance == 0 ? 0 : 196), false));
+                int step = Math.Min(local.Distance, VanishingTidePower.OffscreenDistance - 1) - VanishingTidePower.InitialDistance;
+                motions.Add((actor, actor.Position, origin + Vector2.Right * (step * 196f), false));
                 continue;
             }
 

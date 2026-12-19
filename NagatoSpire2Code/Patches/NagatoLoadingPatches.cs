@@ -1,5 +1,7 @@
+using Godot;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Combat;
+using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Players;
@@ -8,15 +10,49 @@ using MegaCrit.Sts2.Core.Hooks;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Nodes.Cards.Holders;
 using MegaCrit.Sts2.Core.Nodes.Combat;
+using MegaCrit.Sts2.Core.Nodes.Rooms;
+using MegaCrit.Sts2.Core.Nodes.Vfx;
 using NagatoSpire2.NagatoSpire2Code.Afflictions;
 using NagatoSpire2.NagatoSpire2Code.Combat;
 using NagatoSpire2.NagatoSpire2Code.Nodes.Ui;
+using NagatoSpire2.NagatoSpire2Code.Powers;
 using STS2RitsuLib.Patching.Models;
 
 namespace NagatoSpire2.NagatoSpire2Code.Patches;
 
 public static class NagatoLoadingPatches
 {
+	public sealed class PowerExhaustPatch : IPatchMethod
+	{
+		public static string PatchId => "nagato_power_exhaust_visual";
+		public static string Description => "Keep the power flight animation in sole control of an exhausted card node";
+		public static bool IsCritical => true;
+		public static ModPatchTarget[] GetTargets() =>
+			[new(typeof(CardPileCmd), nameof(CardPileCmd.GetTweenForCardsChangingPiles),
+				[typeof(IEnumerable<CardPileAddResult>), typeof(bool)])];
+
+		[HarmonyPrefix]
+		public static bool Prefix(IEnumerable<CardPileAddResult> results, bool fromSilentAdd, ref (Tween?, bool) __result)
+		{
+			if (fromSilentAdd || results is not IReadOnlyList<CardPileAddResult> { Count: 1 } batch ||
+				batch[0] is not { success: true, oldPile.Type: PileType.Play, targetPile: PileType.Exhaust })
+				return true;
+
+			var card = batch[0].cardAdded;
+			if (card.Type != CardType.Power || card.Pile is not { Type: PileType.Exhaust } pile ||
+				(card.Affliction is not Sealed { IsAutoplaying: true } && !card.Owner.Creature.HasPower<SoulWelcomingPower>()))
+				return true;
+
+			if (NCombatRoom.Instance is not { } room || room.Ui.GetCardFromPlayContainer(card) is not { } node ||
+				!room.CombatVfxContainer.GetChildren().OfType<NCardFlyPowerVfx>().Any(flight => flight.CardNode == node))
+				return true;
+
+			pile.InvokeCardAddFinished();
+			__result = (null, true);
+			return false;
+		}
+	}
+
 	public sealed class EntryPatch : IPatchMethod
 	{
 		public static string PatchId => "nagato_loading_first_entry";

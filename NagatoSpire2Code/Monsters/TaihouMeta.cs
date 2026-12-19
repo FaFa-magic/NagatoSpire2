@@ -26,11 +26,11 @@ public sealed class TaihouMeta : ModMonsterTemplate
     private const string VisualsScenePath = "res://NagatoSpire2/scenes/monsters/taihou_meta.tscn";
     private const string ReversalMoveId = "CRIMSON_REVERSAL_MOVE";
     private const int LilyCount = 2;
-    private int BloomDamage => AscensionHelper.GetValueIfAscension(AscensionLevel.DeadlyEnemies, 18, 15);
-    private int RaidDamage => AscensionHelper.GetValueIfAscension(AscensionLevel.DeadlyEnemies, 31, 27);
+    private int BloomDamage => AscensionHelper.GetValueIfAscension(AscensionLevel.DeadlyEnemies, 15, 13);
+    private int RaidDamage => AscensionHelper.GetValueIfAscension(AscensionLevel.DeadlyEnemies, 26, 23);
     private int StormDamage => AscensionHelper.GetValueIfAscension(AscensionLevel.DeadlyEnemies, 8, 7);
 
-    public override int MinInitialHp => AscensionHelper.GetValueIfAscension(AscensionLevel.ToughEnemies, 466, 438);
+    public override int MinInitialHp => AscensionHelper.GetValueIfAscension(AscensionLevel.ToughEnemies, 306, 278);
     public override int MaxInitialHp => MinInitialHp;
     public override MonsterAssetProfile AssetProfile => new(VisualsScenePath);
     public override IEnumerable<string> AssetPaths => base.AssetPaths.Concat(NTaihouStrikeVfx.AssetPaths);

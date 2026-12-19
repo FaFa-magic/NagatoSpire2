@@ -23,7 +23,7 @@
   "NAGATO_ORDER.selected": "已选第 {Position} 张 · 点击另一张交换，点击自身取消",
   "NAGATO_ORDER.status": "部署 {Count} 张牌 · {State}",
   "NAGATO_ORDER.undo": "撤销一步",
-  "NAGATO_SPIRE2_REWARD_CARD_SEAL": "封印1张牌",
-  "NAGATO_SPIRE2_REWARD_CARD_SEAL.selectionScreenPrompt": "选择1张牌施加封印",
+  "NAGATO_SPIRE2_REWARD_CARD_SEAL": "封印1张牌并附魔：迅速1",
+  "NAGATO_SPIRE2_REWARD_CARD_SEAL.selectionScreenPrompt": "选择1张牌施加封印并附魔：迅速1",
   "NAGATO_SPIRE2_REWARD_CARD_UPGRADE": "升级1张牌"
 }

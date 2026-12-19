@@ -21,11 +21,7 @@ public sealed class CombinedFleet() : NagatoCardModel(2, CardType.Skill, CardRar
 	];
 
 	protected override IEnumerable<string> ExtraRunAssetPaths =>
-	[
-		.. base.ExtraRunAssetPaths,
-		.. NNagatoFleetVoteScreen.AssetPaths,
-		.. MegaCrit.Sts2.Core.Models.ModelDb.AllCharacters.Select(character => character.MerchantAnimPath)
-	];
+		[.. base.ExtraRunAssetPaths, .. NNagatoFleetVoteScreen.AssetPaths];
 
 	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
 	{
