@@ -7,6 +7,7 @@ using MegaCrit.Sts2.Core.Extensions;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Hooks;
 using MegaCrit.Sts2.Core.HoverTips;
+using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
@@ -17,6 +18,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 using NagatoSpire2.NagatoSpire2Code.Capabilities;
 using NagatoSpire2.NagatoSpire2Code.Combat;
 using NagatoSpire2.NagatoSpire2Code.Nodes.Ui;
+using STS2RitsuLib.CardPiles;
 using STS2RitsuLib.Models.Capabilities;
 
 namespace NagatoSpire2.NagatoSpire2Code.Cards.Uncommon;
@@ -40,8 +42,14 @@ public sealed class ReturningBlade() : NagatoCardModel(0, CardType.Skill, CardRa
 			Owner.Creature.IsDead || CombatManager.Instance.IsOverOrEnding)
 			return;
 
+		var pileTitle = ModCardPileRegistry.TryGetByPileType(source.Type, out var definition)
+			? definition.Title
+			: new LocString("cards", $"{Id.Entry}.pile.{source.Type}");
+		var prompt = SelectionScreenPrompt;
+		prompt.Add("SourcePile", pileTitle.Exists() ? pileTitle.GetFormattedText() : source.Type.ToString());
+		prompt.Add("CardName", Title);
 		var selected = (await CardSelectCmd.FromCombatPile(choiceContext, state.DrawPile, Owner,
-			new CardSelectorPrefs(SelectionScreenPrompt, 1))).FirstOrDefault();
+			new CardSelectorPrefs(prompt, 1))).FirstOrDefault();
 		if (selected == null || selected.Pile != state.DrawPile || Pile != source ||
 			Owner.PlayerCombatState != state || Owner.Creature.IsDead || CombatManager.Instance.IsOverOrEnding)
 			return;

@@ -124,8 +124,6 @@
   "NAGATO_SPIRE2_POWER_THOUSANDFOLD_LITANY_POWER.description": "每次[gold]抉择[/gold]或[gold]装填[/gold]后，本回合获得[gold]覆甲[/gold]。",
   "NAGATO_SPIRE2_POWER_THOUSANDFOLD_LITANY_POWER.smartDescription": "每次[gold]抉择[/gold]或[gold]装填[/gold]后，本回合获得[blue]{Amount}[/blue]点[gold]覆甲[/gold]。",
   "NAGATO_SPIRE2_POWER_THOUSANDFOLD_LITANY_POWER.title": "千重祝词",
-  "NAGATO_SPIRE2_POWER_TRIAL_SHOT_POWER.description": "自动打出的攻击牌额外造成[blue]{Amount}[/blue]点伤害。",
-  "NAGATO_SPIRE2_POWER_TRIAL_SHOT_POWER.title": "试射",
   "NAGATO_SPIRE2_POWER_VANISHING_TIDE_POWER.description": "每层[gold]离潮[/gold]使长门·META对你造成的伤害提高[blue]10%[/blue]。\n她每次攻击后后退[blue]1[/blue]步。\n相距[blue]3[/blue]步及以上时，无法直接选中她，也看不到她的意图。\n打出[gold]追击[/gold]可缩短距离。",
   "NAGATO_SPIRE2_POWER_VANISHING_TIDE_POWER.title": "离潮",
   "NAGATO_SPIRE2_POWER_WINDUP_POWER.description": "在你的回合结束后获得等同于层数的临时[gold]活力[/gold]。\n每次触发后，[gold]蓄势[/gold]减少[blue]1[/blue]层。",

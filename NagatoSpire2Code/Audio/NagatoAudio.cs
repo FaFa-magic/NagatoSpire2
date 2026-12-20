@@ -14,6 +14,18 @@ public static class NagatoAudio
 	private const string BankResource = "res://NagatoSpire2/sfx/Nagato.bank";
 	private const string GuidResource = "res://NagatoSpire2/sfx/Nagato.guids.txt";
 	private const string MirrorSeaMusicEvent = "event:/music/nagato_mirror_sea";
+	private static readonly AudioPlaybackOptions MetaVoiceOptions = new()
+	{
+		UseVanillaRouting = false,
+		Scope = AudioLifecycleScope.Combat,
+		AllowFadeOutOnStop = false,
+		Routing = new AudioRoutingOptions
+		{
+			Channel = "nagato_meta_voice",
+			ChannelMode = AudioChannelMode.ReplaceExisting,
+			AllowFadeOutOnReplace = false
+		}
+	};
 	private static IAudioHandle? _characterSelectVoice;
 	private static WeakReference<CombatState>? _mirrorSeaCombat;
 	private static bool _registered;
@@ -27,6 +39,12 @@ public static class NagatoAudio
 	public const string CombatStartEvent = "event:/sfx/nagato/combat_start";
 
 	public const string CharacterTransitionEvent = "event:/sfx/nagato/character_transition";
+
+	public static void PlayMetaVoice(string move)
+	{
+		if (TestMode.IsOff && !NonInteractiveMode.IsActive)
+			GameFmod.Playback.PlayOneShot(AudioSource.Event($"event:/sfx/nagato/meta_{move}"), MetaVoiceOptions);
+	}
 
 	public static void PlayCharacterSelectVoice(float volume)
 	{

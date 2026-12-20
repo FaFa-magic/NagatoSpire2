@@ -1,50 +1,49 @@
-using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.ValueProps;
-using NagatoSpire2.NagatoSpire2Code.Keywords;
-using NagatoSpire2.NagatoSpire2Code.Powers;
 
 namespace NagatoSpire2.NagatoSpire2Code.Cards.Common;
 
 public sealed class TrialShot() : NagatoCardModel(0, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
 {
-	public override IEnumerable<CardKeyword> CanonicalKeywords => [NagatoKeywords.Readiness];
+	public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 
 	protected override IEnumerable<DynamicVar> CanonicalVars =>
 	[
-		new DamageVar(6m, ValueProp.Move),
-		new PowerVar<TrialShotPower>(2m)
+		new DamageVar(2m, ValueProp.Move),
+		new RepeatVar(2),
+		new PowerVar<WeakPower>(1m)
 	];
+
+	protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.FromPower<WeakPower>()];
 
 	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
 	{
 		ArgumentNullException.ThrowIfNull(cardPlay.Target, nameof(cardPlay.Target));
+		await PowerCmd.Apply<WeakPower>(choiceContext, cardPlay.Target, DynamicVars.Weak.BaseValue, Owner.Creature, this);
+	}
 
-		var state = Owner.PlayerCombatState;
+	public override async Task AfterCardDrawn(PlayerChoiceContext choiceContext, CardModel card, bool fromHandDraw)
+	{
+		if (card != this || CombatState is not { } combat || combat.HittableEnemies.Count == 0)
+			return;
+
 		await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
-			.FromCard(this, cardPlay)
-			.Targeting(cardPlay.Target)
-			.WithHitFx("vfx/vfx_attack_blunt")
+			.WithHitCount(DynamicVars.Repeat.IntValue)
+			.FromCard(this, null)
+			.TargetingRandomOpponents(combat)
+			.WithHitFx("vfx/vfx_attack_slash")
 			.Execute(choiceContext);
-
-		if (state != null &&
-			Owner.PlayerCombatState == state &&
-			!Owner.Creature.IsDead &&
-			!CombatManager.Instance.IsOverOrEnding)
-			await PowerCmd.Apply<TrialShotPower>(
-				choiceContext,
-				Owner.Creature,
-				DynamicVars["TrialShotPower"].BaseValue,
-				Owner.Creature,
-				this);
 	}
 
 	protected override void OnUpgrade()
 	{
-		DynamicVars.Damage.UpgradeValueBy(3m);
-		DynamicVars["TrialShotPower"].UpgradeValueBy(2m);
+		DynamicVars.Weak.UpgradeValueBy(1m);
+		DynamicVars.Damage.UpgradeValueBy(1m);
 	}
 }

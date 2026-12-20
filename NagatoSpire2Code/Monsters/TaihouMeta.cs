@@ -28,6 +28,7 @@ public sealed class TaihouMeta : ModMonsterTemplate
     private const string VisualsScenePath = "res://NagatoSpire2/scenes/monsters/taihou_meta.tscn";
     private const string AwakeningMoveId = "SCARLET_AWAKENING_MOVE";
     private const int LilyCount = 1;
+    private const int StormHits = 3;
     private int BloomDamage => AscensionHelper.GetValueIfAscension(AscensionLevel.DeadlyEnemies, 15, 13);
     private int RaidDamage => AscensionHelper.GetValueIfAscension(AscensionLevel.DeadlyEnemies, 21, 19);
     private int StormDamage => AscensionHelper.GetValueIfAscension(AscensionLevel.DeadlyEnemies, 8, 7);
@@ -57,7 +58,7 @@ public sealed class TaihouMeta : ModMonsterTemplate
             MustPerformOnceBeforeTransitioning = true
         };
         var raid = new MoveState("AIR_RAID_MOVE", AirRaidMove, new SummonIntent(), new SingleAttackIntent(RaidDamage));
-        var storm = new MoveState("FLOWER_STORM_MOVE", _ => Attack(StormDamage, 4), new MultiAttackIntent(StormDamage, 4));
+        var storm = new MoveState("FLOWER_STORM_MOVE", _ => Attack(StormDamage, StormHits), new MultiAttackIntent(StormDamage, StormHits));
         launch.FollowUpState = bloom;
         bloom.FollowUpState = launch;
         awakening.FollowUpState = raid;
@@ -99,7 +100,7 @@ public sealed class TaihouMeta : ModMonsterTemplate
         NTaihouStrikeVfx.Blossom(Creature);
         await PowerCmd.Remove<PhoenixSacrificePower>(Creature);
         var context = new ThrowingPlayerChoiceContext();
-        await PowerCmd.Apply<StrengthPower>(context, Creature, 5m, Creature, null);
+        await PowerCmd.Apply<StrengthPower>(context, Creature, 4m, Creature, null);
         await PowerCmd.Apply<HeavyArmorPower>(context, Creature, 3m, Creature, null);
     }
 

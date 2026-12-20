@@ -8,8 +8,8 @@ if ($LASTEXITCODE -ne 0) { throw "FMOD build failed: $LASTEXITCODE" }
 $resourceDirectory = Join-Path (Split-Path $PSScriptRoot -Parent) 'NagatoSpire2\sfx'
 $mappings = @(Get-Content -LiteralPath (Join-Path $PSScriptRoot 'Build\GUIDs.txt') |
     Where-Object { $_ -match '\} (bank:/Nagato|event:/sfx/nagato/[^\s]+|event:/music/nagato_mirror_sea)$' })
-if ($mappings.Count -ne 8 -or !($mappings -match ' event:/music/nagato_mirror_sea$')) {
-    throw 'Expected one Nagato bank, six voice events and the Mirror Sea music event.'
+if ($mappings.Count -ne 13 -or !($mappings -match ' event:/music/nagato_mirror_sea$')) {
+    throw 'Expected one Nagato bank, eleven voice events and the Mirror Sea music event.'
 }
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'Build\desktop\Nagato.bank') -Destination (Join-Path $resourceDirectory 'Nagato.bank') -Force
 [System.IO.File]::WriteAllLines((Join-Path $resourceDirectory 'Nagato.guids.txt'), $mappings, [System.Text.UTF8Encoding]::new($false))

@@ -16,6 +16,6 @@ public sealed class NagatoDominion : DominionModel
 
     protected override async Task AfterEnemiesEnteredCombat(IEnumerable<Creature> creatures)
     {
-        await PowerCmd.Apply<HeavyArmorPower>(new ThrowingPlayerChoiceContext(), creatures, 2m, null, null);
+        await PowerCmd.Apply<HeavyArmorPower>(new ThrowingPlayerChoiceContext(), creatures, 1m, null, null);
     }
 }

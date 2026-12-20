@@ -14,9 +14,11 @@ public sealed class PerfectSolarMirror() : SolarMirrorModel(MirrorForm.Perfect) 
 
 public abstract class SolarMirrorModel(MirrorForm form) : CelestialMirror(CardType.Attack, form)
 {
+	protected override RelicModel BrokenMirror => ModelDb.Relic<BrokenSolarMirror>();
+
 	public override decimal ModifyDamageMultiplicative(Creature? target, decimal amount, ValueProp props,
 		Creature? dealer, CardModel? cardSource, CardPlay? cardPlay) =>
 		HasCost && target?.Side != CombatSide.Player && props.IsPoweredAttack() &&
 		cardSource is { Type: CardType.Attack } && cardSource.Owner == Owner &&
-		(dealer == Owner.Creature || dealer?.PetOwner == Owner) ? 0.7m : 1m;
+		(dealer == Owner.Creature || dealer?.PetOwner == Owner) ? 0.75m : 1m;
 }

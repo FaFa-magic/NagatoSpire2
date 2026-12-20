@@ -5,6 +5,7 @@ using MegaCrit.Sts2.Core.Rooms;
 using NagatoSpire2.NagatoSpire2Code.Acts;
 using NagatoSpire2.NagatoSpire2Code.Dread;
 using NagatoSpire2.NagatoSpire2Code.Monsters;
+using NagatoSpire2.NagatoSpire2Code.Nodes.Vfx;
 using STS2RitsuLib.Interop.AutoRegistration;
 using STS2RitsuLib.Scaffolding.Content;
 
@@ -28,6 +29,7 @@ public sealed class MirrorSeaBossEncounter : ModEncounterTemplate
         RunHistoryIconOutlinePath: MirrorSea.SharedNodeIconPath);
 
     public override IEnumerable<MonsterModel> AllPossibleMonsters => [ModelDb.Monster<NagatoMeta>()];
+    public override IEnumerable<string> ExtraAssetPaths => [NMirrorSeaChase.DangerTexturePath];
 
     protected override IReadOnlyList<(MonsterModel, string?)> GenerateMonsters() =>
         [(ModelDb.Monster<NagatoMeta>().ToMutable(), null)];

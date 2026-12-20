@@ -30,8 +30,8 @@ namespace NagatoSpire2.NagatoSpire2Code.Monsters;
 public sealed class NagatoMeta : ModMonsterTemplate
 {
     private const string VisualsScenePath = "res://NagatoSpire2/scenes/monsters/nagato_meta.tscn";
-    private const int SalvoDamage = 32;
-    private const int TwinDamage = 10;
+    private const int SalvoDamage = 28;
+    private const int TwinDamage = 9;
     private const int BreachDamage = 15;
     private const int CardsPerPile = 3;
 
@@ -83,10 +83,9 @@ public sealed class NagatoMeta : ModMonsterTemplate
         public override void RegisterStates(Dictionary<string, MonsterState> monsterStates) => monsterStates.Add(Id, this);
     }
 
-    public override int MinInitialHp => AscensionHelper.GetValueIfAscension(AscensionLevel.ToughEnemies, 450, 420);
+    public override int MinInitialHp => AscensionHelper.GetValueIfAscension(AscensionLevel.ToughEnemies, 400, 380);
     public override int MaxInitialHp => MinInitialHp;
     public override MonsterAssetProfile AssetProfile => new(VisualsScenePath);
-    protected override string AttackSfx => NagatoAudio.AttackEvent;
     public override string DeathSfx => NagatoAudio.DeathEvent;
 
     protected override NCreatureVisuals? TryCreateCreatureVisuals() =>
@@ -106,10 +105,10 @@ public sealed class NagatoMeta : ModMonsterTemplate
             new GuardIntent(this), new PursuitIntent(this), new TideBuffIntent(this));
         MoveState[] attacks =
         [
-            new("RETREAT_MOVE", targets => Fire(targets, SalvoDamage), new SalvoIntent(this, SalvoDamage), new TideBuffIntent(this)),
-            new("TWIN_SALVO_MOVE", targets => Fire(targets, TwinDamage, 2, ModelDb.Power<FrailPower>()),
+            new("RETREAT_MOVE", targets => Fire(targets, "retreat", SalvoDamage), new SalvoIntent(this, SalvoDamage), new TideBuffIntent(this)),
+            new("TWIN_SALVO_MOVE", targets => Fire(targets, "twin_salvo", TwinDamage, 2, ModelDb.Power<FrailPower>()),
                 new TwinSalvoIntent(this), new BroadsideDebuffIntent(this), new TideBuffIntent(this)),
-            new("BREACH_MOVE", targets => Fire(targets, BreachDamage, 1, ModelDb.Power<VulnerablePower>()),
+            new("BREACH_MOVE", targets => Fire(targets, "breach", BreachDamage, 1, ModelDb.Power<VulnerablePower>()),
                 new SalvoIntent(this, BreachDamage), new BroadsideDebuffIntent(this), new TideBuffIntent(this))
         ];
         var next = new TideBranch(attacks, breakwater);
@@ -122,6 +121,7 @@ public sealed class NagatoMeta : ModMonsterTemplate
 
     private async Task VeilMove(IReadOnlyList<Creature> targets)
     {
+        NagatoAudio.PlayMetaVoice("veil");
         await CreatureCmd.TriggerAnim(Creature, "Cast", 0.45f);
         var context = new ThrowingPlayerChoiceContext();
         int distance = CombatState.RunState.GameMode == GameMode.Dread ? 2 : VanishingTidePower.InitialDistance;
@@ -160,6 +160,7 @@ public sealed class NagatoMeta : ModMonsterTemplate
 
     private async Task BreakwaterMove(IReadOnlyList<Creature> targets)
     {
+        NagatoAudio.PlayMetaVoice("breakwater");
         await CreatureCmd.TriggerAnim(Creature, "Cast", 0.45f);
         await CreatureCmd.GainBlock(Creature, 40m, ValueProp.Move, null);
         await PowerCmd.Apply<StrengthPower>(new ThrowingPlayerChoiceContext(), Creature, 3m, Creature, null);
@@ -175,14 +176,14 @@ public sealed class NagatoMeta : ModMonsterTemplate
         }
     }
 
-    private async Task Fire(IReadOnlyList<Creature> targets, int damage, int hits = 1, PowerModel? debuff = null)
+    private async Task Fire(IReadOnlyList<Creature> targets, string voice, int damage, int hits = 1, PowerModel? debuff = null)
     {
+        NagatoAudio.PlayMetaVoice(voice);
         await DamageCmd.Attack(damage)
             .WithHitCount(hits)
             .FromMonster(this)
             .WithAttackerAnim("Attack", 0.5f)
             .OnlyPlayAnimOnce()
-            .WithAttackerFx(null, AttackSfx)
             .WithAttackerFx(() => NMirrorSeaSalvo.Create(Creature))
             .WithHitFx("vfx/vfx_attack_blunt")
             .Execute(null);

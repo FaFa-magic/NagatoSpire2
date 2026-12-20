@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 480 480">
+  <defs>
+    <radialGradient id="heat">
+      <stop stop-color="#38000a" stop-opacity=".99"/>
+      <stop offset=".41" stop-color="#4c0007" stop-opacity=".93"/>
+      <stop offset=".59" stop-color="#a8000a" stop-opacity=".63"/>
+      <stop offset=".76" stop-color="#ee0007" stop-opacity=".26"/>
+      <stop offset="1" stop-color="#ff0800" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ink" x1="0" y1="0" x2=".18" y2="1">
+      <stop stop-color="#ff7655"/>
+      <stop offset=".27" stop-color="#ffe0a3"/>
+      <stop offset=".38" stop-color="#ff7e50"/>
+      <stop offset=".68" stop-color="#ff3521"/>
+      <stop offset="1" stop-color="#ff6442"/>
+    </linearGradient>
+    <path id="peril" fill-rule="nonzero" d="M202 55Q231 59 241 81Q230 110 148 161L119 173L151 147L138 153Q213 83 202 55Z
+    M192 109C216 121 273 91 301 82Q319 82 339 105L321 115Q279 151 243 172L263 149L247 161L290 112Q209 146 199 139L180 125Z
+    M129 187C173 194 289 150 355 146L350 150L374 149Q402 155 405 174C358 168 284 181 235 191L262 184L170 210Q147 217 129 187Z
+    M146 201Q175 204 179 221C173 238 155 335 72 378L101 349L76 365C132 307 149 242 146 201Z
+    M183 241Q196 248 267 224L301 211Q321 218 332 236L321 247Q314 287 275 323L264 327Q260 308 237 290L272 293Q289 277 292 244Q231 258 210 269L185 257Z
+    M180 245Q214 247 225 266C217 297 209 340 233 352C257 366 328 348 340 331Q354 309 362 273L364 318L370 298L375 338Q395 358 361 374C325 391 244 397 212 376C177 355 202 292 180 245Z"/>
+  </defs>
+  <ellipse cx="240" cy="237" rx="234" ry="239" fill="url(#heat)"/>
+  <g fill="#ff2107">
+    <path d="M116 133L175 91L147 118ZM81 297L159 234L78 314ZM284 390L372 359L334 384ZM94 189L154 168L128 188ZM370 211L432 185L410 205Z" opacity=".53"/>
+    <path d="M99 136l8-17 7 6-12 13zm78-72 4-7 5 4-7 7zm214 41 5-9 8 5-6 9zM68 264l11-17 3 5-10 16zm317 36 24-31-9 21zm-234 71 8-11 4 9-10 8zm73 36 17-6-1 6-16 3z"/>
+  </g>
+  <g stroke-linejoin="round">
+    <use href="#peril" stroke="#f0000a" stroke-width="38" opacity=".23"/>
+    <use href="#peril" stroke="#440007" stroke-width="24" opacity=".86"/>
+    <use href="#peril" stroke="#ff1506" stroke-width="12" fill="#fb1506"/>
+    <use href="#peril" stroke="#ff633d" stroke-width="2.4" fill="url(#ink)"/>
+  </g>
+  <path d="M197 100L164 137L177 128ZM204 125L247 113L219 123ZM155 203L248 182L171 202ZM162 232L146 285L157 259ZM259 310L276 311L270 315ZM313 373L349 362L340 368Z" fill="#960007"/>
+  <path d="M188 98L166 128L179 110ZM176 180L244 164L200 178ZM118 324L76 358L94 337ZM238 400L301 396L265 401ZM356 192L405 179L375 190Z" fill="#ff5939"/>
+</svg>

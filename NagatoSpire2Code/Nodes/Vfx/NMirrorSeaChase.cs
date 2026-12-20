@@ -1,4 +1,5 @@
 using Godot;
+using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Helpers;
@@ -16,11 +17,16 @@ namespace NagatoSpire2.NagatoSpire2Code.Nodes.Vfx;
 
 public partial class NMirrorSeaChase : Node2D
 {
+    public const string DangerTexturePath = "res://NagatoSpire2/images/vfx/mirror_sea_danger.svg";
     private const string LayerName = "NagatoMetaChase";
     private readonly Dictionary<NCreature, Vector2> _origins = [];
     private NCombatRoom _room = null!;
     private NMoonlitPassage _stage = null!;
     private NCreature _boss = null!;
+    private NCreature? _player;
+    private Sprite2D? _danger;
+    private VanishingTidePower? _localTide;
+    private float _dangerAge;
     private Vector2 _bodyOrigin;
     private float _steps;
     private float _fade;
@@ -49,6 +55,30 @@ public partial class NMirrorSeaChase : Node2D
         room.BackCombatVfxContainer.AddChildSafely(chase);
     }
 
+    public override void _Ready()
+    {
+        _player = _room.CreatureNodes.FirstOrDefault(actor => LocalContext.IsMe(actor.Entity));
+        if (_player == null)
+            return;
+
+        _localTide = VanishingTidePower.ForLocalPlayer(_boss.Entity);
+        _danger = new Sprite2D
+        {
+            Name = "MirrorSeaDanger",
+            Texture = ResourceLoader.Load<Texture2D>(DangerTexturePath),
+            Visible = false
+        };
+        _player.AddChildSafely(_danger);
+        if (_player.OrbManager is { } orbs && orbs.GetParent() == _player)
+            _player.MoveChild(_danger, orbs.GetIndex());
+    }
+
+    public override void _ExitTree()
+    {
+        if (IsInstanceValid(_danger))
+            _danger!.QueueFree();
+    }
+
     public static Task Move(Creature boss, Creature mover)
     {
         if (TestMode.IsOn || NonInteractiveMode.IsActive || NCombatRoom.Instance is not { } room ||
@@ -63,6 +93,7 @@ public partial class NMirrorSeaChase : Node2D
     {
         bool retreat = mover == _boss.Entity;
         bool pursuit = LocalContext.IsMe(mover);
+        _localTide = local;
         _boss.IntentContainer.Visible = !local.Offscreen;
         float start = _steps;
         if (pursuit)
@@ -161,8 +192,32 @@ public partial class NMirrorSeaChase : Node2D
             QueueFree();
             return;
         }
+        UpdateDanger((float)delta);
         _age += (float)delta;
         QueueRedraw();
+    }
+
+    private void UpdateDanger(float delta)
+    {
+        if (_danger == null || !IsInstanceValid(_danger) || _player == null)
+            return;
+
+        if (_localTide?.Offscreen != true || _player.Entity.IsDead ||
+            _player.Entity.Player is not { PlayerCombatState.Phase: not PlayerTurnPhase.None } player ||
+            !CombatManager.Instance.IsPartOfPlayerTurn(player) || _boss.Entity.Monster?.IntendsToAttack != true)
+        {
+            _danger.Visible = false;
+            _dangerAge = 0f;
+            return;
+        }
+
+        _dangerAge += delta;
+        float beat = Mathf.Sin(_dangerAge * 5f);
+        float burst = Mathf.Exp(-_dangerAge * 13f);
+        _danger.GlobalPosition = _player.GetTopOfHitbox() + Vector2.Up * (50f + 2f * beat);
+        _danger.Scale = Vector2.One * (0.28f + 0.009f * beat + 0.085f * burst);
+        _danger.SelfModulate = new Color(1f, 1f + 0.7f * burst, 1f, 0.94f + 0.06f * beat);
+        _danger.Visible = true;
     }
 
     public override void _Draw()

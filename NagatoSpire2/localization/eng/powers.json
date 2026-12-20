@@ -124,8 +124,6 @@
   "NAGATO_SPIRE2_POWER_THOUSANDFOLD_LITANY_POWER.description": "After each [gold]Choice[/gold] or [gold]Load[/gold], gain [gold]Plating[/gold] this turn.",
   "NAGATO_SPIRE2_POWER_THOUSANDFOLD_LITANY_POWER.smartDescription": "After each [gold]Choice[/gold] or [gold]Load[/gold], gain [blue]{Amount}[/blue] [gold]Plating[/gold] this turn.",
   "NAGATO_SPIRE2_POWER_THOUSANDFOLD_LITANY_POWER.title": "Thousandfold Litany",
-  "NAGATO_SPIRE2_POWER_TRIAL_SHOT_POWER.description": "Your automatically played Attacks deal [blue]{Amount}[/blue] additional damage.",
-  "NAGATO_SPIRE2_POWER_TRIAL_SHOT_POWER.title": "Trial Shot",
   "NAGATO_SPIRE2_POWER_VANISHING_TIDE_POWER.description": "Nagato META deals [blue]10%[/blue] more damage to you per stack of [gold]Ebb Tide[/gold].\nShe retreats [blue]1[/blue] step after each attack.\nAt [blue]3[/blue] or more steps, you cannot target her directly or see her intent.\nPlay [gold]Pursuit[/gold] to close the gap.",
   "NAGATO_SPIRE2_POWER_VANISHING_TIDE_POWER.title": "Ebb Tide",
   "NAGATO_SPIRE2_POWER_WINDUP_POWER.description": "After your turn ends, gain temporary [gold]Vigor[/gold] equal to your [gold]Windup[/gold].\nAfter each trigger, lose [blue]1[/blue] [gold]Windup[/gold].",

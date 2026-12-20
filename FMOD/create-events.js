@@ -14,10 +14,15 @@ var files = [
     ["death", "Nagato_deathsfx.mp3"],
     ["character_select", "Nagato_character_select.mp3"],
     ["character_transition", "Nagato_character_transition.mp3"],
-    ["combat_start", "Nagato_opensfx.mp3"]
+    ["combat_start", "Nagato_opensfx.mp3"],
+    ["meta_veil", "Nagato_meta_veil.mp3"],
+    ["meta_retreat", "Nagato_meta_retreat.mp3"],
+    ["meta_twin_salvo", "Nagato_meta_twin_salvo.mp3"],
+    ["meta_breach", "Nagato_meta_breach.mp3"],
+    ["meta_breakwater", "Nagato_meta_breakwater.mp3"]
 ];
 for (var i = 0; i < files.length; ++i) {
-    var sourceRoot = studio.project.filePath.replace(/[^\/\\]+$/, "") + "../NagatoSpire2/sfx/";
+    var sourceRoot = studio.project.filePath.replace(/[^\/\\]+$/, "") + "Assets/";
     var asset = studio.project.importAudioFile(sourceRoot + files[i][1]);
     if (!asset) throw new Error("Could not import " + files[i][1]);
     var event = studio.project.workspace.addEvent(files[i][0], false);
