@@ -1,6 +1,25 @@
 {
   "NAGATO_BACKYARD.entrance": "Backyard",
-  "NAGATO_BACKYARD.tooltip": "Visit the residence with fellow travelers. In multiplayer, entering cancels Ready; ready up again after leaving.",
+  "NAGATO_BACKYARD.tooltip": "Furnish the room and click Nagato to put her to sleep or wake her. Entering in multiplayer cancels Ready.",
   "NAGATO_BACKYARD.status": "Backyard · A moment of repose",
-  "NAGATO_BACKYARD.multiplayer_status": "Backyard · Not ready"
+  "NAGATO_BACKYARD.multiplayer_status": "Backyard · Not ready",
+  "NAGATO_BACKYARD.furniture": "Furniture",
+  "NAGATO_BACKYARD.shop": "Shop",
+  "NAGATO_BACKYARD.buy": "Buy",
+  "NAGATO_BACKYARD.close": "Close",
+  "NAGATO_BACKYARD.save": "Save",
+  "NAGATO_BACKYARD.cancel": "Cancel",
+  "NAGATO_BACKYARD.cushion": "Zabuton",
+  "NAGATO_BACKYARD.lamp": "Lantern",
+  "NAGATO_BACKYARD.table": "Tea table",
+  "NAGATO_BACKYARD.bonsai": "Bonsai",
+  "NAGATO_BACKYARD.chest": "Tansu",
+  "NAGATO_BACKYARD.screen": "Screen",
+  "NAGATO_BACKYARD.shopHint": "Select an item, then confirm your purchase. Each piece costs 3 diamonds.",
+  "NAGATO_BACKYARD.arrangeHint": "Drag furniture onto green tiles and release. Right-click a placed piece to put it away.",
+  "NAGATO_BACKYARD.placeHint": "Drop or click on green tiles to place. Right-click to cancel.",
+  "NAGATO_BACKYARD.confirm": "Spend 3 diamonds on this item?",
+  "NAGATO_BACKYARD.insufficient": "Not enough diamonds.",
+  "NAGATO_BACKYARD.purchased": "Purchased. Open Furniture to place it.",
+  "NAGATO_BACKYARD.error": "Could not access this profile. Try again later."
 }

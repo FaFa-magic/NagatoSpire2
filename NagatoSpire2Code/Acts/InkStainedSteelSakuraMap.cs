@@ -12,12 +12,12 @@ public sealed class InkStainedSteelSakuraMap : ActMap
 
     public InkStainedSteelSakuraMap()
     {
-        StartingMapPoint = CreatePoint(0, MapPointType.Treasure);
+        StartingMapPoint = CreatePoint(0, MapPointType.Unknown);
         MapPointType[] roomTypes =
         [
+            MapPointType.Treasure,
             MapPointType.Shop,
             MapPointType.RestSite,
-            MapPointType.Elite,
             MapPointType.Elite,
             MapPointType.RestSite
         ];

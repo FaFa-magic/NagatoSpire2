@@ -108,13 +108,14 @@ internal static class NagatoBackyardController
 	public static void Open(NCharacterSelectScreen screen)
 	{
 		if (!States.TryGetValue(screen, out State? state) || state.Starting || IsOpen(screen) ||
-			!screen.IsVisibleInTree() || screen.Lobby?.LocalPlayer.character is not NagatoCharacter ||
+			!screen.IsVisibleInTree() || screen.Lobby?.LocalPlayer.character is not NagatoCharacter nagato ||
 			screen.Lobby.IsAboutToBeginGame())
 			return;
 		PackedScene? scene = ResourceLoader.Load<PackedScene>(RoomPath);
 		if (scene == null)
 			return;
 		NNagatoBackyardScreen room = scene.Instantiate<NNagatoBackyardScreen>();
+		room.Skin = nagato.CurrentSkin;
 		state.Lobby = screen.Lobby;
 		ReadyGuards.GetValue(screen.Lobby, static _ => new ReadyGuard()).Browsing = true;
 		state.PreviousFocus = screen.GetViewport().GuiGetFocusOwner();

@@ -1,17 +1,18 @@
 using Godot;
 using MegaCrit.Sts2.addons.mega_text;
+using MegaCrit.Sts2.Core.Context;
+using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Nodes.Screens;
+using MegaCrit.Sts2.Core.Runs;
+using NagatoSpire2.NagatoSpire2Code.Characters;
+using NagatoSpire2.NagatoSpire2Code.Combat;
 
 namespace NagatoSpire2.NagatoSpire2Code.Nodes.Ui;
 
-/// <summary>
-/// Outer-perimeter naval-brass and sakura decorative frame mounted behind the card grid
-/// when Nagato's Loading Pile screen is opened. Non-interactive and strictly edge-hugging.
-/// </summary>
-public partial class NNagatoLoadingPileFrame : Control
+public partial class NNagatoCardPileFrame : Control
 {
-	private const string NodeName = "NagatoLoadingPileFrame";
+	private const string NodeName = "NagatoCardPileFrame";
 	internal const string CornerTexturePath = "res://NagatoSpire2/images/ui/loading/loading_pile_corner_sakura.png";
 
 	private static Texture2D? _cornerTexture;
@@ -55,7 +56,18 @@ public partial class NNagatoLoadingPileFrame : Control
 		if (!GodotObject.IsInstanceValid(screen) || screen.HasNode(NodeName))
 			return;
 
-		var frame = new NNagatoLoadingPileFrame
+		var pile = screen.Pile;
+		bool loading = pile.Type == NagatoLoadingPile.PileType;
+		if (!loading)
+		{
+			if (pile.Type is not (PileType.Draw or PileType.Discard or PileType.Exhaust))
+				return;
+			var player = RunManager.Instance.DebugOnlyGetState()?.Players.FirstOrDefault(LocalContext.IsMe);
+			if (player?.Character is not NagatoCharacter || CardPile.Get(pile.Type, player) != pile)
+				return;
+		}
+
+		var frame = new NNagatoCardPileFrame
 		{
 			Name = NodeName,
 			MouseFilter = MouseFilterEnum.Ignore
@@ -67,7 +79,8 @@ public partial class NNagatoLoadingPileFrame : Control
 		if (screen.GetChildCount() > 1)
 			screen.MoveChild(frame, 1);
 
-		ApplyBottomInfoBanner(screen);
+		if (loading)
+			ApplyBottomInfoBanner(screen);
 	}
 
 	private static void ApplyBottomInfoBanner(NCardPileScreen screen)

@@ -17,7 +17,9 @@ using MegaCrit.Sts2.Core.Saves;
 using MegaCrit.Sts2.Core.Saves.Managers;
 using MegaCrit.Sts2.Core.Timeline;
 using NagatoSpire2.NagatoSpire2Code.Acts;
+using NagatoSpire2.NagatoSpire2Code.Configs;
 using NagatoSpire2.NagatoSpire2Code.Encounters;
+using NagatoSpire2.NagatoSpire2Code.Nodes.Ui;
 using STS2RitsuLib.Patching.Models;
 
 namespace NagatoSpire2.NagatoSpire2Code.Patches;
@@ -291,7 +293,13 @@ public sealed class InkStainedSteelSakuraRestSiteLayoutPatch : IPatchMethod
     [HarmonyPostfix]
     public static void Postfix(NRestSiteRoom __instance)
     {
-        Vector2[]? positions = RunState(__instance)?.Act switch
+        var act = RunState(__instance)?.Act;
+        if (act?.GetType().Assembly == typeof(ActModel).Assembly && NagatoConfigPage.BackyardRestSiteBinding.Read())
+        {
+            NNagatoBackyardRoom.ReplaceRestSite(__instance.GetNode<Control>("BgContainer"));
+            return;
+        }
+        Vector2[]? positions = act switch
         {
             InkStainedSteelSakura => SakuraPositions,
             MirrorSea => MirrorSeaPositions,

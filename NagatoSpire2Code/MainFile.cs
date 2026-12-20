@@ -4,6 +4,7 @@ using NagatoSpire2.NagatoSpire2Code.Audio;
 using NagatoSpire2.NagatoSpire2Code.Configs;
 using NagatoSpire2.NagatoSpire2Code.Combat;
 using NagatoSpire2.NagatoSpire2Code.Currency;
+using NagatoSpire2.NagatoSpire2Code.Encounters;
 using NagatoSpire2.NagatoSpire2Code.Networking;
 using NagatoSpire2.NagatoSpire2Code.Nodes.Ui;
 using NagatoSpire2.NagatoSpire2Code.Rewards;
@@ -30,12 +31,15 @@ public static class MainFile
 
 		Logger = RitsuLibFramework.CreateLogger(ModId);
 		NagatoLoadingPile.Register();
+		KawakazeIntelligence.Register();
+		ShrineGuardElite.Register();
 		NagatoChoiceHistory.Register();
 		NagatoLoadingInput.Register();
 		ModTypeDiscoveryHub.RegisterModAssembly(ModId, assembly);
 		RitsuLibFramework.EnsureGodotScriptsRegistered(assembly, Logger);
 		NagatoConfigPage.Register();
 		NagatoDiamonds.Register();
+		NagatoBackyardStore.Register();
 		NNagatoDiamondCounter.Register();
 		NNagatoBattleRewards.Register();
 		NagatoAudio.Register();
@@ -102,7 +106,7 @@ public static class MainFile
 		actPatcher.RegisterPatch<MirrorSeaMerchantPaymentPatch>();
 		actPatcher.RegisterPatch<MirrorSeaMerchantInventoryPatch>();
 		actPatcher.RegisterPatch<MirrorSeaRemovalDescriptionPatch>();
-		actPatcher.RegisterPatch<CrimsonReversalHealPatch>();
+		actPatcher.RegisterPatch<InvertedPrayerHealPatch>();
 		actPatcher.RegisterPatch<VanishingTideTargetPatch>();
 		if (!actPatcher.PatchAll())
 			throw new InvalidOperationException("Critical Nagato act patches failed.");
@@ -171,6 +175,7 @@ public static class MainFile
 		loadingPatcher.RegisterPatch<NagatoLoadingPatches.ReadyPatch>();
 		loadingPatcher.RegisterPatch<NagatoLoadingPatches.EntryPatch>();
 		loadingPatcher.RegisterPatch<NagatoLoadingPatches.HandHolderPatch>();
+		loadingPatcher.RegisterPatch<NagatoLoadingPatches.PileFramePatch>();
 		if (!loadingPatcher.PatchAll())
 			throw new InvalidOperationException("Critical Nagato loading patches failed.");
 

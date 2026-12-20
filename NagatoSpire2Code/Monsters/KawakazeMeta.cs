@@ -25,9 +25,9 @@ public sealed class KawakazeMeta : ModMonsterTemplate
 {
     private const string VisualsScenePath = "res://NagatoSpire2/scenes/monsters/kawakaze_meta.tscn";
     private const int TwinDamage = 7;
-    private const int SlashDamage = 18;
+    private const int SlashDamage = 20;
 
-    public override int MinInitialHp => AscensionHelper.GetValueIfAscension(AscensionLevel.ToughEnemies, 228, 208);
+    public override int MinInitialHp => AscensionHelper.GetValueIfAscension(AscensionLevel.ToughEnemies, 178, 164);
     public override int MaxInitialHp => MinInitialHp;
     public override MonsterAssetProfile AssetProfile => new(VisualsScenePath);
     public override IEnumerable<string> AssetPaths => [.. base.AssetPaths, Bloodtide.ScenePath, .. NKawakazeVfx.AssetPaths];
@@ -42,6 +42,7 @@ public sealed class KawakazeMeta : ModMonsterTemplate
         await base.AfterAddedToRoom();
         var context = new ThrowingPlayerChoiceContext();
         await PowerCmd.Apply<BloodtidePower>(context, Creature, 3m, Creature, null);
+        await PowerCmd.Apply<IntelligenceGatheringPower>(context, Creature, 1m, Creature, null);
         await PowerCmd.Apply<EscapeArtistPower>(context, Creature, 6m, Creature, null);
     }
 

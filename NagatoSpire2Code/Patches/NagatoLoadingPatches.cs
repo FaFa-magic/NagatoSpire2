@@ -11,6 +11,7 @@ using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Nodes.Cards.Holders;
 using MegaCrit.Sts2.Core.Nodes.Combat;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
+using MegaCrit.Sts2.Core.Nodes.Screens;
 using MegaCrit.Sts2.Core.Nodes.Vfx;
 using NagatoSpire2.NagatoSpire2Code.Afflictions;
 using NagatoSpire2.NagatoSpire2Code.Combat;
@@ -22,6 +23,18 @@ namespace NagatoSpire2.NagatoSpire2Code.Patches;
 
 public static class NagatoLoadingPatches
 {
+	public sealed class PileFramePatch : IPatchMethod
+	{
+		public static string PatchId => "nagato_card_pile_frame";
+		public static string Description => "Decorate Nagato's combat piles and the loading pile";
+		public static bool IsCritical => false;
+		public static ModPatchTarget[] GetTargets() =>
+			[new(typeof(NCardPileScreen), nameof(NCardPileScreen.ShowScreen), [typeof(CardPile), typeof(string[])])];
+
+		[HarmonyPostfix]
+		public static void Postfix(NCardPileScreen __result) => NNagatoCardPileFrame.Attach(__result);
+	}
+
 	public sealed class PowerExhaustPatch : IPatchMethod
 	{
 		public static string PatchId => "nagato_power_exhaust_visual";

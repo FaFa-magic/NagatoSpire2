@@ -1,6 +1,25 @@
 {
   "NAGATO_BACKYARD.entrance": "后宅",
-  "NAGATO_BACKYARD.tooltip": "前往后宅，与旅伴共度片刻闲暇。联机时进入将取消准备，退出后需重新准备。",
+  "NAGATO_BACKYARD.tooltip": "进入后宅，布置家具。点击长门可让她小睡或醒来。联机时进入将取消准备。",
   "NAGATO_BACKYARD.status": "后宅 · 樱间小憩",
-  "NAGATO_BACKYARD.multiplayer_status": "后宅 · 未准备"
+  "NAGATO_BACKYARD.multiplayer_status": "后宅 · 未准备",
+  "NAGATO_BACKYARD.furniture": "家具",
+  "NAGATO_BACKYARD.shop": "商店",
+  "NAGATO_BACKYARD.buy": "确认购买",
+  "NAGATO_BACKYARD.close": "关闭",
+  "NAGATO_BACKYARD.save": "保存",
+  "NAGATO_BACKYARD.cancel": "取消",
+  "NAGATO_BACKYARD.cushion": "绯樱坐垫",
+  "NAGATO_BACKYARD.lamp": "花灯",
+  "NAGATO_BACKYARD.table": "花见茶几",
+  "NAGATO_BACKYARD.bonsai": "樱花盆景",
+  "NAGATO_BACKYARD.chest": "樱纹箪笥",
+  "NAGATO_BACKYARD.screen": "松鹤屏风",
+  "NAGATO_BACKYARD.shopHint": "每件家具售价3枚红尖尖。选中后确认购买。",
+  "NAGATO_BACKYARD.arrangeHint": "按住左键拖动家具，在绿色区域松开放置。右键收回已摆放的家具。",
+  "NAGATO_BACKYARD.placeHint": "拖至绿色区域松开，或左键点击放置。右键取消。",
+  "NAGATO_BACKYARD.confirm": "花费3枚红尖尖购买所选家具？",
+  "NAGATO_BACKYARD.insufficient": "红尖尖不足。",
+  "NAGATO_BACKYARD.purchased": "购买成功。可在「家具」中摆放。",
+  "NAGATO_BACKYARD.error": "无法读写当前档案，请稍后重试。"
 }

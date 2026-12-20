@@ -2,6 +2,7 @@ using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Extensions;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.ValueProps;
@@ -45,9 +46,12 @@ public sealed class ReturningTide() : NagatoCardModel(1, CardType.Attack, CardRa
 		if (Owner.PlayerCombatState != state || Owner.Creature.IsDead || CombatManager.Instance.IsOverOrEnding)
 			return;
 
-		var cards = selected.Where(card => card.Owner == Owner && card.Pile == state.Hand).Distinct().ToArray();
-		if (cards.Length > 0)
-			await CardPileCmd.Add(cards, state.DrawPile, CardPilePosition.Random);
+		var cards = selected.Where(card => card.Owner == Owner && card.Pile == state.Hand).Distinct().ToList();
+		if (cards.Count == 0)
+			return;
+
+		cards.StableShuffle(Owner.RunState.Rng.Shuffle);
+		await CardPileCmd.Add(cards, state.DrawPile, CardPilePosition.Bottom);
 	}
 
 	protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(4m);

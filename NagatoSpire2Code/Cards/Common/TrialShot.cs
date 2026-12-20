@@ -15,7 +15,7 @@ public sealed class TrialShot() : NagatoCardModel(0, CardType.Attack, CardRarity
 
 	protected override IEnumerable<DynamicVar> CanonicalVars =>
 	[
-		new DamageVar(5m, ValueProp.Move),
+		new DamageVar(6m, ValueProp.Move),
 		new PowerVar<TrialShotPower>(2m)
 	];
 
@@ -44,7 +44,7 @@ public sealed class TrialShot() : NagatoCardModel(0, CardType.Attack, CardRarity
 
 	protected override void OnUpgrade()
 	{
-		DynamicVars.Damage.UpgradeValueBy(2m);
+		DynamicVars.Damage.UpgradeValueBy(3m);
 		DynamicVars["TrialShotPower"].UpgradeValueBy(2m);
 	}
 }

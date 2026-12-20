@@ -9,10 +9,10 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace NagatoSpire2.NagatoSpire2Code.Powers;
 
-public sealed class CrimsonReversalPower : NagatoPowerModel
+public sealed class BlossomGracePower : NagatoPowerModel
 {
     public override PowerType Type => PowerType.Buff;
-    public override PowerStackType StackType => PowerStackType.Single;
+    public override PowerStackType StackType => PowerStackType.Counter;
     protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.FromPower<RegenPower>()];
 
     public override async Task AfterDamageReceived(PlayerChoiceContext choiceContext, Creature target, DamageResult result,
@@ -26,6 +26,6 @@ public sealed class CrimsonReversalPower : NagatoPowerModel
             return;
 
         Flash();
-        await PowerCmd.Apply<RegenPower>(choiceContext, player.Creature, 1m, Owner, null);
+        await PowerCmd.Apply<RegenPower>(choiceContext, player.Creature, Amount, Owner, null);
     }
 }

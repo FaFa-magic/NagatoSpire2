@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[node name="ShrineGuardElite" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="Left" type="Marker2D" parent="."]
+position = Vector2(36, 740)
+
+[node name="Right" type="Marker2D" parent="."]
+position = Vector2(1700, 740)
+
+[node name="Approach" type="Marker2D" parent="."]
+position = Vector2(1530, 740)

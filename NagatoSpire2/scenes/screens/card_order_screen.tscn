@@ -19,8 +19,11 @@ layout_mode = 1
 
 [node name="Confirm" parent="." instance=ExtResource("3")]
 layout_mode = 1
-offset_top = -134.0
-offset_bottom = -24.0
+offset_left = -117.0
+offset_top = -95.0
+offset_right = 133.0
+offset_bottom = -17.0
+pivot_offset = Vector2(125, 39)
 
 [node name="PeekButton" parent="." instance=ExtResource("4")]
 layout_mode = 1

@@ -1,0 +1,38 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://NagatoSpire2Code/Nodes/Backgrounds/NShrineApproach.cs" id="1"]
+[ext_resource type="Texture2D" path="res://NagatoSpire2/images/backgrounds/sakura_tree.png" id="2"]
+[ext_resource type="Shader" path="res://NagatoSpire2/shaders/shrine/stone.gdshader" id="3"]
+[ext_resource type="Shader" path="res://NagatoSpire2/shaders/shrine/lacquer.gdshader" id="4"]
+
+[sub_resource type="ViewportTexture" id="World"]
+viewport_path = NodePath("Diorama")
+
+[node name="ShrineApproach" type="Control"]
+mouse_filter = 2
+script = ExtResource("1")
+TreeArt = ExtResource("2")
+StoneShader = ExtResource("3")
+LacquerShader = ExtResource("4")
+
+[node name="Diorama" type="SubViewport" parent="."]
+own_world_3d = true
+transparent_bg = true
+handle_input_locally = false
+gui_disable_input = true
+size = Vector2i(1920, 1080)
+render_target_update_mode = 2
+
+[node name="Camera" type="Camera3D" parent="Diorama"]
+current = true
+fov = 60.5129
+near = 0.5
+far = 500.0
+
+[node name="View" type="Sprite2D" parent="."]
+show_behind_parent = true
+scale = Vector2(1.4, 1.4)
+texture = SubResource("World")
+
+[node name="Foreground" type="Control" parent="."]
+mouse_filter = 2

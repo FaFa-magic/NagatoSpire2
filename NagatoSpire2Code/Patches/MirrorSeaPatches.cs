@@ -218,7 +218,7 @@ public sealed class MirrorSeaUnknownRoomTypesPatch : IPatchMethod
 public sealed class MirrorSeaRoomTypeRollPatch : IPatchMethod
 {
     public static string PatchId => "nagato_mirror_sea_room_type_roll";
-    public static string Description => "Ensure first-run tutorial odds cannot override Mirror Sea or Act 2 post-treasure '?' Event rooms";
+    public static string Description => "Resolve fixed event nodes in Nagato's acts and the first-run rift";
     public static bool IsCritical => true;
     public static ModPatchTarget[] GetTargets() =>
         [new(typeof(RunManager), "RollRoomTypeFor", [typeof(MapPointType), typeof(IEnumerable<RoomType>)])];
@@ -230,9 +230,7 @@ public sealed class MirrorSeaRoomTypeRollPatch : IPatchMethod
         if (state == null || pointType != MapPointType.Unknown)
             return true;
 
-        // Only short-circuit on brand-new profiles (NumberOfRuns == 0) where UnknownMapPointOdds.Roll
-        // exits early before calling Hook.ModifyUnknownMapPointRoomTypes.
-        if (state.UnlockState.NumberOfRuns == 0
+        if (state.Act is InkStainedSteelSakura || state.UnlockState.NumberOfRuns == 0
             && (state.Act is MirrorSea || MirrorSeaRun.ShouldTriggerRiftEvent(state, pointType)))
         {
             __result = RoomType.Event;

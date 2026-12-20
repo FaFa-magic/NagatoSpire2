@@ -101,7 +101,7 @@ public class NagatoCharacter : ModCharacterTemplate<NagatoCardPool, NagatoRelicP
 		.. NSakuraBarrageVfx.AssetPaths,
 		NLoadingShellArt.AtlasPath,
 		NLoadingShellArt.GroundPath,
-		NNagatoLoadingPileFrame.CornerTexturePath
+		NNagatoCardPileFrame.CornerTexturePath
 	];
 
 	public override float AttackAnimDelay => 0f;

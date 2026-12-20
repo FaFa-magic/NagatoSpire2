@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://du3dx0jy5yswh"
-path="res://.godot/imported/CrimsonReversalPower.png-4802677a6bab233aee08e96db6780696.ctex"
+uid="uid://b6qjryswnfigr"
+path="res://.godot/imported/IntelligenceGatheringPower.png-5108081f8097183aa8af3291deeb8fe4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://NagatoSpire2/images/powers/big/CrimsonReversalPower.png"
-dest_files=["res://.godot/imported/CrimsonReversalPower.png-4802677a6bab233aee08e96db6780696.ctex"]
+source_file="res://NagatoSpire2/images/powers/big/IntelligenceGatheringPower.png"
+dest_files=["res://.godot/imported/IntelligenceGatheringPower.png-5108081f8097183aa8af3291deeb8fe4.ctex"]
 
 [params]
 

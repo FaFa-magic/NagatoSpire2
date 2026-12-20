@@ -1,6 +1,12 @@
 {
+  "config.backyardRestSite.label": "使用后宅替换原版火堆",
+  "config.backyardRestSite.description": "原版火堆显示本档案保存的后宅和家具。仅影响本机画面。",
   "config.battleRewards.label": "启用长门专属战斗奖励界面",
   "config.battleRewards.description": "仅影响本机显示。关闭后，下次战斗结算使用原版界面。",
+  "config.events.label": "是否出现长门专属事件",
+  "config.events.description": "控制新跑局中是否出现「未知的镜面裂隙」。多人游戏以房主设置为准。",
+  "config.reset.label": "长门设置",
+  "config.reset.button": "重置为默认",
   "config.page.title": "长门设置",
   "config.modDisplayName": "长门",
   "config.section.general": "通用",

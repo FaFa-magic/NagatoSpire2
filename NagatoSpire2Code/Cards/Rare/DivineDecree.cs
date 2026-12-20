@@ -13,11 +13,7 @@ namespace NagatoSpire2.NagatoSpire2Code.Cards.Rare;
 
 public sealed class DivineDecree() : NagatoCardModel(0, CardType.Skill, CardRarity.Rare, TargetType.Self)
 {
-	public override IEnumerable<CardKeyword> CanonicalKeywords =>
-	[
-		NagatoKeywords.Choice,
-		CardKeyword.Exhaust
-	];
+	public override IEnumerable<CardKeyword> CanonicalKeywords => [NagatoKeywords.Choice];
 
 	protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
 	[

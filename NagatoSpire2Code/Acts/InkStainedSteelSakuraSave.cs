@@ -62,8 +62,12 @@ public static class InkStainedSteelSakuraSave
         rooms.EliteEncounterIds ??= [];
         if (rooms.BossId == null || rooms.BossId == ModelDb.GetId<QueenBoss>())
             rooms.BossId = InkStainedSteelSakura.Boss.Id;
-        if (rooms.EliteEncounterIds.Count == 0
-            && (save.SavedMap == null || save.SavedMap.Points.Any(point => point.PointType == MapPointType.Elite)))
-            rooms.EliteEncounterIds.AddRange(InkStainedSteelSakura.InitialEliteEncounters.Select(encounter => encounter.Id));
+        if (save.SavedMap == null || save.SavedMap.StartingPoint?.PointType == MapPointType.Unknown)
+        {
+            rooms.EventIds = [InkStainedSteelSakura.OpeningEvent.Id];
+            rooms.EliteEncounterIds = [InkStainedSteelSakura.Elite.Id];
+        }
+        else if (rooms.EliteEncounterIds.Count == 0)
+            rooms.EliteEncounterIds.Add(InkStainedSteelSakura.Elite.Id);
     }
 }

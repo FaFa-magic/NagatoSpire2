@@ -9,11 +9,7 @@ namespace NagatoSpire2.NagatoSpire2Code.Cards.Rare;
 
 public sealed class FatesReturn() : NagatoCardModel(1, CardType.Skill, CardRarity.Rare, TargetType.Self)
 {
-	public override IEnumerable<CardKeyword> CanonicalKeywords =>
-	[
-		CardKeyword.Retain,
-		CardKeyword.Exhaust
-	];
+	public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Retain];
 
 	protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(1)];
 

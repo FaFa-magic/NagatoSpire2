@@ -8,10 +8,12 @@ using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.MonsterMoves.Intents;
 using MegaCrit.Sts2.Core.MonsterMoves.MonsterMoveStateMachine;
 using MegaCrit.Sts2.Core.Nodes.Combat;
 using NagatoSpire2.NagatoSpire2Code.Cards.Token;
+using NagatoSpire2.NagatoSpire2Code.Nodes.Backgrounds;
 using NagatoSpire2.NagatoSpire2Code.Nodes.Vfx;
 using NagatoSpire2.NagatoSpire2Code.Powers;
 using STS2RitsuLib.Interop.AutoRegistration;
@@ -24,16 +26,16 @@ namespace NagatoSpire2.NagatoSpire2Code.Monsters;
 public sealed class TaihouMeta : ModMonsterTemplate
 {
     private const string VisualsScenePath = "res://NagatoSpire2/scenes/monsters/taihou_meta.tscn";
-    private const string ReversalMoveId = "CRIMSON_REVERSAL_MOVE";
-    private const int LilyCount = 2;
+    private const string AwakeningMoveId = "SCARLET_AWAKENING_MOVE";
+    private const int LilyCount = 1;
     private int BloomDamage => AscensionHelper.GetValueIfAscension(AscensionLevel.DeadlyEnemies, 15, 13);
-    private int RaidDamage => AscensionHelper.GetValueIfAscension(AscensionLevel.DeadlyEnemies, 26, 23);
+    private int RaidDamage => AscensionHelper.GetValueIfAscension(AscensionLevel.DeadlyEnemies, 21, 19);
     private int StormDamage => AscensionHelper.GetValueIfAscension(AscensionLevel.DeadlyEnemies, 8, 7);
 
-    public override int MinInitialHp => AscensionHelper.GetValueIfAscension(AscensionLevel.ToughEnemies, 306, 278);
+    public override int MinInitialHp => AscensionHelper.GetValueIfAscension(AscensionLevel.ToughEnemies, 286, 268);
     public override int MaxInitialHp => MinInitialHp;
     public override MonsterAssetProfile AssetProfile => new(VisualsScenePath);
-    public override IEnumerable<string> AssetPaths => base.AssetPaths.Concat(NTaihouStrikeVfx.AssetPaths);
+    public override IEnumerable<string> AssetPaths => [.. base.AssetPaths, .. NTaihouStrikeVfx.AssetPaths, NTaihouBloodTide.ShaderPath];
     protected override string AttackSfx => "event:/sfx/enemy/enemy_attacks/entomancer/entomancer_attack_ranged";
     public override string DeathSfx => "event:/sfx/enemy/enemy_attacks/ceremonial_beast/ceremonial_beast_die";
 
@@ -50,7 +52,7 @@ public sealed class TaihouMeta : ModMonsterTemplate
     {
         var launch = new MoveState("LAUNCH_MOVE", LaunchMove, new SummonIntent(), new StatusIntent(LilyCount));
         var bloom = new MoveState("BLOOM_MOVE", BloomMove, new SingleAttackIntent(BloomDamage), new StatusIntent(LilyCount));
-        var reversal = new MoveState(ReversalMoveId, ReversalMove, new BuffIntent())
+        var awakening = new MoveState(AwakeningMoveId, AwakeningMove, new BuffIntent())
         {
             MustPerformOnceBeforeTransitioning = true
         };
@@ -58,16 +60,19 @@ public sealed class TaihouMeta : ModMonsterTemplate
         var storm = new MoveState("FLOWER_STORM_MOVE", _ => Attack(StormDamage, 4), new MultiAttackIntent(StormDamage, 4));
         launch.FollowUpState = bloom;
         bloom.FollowUpState = launch;
-        reversal.FollowUpState = raid;
+        awakening.FollowUpState = raid;
         raid.FollowUpState = storm;
         storm.FollowUpState = raid;
-        return new MonsterMoveStateMachine([launch, bloom, reversal, raid, storm], launch);
+        return new MonsterMoveStateMachine([launch, bloom, awakening, raid, storm], launch);
     }
 
-    internal void PrepareReversal()
+    internal Task PrepareAwakening()
     {
-        if (NextMove.Id != ReversalMoveId && MoveStateMachine?.States[ReversalMoveId] is MoveState reversal)
-            SetMoveImmediate(reversal, forceTransition: true);
+        if (NextMove.Id == AwakeningMoveId || MoveStateMachine?.States[AwakeningMoveId] is not MoveState awakening)
+            return Task.CompletedTask;
+
+        SetMoveImmediate(awakening, forceTransition: true);
+        return CreatureCmd.Kill(CombatState.Enemies.Where(c => c.IsAlive && c.Monster is MetaAircraft).ToArray());
     }
 
     private async Task LaunchMove(IReadOnlyList<Creature> targets)
@@ -87,12 +92,15 @@ public sealed class TaihouMeta : ModMonsterTemplate
             ? Task.CompletedTask
             : CardPileCmd.AddToCombatAndPreview<RedSpiderLily>(targets, PileType.Draw, LilyCount, null, CardPilePosition.Bottom);
 
-    private async Task ReversalMove(IReadOnlyList<Creature> targets)
+    private async Task AwakeningMove(IReadOnlyList<Creature> targets)
     {
+        NTaihouBloodTide.Begin(Creature);
         await CreatureCmd.TriggerAnim(Creature, "Cast", 0.45f);
         NTaihouStrikeVfx.Blossom(Creature);
         await PowerCmd.Remove<PhoenixSacrificePower>(Creature);
-        await PowerCmd.Apply<CrimsonReversalPower>(new ThrowingPlayerChoiceContext(), Creature, 1m, Creature, null);
+        var context = new ThrowingPlayerChoiceContext();
+        await PowerCmd.Apply<StrengthPower>(context, Creature, 5m, Creature, null);
+        await PowerCmd.Apply<HeavyArmorPower>(context, Creature, 3m, Creature, null);
     }
 
     private async Task AirRaidMove(IReadOnlyList<Creature> targets)

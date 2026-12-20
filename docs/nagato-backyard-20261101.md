@@ -8,15 +8,15 @@
 - 返回使用原版 `res://scenes/ui/back_button.tscn`，保留按钮动效、音效和返回快捷键。淡入 0.24 秒、淡出 0.16 秒。
 - 后宅覆盖层使用官方热键阻挡器，临时禁用下层选角控件；正常返回时恢复，选角页关闭、断线退出或开始游戏时直接清理，不重新启用离开的页面。
 
-## 访客
+## 长门与家具（2026-12-19）
 
-从 `ModelDb.AllCharacters` 中抽取四个不同身份的可玩角色。这是游戏与框架维护的已加载角色列表，兼容原版和已启用 Mod；不扫描、加载或执行未启用 Mod 的 DLL。
+进入时读取本地玩家当前选择的长门皮肤。长门会在榻榻米上行走并小睡。点击长门可以让她小睡，再次点击可唤醒。行走路线和休息时间只使用本地随机数。
 
-读取各自的 `RestSiteAnimPath`。休息场景只在离树状态实例化，再以不含 Scripts、Signals、UseInstantiation 的标志复制美术节点；不运行原角色的休息点脚本，也不使用战斗逻辑或进度数据。播放可用的坐姿／休息循环，并随机起始时间。缺失素材、非兼容美术或初始化超时会跳过并换下一位。
+左下角「家具」打开布置界面。初始拥有一个绯樱坐垫和一盏花灯。按住左键从家具栏或地面拖动家具，在绿色区域松开放置。松开时位置无效，家具会回到原处。也可先选中家具，再点击地面放置。右键可取消选择或收回已摆放的家具。「保存」会提交整套布局，「取消」恢复上一次保存的布局。
 
-四个分离的榻榻米区域各随机一个落点，前后排大小有区别；显示宽度限制 335，水平最小间距 350。按照实际 Spine bounds 等比适配，动画稳定后每约 0.12 秒校正脚底锚点，固定大小，不生成额外视口或动态纹理。亡灵契约师的奥斯提属于她原有的配套美术，不是第五个抽选身份。
+「商店」中每件家具售价为 3 枚红尖尖，可重复购买。选中商品后还需要确认购买。库存来自初始数量和当前档案 `diamonds.json` 中的购买记录。布局单独保存为 `backyard.json`，取消布置不影响已购家具。
 
-全部随机使用 `System.Random.Shared`，不消耗正式游戏或联机的随机序列。每次重新进入都会重新抽选。
+行走和家具共用 24 × 10 的地面网格。地炉和墙边不可占用。开启「使用后宅替换原版火堆」时，原版火堆显示当前档案的房间和家具，保留本局玩家与休息选项。开关默认关闭，联机时每位玩家使用自己的设置。
 
 ## 文件
 
@@ -26,14 +26,16 @@
 | 后宅入口图标 | `NagatoSpire2/images/ui/backyard/nagato_backyard_icon.png` |
 | 房间场景 | `NagatoSpire2/scenes/ui/nagato_backyard.tscn` |
 | 入口场景 | `NagatoSpire2/scenes/ui/nagato_backyard_entrance.tscn` |
-| 界面与访客 | `NagatoSpire2Code/Nodes/Ui/NNagatoBackyard*.cs` |
-| 布局随机 | `NagatoSpire2Code/Nodes/Ui/NagatoBackyardLayout.cs` |
+| 家具图集 | `NagatoSpire2/images/ui/backyard/furniture.png` |
+| 界面、房间与角色 | `NagatoSpire2Code/Nodes/Ui/NNagatoBackyard*.cs` |
+| 地面与寻路 | `NagatoSpire2Code/Nodes/Ui/NagatoBackyardLayout.cs` |
+| 购买与布局存档 | `NagatoSpire2Code/Nodes/Ui/NagatoBackyardStore.cs` |
 | 大厅与生命周期 | `NagatoSpire2Code/Patches/NagatoBackyardPatches.cs` |
 | 中英日文 | `NagatoSpire2/localization/{zhs,eng,jpn}/main_menu_ui.json` 中的 `NAGATO_BACKYARD.*` |
 
 原 `ink_stained_steel_sakura_rest_site.png` 和正式休息点场景未修改。入口图标保留透明原图，Godot 导入尺寸上限 256，避免按大原图占用运行显存。背景保留原始生成尺寸并等比铺满。
 
-## 验证
+## 旧版验证记录（2026-11-01）
 
 - Release 构建 0 警告、0 错误；禁用自动安装、未覆盖游戏目录。
 - 隔离 Godot 4.5.1 + 实际 Spine 运行库 + 当前游戏 DLL：964 项检查通过，错误日志为空。

@@ -10,10 +10,10 @@ using STS2RitsuLib.Patching.Models;
 
 namespace NagatoSpire2.NagatoSpire2Code.Patches;
 
-public sealed class CrimsonReversalHealPatch : IPatchMethod
+public sealed class InvertedPrayerHealPatch : IPatchMethod
 {
-    public static string PatchId => "nagato_crimson_reversal_heal";
-    public static string Description => "Reverse player healing during Taihou META's second phase";
+    public static string PatchId => "nagato_inverted_prayer_heal";
+    public static string Description => "Convert player healing to blockable damage while Inverted Prayer is active";
     public static bool IsCritical => true;
     public static ModPatchTarget[] GetTargets() => [new(typeof(CreatureCmd), nameof(CreatureCmd.Heal))];
 
@@ -22,11 +22,11 @@ public sealed class CrimsonReversalHealPatch : IPatchMethod
     {
         if (amount <= 0 || !creature.IsPlayer || creature.IsDead || creature.CombatState is not { } combat ||
             CombatManager.Instance.IsOverOrEnding ||
-            !combat.Enemies.Any(enemy => enemy.IsAlive && enemy.HasPower<CrimsonReversalPower>()))
+            !combat.Enemies.Any(enemy => enemy.IsAlive && enemy.HasPower<InvertedPrayerPower>()))
             return true;
 
         __result = CreatureCmd.Damage(new BlockingPlayerChoiceContext(), [creature], amount,
-            ValueProp.Unblockable | ValueProp.Unpowered, null, null, null, ModifyDamageHookType.None);
+            ValueProp.Unpowered, null, null, null, ModifyDamageHookType.None);
         return false;
     }
 }

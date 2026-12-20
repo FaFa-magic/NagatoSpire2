@@ -35,7 +35,9 @@ public static class MirrorSeaRun
         }
 
         ModelId riftId = ModelDb.GetId<MirrorSeaRiftEvent>();
-        if (runState is RunState concreteState && concreteState.VisitedEventIds.Contains(riftId))
+        if (runState is RunState concreteState &&
+            (concreteState.VisitedEventIds.Contains(riftId) ||
+             InkStainedSteelSakuraRun.Data.TryGet(concreteState, out var settings) && !settings.NagatoEvents))
             return false;
         if (runState.MapPointHistory.SelectMany(act => act).SelectMany(e => e.Rooms).Any(r => r.ModelId == riftId))
             return false;

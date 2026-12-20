@@ -23,9 +23,11 @@ public enum NagatoCardFrameMode
 public sealed class NagatoConfig
 {
     public NagatoModelMode 多人模式使用哪种模型 { get; set; } = NagatoModelMode.手部模型;
-    public NagatoCardFrameMode 选用哪种卡框 { get; set; } = NagatoCardFrameMode.卡框一;
+    public NagatoCardFrameMode 选用哪种卡框 { get; set; } = NagatoCardFrameMode.卡框二;
     public bool 进入第四幕 { get; set; } = true;
     public bool CustomBattleRewards { get; set; } = true;
+    public bool BackyardRestSite { get; set; } = true;
+    public bool NagatoEvents { get; set; } = true;
     public NagatoSkin LastPlayedSkin { get; set; } = NagatoSkin.Default;
 }
 
@@ -52,10 +54,20 @@ public static class NagatoConfigPage
         static s => s.进入第四幕,
         static (s, v) => s.进入第四幕 = v);
 
+    public static readonly ModSettingsValueBinding<NagatoConfig, bool> BackyardRestSiteBinding = new(
+        MainFile.ModId, DataKey, SaveScope.Profile,
+        static s => s.BackyardRestSite,
+        static (s, v) => s.BackyardRestSite = v);
+
     public static readonly ModSettingsValueBinding<NagatoConfig, bool> CustomBattleRewardsBinding = new(
         MainFile.ModId, DataKey, SaveScope.Profile,
         static s => s.CustomBattleRewards,
         static (s, v) => s.CustomBattleRewards = v);
+
+    public static readonly ModSettingsValueBinding<NagatoConfig, bool> NagatoEventsBinding = new(
+        MainFile.ModId, DataKey, SaveScope.Profile,
+        static s => s.NagatoEvents,
+        static (s, v) => s.NagatoEvents = v);
 
     internal static readonly ModSettingsValueBinding<NagatoConfig, NagatoSkin> LastPlayedSkinBinding = new(
         MainFile.ModId, DataKey, SaveScope.Profile,
@@ -96,9 +108,35 @@ public static class NagatoConfigPage
                 .AddToggle("fourth_act", Text("config.fourthAct.label", "Enter the fourth act"),
                     FourthActBinding,
                     Text("config.fourthAct.description", "Applies to new runs containing Nagato. Multiplayer uses the host's setting. Saved runs retain their original route."))
+                .AddToggle("backyard_rest_site", Text("config.backyardRestSite.label", "Rest in the backyard"),
+                    BackyardRestSiteBinding,
+                    Text("config.backyardRestSite.description", "Show your furnished backyard at standard rest sites on this device."))
                 .AddToggle("custom_battle_rewards", Text("config.battleRewards.label", "Enable Nagato battle results screen"),
                     CustomBattleRewardsBinding,
-                    Text("config.battleRewards.description", "Local visual setting. Disable to use the original rewards screen next time."))));
+                    Text("config.battleRewards.description", "Local visual setting. Disable to use the original rewards screen next time."))
+                .AddToggle("nagato_events", Text("config.events.label", "Enable Nagato events"),
+                    NagatoEventsBinding,
+                    Text("config.events.description", "Allow the Mirror Sea rift to appear in new runs. Multiplayer uses the host's setting."))
+                .AddButton("reset_defaults", Text("config.reset.label", "Nagato settings"),
+                    Text("config.reset.button", "Reset to defaults"), ResetDefaults)));
+    }
+
+    private static void ResetDefaults(IModSettingsUiActionHost host)
+    {
+        var defaults = new NagatoConfig();
+        Reset(ModelModeBinding, defaults.多人模式使用哪种模型);
+        Reset(CardFrameBinding, defaults.选用哪种卡框);
+        Reset(FourthActBinding, defaults.进入第四幕);
+        Reset(BackyardRestSiteBinding, defaults.BackyardRestSite);
+        Reset(CustomBattleRewardsBinding, defaults.CustomBattleRewards);
+        Reset(NagatoEventsBinding, defaults.NagatoEvents);
+        host.RequestRefreshAfterDataModelBatchChange();
+
+        void Reset<T>(ModSettingsValueBinding<NagatoConfig, T> binding, T value)
+        {
+            binding.Write(value);
+            host.MarkDirty(binding);
+        }
     }
 
     private static ModSettingsText Text(string key, string fallback) =>

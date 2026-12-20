@@ -88,8 +88,11 @@ public partial class NNagatoCardOrderScreen : Control, IOverlayScreen
 			image.Texture = _table.CommandPlateTexture;
 			image.ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize;
 			image.StretchMode = TextureRect.StretchModeEnum.Scale;
-			image.Position = name == "Outline" ? new Vector2(-83, 7) : name == "Shadow" ? new Vector2(-76, 17) : new Vector2(-80, 10);
+			image.SetAnchorsPreset(LayoutPreset.Center);
 			image.Size = name == "Outline" ? new Vector2(230, 76) : new Vector2(224, 70);
+			image.Position = (_confirm.Size - image.Size) * 0.5f;
+			if (name == "Shadow")
+				image.Position += new Vector2(4, 7);
 		}
 		var face = _confirm.GetNode<TextureRect>("Image");
 		face.GetNode<Control>("Icon").Hide();

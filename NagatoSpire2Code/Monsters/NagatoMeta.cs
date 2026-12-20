@@ -10,10 +10,11 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
-using MegaCrit.Sts2.Core.MonsterMoves;
 using MegaCrit.Sts2.Core.MonsterMoves.Intents;
 using MegaCrit.Sts2.Core.MonsterMoves.MonsterMoveStateMachine;
 using MegaCrit.Sts2.Core.Nodes.Combat;
+using MegaCrit.Sts2.Core.Random;
+using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.Core.ValueProps;
 using NagatoSpire2.NagatoSpire2Code.Audio;
 using NagatoSpire2.NagatoSpire2Code.Cards.Token;
@@ -46,7 +47,7 @@ public sealed class NagatoMeta : ModMonsterTemplate
         public override bool HasIntentTip => boss.ShowIntentTips;
     }
 
-    private sealed class RetreatIntent(NagatoMeta boss) : BuffIntent
+    private sealed class TideBuffIntent(NagatoMeta boss) : BuffIntent
     {
         public override bool HasIntentTip => boss.ShowIntentTips;
     }
@@ -66,7 +67,23 @@ public sealed class NagatoMeta : ModMonsterTemplate
         public override bool HasIntentTip => boss.ShowIntentTips;
     }
 
-    public override int MinInitialHp => AscensionHelper.GetValueIfAscension(AscensionLevel.ToughEnemies, 800, 750);
+    private sealed class TideBranch(MoveState[] attacks, MoveState guard) : MonsterState
+    {
+        public override string Id => "TIDE_BRANCH";
+        public override bool ShouldAppearInLogs => false;
+
+        public override string GetNextState(Creature owner, Rng rng)
+        {
+            var history = owner.Monster!.MoveStateMachine!.StateLog;
+            int lastGuard = history.LastIndexOf(guard);
+            var remaining = attacks.Where(move => history.LastIndexOf(move) <= lastGuard).ToArray();
+            return remaining.Length == 0 ? guard.Id : remaining[rng.NextInt(remaining.Length)].Id;
+        }
+
+        public override void RegisterStates(Dictionary<string, MonsterState> monsterStates) => monsterStates.Add(Id, this);
+    }
+
+    public override int MinInitialHp => AscensionHelper.GetValueIfAscension(AscensionLevel.ToughEnemies, 450, 420);
     public override int MaxInitialHp => MinInitialHp;
     public override MonsterAssetProfile AssetProfile => new(VisualsScenePath);
     protected override string AttackSfx => NagatoAudio.AttackEvent;
@@ -78,43 +95,45 @@ public sealed class NagatoMeta : ModMonsterTemplate
     public override async Task AfterAddedToRoom()
     {
         await base.AfterAddedToRoom();
-        Creature.SetCurrentHpInternal(Creature.MaxHp / 2);
-        await PowerCmd.Apply<LunarCyclePower>(new ThrowingPlayerChoiceContext(), Creature, 1m, Creature, null);
+        await PowerCmd.Apply<HeavyArmorPower>(new ThrowingPlayerChoiceContext(), Creature, 3m, Creature, null);
         NMirrorSeaChase.Attach(Creature);
     }
 
     protected override MonsterMoveStateMachine GenerateMoveStateMachine()
     {
         var veil = new MoveState("VEIL_MOVE", VeilMove, new BuffIntent(), new StatusIntent(CardsPerPile * 2));
-        var next = new RandomBranchState("TIDE_BRANCH");
-        MoveState[] moves =
+        var breakwater = new MoveState("BREAKWATER_MOVE", BreakwaterMove,
+            new GuardIntent(this), new PursuitIntent(this), new TideBuffIntent(this));
+        MoveState[] attacks =
         [
-            new("RETREAT_MOVE", targets => Fire(targets, SalvoDamage), new SalvoIntent(this, SalvoDamage), new RetreatIntent(this)),
+            new("RETREAT_MOVE", targets => Fire(targets, SalvoDamage), new SalvoIntent(this, SalvoDamage), new TideBuffIntent(this)),
             new("TWIN_SALVO_MOVE", targets => Fire(targets, TwinDamage, 2, ModelDb.Power<FrailPower>()),
-                new TwinSalvoIntent(this), new BroadsideDebuffIntent(this), new RetreatIntent(this)),
+                new TwinSalvoIntent(this), new BroadsideDebuffIntent(this), new TideBuffIntent(this)),
             new("BREACH_MOVE", targets => Fire(targets, BreachDamage, 1, ModelDb.Power<VulnerablePower>()),
-                new SalvoIntent(this, BreachDamage), new BroadsideDebuffIntent(this), new RetreatIntent(this)),
-            new("BREAKWATER_MOVE", BreakwaterMove, new GuardIntent(this), new PursuitIntent(this))
+                new SalvoIntent(this, BreachDamage), new BroadsideDebuffIntent(this), new TideBuffIntent(this))
         ];
+        var next = new TideBranch(attacks, breakwater);
         veil.FollowUpState = next;
-        foreach (var move in moves)
-        {
-            next.AddBranch(move, MoveRepeatType.CanRepeatForever);
+        breakwater.FollowUpState = next;
+        foreach (var move in attacks)
             move.FollowUpState = next;
-        }
-        return new MonsterMoveStateMachine([veil, next, .. moves], veil);
+        return new MonsterMoveStateMachine([veil, next, .. attacks, breakwater], veil);
     }
 
     private async Task VeilMove(IReadOnlyList<Creature> targets)
     {
         await CreatureCmd.TriggerAnim(Creature, "Cast", 0.45f);
         var context = new ThrowingPlayerChoiceContext();
+        int distance = CombatState.RunState.GameMode == GameMode.Dread ? 2 : VanishingTidePower.InitialDistance;
         foreach (var target in targets)
         {
             var tide = (VanishingTidePower)ModelDb.Power<VanishingTidePower>().ToMutable();
             tide.Target = target;
-            await PowerCmd.Apply(context, tide, Creature, VanishingTidePower.InitialDistance + 1, Creature, null);
+            await PowerCmd.Apply(context, tide, Creature, distance + 1, Creature, null);
         }
+
+        if (distance > VanishingTidePower.InitialDistance)
+            await NMirrorSeaChase.Move(Creature, Creature);
 
         foreach (var target in targets)
         {
@@ -143,6 +162,7 @@ public sealed class NagatoMeta : ModMonsterTemplate
     {
         await CreatureCmd.TriggerAnim(Creature, "Cast", 0.45f);
         await CreatureCmd.GainBlock(Creature, 40m, ValueProp.Move, null);
+        await PowerCmd.Apply<StrengthPower>(new ThrowingPlayerChoiceContext(), Creature, 3m, Creature, null);
         foreach (var target in targets)
         {
             if (target.Player is not { } player || target.IsDead)
@@ -161,6 +181,7 @@ public sealed class NagatoMeta : ModMonsterTemplate
             .WithHitCount(hits)
             .FromMonster(this)
             .WithAttackerAnim("Attack", 0.5f)
+            .OnlyPlayAnimOnce()
             .WithAttackerFx(null, AttackSfx)
             .WithAttackerFx(() => NMirrorSeaSalvo.Create(Creature))
             .WithHitFx("vfx/vfx_attack_blunt")

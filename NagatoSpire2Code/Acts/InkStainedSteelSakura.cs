@@ -2,7 +2,7 @@ using Godot;
 using MegaCrit.Sts2.Core.Map;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Acts;
-using MegaCrit.Sts2.Core.Models.Encounters;
+using MegaCrit.Sts2.Core.Models.Events;
 using MegaCrit.Sts2.Core.Random;
 using MegaCrit.Sts2.Core.Unlocks;
 using NagatoSpire2.NagatoSpire2Code.Encounters;
@@ -25,11 +25,8 @@ public sealed class InkStainedSteelSakura : ModActTemplate
     private static Glory VanillaAct => ModelDb.Act<Glory>();
 
     public static EncounterModel Boss => ModelDb.Encounter<NagatoBossEncounter>();
-    public static IEnumerable<EncounterModel> InitialEliteEncounters =>
-    [
-        ModelDb.Encounter<KnightsElite>(),
-        ModelDb.Encounter<MechaKnightElite>()
-    ];
+    public static EncounterModel Elite => ModelDb.Encounter<ShrineGuardElite>();
+    public static EventModel OpeningEvent => ModelDb.Event<LostWisp>();
 
     public override int Index => 3;
     public override bool IsDefault => false;
@@ -46,8 +43,6 @@ public sealed class InkStainedSteelSakura : ModActTemplate
     public override string ChestOpenSfx => VanillaAct.ChestOpenSfx;
     public override ActAssetProfile AssetProfile => ContentAssetProfiles.FromVanillaActId("glory") with
     {
-        // Only this act's two elite encounters inherit the intact sacred tree.
-        // Override layers too, otherwise Glory's scenery is drawn over the tree.
         BackgroundScenePath = EliteBackgroundScenePath,
         BackgroundLayersDirectoryPath = CombatBackgroundLayersDirectory,
         ChestSpineResourcePath = VanillaAct.ChestSpineResourcePath,
@@ -58,12 +53,12 @@ public sealed class InkStainedSteelSakura : ModActTemplate
     };
     public override IEnumerable<EncounterModel> BossDiscoveryOrder => [Boss];
     public override IEnumerable<AncientEventModel> AllAncients => [];
-    public override IEnumerable<EventModel> AllEvents => [];
+    public override IEnumerable<EventModel> AllEvents => [OpeningEvent];
 
-    public override IEnumerable<EncounterModel> GenerateAllEncounters() => [.. InitialEliteEncounters, Boss];
+    public override IEnumerable<EncounterModel> GenerateAllEncounters() => [Elite, Boss];
     public override IEnumerable<AncientEventModel> GetUnlockedAncients(UnlockState unlockState) => [];
     public override bool IsUnlocked(UnlockState unlockState) => true;
-    public override MapPointTypeCounts GetMapPointTypes(Rng mapRng) => new(0, 2) { NumOfElites = 2 };
+    public override MapPointTypeCounts GetMapPointTypes(Rng mapRng) => new(1, 2) { NumOfElites = 1 };
 
     protected override void ApplyActDiscoveryOrderModifications(UnlockState unlockState)
     {
@@ -72,7 +67,8 @@ public sealed class InkStainedSteelSakura : ModActTemplate
     public static ActModel CreateForRun()
     {
         InkStainedSteelSakura act = (InkStainedSteelSakura)ModelDb.Act<InkStainedSteelSakura>().ToMutable();
-        act._rooms.eliteEncounters.AddRange(InitialEliteEncounters);
+        act._rooms.events.Add(OpeningEvent);
+        act._rooms.eliteEncounters.Add(Elite);
         act.SetBossEncounter(Boss);
         return act;
     }

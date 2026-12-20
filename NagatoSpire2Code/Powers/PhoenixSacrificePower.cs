@@ -17,7 +17,7 @@ public sealed class PhoenixSacrificePower : NagatoPowerModel
     public override Task AfterCurrentHpChanged(Creature creature, decimal delta)
     {
         if (creature == Owner && BelowHalf && Owner.Monster is TaihouMeta taihou)
-            taihou.PrepareReversal();
+            return taihou.PrepareAwakening();
         return Task.CompletedTask;
     }
 }

@@ -11,6 +11,8 @@ namespace NagatoSpire2.NagatoSpire2Code.Combat;
 [RegisterSingleton]
 public sealed class NagatoCombatHooks() : HookedSingletonModel(HookType.Combat)
 {
+	public override Task BeforeCombatStart() => KawakazeIntelligence.Apply(CurrentCombatState);
+
 	public override Task AfterCardChangedPiles(CardModel card, PileType oldPileType, AbstractModel? clonedBy)
 	{
 		NagatoLoadingPile.AfterCardChangedPiles(card);
@@ -23,6 +25,7 @@ public sealed class NagatoCombatHooks() : HookedSingletonModel(HookType.Combat)
 
 	public override Task AfterCombatEnd(CombatRoom room)
 	{
+		KawakazeIntelligence.AfterCombatEnd(room);
 		foreach (var player in room.CombatState.Players)
 		{
 			NagatoChoiceHistory.Clear(player);

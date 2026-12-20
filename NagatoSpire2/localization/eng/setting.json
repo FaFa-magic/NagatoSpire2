@@ -1,6 +1,12 @@
 {
+  "config.backyardRestSite.label": "Rest in the backyard",
+  "config.backyardRestSite.description": "Show your furnished backyard at standard rest sites on this device.",
   "config.battleRewards.label": "Enable Nagato battle results screen",
   "config.battleRewards.description": "Local visual setting. Disable to use the original rewards screen next time.",
+  "config.events.label": "Enable Nagato events",
+  "config.events.description": "Allow the Unknown Mirror Rift to appear in new runs. Multiplayer uses the host’s setting.",
+  "config.reset.label": "Nagato settings",
+  "config.reset.button": "Reset to defaults",
   "config.page.title": "Nagato Settings",
   "config.modDisplayName": "Nagato",
   "config.section.general": "General",

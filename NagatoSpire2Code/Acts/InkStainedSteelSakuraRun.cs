@@ -11,6 +11,7 @@ namespace NagatoSpire2.NagatoSpire2Code.Acts;
 public sealed class NagatoFourthActRunData
 {
     public bool Enabled { get; set; }
+    public bool NagatoEvents { get; set; } = true;
 }
 
 public static class InkStainedSteelSakuraRun
@@ -28,14 +29,20 @@ public static class InkStainedSteelSakuraRun
         RitsuLibFramework.SubscribeLifecycle<RunSavedDataLobbyStagingEvent>(evt =>
         {
             if (evt.IsHost && evt.Reason == RunSavedDataLobbyStagingReason.Committing)
-                Data.Lobby.Set(evt.Lobby, new() { Enabled = NagatoConfigPage.FourthActBinding.Read() });
+                Data.Lobby.Set(evt.Lobby, ReadSettings());
         });
         RitsuLibFramework.SubscribeLifecycle<RunSavedDataPreparingEvent>(evt =>
         {
             if (!evt.IsMultiplayer && !Data.TryGet(evt.RunState, out _))
-                Data.Set(evt.RunState, new() { Enabled = NagatoConfigPage.FourthActBinding.Read() });
+                Data.Set(evt.RunState, ReadSettings());
         });
     }
+
+    private static NagatoFourthActRunData ReadSettings() => new()
+    {
+        Enabled = NagatoConfigPage.FourthActBinding.Read(),
+        NagatoEvents = NagatoConfigPage.NagatoEventsBinding.Read()
+    };
 
     public static void EnsureAct(RunState? runState)
     {

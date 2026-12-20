@@ -26,7 +26,7 @@ public sealed class YuudachiMeta : ModMonsterTemplate
     private int _hits = 3;
     private int _unspentVigor;
 
-    public override int MinInitialHp => AscensionHelper.GetValueIfAscension(AscensionLevel.ToughEnemies, 172, 164);
+    public override int MinInitialHp => AscensionHelper.GetValueIfAscension(AscensionLevel.ToughEnemies, 152, 144);
     public override int MaxInitialHp => MinInitialHp;
     public override MonsterAssetProfile AssetProfile => new(VisualsScenePath);
     public override IEnumerable<string> AssetPaths => base.AssetPaths.Concat(NYuudachiClawVfx.AssetPaths);
@@ -41,8 +41,8 @@ public sealed class YuudachiMeta : ModMonsterTemplate
         await base.AfterAddedToRoom();
         var context = new ThrowingPlayerChoiceContext();
         await PowerCmd.Apply<MadDogPower>(context, Creature, 1m, Creature, null);
-        await PowerCmd.Apply<VigorPower>(context, Creature, 4m, Creature, null);
-        await PowerCmd.Apply<WindupPower>(context, Creature, 3m, Creature, null);
+        await PowerCmd.Apply<VigorPower>(context, Creature, 3m, Creature, null);
+        await PowerCmd.Apply<WindupPower>(context, Creature, 2m, Creature, null);
     }
 
     protected override MonsterMoveStateMachine GenerateMoveStateMachine()
