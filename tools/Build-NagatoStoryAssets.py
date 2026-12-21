@@ -4,7 +4,6 @@ Combines:
 - Official Azur Lane Nagato portraits, expressions & story CGs (D:/GitClone/AzurLane)
 - Official Slay the Spire 2 backgrounds, Vakuu ancient art & Whispering Earring (D:/GitClone/Slay the Spire 2_114)
 - Custom generated CGs & unrigged Nagato standing sprite
-- Clean placeholder epoch cover art (as requested)
 """
 from collections import deque
 from pathlib import Path
@@ -79,29 +78,6 @@ def build_ui_chrome():
     d = ImageDraw.Draw(nxt)
     d.polygon([(3, 4), (23, 4), (13, 17)], fill=(255, 224, 172, 245))
     nxt.save(OUT / "next.png")
-
-    # Temporary placeholder epoch covers (explicitly requested as placeholders)
-    epoch_card = STS2 / "images/timeline/epoch_card_back.png"
-    nagato_icon = ROOT / "NagatoSpire2/images/characters/char_select_nagato.png"
-    base_ph = Image.open(epoch_card).convert("RGBA")
-    # Small placeholder (256x256)
-    small = base_ph.resize((256, 256), Image.Resampling.LANCZOS)
-    if nagato_icon.exists():
-        ic = Image.open(nagato_icon).convert("RGBA").resize((156, 156), Image.Resampling.LANCZOS)
-        small.alpha_composite(ic, (50, 50))
-    small.save(OUT / "epoch_placeholder_small.png")
-    # Big placeholder (840x560) — clean Sakura Tree + transparent Nagato silhouette (temporary placeholder)
-    big = Image.new("RGBA", (840, 560), (26, 14, 22, 255))
-    bg_tex = Image.open(ROOT / "NagatoSpire2/images/backgrounds/sakura_tree.png").convert("RGBA")
-    bg_tex = bg_tex.resize((840, 560), Image.Resampling.LANCZOS)
-    bg_tex = ImageEnhance.Brightness(bg_tex).enhance(0.68)
-    big.alpha_composite(bg_tex)
-    nagato_body = Image.open(ROOT / "NagatoSpire2/images/ui/battle_rewards/changmen_painting.png").convert("RGBA")
-    nb_h = 540
-    nb_w = int(round(nagato_body.width * (nb_h / nagato_body.height)))
-    nagato_body = nagato_body.resize((nb_w, nb_h), Image.Resampling.LANCZOS)
-    big.alpha_composite(nagato_body, ((840 - nb_w) // 2, 24))
-    big.convert("RGB").save(OUT / "epoch_placeholder_big.jpg", "JPEG", quality=90)
 
 
 def build_faces():

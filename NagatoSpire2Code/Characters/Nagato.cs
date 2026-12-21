@@ -94,6 +94,11 @@ public class NagatoCharacter : ModCharacterTemplate<NagatoCardPool, NagatoRelicP
 	protected override IEnumerable<string> ExtraAssetPaths =>
 	[
 		.. base.ExtraAssetPaths,
+		CustomIconOutlineTexturePath!,
+		CustomArmPointingTexturePath!,
+		CustomArmRockTexturePath!,
+		CustomArmPaperTexturePath!,
+		CustomArmScissorsTexturePath!,
 		SpeechBubbleTexturePath,
 		ModelDb.CardPool<NagatoCardPool>().TextEnergyIconPath,
 		ModelDb.CardPool<NagatoCardPool>().BigEnergyIconPath,

@@ -2,18 +2,21 @@ using Godot;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Hooks;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Nodes.Cards;
 using MegaCrit.Sts2.Core.Nodes.Cards.Holders;
 using MegaCrit.Sts2.Core.Nodes.Combat;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
 using MegaCrit.Sts2.Core.Nodes.Screens;
 using MegaCrit.Sts2.Core.Nodes.Vfx;
 using NagatoSpire2.NagatoSpire2Code.Afflictions;
+using NagatoSpire2.NagatoSpire2Code.Characters;
 using NagatoSpire2.NagatoSpire2Code.Combat;
 using NagatoSpire2.NagatoSpire2Code.Nodes.Ui;
 using NagatoSpire2.NagatoSpire2Code.Powers;
@@ -77,14 +80,76 @@ public static class NagatoLoadingPatches
 		public static void Postfix(CardPile __instance, CardModel card) => NagatoLoadingPile.OnCardAdded(__instance, card);
 	}
 
+	private static bool IsLocalNagatoCard(CardModel? card) =>
+		card is { IsMutable: true, Owner: { Character: NagatoCharacter } player } && LocalContext.IsMe(player);
+
+	private static bool IsActiveHandCard(NPlayerHand hand, NHandCardHolder holder, NCard card) =>
+		holder.CardNode == card && holder.GetParent() == hand.CardHolderContainer &&
+		!hand.IsAwaitingPlay(holder) && !hand.IsInCardSelection && card.Model?.Pile?.Type == PileType.Hand;
+
 	public sealed class HandHolderPatch : IPatchMethod
 	{
 		public static string PatchId => "nagato_loading_mascot";
-		public static string Description => "Attach the manual loading button to combat hand cards";
+		public static string Description => "Attach the manual loading button and track Nagato's hand visuals";
 		public static bool IsCritical => true;
 		public static ModPatchTarget[] GetTargets() => [new(typeof(NHandCardHolder), nameof(NHandCardHolder._Ready), [])];
 		[HarmonyPostfix]
-		public static void Postfix(NHandCardHolder __instance) => NNagatoLoadingButton.Attach(__instance);
+		public static void Postfix(NHandCardHolder __instance)
+		{
+			NNagatoLoadingButton.Attach(__instance);
+			if (!IsLocalNagatoCard(__instance.CardModel))
+				return;
+
+			__instance.ChildExitingTree += child =>
+			{
+				if (child == __instance.CardNode && child is NCard { Model: { Pile.Type: PileType.Hand } model } card)
+					Callable.From(() => RestoreDetachedCard(__instance, card, model)).CallDeferred();
+			};
+		}
+
+		private static void RestoreDetachedCard(NHandCardHolder holder, NCard card, CardModel model)
+		{
+			if (!GodotObject.IsInstanceValid(holder) || !holder.IsInsideTree() || holder.IsQueuedForDeletion() ||
+				!GodotObject.IsInstanceValid(card) || card.GetParent() != null || card.Model != model ||
+				NCombatRoom.Instance?.Ui is not { } ui || !IsActiveHandCard(ui.Hand, holder, card) ||
+				ui.PlayQueue.GetCardNode(model) != null)
+				return;
+
+			var replacement = NCard.Create(model);
+			if (replacement == null)
+				return;
+
+			var index = holder.GetIndex();
+			replacement.GlobalPosition = holder.GlobalPosition;
+			ui.Hand.RemoveCardHolder(holder);
+			ui.Hand.Add(replacement, index);
+		}
+	}
+
+	public sealed class HandEntryPatch : IPatchMethod
+	{
+		public static string PatchId => "nagato_hand_card_reentry";
+		public static string Description => "Restore the existing hand visual on a repeated draw animation callback";
+		public static bool IsCritical => false;
+		public static ModPatchTarget[] GetTargets() => [new(typeof(NPlayerHand), nameof(NPlayerHand.Add), [typeof(NCard), typeof(int)])];
+
+		[HarmonyPrefix]
+		public static bool Prefix(NPlayerHand __instance, NCard card, ref NHandCardHolder __result)
+		{
+			if (card.Model is not { } model || !IsLocalNagatoCard(model) ||
+				__instance.GetCardHolder(model) is not NHandCardHolder holder || !IsActiveHandCard(__instance, holder, card))
+				return true;
+
+			if (card.GetParent() is not { } parent || (parent != holder && parent != NCombatRoom.Instance?.Ui))
+				return true;
+			if (parent != holder)
+				card.Reparent(holder, false);
+			card.Position = Vector2.Zero;
+			card.Rotation = 0f;
+			card.Scale = Vector2.One;
+			__result = holder;
+			return false;
+		}
 	}
 
 	public sealed class PlayPatch : IPatchMethod

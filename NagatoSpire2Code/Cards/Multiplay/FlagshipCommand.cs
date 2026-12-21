@@ -18,7 +18,7 @@ public sealed class FlagshipCommand() : NagatoCardModel(1, CardType.Attack, Card
 
 	protected override IEnumerable<DynamicVar> CanonicalVars =>
 	[
-		new DamageVar(7m, ValueProp.Move),
+		new DamageVar(10m, ValueProp.Move),
 		new MaxHpVar(3m)
 	];
 

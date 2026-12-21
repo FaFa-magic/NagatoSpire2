@@ -46,5 +46,5 @@ public sealed class MoveAsThunder() : NagatoCardModel(3, CardType.Attack, CardRa
 				.Execute(choiceContext);
 	}
 
-	protected override void OnUpgrade() => DynamicVars.Repeat.UpgradeValueBy(2m);
+	protected override void OnUpgrade() => DynamicVars.Repeat.UpgradeValueBy(1m);
 }

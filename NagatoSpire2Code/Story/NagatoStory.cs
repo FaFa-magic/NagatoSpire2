@@ -37,8 +37,8 @@ public sealed class NagatoArrivalEpoch : ModEpochTemplate
 	public override string Id => EpochId;
 	public override string StoryId => "nagato_sakura";
 	public override EpochAssetProfile AssetProfile => new(
-		PackedPortraitPath: "res://NagatoSpire2/images/story/epoch_placeholder_small.png",
-		BigPortraitPath: "res://NagatoSpire2/images/story/epoch_placeholder_big.jpg");
+		PackedPortraitPath: "res://NagatoSpire2/images/story/chapter01/epoch_small.png",
+		BigPortraitPath: "res://NagatoSpire2/images/story/chapter01/epoch_big.jpg");
 }
 
 [RegisterEpoch]
@@ -50,8 +50,8 @@ public sealed class NagatoCampfireEpoch : ModEpochTemplate
 	public override string Id => EpochId;
 	public override string StoryId => "nagato_sakura";
 	public override EpochAssetProfile AssetProfile => new(
-		PackedPortraitPath: "res://NagatoSpire2/images/story/epoch_placeholder_small.png",
-		BigPortraitPath: "res://NagatoSpire2/images/story/epoch_placeholder_big.jpg");
+		PackedPortraitPath: "res://NagatoSpire2/images/story/chapter02/epoch_small.png",
+		BigPortraitPath: "res://NagatoSpire2/images/story/chapter02/epoch_big.jpg");
 }
 
 [RegisterEpoch]
@@ -63,8 +63,8 @@ public sealed class NagatoPactEpoch : ModEpochTemplate
 	public override string Id => EpochId;
 	public override string StoryId => "nagato_sakura";
 	public override EpochAssetProfile AssetProfile => new(
-		PackedPortraitPath: "res://NagatoSpire2/images/story/epoch_placeholder_small.png",
-		BigPortraitPath: "res://NagatoSpire2/images/story/epoch_placeholder_big.jpg");
+		PackedPortraitPath: "res://NagatoSpire2/images/story/chapter03/epoch_small.png",
+		BigPortraitPath: "res://NagatoSpire2/images/story/chapter03/epoch_big.jpg");
 }
 
 [RegisterEpoch]
@@ -76,8 +76,8 @@ public sealed class NagatoStormEpoch : ModEpochTemplate
 	public override string Id => EpochId;
 	public override string StoryId => "nagato_sakura";
 	public override EpochAssetProfile AssetProfile => new(
-		PackedPortraitPath: "res://NagatoSpire2/images/story/epoch_placeholder_small.png",
-		BigPortraitPath: "res://NagatoSpire2/images/story/epoch_placeholder_big.jpg");
+		PackedPortraitPath: "res://NagatoSpire2/images/story/chapter04/epoch_small.png",
+		BigPortraitPath: "res://NagatoSpire2/images/story/chapter04/epoch_big.jpg");
 }
 
 [RegisterEpoch]
@@ -89,8 +89,8 @@ public sealed class NagatoOathEpoch : ModEpochTemplate
 	public override string Id => EpochId;
 	public override string StoryId => "nagato_sakura";
 	public override EpochAssetProfile AssetProfile => new(
-		PackedPortraitPath: "res://NagatoSpire2/images/story/epoch_placeholder_small.png",
-		BigPortraitPath: "res://NagatoSpire2/images/story/epoch_placeholder_big.jpg");
+		PackedPortraitPath: "res://NagatoSpire2/images/story/chapter05/epoch_small.png",
+		BigPortraitPath: "res://NagatoSpire2/images/story/chapter05/epoch_big.jpg");
 }
 
 public sealed class NagatoStoryProgressData

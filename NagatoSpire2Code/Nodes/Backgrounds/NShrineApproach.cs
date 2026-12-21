@@ -1,5 +1,9 @@
 using Godot;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
+using MegaCrit.Sts2.Core.Rooms;
+using MegaCrit.Sts2.Core.Saves;
+using MegaCrit.Sts2.Core.Settings;
+using NagatoSpire2.NagatoSpire2Code.Monsters;
 
 namespace NagatoSpire2.NagatoSpire2Code.Nodes.Backgrounds;
 
@@ -9,7 +13,9 @@ public partial class NShrineApproach : NCombatBackground
     [Export] public Shader StoneShader { get; set; } = null!;
     [Export] public Shader LacquerShader { get; set; } = null!;
 
-    internal const float Stride = 11.4f;
+    internal const float Stride = 13.4f;
+    private readonly MeshInstance3D[] _pillars = new MeshInstance3D[2];
+    private readonly float[] _impact = [-1, -1];
     private Camera3D _camera = null!;
     private GradientTexture2D _light = null!;
     private float _travel;
@@ -33,17 +39,32 @@ public partial class NShrineApproach : NCombatBackground
         };
         world.AddChild(new MeshInstance3D
         {
-            Mesh = new QuadMesh { Size = new Vector2(480, 270) },
-            Position = new Vector3(Stride, -5, -210),
+            Mesh = new QuadMesh { Size = new Vector2(600, 337.5f) },
+            Position = new Vector3(Stride * 1.25f, -5, -210),
             MaterialOverride = sky
         });
         world.AddChild(new MeshInstance3D
         {
-            Mesh = new PlaneMesh { Size = new Vector2(76, 16) },
-            Position = new Vector3(Stride, -2.4f, -11f),
+            Mesh = new PlaneMesh { Size = new Vector2(80, 16) },
+            Position = new Vector3(20, -2.4f, -11f),
             MaterialOverride = new ShaderMaterial { Shader = StoneShader }
         });
         world.AddChild(new ShrineArchitecture().Build(LacquerShader));
+        for (int i = 0; i < _pillars.Length; i++)
+        {
+            _pillars[i] = new ShrineArchitecture().BuildPillar(LacquerShader, i == 0);
+            world.AddChild(_pillars[i]);
+        }
+        if (NCombatRoom.Instance is { } room && room.Background == this)
+        {
+            bool finished = room.Mode == CombatRoomMode.FinishedCombat;
+            if (finished)
+                Follow(2, 0);
+            ShrineAdvance.PositionParty(room.CreatureNodes.Where(n => n.Entity.IsPlayer || n.Entity.PetOwner != null).ToList(), !finished);
+            room.UpdateCreatureNavigation();
+            AlignStage();
+            GetViewport().SizeChanged += AlignStage;
+        }
         _light = new GradientTexture2D
         {
             Width = 128,
@@ -59,9 +80,40 @@ public partial class NShrineApproach : NCombatBackground
         };
     }
 
+    private void AlignStage()
+    {
+        if (NCombatRoom.Instance is not { } room || room.Background != this)
+            return;
+        Scale = Vector2.One / GetParent<Control>().Scale;
+        GlobalPosition = room.SceneContainer.GetGlobalTransform() * (room.SceneContainer.Size * .5f);
+    }
+
+    public void CollapsePillar(bool left)
+    {
+        int index = left ? 0 : 1;
+        var pillar = _pillars[index];
+        var mode = SaveManager.Instance.PrefsSave.FastMode;
+        if (mode == FastModeType.Instant)
+        {
+            pillar.Hide();
+            return;
+        }
+
+        float direction = left ? 1 : -1;
+        var axis = new Vector3(-.76f, 0, -direction * .65f).Normalized();
+        var pivot = pillar.Position;
+        var fall = pillar.CreateTween().SetSpeedScale(mode == FastModeType.Fast ? 1.85f : 1f);
+        fall.TweenMethod(Callable.From<float>(angle => pillar.Basis = new Basis(axis, angle)), 0f, 1.80f, .47)
+            .SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.In);
+        fall.TweenCallback(Callable.From(() => _impact[index] = _time));
+        fall.TweenProperty(pillar, "position", pivot + Vector3.Down * 1.9f, .42)
+            .SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.In);
+        fall.TweenCallback(Callable.From(pillar.Hide));
+    }
+
     public void Follow(float progress, float gust)
     {
-        _travel = Stride * progress;
+        _travel = Stride * (progress + .5f * Mathf.Min(1, progress));
         _camera.Position = Vector3.Right * _travel;
         _gust = gust;
     }
@@ -78,13 +130,16 @@ public partial class NShrineApproach : NCombatBackground
         {
             var inverse = GetGlobalTransformWithCanvas().AffineInverse();
             foreach (var actor in room.CreatureNodes)
-                if (actor.Entity.IsAlive && actor.Visible)
-                    Shadow(inverse * actor.GetGlobalTransformWithCanvas().Origin, actor.Visuals.Bounds.Size.X * .49f);
+                if (actor.Entity.IsAlive && actor.Visible && actor.Entity.Monster is not ShrinePillar)
+                    Shadow(inverse * actor.GetGlobalTransformWithCanvas().Origin, actor.Visuals.Bounds.Size.X * actor.Scale.X * .49f);
         }
+        for (int i = 0; i < _impact.Length; i++)
+            if (_time - _impact[i] < .6f)
+                DrawImpact(i == 0 ? 1 : -1, (_time - _impact[i]) / .6f);
         DrawSetTransform(Vector2.Zero);
         for (int i = -2; i <= 4; i++)
         {
-            float x = (i + .5f) * Stride - _travel;
+            float x = ShrineArchitecture.PortalX(i) - _travel;
             float pulse = .91f + .09f * Mathf.Sin(i * 3f + _time * 3.1f);
             Glow((x - 2.85f) * 69f, 25, 99, pulse * .7f);
             Glow((x - .87f) * 161f, -400, 138, pulse * .73f);
@@ -100,6 +155,19 @@ public partial class NShrineApproach : NCombatBackground
             float r = 2.6f + 8 * depth * depth;
             DrawSetTransform(center, Mathf.Sin(t * .93f) * .72f, new Vector2(1 + _gust, .2f + .5f * Mathf.Abs(Mathf.Cos(t))) * r);
             DrawColoredPolygon(Petal, new Color(1, .54f + .17f * (i % 3), .71f + .09f * (i % 3), .54f + depth * .38f));
+        }
+    }
+
+    private void DrawImpact(int side, float t)
+    {
+        var origin = new Vector2(-side * 634 - _travel * 133, 274);
+        for (int i = 0; i < 24; i++)
+        {
+            float v = Mathf.Sin(i * 17.3f);
+            var p = origin + new Vector2(side * (v * 252 * t + 130 * t), t * (340 * t - 207 - 143 * Mathf.Cos(i * 9.2f)));
+            float r = 5 + i % 7;
+            DrawSetTransform(p, t * 12 + i, new Vector2(r * 1.45f, r * .55f));
+            DrawColoredPolygon(Petal, new Color(i % 3 == 0 ? "992928" : "ffcf83") with { A = 1 - t });
         }
     }
 

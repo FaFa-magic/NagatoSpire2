@@ -22,6 +22,7 @@ public sealed class MirrorSea : ModActTemplate
     public const string VortexMapPath = MapAssetDirectory + "map_vortex.png";
     public const string EmptyMapPath = MapAssetDirectory + "map_empty.png";
     public const string RiftDashTexturePath = MapAssetDirectory + "rift_dash.png";
+    public const string RiftMarkerShaderPath = "res://NagatoSpire2/shaders/map/mirror_sea_rift.gdshader";
     public const string MapNodeShaderPath = "res://NagatoSpire2/shaders/map/mirror_sea_map_node.gdshader";
     public const string BossIconShaderPath = "res://NagatoSpire2/shaders/map/mirror_sea_boss_icon.gdshader";
     public const string AncientBgScenePath = "res://NagatoSpire2/scenes/events/nagato_meta_ancient_bg.tscn";

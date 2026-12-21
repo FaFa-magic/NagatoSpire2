@@ -244,7 +244,7 @@ public sealed class MirrorSeaRoomTypeRollPatch : IPatchMethod
 public sealed class MirrorSeaNextEventPatch : IPatchMethod
 {
     public static string PatchId => "nagato_mirror_sea_next_event";
-    public static string Description => "Replace Act 2's first post-treasure pre-boss '?' event with MirrorSeaRiftEvent via Hook.ModifyNextEvent (matching LanternKey)";
+    public static string Description => "Keep the workshop and mirror rift on their designated event nodes";
     public static bool IsCritical => true;
     public static ModPatchTarget[] GetTargets() =>
         [new(typeof(Hook), nameof(Hook.ModifyNextEvent), [typeof(IRunState), typeof(EventModel)])];
@@ -252,7 +252,9 @@ public sealed class MirrorSeaNextEventPatch : IPatchMethod
     [HarmonyPostfix]
     public static void Postfix(IRunState runState, ref EventModel __result)
     {
-        if (MirrorSeaRun.ShouldTriggerRiftEvent(runState))
+        if (runState.Act is InkStainedSteelSakura)
+            __result = InkStainedSteelSakura.OpeningEvent;
+        else if (MirrorSeaRun.ShouldTriggerRiftEvent(runState))
             __result = ModelDb.Event<MirrorSeaRiftEvent>();
     }
 }

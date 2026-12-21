@@ -54,6 +54,42 @@ internal static class MirrorSeaMapVisuals
 
     public static bool IsMirrorSea(NMapScreen screen) => ScreenRunState(screen)?.Act is MirrorSea;
 
+    public static void SyncRiftMarkers(NMapScreen screen)
+    {
+        if (ScreenRunState(screen) is not { Act.Index: 1 } run)
+            return;
+
+        var coords = MirrorSeaRun.GetRiftMarkers(run);
+        ShaderMaterial? material = null;
+        foreach (var (coord, node) in MapPointDict(screen))
+        {
+            if (node is not NNormalMapPoint)
+                continue;
+
+            var marker = node.GetNodeOrNull<ColorRect>("MirrorSeaRift");
+            if (!coords.Contains(coord))
+            {
+                marker?.QueueFree();
+                continue;
+            }
+            if (marker != null)
+                continue;
+
+            material ??= new ShaderMaterial { Shader = ResourceLoader.Load<Shader>(MirrorSea.RiftMarkerShaderPath) };
+            var size = new Vector2(72, 72);
+            marker = new ColorRect
+            {
+                Name = "MirrorSeaRift",
+                Size = size,
+                Position = node.PivotOffset - new Vector2(35, 35) - size * 0.5f,
+                MouseFilter = Control.MouseFilterEnum.Ignore,
+                Material = material
+            };
+            node.AddChild(marker);
+            node.MoveChild(marker, 0);
+        }
+    }
+
     public static Vector2 GetMapMidCenter(NMapScreen screen)
     {
         Control points = PointsContainer(screen);
@@ -353,7 +389,7 @@ internal static class MirrorSeaMapVisuals
 public sealed class MirrorSeaMapLayoutPatch : IPatchMethod
 {
     public static string PatchId => "nagato_mirror_sea_map_layout";
-    public static string Description => "Arrange Mirror Sea nodes in a heart ring around the vortex center with curved pink-purple rift paths";
+    public static string Description => "Mark the paths to the rift and arrange the Mirror Sea nodes around the vortex";
     public static bool IsCritical => true;
     public static ModPatchTarget[] GetTargets() =>
         [new(typeof(NMapScreen), nameof(NMapScreen.SetMap), [typeof(ActMap), typeof(ulong), typeof(bool)])];
@@ -364,7 +400,10 @@ public sealed class MirrorSeaMapLayoutPatch : IPatchMethod
         bool isMirror = MirrorSeaMapVisuals.IsMirrorSea(__instance);
         MirrorSeaMapVisuals.ApplyBackstopTint(__instance, isMirror);
         if (!isMirror)
+        {
+            MirrorSeaMapVisuals.SyncRiftMarkers(__instance);
             return;
+        }
 
         Vector2 center = MirrorSeaMapVisuals.GetMapMidCenter(__instance);
         Dictionary<MapCoord, NMapPoint> dict = MirrorSeaMapVisuals.MapPointDict(__instance);
@@ -396,7 +435,7 @@ public sealed class MirrorSeaMapLayoutPatch : IPatchMethod
 public sealed class MirrorSeaMapStateVisualPatch : IPatchMethod
 {
     public static string PatchId => "nagato_mirror_sea_map_state_visuals";
-    public static string Description => "Swap the 12:00 Ancient icon into the pulsing Boss icon once the Mirror Sea loop completes";
+    public static string Description => "Refresh the rift markers and swap the Mirror Sea Ancient and Boss icons";
     public static bool IsCritical => true;
     public static ModPatchTarget[] GetTargets() =>
     [
@@ -409,6 +448,8 @@ public sealed class MirrorSeaMapStateVisualPatch : IPatchMethod
     {
         if (MirrorSeaMapVisuals.IsMirrorSea(__instance))
             MirrorSeaMapVisuals.SyncAncientBossSwap(__instance);
+        else
+            MirrorSeaMapVisuals.SyncRiftMarkers(__instance);
     }
 }
 

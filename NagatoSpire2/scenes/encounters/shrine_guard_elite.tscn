@@ -5,11 +5,17 @@ layout_mode = 3
 anchors_preset = 0
 mouse_filter = 2
 
+[node name="LeftPillar" type="Marker2D" parent="."]
+position = Vector2(32, 804)
+
 [node name="Left" type="Marker2D" parent="."]
-position = Vector2(36, 740)
+position = Vector2(300, 740)
 
 [node name="Right" type="Marker2D" parent="."]
-position = Vector2(1700, 740)
+position = Vector2(1602, 740)
+
+[node name="RightPillar" type="Marker2D" parent="."]
+position = Vector2(1888, 804)
 
 [node name="Approach" type="Marker2D" parent="."]
 position = Vector2(1530, 740)

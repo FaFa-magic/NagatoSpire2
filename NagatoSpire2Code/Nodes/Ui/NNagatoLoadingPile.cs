@@ -25,6 +25,7 @@ public partial class NNagatoLoadingPile : Control
 	private CardPile? _pile;
 	private bool _needsRefresh;
 	private bool _packing;
+	private bool _compact;
 
 	public static void Attach(NCreature creature)
 	{
@@ -34,6 +35,18 @@ public partial class NNagatoLoadingPile : Control
 		{
 			Name = NodeName, MouseFilter = MouseFilterEnum.Ignore, _creature = creature, _player = player
 		});
+	}
+
+	internal static void PositionBeside(NCreature creature, bool right)
+	{
+		if (creature.GetNodeOrNull<NNagatoLoadingPile>(NodeName) is not { } display)
+			return;
+		display._compact = true;
+		display.Scale = Vector2.One * .54f;
+		display.Position = new Vector2(right ? 68 : -145, -169);
+		display.ZIndex = 1;
+		if (display._button != null)
+			display._button.Position = Vector2.Zero;
 	}
 
 	private NModCardPileButton CreateButton()
@@ -146,6 +159,8 @@ public partial class NNagatoLoadingPile : Control
 
 	private void Layout()
 	{
+		if (_compact)
+			return;
 		var bottom = _creature.GetBottomOfHitbox();
 		var left = _creature.Hitbox.GlobalPosition.X;
 		Vector2 target = new(left - 138, bottom.Y - 328);

@@ -13,6 +13,7 @@ using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.Runs;
 using NagatoSpire2.NagatoSpire2Code.Acts;
 using NagatoSpire2.NagatoSpire2Code.Encounters;
+using NagatoSpire2.NagatoSpire2Code.Nodes.Ui;
 using STS2RitsuLib.Patching.Models;
 
 namespace NagatoSpire2.NagatoSpire2Code.Patches;
@@ -84,6 +85,27 @@ public sealed class InkStainedSteelSakuraTopBarRoomPatch : IPatchMethod
         if (run?.Act is InkStainedSteelSakura && run.CurrentMapPoint?.PointType == MapPointType.Boss
             && run.BaseRoom is { RoomType: RoomType.Boss, IsVictoryRoom: false })
             InkStainedSteelSakuraBossPresentation.ApplyIcon(__instance);
+    }
+}
+
+public sealed class InkStainedSteelSakuraMapLayoutPatch : IPatchMethod
+{
+    public static string PatchId => "nagato_fourth_act_map_layout";
+    public static string Description => "Thread the fourth-act map points along a red silk cord";
+    public static bool IsCritical => true;
+    public static ModPatchTarget[] GetTargets() =>
+        [new(typeof(NMapScreen), nameof(NMapScreen.SetMap), [typeof(ActMap), typeof(ulong), typeof(bool)])];
+
+    [HarmonyPostfix]
+    public static void Postfix(NMapScreen __instance)
+    {
+        if (MirrorSeaMapVisuals.ScreenRunState(__instance)?.Act is not InkStainedSteelSakura)
+            return;
+
+        NSakuraCord.Attach(MirrorSeaMapVisuals.PathsContainer(__instance),
+            MirrorSeaMapVisuals.GetMapMidCenter(__instance),
+            MirrorSeaMapVisuals.MapPointDict(__instance),
+            MirrorSeaMapVisuals.PathsDict(__instance));
     }
 }
 
@@ -172,7 +194,7 @@ public sealed class InkStainedSteelSakuraBossIconPatch : IPatchMethod
         {
             Shader = ResourceLoader.Load<Shader>("res://NagatoSpire2/shaders/map/nagato_boss_icon.gdshader")
         };
-        material.SetShaderParameter("paper_color", paperColor);
+        material.SetShaderParameter("paper_color", paperColor.Lerp(new Color("ffe5b9"), 0.74f));
         node.GetNode<TextureRect>("%PlaceholderImage").Material = material;
         node.GetNode<TextureRect>("%PlaceholderOutline").Hide();
     }

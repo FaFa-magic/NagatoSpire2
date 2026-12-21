@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://5eobve2okg3p"
-path="res://.godot/imported/epoch_placeholder_big.jpg-bcc71696619bdadf72a7b3dc9b98591e.ctex"
+uid="uid://d0hnj7gxahcbo"
+path="res://.godot/imported/epoch_big.jpg-3b779d6a65bdd7aa463a3596792cfc20.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://NagatoSpire2/images/story/epoch_placeholder_big.jpg"
-dest_files=["res://.godot/imported/epoch_placeholder_big.jpg-bcc71696619bdadf72a7b3dc9b98591e.ctex"]
+source_file="res://NagatoSpire2/images/story/chapter02/epoch_big.jpg"
+dest_files=["res://.godot/imported/epoch_big.jpg-3b779d6a65bdd7aa463a3596792cfc20.ctex"]
 
 [params]
 

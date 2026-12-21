@@ -2,10 +2,10 @@ using Godot;
 using MegaCrit.Sts2.Core.Map;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Acts;
-using MegaCrit.Sts2.Core.Models.Events;
 using MegaCrit.Sts2.Core.Random;
 using MegaCrit.Sts2.Core.Unlocks;
 using NagatoSpire2.NagatoSpire2Code.Encounters;
+using NagatoSpire2.NagatoSpire2Code.Events;
 using STS2RitsuLib.Interop.AutoRegistration;
 using STS2RitsuLib.Scaffolding.Content;
 
@@ -26,7 +26,7 @@ public sealed class InkStainedSteelSakura : ModActTemplate
 
     public static EncounterModel Boss => ModelDb.Encounter<NagatoBossEncounter>();
     public static EncounterModel Elite => ModelDb.Encounter<ShrineGuardElite>();
-    public static EventModel OpeningEvent => ModelDb.Event<LostWisp>();
+    public static EventModel OpeningEvent => ModelDb.Event<AkashiWorkshop>();
 
     public override int Index => 3;
     public override bool IsDefault => false;

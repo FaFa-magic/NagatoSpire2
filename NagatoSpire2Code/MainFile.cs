@@ -67,6 +67,7 @@ public static class MainFile
 		actPatcher.RegisterPatch<InkStainedSteelSakuraRestSiteReadyPatch>();
 		actPatcher.RegisterPatch<InkStainedSteelSakuraRestSiteLayoutPatch>();
 		actPatcher.RegisterPatch<InkStainedSteelSakuraBossRewardsPatch>();
+		actPatcher.RegisterPatch<InkStainedSteelSakuraMapLayoutPatch>();
 		actPatcher.RegisterPatch<InkStainedSteelSakuraMapMarkerPatch>();
 		actPatcher.RegisterPatch<InkStainedSteelSakuraMapTexturePatch>();
 		actPatcher.RegisterPatch<InkStainedSteelSakuraBossIconPatch>();
@@ -175,6 +176,7 @@ public static class MainFile
 		loadingPatcher.RegisterPatch<NagatoLoadingPatches.ReadyPatch>();
 		loadingPatcher.RegisterPatch<NagatoLoadingPatches.EntryPatch>();
 		loadingPatcher.RegisterPatch<NagatoLoadingPatches.HandHolderPatch>();
+		loadingPatcher.RegisterPatch<NagatoLoadingPatches.HandEntryPatch>();
 		loadingPatcher.RegisterPatch<NagatoLoadingPatches.PileFramePatch>();
 		if (!loadingPatcher.PatchAll())
 			throw new InvalidOperationException("Critical Nagato loading patches failed.");

@@ -29,20 +29,26 @@ public sealed class ShrineGuardElite : ModEncounterTemplate
     public override bool FullyCenterPlayers => true;
     public override float GetCameraScaling() => 0.8f;
     public override Vector2 GetCameraOffset() => Vector2.Down * 40f;
-    public override IReadOnlyList<string> Slots => ["Left", "Right", "Approach"];
+    public override IReadOnlyList<string> Slots => [ShrinePillar.LeftSlot, "Left", "Right", ShrinePillar.RightSlot, "Approach"];
     public override EncounterAssetProfile AssetProfile => new(
         EncounterScenePath: "res://NagatoSpire2/scenes/encounters/shrine_guard_elite.tscn",
         BackgroundScenePath: InkStainedSteelSakura.CombatBackgroundDirectory + "shrine_approach.tscn",
         BackgroundLayersDirectoryPath: InkStainedSteelSakura.CombatBackgroundLayersDirectory);
 
     public override IEnumerable<MonsterModel> AllPossibleMonsters =>
-        [ModelDb.Monster<Ikazuchi>(), ModelDb.Monster<Inazuma>(), ModelDb.Monster<Kawakaze>(), ModelDb.Monster<Mutsu>()];
+        [ModelDb.Monster<Ikazuchi>(), ModelDb.Monster<Inazuma>(), ModelDb.Monster<ShrinePillar>(),
+            ModelDb.Monster<Kawakaze>(), ModelDb.Monster<Mutsu>()];
 
     public override IEnumerable<string> ExtraAssetPaths =>
         [.. ModelDb.Monster<Kawakaze>().AssetPaths, .. ModelDb.Monster<Mutsu>().AssetPaths];
 
     protected override IReadOnlyList<(MonsterModel, string?)> GenerateMonsters() =>
-        [(ModelDb.Monster<Ikazuchi>().ToMutable(), "Left"), (ModelDb.Monster<Inazuma>().ToMutable(), "Right")];
+        [
+            (ModelDb.Monster<ShrinePillar>().ToMutable(), ShrinePillar.LeftSlot),
+            (ModelDb.Monster<Ikazuchi>().ToMutable(), "Left"),
+            (ModelDb.Monster<Inazuma>().ToMutable(), "Right"),
+            (ModelDb.Monster<ShrinePillar>().ToMutable(), ShrinePillar.RightSlot)
+        ];
 
     public override bool ShouldStopCombatFromEnding() => _wave < 2;
 

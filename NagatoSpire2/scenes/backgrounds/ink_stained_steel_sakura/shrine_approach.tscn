@@ -20,18 +20,18 @@ own_world_3d = true
 transparent_bg = true
 handle_input_locally = false
 gui_disable_input = true
-size = Vector2i(1920, 1080)
+size = Vector2i(2160, 1080)
 render_target_update_mode = 2
 
 [node name="Camera" type="Camera3D" parent="Diorama"]
 current = true
-fov = 60.5129
+fov = 67.38014
 near = 0.5
 far = 500.0
 
 [node name="View" type="Sprite2D" parent="."]
 show_behind_parent = true
-scale = Vector2(1.4, 1.4)
+scale = Vector2(1.6, 1.6)
 texture = SubResource("World")
 
 [node name="Foreground" type="Control" parent="."]

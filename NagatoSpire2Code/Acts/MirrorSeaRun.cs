@@ -24,22 +24,51 @@ public static class MirrorSeaRun
     public static bool HasMirrorSea(IRunState? runState) =>
         runState?.Acts.Any(act => act is MirrorSea) == true;
 
-    public static bool ShouldTriggerRiftEvent(IRunState? runState, MapPointType? explicitPointType = null)
+    private static bool CanEncounterRift(IRunState runState)
     {
-        if (runState == null
-            || runState.GameMode == GameMode.Blitz
+        if (runState.GameMode == GameMode.Blitz
             || runState.Act.Index != 1
             || HasMirrorSea(runState))
-        {
             return false;
-        }
 
         ModelId riftId = ModelDb.GetId<MirrorSeaRiftEvent>();
         if (runState is RunState concreteState &&
             (concreteState.VisitedEventIds.Contains(riftId) ||
              InkStainedSteelSakuraRun.Data.TryGet(concreteState, out var settings) && !settings.NagatoEvents))
             return false;
-        if (runState.MapPointHistory.SelectMany(act => act).SelectMany(e => e.Rooms).Any(r => r.ModelId == riftId))
+        return !runState.MapPointHistory.SelectMany(act => act).SelectMany(e => e.Rooms).Any(r => r.ModelId == riftId);
+    }
+
+    public static HashSet<MapCoord> GetRiftMarkers(IRunState runState)
+    {
+        HashSet<MapCoord> markers = [];
+        if (!CanEncounterRift(runState) || runState.Map is not { } map)
+            return markers;
+
+        int treasureRow = GetMidTreasureRow(map);
+        if (treasureRow < 0)
+            return markers;
+
+        var pending = new Stack<MapPoint>(map.GetPointsInRow(treasureRow).SelectMany(point => point.Children));
+        HashSet<MapCoord> seen = [];
+        while (pending.TryPop(out var point))
+        {
+            if (point.coord.row >= map.BossMapPoint.coord.row || !seen.Add(point.coord))
+                continue;
+            if (point.PointType == MapPointType.Unknown)
+            {
+                markers.Add(point.coord);
+                continue;
+            }
+            foreach (var child in point.Children)
+                pending.Push(child);
+        }
+        return markers;
+    }
+
+    public static bool ShouldTriggerRiftEvent(IRunState? runState, MapPointType? explicitPointType = null)
+    {
+        if (runState == null || !CanEncounterRift(runState))
             return false;
 
         MapPoint? currentPoint = runState.CurrentMapPoint;

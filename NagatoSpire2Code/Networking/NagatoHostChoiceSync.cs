@@ -1,4 +1,5 @@
 using HarmonyLib;
+using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Multiplayer;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions;
@@ -7,6 +8,7 @@ using MegaCrit.Sts2.Core.Multiplayer;
 using MegaCrit.Sts2.Core.Multiplayer.Game;
 using MegaCrit.Sts2.Core.Multiplayer.Serialization;
 using MegaCrit.Sts2.Core.Runs;
+using NagatoSpire2.NagatoSpire2Code.Cards;
 using STS2RitsuLib.Networking.Sidecar;
 
 namespace NagatoSpire2.NagatoSpire2Code.Networking;
@@ -100,6 +102,28 @@ internal static class NagatoHostChoiceSync
 	}
 
 	public static async Task Begin(PlayerChoiceContext context, Player player)
+	{
+		var source = Unwrap(context);
+		if (source.LastInvolvedModel is not NagatoCardModel card ||
+			(card.Type != CardType.Power && card.Pile?.Type != PileType.Hand))
+		{
+			await Pause(context, player);
+			return;
+		}
+
+		var preview = card.ClonePreservingMutability();
+		source.PushModel(preview);
+		try
+		{
+			await Pause(context, player);
+		}
+		finally
+		{
+			source.PopModel(preview);
+		}
+	}
+
+	private static async Task Pause(PlayerChoiceContext context, Player player)
 	{
 		var run = RunManager.Instance;
 		var pending = context.SignalPlayerChoiceBegun(player, PlayerChoiceOptions.None);
