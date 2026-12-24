@@ -8,7 +8,7 @@ namespace NagatoSpire2.NagatoSpire2Code.Cards.Uncommon;
 
 public sealed class FleetRegroup() : NagatoCardModel(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
 {
-	protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<FleetRegroupPower>(2m)];
+	protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<FleetRegroupPower>(1m)];
 
 	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay) =>
 		await PowerCmd.Apply<FleetRegroupPower>(
@@ -18,5 +18,5 @@ public sealed class FleetRegroup() : NagatoCardModel(1, CardType.Power, CardRari
 			Owner.Creature,
 			this);
 
-	protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);
+	protected override void OnUpgrade() => DynamicVars["FleetRegroupPower"].UpgradeValueBy(1m);
 }

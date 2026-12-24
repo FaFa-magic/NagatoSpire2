@@ -19,6 +19,7 @@ var files = [
     ["meta_retreat", "Nagato_meta_retreat.mp3"],
     ["meta_twin_salvo", "Nagato_meta_twin_salvo.mp3"],
     ["meta_breach", "Nagato_meta_breach.mp3"],
+    ["meta_death", "Nagato_meta_death.mp3"],
     ["meta_breakwater", "Nagato_meta_breakwater.mp3"]
 ];
 for (var i = 0; i < files.length; ++i) {

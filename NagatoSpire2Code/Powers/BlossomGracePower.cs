@@ -18,7 +18,11 @@ public sealed class BlossomGracePower : NagatoPowerModel
     public override async Task AfterDamageReceived(PlayerChoiceContext choiceContext, Creature target, DamageResult result,
         ValueProp props, Creature? dealer, CardModel? cardSource)
     {
-        if (target != Owner || !props.IsPoweredAttack() || result.UnblockedDamage <= 0)
+        if (target != Owner || !props.IsPoweredAttack())
+            return;
+
+        int damage = cardSource != null && target.HasPower<LunarCyclePower>() ? result.IntendedHpLoss : result.UnblockedDamage;
+        if (damage <= 0)
             return;
 
         var player = dealer?.Player ?? dealer?.PetOwner;

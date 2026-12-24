@@ -35,6 +35,8 @@ public static class NagatoAudio
 	public const string AttackEvent = "event:/sfx/nagato/attack";
 	public const string CastEvent = "event:/sfx/nagato/cast";
 	public const string DeathEvent = "event:/sfx/nagato/death";
+	public const string MetaDeathEvent = "event:/sfx/nagato/meta_death";
+	public const string ShipDeathEvent = "event:/sfx/enemy/enemy_attacks/punch_construct/punch_construct_die";
 	public const string CharacterSelectEvent = "event:/sfx/nagato/character_select";
 	public const string CombatStartEvent = "event:/sfx/nagato/combat_start";
 

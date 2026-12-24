@@ -55,6 +55,7 @@ public sealed class MirrorSea : ModActTemplate
         ModelDb.Event<FieldOfManSizedHoles>(),
         ModelDb.Event<InfestedAutomaton>(),
         ModelDb.Event<LostWisp>(),
+        ModelDb.Event<ShrineFortune>(),
         ModelDb.Event<SpiritGrafter>(),
         ModelDb.Event<ZenWeaver>()
     ];

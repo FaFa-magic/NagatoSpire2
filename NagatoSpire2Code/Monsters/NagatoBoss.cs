@@ -21,21 +21,17 @@ namespace NagatoSpire2.NagatoSpire2Code.Monsters;
 [RegisterMonster]
 public sealed class NagatoBoss : ModMonsterTemplate
 {
-    private enum Phase { Maiden, Lunar, Kamui }
-
-    public const int PhaseHp = 500;
+    private const int KamuiHp = 500;
     public const int AttackDamage = 20;
     public const string VisualsScenePath = "res://NagatoSpire2/scenes/monsters/nagato_boss.tscn";
     private const string AuraName = "KamuiAura";
-    private MoveState _lunarState = null!;
     private MoveState _kamuiState = null!;
-    private Phase _phase;
     private bool _isReviving;
     private bool _playedIntro;
 
-    public bool IsKamui => _phase == Phase.Kamui;
-    public override int MinInitialHp => PhaseHp;
-    public override int MaxInitialHp => PhaseHp;
+    public bool IsKamui { get; private set; }
+    public override int MinInitialHp => 800;
+    public override int MaxInitialHp => MinInitialHp;
     public override MonsterAssetProfile AssetProfile => new(VisualsScenePath);
     public override IEnumerable<string> AssetPaths => base.AssetPaths.Concat(
     [
@@ -73,11 +69,14 @@ public sealed class NagatoBoss : ModMonsterTemplate
     public override async Task AfterAddedToRoom()
     {
         await base.AfterAddedToRoom();
-        if (_playedIntro || _phase != Phase.Maiden || _isReviving || Creature.IsDead)
+        if (_playedIntro || IsKamui || _isReviving || Creature.IsDead)
             return;
         _playedIntro = true;
 
-        await PowerCmd.Apply<InvertedPrayerPower>(new ThrowingPlayerChoiceContext(), Creature, 1m, Creature, null);
+        Creature.SetCurrentHpInternal(Creature.MaxHp / 2);
+        var choiceContext = new ThrowingPlayerChoiceContext();
+        await PowerCmd.Apply<InvertedPrayerPower>(choiceContext, Creature, 1m, Creature, null);
+        await PowerCmd.Apply<LunarCyclePower>(choiceContext, Creature, 1m, Creature, null);
         await NNagatoBossIntroVfx.PlayAsync(this, L10NMonsterLookup(Id.Entry + ".intro.banner"));
         if (!Creature.IsDead)
             TalkCmd.Play(L10NMonsterLookup(Id.Entry + ".intro.dialogue"), Creature, VfxColor.Gold, VfxDuration.Standard);
@@ -108,14 +107,6 @@ public sealed class NagatoBoss : ModMonsterTemplate
         attack.FollowUpState = rotation;
         blessing.FollowUpState = attack;
 
-        var lunarAttack = new MoveState("LUNAR_BOMBARDMENT_MOVE", AttackMove, new SingleAttackIntent(AttackDamage));
-        lunarAttack.FollowUpState = lunarAttack;
-        _lunarState = new MoveState("LUNAR_AWAKENING_MOVE", LunarMove, new HealIntent(), new BuffIntent())
-        {
-            MustPerformOnceBeforeTransitioning = true,
-            FollowUpState = lunarAttack
-        };
-
         var kamuiAttack = new MoveState("KAMUI_BOMBARDMENT_MOVE", AttackMove, new SingleAttackIntent(AttackDamage));
         _kamuiState = new MoveState("KAMUI_MOVE", KamuiMove, new HealIntent())
         {
@@ -123,8 +114,7 @@ public sealed class NagatoBoss : ModMonsterTemplate
             FollowUpState = kamuiAttack
         };
         kamuiAttack.FollowUpState = kamuiAttack;
-        return new MonsterMoveStateMachine(
-            [attack, rotation, blessing, _lunarState, lunarAttack, _kamuiState, kamuiAttack], attack);
+        return new MonsterMoveStateMachine([attack, rotation, blessing, _kamuiState, kamuiAttack], attack);
     }
 
     public override bool ShouldStopCombatFromEnding() => !IsKamui || _isReviving;
@@ -147,7 +137,7 @@ public sealed class NagatoBoss : ModMonsterTemplate
 
         AssertMutable();
         _isReviving = true;
-        SetMoveImmediate(_phase == Phase.Maiden ? _lunarState : _kamuiState, forceTransition: true);
+        SetMoveImmediate(_kamuiState, forceTransition: true);
         return Task.CompletedTask;
     }
 
@@ -163,26 +153,6 @@ public sealed class NagatoBoss : ModMonsterTemplate
         await AttackMove(targets);
         if (Creature.IsAlive)
             await PowerCmd.Apply<BlossomGracePower>(new ThrowingPlayerChoiceContext(), Creature, 1m, Creature, null);
-    }
-
-    private async Task Revive(Phase phase)
-    {
-        _phase = phase;
-        decimal hp = Creature.ScaleHpForMultiplayer(PhaseHp, CombatState.Encounter, CombatState.Players.Count, CombatState.RunState.CurrentActIndex);
-        await CreatureCmd.SetMaxHp(Creature, phase == Phase.Lunar ? hp * 2 : hp);
-        await CreatureCmd.Heal(Creature, hp);
-        _isReviving = false;
-    }
-
-    private async Task LunarMove(IReadOnlyList<Creature> targets)
-    {
-        AssertMutable();
-        if (Creature.GetCreatureNode()?.DeathAnimationTask is { } deathAnimation)
-            await deathAnimation;
-
-        await Revive(Phase.Lunar);
-        await PowerCmd.Apply<LunarCyclePower>(new ThrowingPlayerChoiceContext(), Creature, 1m, Creature, null);
-        await NNagatoBossIntroVfx.PlayAsync(this, L10NMonsterLookup(Id.Entry + ".lunar.banner"));
     }
 
     private async Task KamuiMove(IReadOnlyList<Creature> targets)
@@ -201,7 +171,11 @@ public sealed class NagatoBoss : ModMonsterTemplate
         else
             IgniteKamuiAura(withBurst: true);
 
-        await Revive(Phase.Kamui);
+        IsKamui = true;
+        decimal hp = Creature.ScaleHpForMultiplayer(KamuiHp, CombatState.Encounter, CombatState.Players.Count, CombatState.RunState.CurrentActIndex);
+        await CreatureCmd.SetMaxHp(Creature, hp);
+        await CreatureCmd.Heal(Creature, hp);
+        _isReviving = false;
 
         NagatoKamuiStormVfx.Ensure(this, instantFull: true)?
             .TriggerImmediateStrike(dramaticFork: true, playAudio: false, microShake: false);

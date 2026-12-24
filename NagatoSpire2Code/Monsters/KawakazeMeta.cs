@@ -12,6 +12,7 @@ using MegaCrit.Sts2.Core.MonsterMoves.MonsterMoveStateMachine;
 using MegaCrit.Sts2.Core.Nodes.Combat;
 using MegaCrit.Sts2.Core.ValueProps;
 using NagatoSpire2.NagatoSpire2Code.Afflictions;
+using NagatoSpire2.NagatoSpire2Code.Audio;
 using NagatoSpire2.NagatoSpire2Code.Nodes.Vfx;
 using NagatoSpire2.NagatoSpire2Code.Powers;
 using STS2RitsuLib.Interop.AutoRegistration;
@@ -32,7 +33,7 @@ public sealed class KawakazeMeta : ModMonsterTemplate
     public override MonsterAssetProfile AssetProfile => new(VisualsScenePath);
     public override IEnumerable<string> AssetPaths => [.. base.AssetPaths, Bloodtide.ScenePath, .. NKawakazeVfx.AssetPaths];
     protected override string AttackSfx => "event:/sfx/enemy/enemy_attacks/test_subject/test_subject_slash";
-    public override string DeathSfx => "event:/sfx/enemy/enemy_attacks/ceremonial_beast/ceremonial_beast_die";
+    public override string DeathSfx => NagatoAudio.ShipDeathEvent;
 
     protected override NCreatureVisuals? TryCreateCreatureVisuals() =>
         RitsuGodotNodeFactories.CreateFromScenePath<NCreatureVisuals>(VisualsScenePath);

@@ -28,7 +28,7 @@
   "NAGATO_SPIRE2_RELIC_DAWN_WATCH.description": "Auto-played Attack cards deal [blue]{Damage}[/blue] additional damage.",
   "NAGATO_SPIRE2_RELIC_DAWN_WATCH.flavor": "Through these lenses the watch can make out a sail before the mist lifts.",
   "NAGATO_SPIRE2_RELIC_DRILL_MANUAL.title": "Drill Manual",
-  "NAGATO_SPIRE2_RELIC_DRILL_MANUAL.description": "Your basic Strikes and Defends gain [gold]Readiness[/gold].",
+  "NAGATO_SPIRE2_RELIC_DRILL_MANUAL.description": "[gold]Strikes[/gold] and [gold]Defends[/gold] gain [gold]Readiness[/gold].",
   "NAGATO_SPIRE2_RELIC_DRILL_MANUAL.flavor": "Turn a page and the deck answers with a new command.",
   "NAGATO_SPIRE2_RELIC_LOADING_BELL.title": "Loading Bell",
   "NAGATO_SPIRE2_RELIC_LOADING_BELL.description": "Whenever you [gold]Load[/gold] a Power, draw [blue]{Cards}[/blue] cards.",

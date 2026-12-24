@@ -12,6 +12,7 @@ using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.MonsterMoves.Intents;
 using MegaCrit.Sts2.Core.MonsterMoves.MonsterMoveStateMachine;
 using MegaCrit.Sts2.Core.Nodes.Combat;
+using NagatoSpire2.NagatoSpire2Code.Audio;
 using NagatoSpire2.NagatoSpire2Code.Cards.Token;
 using NagatoSpire2.NagatoSpire2Code.Nodes.Backgrounds;
 using NagatoSpire2.NagatoSpire2Code.Nodes.Vfx;
@@ -38,7 +39,7 @@ public sealed class TaihouMeta : ModMonsterTemplate
     public override MonsterAssetProfile AssetProfile => new(VisualsScenePath);
     public override IEnumerable<string> AssetPaths => [.. base.AssetPaths, .. NTaihouStrikeVfx.AssetPaths, NTaihouBloodTide.ShaderPath];
     protected override string AttackSfx => "event:/sfx/enemy/enemy_attacks/entomancer/entomancer_attack_ranged";
-    public override string DeathSfx => "event:/sfx/enemy/enemy_attacks/ceremonial_beast/ceremonial_beast_die";
+    public override string DeathSfx => NagatoAudio.ShipDeathEvent;
 
     protected override NCreatureVisuals? TryCreateCreatureVisuals() =>
         RitsuGodotNodeFactories.CreateFromScenePath<NCreatureVisuals>(VisualsScenePath);

@@ -28,7 +28,7 @@
   "NAGATO_SPIRE2_RELIC_DAWN_WATCH.description": "自动打出的攻击牌额外造成[blue]{Damage}[/blue]点伤害。",
   "NAGATO_SPIRE2_RELIC_DAWN_WATCH.flavor": "晨雾尚未散去，镜中已经看见了来船。",
   "NAGATO_SPIRE2_RELIC_DRILL_MANUAL.title": "操练要诀",
-  "NAGATO_SPIRE2_RELIC_DRILL_MANUAL.description": "你的基础打击和防御牌获得[gold]战备[/gold]。",
+  "NAGATO_SPIRE2_RELIC_DRILL_MANUAL.description": "[gold]打击[/gold]和[gold]防御[/gold]获得[gold]战备[/gold]。",
   "NAGATO_SPIRE2_RELIC_DRILL_MANUAL.flavor": "翻至哪一页，甲板上便响起哪一道口令。",
   "NAGATO_SPIRE2_RELIC_LOADING_BELL.title": "装填号钟",
   "NAGATO_SPIRE2_RELIC_LOADING_BELL.description": "每当你[gold]装填[/gold]一张能力牌，抽[blue]{Cards}[/blue]张牌。",

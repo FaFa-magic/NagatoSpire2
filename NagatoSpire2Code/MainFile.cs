@@ -50,6 +50,7 @@ public static class MainFile
 		CardUpgradeReward.Register();
 		CardSealReward.Register();
 		OffertoryReward.Register();
+		MaxHpReward.Register();
 
 		var actPatcher = RitsuLibFramework.CreatePatcher(ModId, "nagato_fourth_act_patches");
 		actPatcher.RegisterPatch<InkStainedSteelSakuraRunPatch>();

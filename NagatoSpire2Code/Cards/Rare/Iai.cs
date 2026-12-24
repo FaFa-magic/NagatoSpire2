@@ -14,7 +14,7 @@ public sealed class Iai() : NagatoCardModel(0, CardType.Attack, CardRarity.Rare,
 {
 	protected override IEnumerable<DynamicVar> CanonicalVars =>
 	[
-		new DamageVar(45m, ValueProp.Move),
+		new DamageVar(52m, ValueProp.Move),
 		new CardsVar(1)
 	];
 

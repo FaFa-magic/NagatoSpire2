@@ -203,8 +203,6 @@ public static class NagatoLoadingPile
 			await bell.AfterPowerLoaded(choiceContext);
 		if (CanResolve(player, state) && player.Creature.GetPower<SalvoFirePower>() is { } salvoFire)
 			await salvoFire.AfterLoad(choiceContext);
-		if (CanResolve(player, state) && player.Creature.GetPower<ThousandfoldLitanyPower>() is { } litany)
-			await litany.AfterLoad(choiceContext);
 	}
 
 	private static LoadingCardCapability PrepareLoad(CardModel card, int? energy = null)

@@ -1,41 +1,50 @@
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
+using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
-using NagatoSpire2.NagatoSpire2Code.Combat;
-using NagatoSpire2.NagatoSpire2Code.HoverTips;
-using NagatoSpire2.NagatoSpire2Code.Keywords;
 
 namespace NagatoSpire2.NagatoSpire2Code.Powers;
 
-public sealed class ThousandfoldLitanyPower : NagatoPowerModel, INagatoChoiceListener
+public sealed class ThousandfoldLitanyPower : NagatoPowerModel
 {
+	private (CardPile Pile, int Count)[] _piles = [];
+
 	public override PowerType Type => PowerType.Buff;
 
 	public override PowerStackType StackType => PowerStackType.Counter;
 
-	protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
-	[
-		HoverTipFactory.FromKeyword(NagatoKeywords.Choice),
-		NagatoHoverTips.Loading,
-		HoverTipFactory.FromPower<PlatingPower>()
-	];
+	protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.FromPower<PlatingPower>()];
 
-	public Task AfterNagatoChoice(PlayerChoiceContext choiceContext) => GrantTemporaryPlating(choiceContext);
-
-	internal Task AfterLoad(PlayerChoiceContext choiceContext) => GrantTemporaryPlating(choiceContext);
-
-	private async Task GrantTemporaryPlating(PlayerChoiceContext choiceContext)
+	public override Task BeforeApplied(Creature target, decimal amount, Creature? applier, CardModel? cardSource)
 	{
-		if (Owner.Player?.PlayerCombatState == null
-			|| Owner.IsDead
-			|| CombatManager.Instance.IsOverOrEnding
-			|| Amount <= 0)
+		if (target.Player?.PlayerCombatState is { } state)
+			_piles = state.AllPiles.Where(pile => pile.IsCombatPile && pile.Type != PileType.Play)
+				.Select(pile => (pile, pile.Cards.Count)).ToArray();
+		return Task.CompletedTask;
+	}
+
+	public override async Task AfterCardChangedPiles(CardModel card, PileType oldPileType, AbstractModel? clonedBy)
+	{
+		if (Owner.IsDead || CombatManager.Instance.IsOverOrEnding || Amount <= 0 ||
+			(card.Owner != Owner.Player && oldPileType != PileType.None) || card.Pile?.Type == oldPileType)
+			return;
+
+		int changes = 0;
+		for (int i = 0; i < _piles.Length; i++)
+		{
+			int count = _piles[i].Pile.Cards.Count;
+			changes += Math.Abs(count - _piles[i].Count);
+			_piles[i].Count = count;
+		}
+		if (changes == 0)
 			return;
 
 		Flash();
-		await PowerCmd.Apply<TemporaryPlatingPower>(choiceContext, Owner, Amount, Owner, null);
+		await PowerCmd.Apply<TemporaryPlatingPower>(new BlockingPlayerChoiceContext(), Owner, changes * Amount, Owner, null);
 	}
 }

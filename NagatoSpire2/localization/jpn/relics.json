@@ -28,7 +28,7 @@
   "NAGATO_SPIRE2_RELIC_DAWN_WATCH.description": "自動でプレイされたアタックカードは追加で[blue]{Damage}[/blue]ダメージを与える。",
   "NAGATO_SPIRE2_RELIC_DAWN_WATCH.flavor": "朝霧が晴れるより先に、見張りは帆影を捉えた。",
   "NAGATO_SPIRE2_RELIC_DRILL_MANUAL.title": "操練要訣",
-  "NAGATO_SPIRE2_RELIC_DRILL_MANUAL.description": "自分の基本カードのストライクと防御に[gold]戦備[/gold]を付与する。",
+  "NAGATO_SPIRE2_RELIC_DRILL_MANUAL.description": "[gold]ストライク[/gold]と[gold]防御[/gold]が[gold]戦備[/gold]を得る。",
   "NAGATO_SPIRE2_RELIC_DRILL_MANUAL.flavor": "頁をめくるたび、甲板に号令が響く。",
   "NAGATO_SPIRE2_RELIC_LOADING_BELL.title": "装填鐘",
   "NAGATO_SPIRE2_RELIC_LOADING_BELL.description": "パワーカードを[gold]装填[/gold]するたび、カードを[blue]{Cards}[/blue]枚引く。",

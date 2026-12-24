@@ -25,5 +25,6 @@
   "NAGATO_ORDER.undo": "一手戻す",
   "NAGATO_SPIRE2_REWARD_CARD_SEAL": "カード1枚に封印と迅速1を付与",
   "NAGATO_SPIRE2_REWARD_CARD_SEAL.selectionScreenPrompt": "封印と迅速1を付与するカードを1枚選ぶ",
-  "NAGATO_SPIRE2_REWARD_CARD_UPGRADE": "カード1枚をアップグレード"
+  "NAGATO_SPIRE2_REWARD_CARD_UPGRADE": "カード1枚をアップグレード",
+  "NAGATO_SPIRE2_REWARD_MAX_HP": "最大HPを{MaxHp}得る"
 }

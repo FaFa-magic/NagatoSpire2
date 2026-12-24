@@ -19,26 +19,35 @@ public sealed class FleetRegroupPower : NagatoPowerModel
 		IEnumerable<Creature> participants)
 	{
 		if (!participants.Contains(Owner) || Owner.IsDead || CombatManager.Instance.IsOverOrEnding ||
-			Owner.Player is not { PlayerCombatState: { } state } player || state.DiscardPile.Cards.Count == 0 || Amount <= 0)
+			Owner.Player is not { PlayerCombatState: { } state } player || Amount <= 0)
 			return;
+
+		bool CanResolve() =>
+			player.PlayerCombatState == state && !Owner.IsDead && !CombatManager.Instance.IsOverOrEnding;
 
 		Flash();
+		int count = Amount;
 		CardPile discard = state.DiscardPile;
-		int maxSelect = Math.Min(Amount, discard.Cards.Count);
-		var selected = (await CardSelectCmd.FromCombatPile(
-			choiceContext,
-			discard,
-			player,
-			new CardSelectorPrefs(SelectionScreenPrompt, 0, maxSelect))).ToArray();
-		if (Owner.IsDead || CombatManager.Instance.IsOverOrEnding || player.PlayerCombatState != state)
-			return;
+		if (!discard.IsEmpty)
+		{
+			var selected = await CardSelectCmd.FromCombatPile(
+				choiceContext,
+				discard,
+				player,
+				new CardSelectorPrefs(SelectionScreenPrompt, 0, Math.Min(count, discard.Cards.Count)));
+			if (!CanResolve())
+				return;
 
-		var cards = selected
-			.Distinct()
-			.Where(card => card.Owner == player && card.Pile == discard)
-			.Reverse()
-			.ToArray();
-		if (cards.Length > 0)
-			await CardPileCmd.Add(cards, state.DrawPile, CardPilePosition.Top);
+			var cards = selected
+				.Where(card => card.Owner == player && card.Pile == discard)
+				.Distinct()
+				.Reverse()
+				.ToArray();
+			if (cards.Length > 0)
+				await CardPileCmd.Add(cards, state.DrawPile, CardPilePosition.Top);
+		}
+
+		if (CanResolve())
+			await CardPileCmd.Draw(choiceContext, count, player);
 	}
 }

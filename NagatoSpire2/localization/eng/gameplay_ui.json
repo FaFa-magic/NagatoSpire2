@@ -25,5 +25,6 @@
   "NAGATO_ORDER.undo": "Undo",
   "NAGATO_SPIRE2_REWARD_CARD_SEAL": "Seal a card and enchant it with Swift 1",
   "NAGATO_SPIRE2_REWARD_CARD_SEAL.selectionScreenPrompt": "Choose a card to Seal and enchant with Swift 1",
-  "NAGATO_SPIRE2_REWARD_CARD_UPGRADE": "Upgrade a card"
+  "NAGATO_SPIRE2_REWARD_CARD_UPGRADE": "Upgrade a card",
+  "NAGATO_SPIRE2_REWARD_MAX_HP": "Gain {MaxHp} Max HP"
 }

@@ -19,41 +19,41 @@ public sealed class PiercingOnslaught()
 
 	protected override IEnumerable<DynamicVar> CanonicalVars =>
 	[
-		new DamageVar(8m, ValueProp.Move),
-		new DamageVar("BroadsideDamage", 6m, ValueProp.Move),
-		new RepeatVar(2)
+		new DamageVar(16m, ValueProp.Move),
+		new EnergyVar(1),
+		new CardsVar(2)
 	];
 
 	protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
 	[
-		HoverTipFactory.FromCard<OpeningConcentration>(),
-		HoverTipFactory.FromCard<OpeningBroadside>()
+		HoverTipFactory.FromCard<OpeningEnergy>(),
+		HoverTipFactory.FromCard<OpeningDraw>()
 	];
 
 	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
 	{
-		if (CombatState is not { } combat || Owner.PlayerCombatState is not { } state ||
+		if (cardPlay.Target == null || CombatState is not { } combat || Owner.PlayerCombatState is not { } state ||
 			CombatManager.Instance.IsOverOrEnding || Owner.Creature.IsDead)
 			return;
 
-		var focused = combat.CreateCard<OpeningConcentration>(Owner);
-		var broadside = combat.CreateCard<OpeningBroadside>(Owner);
-		focused.Bind(cardPlay, DynamicVars.Damage.BaseValue);
-		broadside.Bind(cardPlay, DynamicVars["BroadsideDamage"].BaseValue);
+		await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
+			.FromCard(this, cardPlay)
+			.Targeting(cardPlay.Target)
+			.WithHitFx("vfx/vfx_attack_blunt")
+			.Execute(choiceContext);
+		if (CombatManager.Instance.IsOverOrEnding || Owner.Creature.IsDead || Owner.PlayerCombatState != state)
+			return;
 
-		CardModel[] options = [focused, broadside];
-		for (int i = 0; i < DynamicVars.Repeat.IntValue; i++)
-		{
-			if (CombatManager.Instance.IsOverOrEnding || Owner.Creature.IsDead || Owner.PlayerCombatState != state)
-				break;
-
-			await NagatoChoiceCmd.Choose(choiceContext, Owner, options);
-		}
+		await NagatoChoiceCmd.Choose(choiceContext, Owner,
+		[
+			combat.CreateCard<OpeningEnergy>(Owner),
+			combat.CreateCard<OpeningDraw>(Owner)
+		]);
 	}
 
 	public override Task BeforeCombatStart() => Pile?.IsCombatPile == true
 		? CardCmd.AutoPlay(new BlockingPlayerChoiceContext(), this, null)
 		: Task.CompletedTask;
 
-	protected override void OnUpgrade() => DynamicVars.Repeat.UpgradeValueBy(1m);
+	protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(6m);
 }

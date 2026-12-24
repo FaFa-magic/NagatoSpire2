@@ -86,7 +86,7 @@ public sealed class NagatoMeta : ModMonsterTemplate
     public override int MinInitialHp => AscensionHelper.GetValueIfAscension(AscensionLevel.ToughEnemies, 400, 380);
     public override int MaxInitialHp => MinInitialHp;
     public override MonsterAssetProfile AssetProfile => new(VisualsScenePath);
-    public override string DeathSfx => NagatoAudio.DeathEvent;
+    public override string DeathSfx => NagatoAudio.MetaDeathEvent;
 
     protected override NCreatureVisuals? TryCreateCreatureVisuals() =>
         RitsuGodotNodeFactories.CreateFromScenePath<NCreatureVisuals>(VisualsScenePath);

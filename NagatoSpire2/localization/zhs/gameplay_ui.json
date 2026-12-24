@@ -25,5 +25,6 @@
   "NAGATO_ORDER.undo": "撤销一步",
   "NAGATO_SPIRE2_REWARD_CARD_SEAL": "封印1张牌并附魔：迅速1",
   "NAGATO_SPIRE2_REWARD_CARD_SEAL.selectionScreenPrompt": "选择1张牌施加封印并附魔：迅速1",
-  "NAGATO_SPIRE2_REWARD_CARD_UPGRADE": "升级1张牌"
+  "NAGATO_SPIRE2_REWARD_CARD_UPGRADE": "升级1张牌",
+  "NAGATO_SPIRE2_REWARD_MAX_HP": "获得{MaxHp}点生命上限"
 }

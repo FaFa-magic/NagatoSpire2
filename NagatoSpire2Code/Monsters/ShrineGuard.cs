@@ -26,7 +26,7 @@ public abstract class ShrineGuard(string scene) : ModMonsterTemplate
     public override MonsterAssetProfile AssetProfile => new(VisualsScenePath);
     protected override string AttackSfx => this is Mutsu ? NagatoAudio.AttackEvent :
         "event:/sfx/enemy/enemy_attacks/test_subject/test_subject_slash";
-    public override string DeathSfx => "event:/sfx/enemy/enemy_attacks/ceremonial_beast/ceremonial_beast_die";
+    public override string DeathSfx => NagatoAudio.ShipDeathEvent;
 
     protected override NCreatureVisuals? TryCreateCreatureVisuals() =>
         RitsuGodotNodeFactories.CreateFromScenePath<NCreatureVisuals>(VisualsScenePath);

@@ -19,7 +19,7 @@ public sealed class LunarCyclePower : NagatoPowerModel
         Creature? dealer, CardModel? cardSource, DamagePreviewTiming timing) =>
         Converts(target, props, cardSource) ? 0m : amount;
 
-    public override async Task AfterDamageReceived(PlayerChoiceContext choiceContext, Creature target, DamageResult result,
+    public override async Task AfterDamageReceivedLate(PlayerChoiceContext choiceContext, Creature target, DamageResult result,
         ValueProp props, Creature? dealer, CardModel? cardSource)
     {
         if (!Converts(target, props, cardSource) || result.IntendedHpLoss <= 0 || target.IsDead)

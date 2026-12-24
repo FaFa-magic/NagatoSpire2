@@ -8,6 +8,7 @@
 {7f1d65de-d9a7-4774-9f7c-cac4a2618baf} event:/sfx/nagato/death
 {2bd8d406-dbd8-4b4a-830a-639d11500cdf} event:/sfx/nagato/meta_breach
 {326e6ace-06bb-4d81-97a6-8d3e1e392b8b} event:/sfx/nagato/meta_breakwater
+{0de2c47e-c197-479f-a5d9-57940f39778f} event:/sfx/nagato/meta_death
 {264bb741-95ad-48aa-b9be-69f435f1fea3} event:/sfx/nagato/meta_retreat
 {f798fc52-ab92-4d2f-a4be-e8c6c10496ad} event:/sfx/nagato/meta_twin_salvo
 {bb8dd58f-5286-4279-9bb2-45191b27b154} event:/sfx/nagato/meta_veil
