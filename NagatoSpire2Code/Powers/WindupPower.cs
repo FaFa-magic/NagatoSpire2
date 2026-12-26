@@ -1,5 +1,6 @@
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -15,8 +16,10 @@ public sealed class WindupPower : NagatoPowerModel
 	protected override bool UsesPackedIcon => true;
 	protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.FromPower<VigorPower>()];
 
-	public override Task AfterSideTurnEndLate(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants) =>
-		participants.Contains(Owner) ? Trigger(choiceContext, 1) : Task.CompletedTask;
+	public override Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay) =>
+		cardPlay.Player.Creature == Owner && cardPlay.Card.Type == CardType.Attack
+			? Trigger(choiceContext, 1)
+			: Task.CompletedTask;
 
 	internal static Task Trigger(PlayerChoiceContext choiceContext, Creature creature, int count = 1) =>
 		creature.GetPower<WindupPower>()?.Trigger(choiceContext, count) ?? Task.CompletedTask;
@@ -29,7 +32,7 @@ public sealed class WindupPower : NagatoPowerModel
 		for (int i = 0; i < repeats && CanTrigger(); i++)
 		{
 			Flash();
-			await PowerCmd.Apply<TemporaryVigorPower>(choiceContext, Owner, Amount, Owner, null);
+			await PowerCmd.Apply<VigorPower>(choiceContext, Owner, Amount, Owner, null);
 			if (!CanTrigger())
 				break;
 			await PowerCmd.ModifyAmount(choiceContext, this, -1m, null, null);

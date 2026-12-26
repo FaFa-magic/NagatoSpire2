@@ -1,4 +1,6 @@
 {
+  "config.loadingTutorial.label": "显示长门作战指南",
+  "config.loadingTutorial.description": "下次使用长门战斗时显示九宫格漫画。关闭漫画后自动关闭此项，想重看时可再次开启。",
   "config.backyardRestSite.label": "使用后宅替换原版火堆",
   "config.backyardRestSite.description": "原版火堆显示本档案保存的后宅和家具。仅影响本机画面。",
   "config.battleRewards.label": "启用长门专属战斗奖励界面",

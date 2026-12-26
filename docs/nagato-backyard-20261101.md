@@ -8,25 +8,34 @@
 - 返回使用原版 `res://scenes/ui/back_button.tscn`，保留按钮动效、音效和返回快捷键。淡入 0.24 秒、淡出 0.16 秒。
 - 后宅覆盖层使用官方热键阻挡器，临时禁用下层选角控件；正常返回时恢复，选角页关闭、断线退出或开始游戏时直接清理，不重新启用离开的页面。
 
-## 长门与家具（2026-12-19）
+## 长门与家具
 
-进入时读取本地玩家当前选择的长门皮肤。长门会在榻榻米上行走并小睡。点击长门可以让她小睡，再次点击可唤醒。行走路线和休息时间只使用本地随机数。
+进入时读取本地玩家当前选择的长门皮肤。长门在榻榻米上散步，偶尔停步站立。移动和步行动画均为原速的 85%。行走路线和停留时间只使用本地随机数。
 
 左下角「家具」打开布置界面。初始拥有一个绯樱坐垫和一盏花灯。按住左键从家具栏或地面拖动家具，在绿色区域松开放置。松开时位置无效，家具会回到原处。也可先选中家具，再点击地面放置。右键可取消选择或收回已摆放的家具。「保存」会提交整套布局，「取消」恢复上一次保存的布局。
 
-「商店」中每件家具售价为 3 枚红尖尖，可重复购买。选中商品后还需要确认购买。库存来自初始数量和当前档案 `diamonds.json` 中的购买记录。布局单独保存为 `backyard.json`，取消布置不影响已购家具。
+「商店」和「家具」共用三个分类。下表括号内为红尖尖售价，所有家具均可重复购买。选中商品后需要确认购买。库存来自初始数量和当前档案 `diamonds.json` 中的购买记录。布局单独保存为 `backyard.json`，取消布置不影响已购家具。
 
-行走和家具共用 24 × 10 的地面网格。地炉和墙边不可占用。开启「使用后宅替换原版火堆」时，原版火堆显示当前档案的房间和家具，保留本局玩家与休息选项。开关默认关闭，联机时每位玩家使用自己的设置。
+| 分类 | 家具 |
+| --- | --- |
+| 起居 | 绯樱坐垫、花灯、花见茶几、樱花盆景、樱纹箪笥、松鹤屏风（各 3） |
+| 雅趣 | 招财猫（1）、花见棋盘（3）、鹤影书案（5）、红叶琵琶（4）、莳绘茶架（6）、弦月兜（8） |
+| 庭趣 | 绣球花篮（2）、琉璃鱼钵（4）、苔石灯笼（3）、红枫盆景（5）、青花莲钵（2）、稻荷小社（7） |
+
+「景致」中点选春樱、夏荫、秋枫或冬雪，再选择炭火、明焰、煮茶或暖锅。四季与地炉可自由搭配，点选即可预览，保存后生效。切换景致不消耗红尖尖，不改变家具位置。旧档默认使用春樱与炭火。
+
+行走和家具共用 24 × 10 的地面网格。地炉和墙边不可占用。开启「使用后宅替换原版火堆」时，原版火堆显示当前档案保存的四季、地炉和家具，保留本局玩家与休息选项。联机时每位玩家使用自己的设置。
 
 ## 文件
 
 | 用途 | 路径 |
 | --- | --- |
-| 白天敞门背景 | `NagatoSpire2/images/ui/backyard/nagato_backyard_day.png` |
+| 四季背景 | `NagatoSpire2/images/ui/backyard/nagato_backyard_{day,summer,autumn,winter}.png` |
+| 地炉图集 | `NagatoSpire2/images/ui/backyard/hearths.png` |
 | 后宅入口图标 | `NagatoSpire2/images/ui/backyard/nagato_backyard_icon.png` |
 | 房间场景 | `NagatoSpire2/scenes/ui/nagato_backyard.tscn` |
 | 入口场景 | `NagatoSpire2/scenes/ui/nagato_backyard_entrance.tscn` |
-| 家具图集 | `NagatoSpire2/images/ui/backyard/furniture.png` |
+| 家具图集 | `NagatoSpire2/images/ui/backyard/furniture.png`、`furniture_study.png`、`furniture_garden.png` |
 | 界面、房间与角色 | `NagatoSpire2Code/Nodes/Ui/NNagatoBackyard*.cs` |
 | 地面与寻路 | `NagatoSpire2Code/Nodes/Ui/NagatoBackyardLayout.cs` |
 | 购买与布局存档 | `NagatoSpire2Code/Nodes/Ui/NagatoBackyardStore.cs` |

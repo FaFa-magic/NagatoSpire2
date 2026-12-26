@@ -1,4 +1,6 @@
 {
+  "config.loadingTutorial.label": "Show Nagato’s combat guide",
+  "config.loadingTutorial.description": "Show the comic in your next battle as Nagato. Switch this on again to reread it.",
   "config.backyardRestSite.label": "Rest in the backyard",
   "config.backyardRestSite.description": "Show your furnished backyard at standard rest sites on this device.",
   "config.battleRewards.label": "Enable Nagato battle results screen",

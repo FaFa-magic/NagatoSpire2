@@ -3,19 +3,46 @@ using Godot;
 
 namespace NagatoSpire2.NagatoSpire2Code.Nodes.Ui;
 
-internal sealed record BackyardFurniture(string Id, Rect2 Region, int Width, int Depth, float Size, int Initial = 0)
+internal sealed record BackyardFurniture(string Id, string Collection, Rect2 Region, int Width, int Depth, float Size, int Price, int Initial = 0)
 {
 	public static readonly BackyardFurniture[] Catalog =
 	[
-		new("cushion", new(12, 112, 494, 321), 2, 2, 144, 1),
-		new("lamp", new(620, 16, 296, 481), 2, 1, 108, 1),
-		new("table", new(1008, 61, 520, 372), 3, 3, 239),
-		new("bonsai", new(50, 517, 424, 498), 2, 1, 153),
-		new("chest", new(534, 533, 466, 473), 3, 2, 222),
-		new("screen", new(1023, 527, 512, 469), 4, 2, 320)
+		new("cushion", "living", new(12, 112, 494, 321), 2, 2, 144, 3, 1),
+		new("lamp", "living", new(620, 16, 296, 481), 2, 1, 108, 3, 1),
+		new("table", "living", new(1008, 61, 520, 372), 3, 3, 239, 3),
+		new("bonsai", "living", new(50, 517, 424, 498), 2, 1, 153, 3),
+		new("chest", "living", new(534, 533, 466, 473), 3, 2, 222, 3),
+		new("screen", "living", new(1023, 527, 512, 469), 4, 2, 320, 3),
+		new("maneki", "study", new(39, 29, 426, 451), 1, 1, 80, 1),
+		new("goban", "study", new(527, 65, 465, 393), 2, 2, 160, 3),
+		new("desk", "study", new(1025, 29, 491, 431), 3, 2, 219, 5),
+		new("biwa", "study", new(115, 504, 291, 502), 2, 1, 124, 4),
+		new("shelf", "study", new(512, 513, 480, 487), 3, 2, 225, 6),
+		new("kabuto", "study", new(1061, 505, 419, 497), 2, 2, 160, 8),
+		new("hydrangea", "garden", new(31, 43, 461, 443), 2, 1, 122, 2),
+		new("goldfish", "garden", new(579, 69, 377, 415), 2, 2, 138, 4),
+		new("stoneLamp", "garden", new(1093, 25, 373, 463), 2, 1, 155, 3),
+		new("maple", "garden", new(13, 527, 487, 477), 3, 2, 229, 5),
+		new("lotus", "garden", new(555, 599, 425, 375), 2, 2, 147, 2),
+		new("inari", "garden", new(1069, 523, 421, 477), 3, 2, 227, 7)
 	];
 
-	public AtlasTexture Texture(Texture2D atlas) => new() { Atlas = atlas, Region = Region, FilterClip = true };
+	public static readonly string[] Collections = Catalog.Select(item => item.Collection).Distinct().ToArray();
+}
+
+internal sealed record BackyardScenery(string Season = "spring", string Hearth = "embers")
+{
+	public static readonly string[] Seasons = ["spring", "summer", "autumn", "winter"];
+	public static readonly Dictionary<string, Rect2> Hearths = new()
+	{
+		["embers"] = new(666, 600, 340, 86),
+		["bonfire"] = new(350, 0, 836, 308),
+		["kettle"] = new(300, 316, 936, 365),
+		["hotpot"] = new(294, 693, 948, 319)
+	};
+
+	public BackyardScenery Validated() => new(Seasons.Contains(Season) ? Season : "spring",
+		Hearth != null && Hearths.ContainsKey(Hearth) ? Hearth : "embers");
 }
 
 internal sealed record BackyardPlacement(string Id, int X, int Y)

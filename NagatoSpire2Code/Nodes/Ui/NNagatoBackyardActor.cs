@@ -7,6 +7,7 @@ namespace NagatoSpire2.NagatoSpire2Code.Nodes.Ui;
 
 internal partial class NNagatoBackyardActor : Node2D
 {
+	private const float WalkSpeed = 0.85f;
 	private Node2D _visual = null!;
 	private MegaSprite _sprite = null!;
 	private MegaAnimationState? _animation;
@@ -16,9 +17,7 @@ internal partial class NNagatoBackyardActor : Node2D
 	private float _wait = 1.5f;
 	private float _size;
 	private int _fitFrames;
-	private int _walks = Random.Shared.Next(1, 4);
 	private int _facing = 1;
-	private bool _sleeping;
 	private bool _editing;
 
 	public NagatoSkin Skin { get; init; }
@@ -50,35 +49,17 @@ internal partial class NNagatoBackyardActor : Node2D
 				.MinBy(p => p.DistanceSquaredTo(_cell));
 		Position = NagatoBackyardLayout.Feet(_cell);
 		Scale = Vector2.One * NagatoBackyardLayout.Perspective(Position.Y);
-		if (!_sleeping && _animation != null)
+		if (_animation != null)
 		{
 			Play("stand");
 			_wait = 1f;
 		}
 	}
 
-	public void Interact(Vector2 point)
-	{
-		if (_animation == null || _editing || !_visual.Visible)
-			return;
-		if (_sprite.GetSkeleton()!.GetBounds().HasPoint(_visual.ToLocal(point)))
-			Rest(!_sleeping);
-	}
-
-	private void Rest(bool sleep)
-	{
-		if (_route.TryPeek(out var next) && Position.DistanceSquaredTo(NagatoBackyardLayout.Feet(next)) <
-			Position.DistanceSquaredTo(NagatoBackyardLayout.Feet(_cell)))
-			_cell = next;
-		_route.Clear();
-		_sleeping = sleep;
-		_wait = sleep ? Random.Shared.Next(12, 24) : 3;
-		Play(sleep ? "sleep" : "stand");
-	}
-
 	private void Play(string name)
 	{
 		_animation!.SetAnimation(name);
+		_animation.SetTimeScale(name == "walk" ? WalkSpeed : 1f);
 		_fitFrames = 4;
 	}
 
@@ -102,11 +83,6 @@ internal partial class NNagatoBackyardActor : Node2D
 		}
 		if (_editing || !_visual.Visible || _free.Count == 0 || (_wait -= (float)delta) > 0)
 			return;
-		if (_sleeping)
-		{
-			Rest(false);
-			return;
-		}
 		if (_route.Count == 0)
 		{
 			_route = NagatoBackyardLayout.Route(_free, _cell);
@@ -127,23 +103,15 @@ internal partial class NNagatoBackyardActor : Node2D
 			_visual.Position *= new Vector2(-1, 1);
 		}
 		Vector2 target = NagatoBackyardLayout.Feet(next);
-		Position = Position.MoveToward(target, (float)delta * (next.X == _cell.X ? 62 : 124));
+		Position = Position.MoveToward(target, (float)delta * WalkSpeed * (next.X == _cell.X ? 62 : 124));
 		Scale = Vector2.One * NagatoBackyardLayout.Perspective(Position.Y);
 		if (Position != target)
 			return;
 		_cell = _route.Pop();
 		if (_route.Count > 0)
 			return;
-		if (--_walks == 0)
-		{
-			_walks = Random.Shared.Next(1, 4);
-			Rest(true);
-		}
-		else
-		{
-			Play("stand");
-			_wait = Random.Shared.Next(2, 6);
-		}
+		Play("stand");
+		_wait = Random.Shared.Next(2, 6);
 	}
 
 	public override void _Draw()

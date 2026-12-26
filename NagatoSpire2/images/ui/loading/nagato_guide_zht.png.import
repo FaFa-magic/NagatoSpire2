@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://jb4sfibc6jwd"
-path="res://.godot/imported/TemporaryVigorPower.png-f7d29a9e503beb34362ab21bb8ce3f11.ctex"
+uid="uid://lw4gkxjn6n5e"
+path="res://.godot/imported/nagato_guide_zht.png-b8ee73baf1a3e0ee049224c25dacf6bd.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://NagatoSpire2/images/powers/packed/TemporaryVigorPower.png"
-dest_files=["res://.godot/imported/TemporaryVigorPower.png-f7d29a9e503beb34362ab21bb8ce3f11.ctex"]
+source_file="res://NagatoSpire2/images/ui/loading/nagato_guide_zht.png"
+dest_files=["res://.godot/imported/nagato_guide_zht.png-b8ee73baf1a3e0ee049224c25dacf6bd.ctex"]
 
 [params]
 
@@ -23,7 +23,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=false
+mipmaps/generate=true
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""

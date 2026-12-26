@@ -25,7 +25,7 @@ public static class NagatoLoadingInput
 		RitsuLibManagedNetActions.Register(Descriptor);
 	}
 
-	private static bool CanAct(Player player, int turnNumber) => CombatManager.Instance.IsInProgress &&
+	internal static bool CanAct(Player player, int turnNumber) => CombatManager.Instance.IsInProgress &&
 		!CombatManager.Instance.IsOverOrEnding && player.Creature.IsAlive &&
 		player.PlayerCombatState is { Phase: PlayerTurnPhase.Play } state && state.TurnNumber == turnNumber &&
 		CombatManager.Instance.IsPartOfPlayerTurn(player) && !CombatManager.Instance.IsPlayerReadyToEndTurn(player) &&

@@ -1,4 +1,6 @@
 {
+  "config.loadingTutorial.label": "長門の戦闘ガイドを表示",
+  "config.loadingTutorial.description": "次に長門で戦うときにガイド漫画を表示します。閉じるとオフになるため、読み返すときは再度オンにしてください。",
   "config.backyardRestSite.label": "休憩所を寮舎に変更",
   "config.backyardRestSite.description": "通常の休憩所に、このプロフィールで保存した寮舎と家具を表示します。自分の画面にのみ反映されます。",
   "config.battleRewards.label": "長門専用の戦闘報酬画面を有効にする",

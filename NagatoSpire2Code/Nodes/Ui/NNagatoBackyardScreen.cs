@@ -9,38 +9,44 @@ namespace NagatoSpire2.NagatoSpire2Code.Nodes.Ui;
 [GlobalClass]
 public partial class NNagatoBackyardScreen : Control
 {
-	private enum Page { Home, Arrange, Shop }
+	private enum Page { Home, Arrange, Shop, Scenery }
 
 	private NNagatoBackyardRoom _room = null!;
 	private NagatoBackyardStore _store = null!;
 	private NBackButton _backButton = null!;
 	private Node2D _hud = null!;
 	private Font _font = null!;
-	private Texture2D _atlas = null!;
 	private Texture2D _diamond = null!;
 	private Page _page;
+	private string _collection = "living";
 	private BackyardFurniture? _selected;
 	private BackyardPlacement? _moving;
 	private BackyardPlacement? _dropTarget;
 	private bool _dragging;
 	private List<BackyardPlacement> _saved = [];
+	private BackyardScenery _savedScenery = new();
 	private Tween? _fade;
 	private bool _closing;
 	public Action? CloseRequested { get; set; }
 	public bool IsMultiplayer { get; set; }
 	public NagatoSkin Skin { get; set; }
 
-	private static string Text(string key) => new LocString("main_menu_ui", "NAGATO_BACKYARD." + key).GetFormattedText();
+	private static string Text(string key, int? price = null)
+	{
+		var text = new LocString("main_menu_ui", "NAGATO_BACKYARD." + key);
+		if (price.HasValue)
+			text.Add("Price", price.Value);
+		return text.GetFormattedText();
+	}
 
 	public override void _Ready()
 	{
 		_store = new NagatoBackyardStore();
-		_saved = _store.Load();
+		(_saved, _savedScenery) = _store.Load();
 		_room = new NNagatoBackyardRoom { Name = "Room", Actor = new NNagatoBackyardActor { Skin = Skin, Name = "Nagato" } };
 		GetNode("Stage").AddChild(_room);
 		_hud = GetNode<Node2D>("Hud");
 		_font = GetNode<Label>("Status").GetThemeFont("font");
-		_atlas = ResourceLoader.Load<Texture2D>(NNagatoBackyardRoom.AtlasPath);
 		_diamond = ResourceLoader.Load<Texture2D>("res://NagatoSpire2/images/diamond.png");
 		_backButton = GetNode<NBackButton>("BackButton");
 		_backButton.Connect(NClickableControl.SignalName.Released, Callable.From<NButton>(_ => RequestClose()));
@@ -69,6 +75,7 @@ public partial class NNagatoBackyardScreen : Control
 		_dragging = false;
 		ClearSelection();
 		_backButton.Visible = page == Page.Home;
+		_room.SetScenery(_savedScenery);
 		_room.Render([.. _saved], page == Page.Arrange);
 		RefreshHud();
 	}
@@ -84,20 +91,34 @@ public partial class NNagatoBackyardScreen : Control
 		{
 			ActionButton("furniture", new(218, 937, 185, 75), () => ShowPage(Page.Arrange));
 			ActionButton("shop", new(419, 937, 172, 75), () => ShowPage(Page.Shop));
+			ActionButton("scenery", new(607, 937, 185, 75), () => ShowPage(Page.Scenery));
+			return;
+		}
+		if (_page == Page.Scenery)
+		{
+			SceneryHud(message);
 			return;
 		}
 
 		bool shop = _page == Page.Shop;
-		var panel = new Panel { Position = new(141, 85), Size = new(1638, 312) };
-		panel.AddThemeStyleboxOverride("panel", Box("28151af5", "d6a760", 18));
-		_hud.AddChild(panel);
+		PanelAt(new(141, 85, 1638, 312));
 		Caption(Text(shop ? "shop" : "furniture"), new(173, 99, 290, 56), 33, true);
+		int tab = 0;
+		foreach (var collection in BackyardFurniture.Collections)
+		{
+			ActionButton(collection, new(638 + tab++ * 220, 102, 204, 49), () =>
+			{
+				CancelMove();
+				_collection = collection;
+				RefreshHud();
+			}, collection == _collection);
+		}
 		Icon(_hud, _diamond, new(1470, 105, 50, 45));
 		Caption(_store.Balance?.ToString() ?? "—", new(1529, 98, 200, 56), 29, true);
-		for (int i = 0; i < BackyardFurniture.Catalog.Length; i++)
+		int column = 0;
+		foreach (var item in BackyardFurniture.Catalog.Where(item => item.Collection == _collection))
 		{
-			var item = BackyardFurniture.Catalog[i];
-			int left = 172 + i * 265;
+			int left = 172 + column++ * 265;
 			int available = _store.Owned(item) - _room.Furniture.Count(p => p.Id == item.Id);
 			var tile = ActionButton(item.Id, new(left, 165, 249, 145), () => Select(item), _selected == item);
 			tile.Text = "";
@@ -106,20 +127,60 @@ public partial class NNagatoBackyardScreen : Control
 				tile.Modulate = new Color(1, 1, 1, 0.46f);
 			else if (!shop)
 				tile.SetDragForwarding(Callable.From<Vector2, Variant>(_ => BeginDrag(item)), default, default);
-			Icon(tile, item.Texture(_atlas), new(10, 10, 109, 125));
+			Icon(tile, _room.FurnitureIcon(item), new(10, 10, 109, 125));
 			Caption(Text(item.Id), new(left + 115, 181, 129, 59), 22);
 			if (shop)
 				Icon(_hud, _diamond, new(left + 140, 247, 37, 36));
-			Caption(shop ? NagatoBackyardStore.Price.ToString() : $"× {available}",
+			Caption(shop ? item.Price.ToString() : $"× {available}",
 				new(left + (shop ? 176 : 120), 240, shop ? 48 : 119, 49), 25);
 		}
 		message ??= _store.Balance == null ? "error" : shop ? "shopHint" : _selected == null ? "arrangeHint" : "placeHint";
-		Caption(Text(message), new(182, 321, 1150, 62), 23, true);
+		Caption(Text(message, _selected?.Price), new(182, 321, 1150, 62), 23, true);
 		if (shop && _selected != null)
-			ActionButton("buy", new(1350, 325, 184, 54), Buy, true).Disabled = _store.Balance is not >= NagatoBackyardStore.Price;
+			ActionButton("buy", new(1350, 325, 184, 54), Buy, true).Disabled = !(_store.Balance >= _selected.Price);
 		if (!shop)
 			ActionButton("save", new(1350, 325, 184, 54), Save, true).Disabled = _moving != null || _store.Balance == null;
 		ActionButton(shop ? "close" : "cancel", new(1550, 325, 197, 54), () => ShowPage(Page.Home));
+	}
+
+	private void PanelAt(Rect2 area)
+	{
+		var panel = new Panel { Position = area.Position, Size = area.Size };
+		panel.AddThemeStyleboxOverride("panel", Box("28151af5", "d6a760", 18));
+		_hud.AddChild(panel);
+	}
+
+	private void SceneryHud(string? message)
+	{
+		PanelAt(new(141, 841, 1638, 205));
+		var current = _room.Scenery;
+		Caption(Text("season"), new(161, 861, 161, 74), 26);
+		Caption(Text("hearth"), new(161, 951, 161, 74), 26);
+		int column = 0;
+		foreach (string season in BackyardScenery.Seasons)
+			Choice(season, _room.SeasonIcon(season), new(333 + column++ * 293, 861), current with { Season = season });
+		column = 0;
+		foreach (string hearth in BackyardScenery.Hearths.Keys)
+			Choice(hearth, _room.HearthIcon(hearth), new(333 + column++ * 293, 951), current with { Hearth = hearth });
+		ActionButton("save", new(1532, 861, 214, 74), Save, true).Disabled = _store.Balance == null;
+		ActionButton("cancel", new(1532, 951, 214, 74), () => ShowPage(Page.Home));
+		if (message != null || _store.Balance == null)
+		{
+			PanelAt(new(465, 773, 990, 58));
+			Caption(Text(message ?? "error"), new(465, 773, 990, 58), 22);
+		}
+
+		void Choice(string id, Texture2D icon, Vector2 position, BackyardScenery next)
+		{
+			var tile = ActionButton(id, new(position, new(277, 74)), () =>
+			{
+				_room.SetScenery(next);
+				RefreshHud();
+			}, next == current);
+			tile.Text = "";
+			Icon(tile, icon, new(12, 8, 105, 58));
+			Caption(Text(id), new(position + new Vector2(121, 0), new(149, 74)), 22);
+		}
 	}
 
 	private void Buy()
@@ -133,14 +194,15 @@ public partial class NNagatoBackyardScreen : Control
 
 	private void Save()
 	{
-		if (_page != Page.Arrange || _moving != null || _closing)
+		if (_page is not (Page.Arrange or Page.Scenery) || _moving != null || _closing)
 			return;
-		if (!_store.Save(_room.Furniture))
+		if (!_store.Save(_room.Furniture, _room.Scenery))
 		{
 			RefreshHud("error");
 			return;
 		}
 		_saved = [.. _room.Furniture];
+		_savedScenery = _room.Scenery;
 		ShowPage(Page.Home);
 	}
 
@@ -149,7 +211,7 @@ public partial class NNagatoBackyardScreen : Control
 		if (_page == Page.Shop)
 		{
 			_selected = item;
-			RefreshHud(_store.Balance >= NagatoBackyardStore.Price ? "confirm" : "insufficient");
+			RefreshHud(_store.Balance >= item.Price ? "confirm" : "insufficient");
 			return;
 		}
 		SelectFurniture(item);
@@ -227,8 +289,6 @@ public partial class NNagatoBackyardScreen : Control
 		AcceptEvent();
 		Vector2 point = GetGlobalTransform() * mouse.Position;
 		bool left = mouse.ButtonIndex == MouseButton.Left;
-		if (_page == Page.Home && left)
-			_room.Actor!.Interact(point);
 		if (_page != Page.Arrange)
 			return;
 		if (_selected != null)
@@ -302,6 +362,8 @@ public partial class NNagatoBackyardScreen : Control
 			VerticalAlignment = VerticalAlignment.Center
 		};
 		label.AddThemeFontOverride("font", _font);
+		while (size > 15 && _font.GetStringSize(text, fontSize: size).X > area.Size.X - 4)
+			size--;
 		label.AddThemeFontSizeOverride("font_size", size);
 		label.AddThemeColorOverride("font_color", new Color("ffebc3"));
 		_hud.AddChild(label);
@@ -311,6 +373,7 @@ public partial class NNagatoBackyardScreen : Control
 	{
 		parent.AddChild(new TextureRect
 		{
+			TextureFilter = TextureFilterEnum.LinearWithMipmaps,
 			ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
 			Texture = texture, Position = area.Position, Size = area.Size, MouseFilter = MouseFilterEnum.Ignore
 		});

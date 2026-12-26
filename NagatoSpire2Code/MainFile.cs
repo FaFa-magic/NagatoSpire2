@@ -198,8 +198,9 @@ public static class MainFile
 		platingPatcher.RegisterPatch<NagatoPlatingTurnStartPatch>();
 		platingPatcher.RegisterPatch<NagatoTemporaryPlatingRemovalPatch>();
 		platingPatcher.RegisterPatch<NagatoCardBlockToPlatingPatch>();
+		platingPatcher.RegisterPatch<NagatoMonsterWindupPatch>();
 		if (!platingPatcher.PatchAll())
-			throw new InvalidOperationException("Critical Nagato Plating patches failed.");
+			throw new InvalidOperationException("Critical Nagato Plating or Windup patches failed.");
 
 		var removalPatcher = RitsuLibFramework.CreatePatcher(ModId, "nagato_deck_removal_patches");
 		removalPatcher.RegisterPatch<NagatoDeckRemovalPatch>();

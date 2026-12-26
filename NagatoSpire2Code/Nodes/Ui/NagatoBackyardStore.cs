@@ -12,9 +12,9 @@ internal sealed class NagatoBackyardStore
 	private sealed class LayoutData
 	{
 		public List<BackyardPlacement> Furniture { get; set; } = [];
+		public BackyardScenery Scenery { get; set; } = new();
 	}
 
-	public const int Price = 3;
 	private const string Key = "backyard";
 	private const string FileName = "backyard.json";
 	private static ModDataStore Store => ModDataStore.For(MainFile.ModId);
@@ -44,19 +44,20 @@ internal sealed class NagatoBackyardStore
 
 	public bool Buy(BackyardFurniture item)
 	{
-		if (Balance is not >= Price ||
-			!NagatoDiamondWallet.TryApply(_profile, Prefix(item) + Guid.NewGuid().ToString("N"), -Price, out var wallet))
+		if (ProfileManager.Instance.CurrentProfileId != _profile || Balance is not int balance || balance < item.Price ||
+			!NagatoDiamondWallet.TryApply(_profile, Prefix(item) + Guid.NewGuid().ToString("N"), -item.Price, out var wallet))
 			return false;
 		Refresh(wallet);
 		return true;
 	}
 
-	public List<BackyardPlacement> Load()
+	public (List<BackyardPlacement> Furniture, BackyardScenery Scenery) Load()
 	{
-		List<BackyardPlacement> result = [];
 		if (Balance == null || ProfileManager.Instance.CurrentProfileId != _profile)
-			return result;
-		foreach (var placement in Store.Get<LayoutData>(Key).Furniture ?? [])
+			return ([], new());
+		var layout = Store.Get<LayoutData>(Key);
+		List<BackyardPlacement> result = [];
+		foreach (var placement in layout.Furniture ?? [])
 		{
 			if (placement == null || !BackyardFurniture.Catalog.Any(item => item.Id == placement.Id) ||
 				result.Count(p => p.Id == placement.Id) >= Owned(placement.Item) ||
@@ -64,29 +65,37 @@ internal sealed class NagatoBackyardStore
 				continue;
 			result.Add(placement);
 		}
-		return NagatoBackyardLayout.RestPositions(NagatoBackyardLayout.Walkable(result)).Count == 4 ? result : [];
+		if (NagatoBackyardLayout.RestPositions(NagatoBackyardLayout.Walkable(result)).Count != 4)
+			result.Clear();
+		return (result, layout.Scenery?.Validated() ?? new());
 	}
 
-	public bool Save(List<BackyardPlacement> furniture)
+	public bool Save(List<BackyardPlacement> furniture, BackyardScenery scenery)
 	{
 		if (Balance == null || ProfileManager.Instance.CurrentProfileId != _profile)
 			return false;
-		var previous = Store.Get<LayoutData>(Key).Furniture;
-		Store.Modify<LayoutData>(Key, data => data.Furniture = [.. furniture]);
+		var layout = Store.Get<LayoutData>(Key);
+		var previous = (layout.Furniture, layout.Scenery);
+		Store.Modify<LayoutData>(Key, data =>
+		{
+			data.Furniture = [.. furniture];
+			data.Scenery = scenery;
+		});
 		Store.Save(Key);
 		try
 		{
 			string path = ProfileManager.GetFilePath(FileName, SaveScope.Profile, _profile, MainFile.ModId);
 			var saved = FileOperations.ReadText(path, Key);
-			if (saved.Success && JsonSerializer.Deserialize<LayoutData>(saved.Content!,
-				new JsonSerializerOptions { PropertyNameCaseInsensitive = true })?.Furniture?.SequenceEqual(furniture) == true)
+			var result = saved.Success ? JsonSerializer.Deserialize<LayoutData>(saved.Content!,
+				new JsonSerializerOptions { PropertyNameCaseInsensitive = true }) : null;
+			if (result?.Furniture?.SequenceEqual(furniture) == true && result.Scenery == scenery)
 				return true;
 		}
 		catch (JsonException exception)
 		{
 			MainFile.Logger.ErrorNoTrace($"Backyard verification failed: {exception.Message}");
 		}
-		Store.Modify<LayoutData>(Key, data => data.Furniture = previous);
+		Store.Modify<LayoutData>(Key, data => (data.Furniture, data.Scenery) = previous);
 		return false;
 	}
 }

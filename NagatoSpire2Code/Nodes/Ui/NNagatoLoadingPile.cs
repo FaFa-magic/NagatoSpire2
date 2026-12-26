@@ -26,6 +26,7 @@ public partial class NNagatoLoadingPile : Control
 	private bool _needsRefresh;
 	private bool _packing;
 	private bool _compact;
+	private bool _tutorialPending;
 
 	public static void Attach(NCreature creature)
 	{
@@ -64,6 +65,7 @@ public partial class NNagatoLoadingPile : Control
 
 	public override void _ExitTree()
 	{
+		NNagatoLoadingTutorial.CloseFor(this);
 		if (_pile != null)
 			_pile.ContentsChanged -= InvalidateValues;
 		_pile = null;
@@ -80,6 +82,7 @@ public partial class NNagatoLoadingPile : Control
 			_pile.ContentsChanged -= InvalidateValues;
 		_button ??= CreateButton();
 		_combatState = state;
+		_tutorialPending = NNagatoLoadingTutorial.ShouldOffer(_player);
 		_packing = false;
 		_button.Initialize(_player);
 		foreach (var child in _button.GetChildren())
@@ -101,6 +104,8 @@ public partial class NNagatoLoadingPile : Control
 		if (state.Phase == PlayerTurnPhase.Play)
 			_packing = false;
 		_art.SetOpen(!_packing && state.Phase == PlayerTurnPhase.Play);
+		if (_tutorialPending && state.Phase == PlayerTurnPhase.Play && NNagatoLoadingTutorial.TryOpen(this, _player, state))
+			_tutorialPending = false;
 		if (_needsRefresh)
 		{
 			_needsRefresh = false;

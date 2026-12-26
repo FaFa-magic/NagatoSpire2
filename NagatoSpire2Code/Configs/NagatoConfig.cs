@@ -28,6 +28,7 @@ public sealed class NagatoConfig
     public bool CustomBattleRewards { get; set; } = true;
     public bool BackyardRestSite { get; set; } = true;
     public bool NagatoEvents { get; set; } = true;
+    public bool ShowLoadingTutorial { get; set; } = true;
     public NagatoSkin LastPlayedSkin { get; set; } = NagatoSkin.Default;
 }
 
@@ -69,6 +70,11 @@ public static class NagatoConfigPage
         static s => s.NagatoEvents,
         static (s, v) => s.NagatoEvents = v);
 
+    internal static readonly ModSettingsValueBinding<NagatoConfig, bool> LoadingTutorialBinding = new(
+        MainFile.ModId, DataKey, SaveScope.Profile,
+        static s => s.ShowLoadingTutorial,
+        static (s, v) => s.ShowLoadingTutorial = v);
+
     internal static readonly ModSettingsValueBinding<NagatoConfig, NagatoSkin> LastPlayedSkinBinding = new(
         MainFile.ModId, DataKey, SaveScope.Profile,
         static s => s.LastPlayedSkin,
@@ -90,6 +96,9 @@ public static class NagatoConfigPage
                 ModSettingsHostSurface.MainMenu | ModSettingsHostSurface.RunPause)
             .AddSection("general", section => section
                 .WithTitle(Text("config.section.general", "General"))
+                .AddToggle("loading_tutorial", Text("config.loadingTutorial.label", "Show Nagato’s combat guide"),
+                    LoadingTutorialBinding,
+                    Text("config.loadingTutorial.description", "Show the comic in your next battle as Nagato. Switch this on again to reread it."))
                 .AddChoice("mosaic_mode", Text("config.modelMode.label", "Multiplayer model"),
                     ModelModeBinding,
                     [
@@ -130,6 +139,7 @@ public static class NagatoConfigPage
         Reset(BackyardRestSiteBinding, defaults.BackyardRestSite);
         Reset(CustomBattleRewardsBinding, defaults.CustomBattleRewards);
         Reset(NagatoEventsBinding, defaults.NagatoEvents);
+        Reset(LoadingTutorialBinding, defaults.ShowLoadingTutorial);
         host.RequestRefreshAfterDataModelBatchChange();
 
         void Reset<T>(ModSettingsValueBinding<NagatoConfig, T> binding, T value)

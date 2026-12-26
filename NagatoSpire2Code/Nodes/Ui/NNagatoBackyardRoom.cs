@@ -4,18 +4,20 @@ namespace NagatoSpire2.NagatoSpire2Code.Nodes.Ui;
 
 internal partial class NNagatoBackyardRoom : Node2D
 {
-	public const string AtlasPath = "res://NagatoSpire2/images/ui/backyard/furniture.png";
+	private const string ArtPath = "res://NagatoSpire2/images/ui/backyard/";
+	private readonly Dictionary<string, Texture2D> _textures = [];
 	private readonly Node2D _floor = new() { YSortEnabled = true, Name = "Floor" };
 	private readonly Dictionary<BackyardPlacement, Sprite2D> _placed = [];
 	private readonly Sprite2D _preview = new() { ZIndex = 1 };
-	private Texture2D _atlas = null!;
 	private Texture2D _background = null!;
+	private Texture2D? _hearth;
 	private Control? _lighting;
 	private BackyardPlacement? _candidate;
 	private bool _valid;
 	private bool _editing;
 	private float _time;
 	public NNagatoBackyardActor? Actor { get; init; }
+	public BackyardScenery Scenery { get; private set; } = new();
 	public List<BackyardPlacement> Furniture { get; private set; } = [];
 
 	public static void ReplaceRestSite(Control container)
@@ -28,7 +30,9 @@ internal partial class NNagatoBackyardRoom : Node2D
 		};
 		container.AddChild(room);
 		container.MoveChild(room, 0);
-		room.Render(new NagatoBackyardStore().Load(), false);
+		var (furniture, scenery) = new NagatoBackyardStore().Load();
+		room.SetScenery(scenery);
+		room.Render(furniture, false);
 		var seats = NagatoBackyardLayout.RestPositions(NagatoBackyardLayout.Walkable(room.Furniture));
 		var viewport = container.GetViewport();
 		void Arrange()
@@ -51,12 +55,38 @@ internal partial class NNagatoBackyardRoom : Node2D
 
 	public override void _Ready()
 	{
-		_atlas = ResourceLoader.Load<Texture2D>(AtlasPath);
-		_background = ResourceLoader.Load<Texture2D>("res://NagatoSpire2/images/ui/backyard/nagato_backyard_day.png");
+		TextureFilter = TextureFilterEnum.LinearWithMipmaps;
 		AddChild(_floor);
 		if (Actor != null)
 			_floor.AddChild(Actor);
 		AddChild(_preview);
+	}
+
+	private Texture2D Texture(string name)
+	{
+		if (!_textures.TryGetValue(name, out var texture))
+			_textures[name] = texture = ResourceLoader.Load<Texture2D>($"{ArtPath}{name}.png");
+		return texture;
+	}
+
+	private static AtlasTexture Crop(Texture2D atlas, Rect2 region) => new() { Atlas = atlas, Region = region, FilterClip = true };
+
+	public AtlasTexture FurnitureIcon(BackyardFurniture item) =>
+		Crop(Texture(item.Collection == "living" ? "furniture" : $"furniture_{item.Collection}"), item.Region);
+
+	private Texture2D Background(string season) => Texture(season == "spring" ? "nagato_backyard_day" : $"nagato_backyard_{season}");
+
+	public AtlasTexture SeasonIcon(string season) => Crop(Background(season), new(740, 193, 570, 326));
+
+	public AtlasTexture HearthIcon(string hearth) =>
+		Crop(hearth == "embers" ? _background : Texture("hearths"), BackyardScenery.Hearths[hearth]);
+
+	public void SetScenery(BackyardScenery scenery)
+	{
+		_background = Background(scenery.Season);
+		_hearth = scenery.Hearth == "embers" ? null : HearthIcon(scenery.Hearth);
+		Scenery = scenery;
+		QueueRedraw();
 	}
 
 	public void Fit(Vector2 size)
@@ -92,7 +122,7 @@ internal partial class NNagatoBackyardRoom : Node2D
 	{
 		var area = NagatoBackyardLayout.Floor(placement.Cells);
 		var item = placement.Item;
-		sprite.Texture = item.Texture(_atlas);
+		sprite.Texture = FurnitureIcon(item);
 		sprite.Position = new(area.GetCenter().X, area.End.Y - 6);
 		sprite.Scale = Vector2.One * (item.Size / item.Region.Size.X) *
 			MathF.Min(1, NagatoBackyardLayout.Perspective(sprite.Position.Y));
@@ -120,7 +150,7 @@ internal partial class NNagatoBackyardRoom : Node2D
 		if (mouse.Y < 640)
 		{
 			_candidate = null;
-			_preview.Texture ??= item.Texture(_atlas);
+			_preview.Texture ??= FurnitureIcon(item);
 			_preview.Position = mouse;
 			_preview.Offset = new Vector2(0, -item.Region.Size.Y * 0.4f);
 			_preview.Scale = Vector2.One * (item.Size * 0.82f / item.Region.Size.X);
@@ -161,6 +191,7 @@ internal partial class NNagatoBackyardRoom : Node2D
 	public override void _Draw()
 	{
 		DrawTextureRect(_background, new Rect2(0, 0, 1920, 1080), false);
+		DrawGarden();
 		if (_lighting is not { Visible: false })
 			DrawHearth();
 		foreach (var pair in _placed)
@@ -190,17 +221,58 @@ internal partial class NNagatoBackyardRoom : Node2D
 		}
 	}
 
+	private void DrawGarden()
+	{
+		bool snow = Scenery.Season == "winter";
+		bool petal = Scenery.Season is "spring" or "autumn";
+		Color tint = Scenery.Season switch
+		{
+			"winter" => new("f3faff"),
+			"summer" => new("fff9b0"),
+			"autumn" => new("ed5824"),
+			_ => new("ffc3d8")
+		};
+		for (int i = 0; i < (snow ? 48 : 13); i++)
+		{
+			float t = _time * (0.08f + i % 5 * 0.013f) + i * 0.618f;
+			float phase = t - MathF.Floor(t);
+			float x = 895 + i * 173 % 562 + MathF.Sin(t * 8 + i) * 31;
+			float y = 226 + 314 * (Scenery.Season == "summer" ? 1 - phase : phase);
+			DrawSetTransform(new(x, y), t * 5, petal ? new(1.5f, 0.62f) : Vector2.One);
+			DrawCircle(Vector2.Zero, petal ? 3.5f : 1.3f + i % 3 * 0.55f,
+				new Color(tint, MathF.Sin(phase * Mathf.Pi) * 0.85f), antialiased: true);
+		}
+		DrawSetTransform(Vector2.Zero);
+	}
+
 	private void DrawHearth()
 	{
+		bool fire = Scenery.Hearth == "bonfire";
+		bool steam = Scenery.Hearth is "kettle" or "hotpot";
+		float flicker = MathF.Sin(_time * 7) * 0.02f + MathF.Sin(_time * 11) * 0.015f;
 		DrawSetTransform(new(960, 754), 0, new(1, 0.34f));
 		for (int i = 1; i <= 12; i++)
-			DrawCircle(Vector2.Zero, 15 * i + 8 * MathF.Sin(_time * 3), new Color(1, 0.34f, 0.04f, 0.055f));
+			DrawCircle(Vector2.Zero, (fire ? 20 : 15) * i + 8 * MathF.Sin(_time * 3), new Color(1, 0.34f, 0.04f, 0.055f));
 		DrawSetTransform(Vector2.Zero);
+		if (_hearth != null)
+		{
+			float height = 345 * _hearth.GetHeight() / _hearth.GetWidth();
+			if (fire)
+				height *= 1 + flicker;
+			DrawTextureRect(_hearth, new(787.5f, 771 - height, 345, height), false);
+		}
 		for (int i = 0; i < 13; i++)
 		{
 			float t = _time * 0.7f + i * 1.618f;
 			float phase = t - MathF.Floor(t);
-			Vector2 ember = new(960 + 89 * MathF.Sin(i * 4.1f) + MathF.Sin(t * 5) * 8, 758 - 97 * phase);
+			if (steam)
+			{
+				float origin = Scenery.Hearth == "kettle" ? 891 : 960 + 61 * MathF.Sin(i * 4.1f);
+				Vector2 mist = new(origin + MathF.Sin(t * 5) * 7, 698 - 90 * phase);
+				DrawCircle(mist, 3 + 9 * phase, new Color(1, 0.95f, 0.87f, 0.085f * (1 - phase)), antialiased: true);
+				continue;
+			}
+			Vector2 ember = new(960 + 89 * MathF.Sin(i * 4.1f) + MathF.Sin(t * 5) * 8, 758 - (fire ? 180 : 97) * phase);
 			DrawCircle(ember, 2.8f - 1.9f * phase, new Color(1, 0.74f, 0.34f, 1 - phase), antialiased: true);
 		}
 	}
