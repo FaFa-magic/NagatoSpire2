@@ -1,7 +1,12 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://NagatoSpire2Code/Nodes/Vfx/NSealedCardVfx.cs" id="1_sealed"]
 [ext_resource type="Texture2D" path="res://images/vfx/ui/ui_card_mask.png" id="2_mask"]
+
+[ext_resource type="Shader" path="res://NagatoSpire2/shaders/vfx/nagato_seal_cord.gdshader" id="3_braid"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_braid"]
+shader = ExtResource("3_braid")
 
 [node name="Sealed" type="Control"]
 layout_mode = 3
@@ -28,4 +33,5 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+material = SubResource("ShaderMaterial_braid")
 script = ExtResource("1_sealed")

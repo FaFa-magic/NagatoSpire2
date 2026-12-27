@@ -5,6 +5,7 @@ using MegaCrit.Sts2.Core.Rooms;
 using NagatoSpire2.NagatoSpire2Code.Acts;
 using NagatoSpire2.NagatoSpire2Code.Dread;
 using NagatoSpire2.NagatoSpire2Code.Monsters;
+using NagatoSpire2.NagatoSpire2Code.Nodes.Screens;
 using STS2RitsuLib.Interop.AutoRegistration;
 using STS2RitsuLib.Scaffolding.Content;
 
@@ -26,6 +27,7 @@ public sealed class NagatoBossEncounter : ModEncounterTemplate
         RunHistoryIconPath: InkStainedSteelSakura.BossHudIconPath,
         RunHistoryIconOutlinePath: InkStainedSteelSakura.BossHudIconPath);
     public override IEnumerable<MonsterModel> AllPossibleMonsters => [ModelDb.Monster<NagatoBoss>()];
+    public override IEnumerable<string> ExtraAssetPaths => NNagatoMemoryScreen.AssetPaths;
 
     protected override IReadOnlyList<(MonsterModel, string?)> GenerateMonsters() => [(ModelDb.Monster<NagatoBoss>().ToMutable(), null)];
 }

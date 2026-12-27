@@ -101,8 +101,6 @@ public partial class NNagatoLoadingPile : Control
 		if (!_button.Visible)
 			return;
 		Layout();
-		if (state.Phase == PlayerTurnPhase.Play)
-			_packing = false;
 		_art.SetOpen(!_packing && state.Phase == PlayerTurnPhase.Play);
 		if (_tutorialPending && state.Phase == PlayerTurnPhase.Play && NNagatoLoadingTutorial.TryOpen(this, _player, state))
 			_tutorialPending = false;
@@ -142,8 +140,9 @@ public partial class NNagatoLoadingPile : Control
 			return;
 		display.Bind(state);
 		display._packing = true;
-		display._art.SetOpen(false);
+		display._art.Seal();
 		await Cmd.Wait(.29f);
+		display._packing = false;
 		if (!GodotObject.IsInstanceValid(display) || !display.IsInsideTree() ||
 			player.PlayerCombatState != display._combatState || player.Creature.IsDead || CombatManager.Instance.IsOverOrEnding)
 			return;

@@ -2,12 +2,16 @@ using Godot;
 
 namespace NagatoSpire2.NagatoSpire2Code.Nodes.Ui;
 
-/// <summary>Layered shell artwork. The pile button owns all input.</summary>
 public partial class NLoadingShellArt : Control
 {
 	internal const string AtlasPath = "res://NagatoSpire2/images/ui/loading/loading_shell_atlas.png";
 	internal const string GroundPath = "res://NagatoSpire2/scenes/ui/loading_shell_ground.tscn";
+	internal const string CrestPath = "res://NagatoSpire2/shaders/vfx/nagato_loading_crest.gdshader";
 	private TextureRect _door = null!;
+	private ColorRect _crest = null!;
+	private int _loaded;
+	private float _pulse;
+	private float _duration;
 	private Label _count = null!;
 	private Label _cost = null!;
 	private readonly List<Polygon2D> _charges = [];
@@ -48,6 +52,8 @@ public partial class NLoadingShellArt : Control
 		}
 		_door = Sprite(Texture(1));
 		AddChild(_door);
+		_crest = CreateCrest(new Vector2(72, 198));
+		AddChild(_crest);
 		_cost = AddBadge("NextEnergy", new(96, 222),
 			"res://NagatoSpire2/images/packed/sprite_fonts/Nagato_energy_icon_original.png");
 		_count = AddBadge("PileCount", new(96, 270),
@@ -58,10 +64,40 @@ public partial class NLoadingShellArt : Control
 
 	internal void SetValues(int count, int nextCost)
 	{
+		if (count > _loaded)
+			Pulse(false);
+		_loaded = count;
 		_count.Text = count.ToString();
 		_cost.Text = nextCost.ToString();
 		for (int i = 0; i < _charges.Count; i++)
 			_charges[i].Visible = i < Math.Clamp(count, 0, 6);
+	}
+
+	internal static ColorRect CreateCrest(Vector2 center)
+	{
+		var size = new Vector2(240, 240);
+		return new ColorRect
+		{
+			Position = center - size * .5f, Size = size, Visible = false, MouseFilter = MouseFilterEnum.Ignore,
+			Material = new ShaderMaterial { Shader = ResourceLoader.Load<Shader>(CrestPath) }
+		};
+	}
+
+	private void Pulse(bool seal)
+	{
+		_duration = seal ? .38f : .48f;
+		_pulse = 0;
+		var light = (ShaderMaterial)_crest.Material;
+		light.SetShaderParameter("phase", 0f);
+		light.SetShaderParameter("seal", seal);
+		_crest.Show();
+		SetProcess(true);
+	}
+
+	internal void Seal()
+	{
+		SetOpen(false);
+		Pulse(true);
 	}
 
 	internal void SetOpen(bool open)
@@ -76,9 +112,16 @@ public partial class NLoadingShellArt : Control
 	{
 		_opening = Mathf.MoveToward(_opening, _open ? 1 : 0, (float)delta * 3.8f);
 		float eased = _opening * _opening * (3 - 2 * _opening);
-		// Full-width cover: its right edge meets the left edge of the hatch opening.
 		_door.Position = new(-49 * eased, 0);
-		if (_opening == (_open ? 1 : 0))
+		if (_crest.Visible)
+		{
+			_pulse += (float)delta;
+			if (_pulse >= _duration)
+				_crest.Hide();
+			else
+				((ShaderMaterial)_crest.Material).SetShaderParameter("phase", _pulse / _duration);
+		}
+		if (!_crest.Visible && _opening == (_open ? 1 : 0))
 			SetProcess(false);
 	}
 

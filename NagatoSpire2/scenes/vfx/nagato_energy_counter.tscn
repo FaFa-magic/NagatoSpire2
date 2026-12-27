@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://bv8x7xcmdmk85"]
+[gd_scene load_steps=12 format=3 uid="uid://bv8x7xcmdmk85"]
 
 [ext_resource type="Script" uid="uid://dt8y23epyffi4" path="res://NagatoSpire2Code/Scripts/NEnergyCounterNagato.cs" id="1_counter"]
 [ext_resource type="PackedScene" path="res://NagatoSpire2/scenes/vfx/nagato_energy_vfx_back.tscn" id="2_back"]
@@ -9,6 +9,13 @@
 [ext_resource type="PackedScene" path="res://NagatoSpire2/scenes/vfx/nagato_energy_vfx_front.tscn" id="7_front"]
 [ext_resource type="FontFile" uid="uid://b7kvvb3itendc" path="res://NagatoSpire2/fonts/kreon_bold.ttf" id="8_font"]
 [ext_resource type="Script" uid="uid://d2fj12qeff8a2" path="res://NagatoSpire2Code/Scripts/MegaLabelNagato.cs" id="9_label"]
+[ext_resource type="Shader" path="res://NagatoSpire2/shaders/vfx/nagato_energy_tide.gdshader" id="10_tide"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tide"]
+resource_local_to_scene = true
+shader = ExtResource("10_tide")
+shader_parameter/reserve = 0.0
+shader_parameter/rush = 0.0
 
 [node name="NagatoEnergyCounter" type="Control"]
 layout_mode = 3
@@ -49,6 +56,17 @@ mouse_filter = 2
 texture = ExtResource("3_bottom")
 expand_mode = 1
 stretch_mode = 5
+
+[node name="EnergyTide" type="ColorRect" parent="Layers/Layer1"]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_tide")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
 [node name="RotationLayers" type="Control" parent="Layers"]
 unique_name_in_owner = true

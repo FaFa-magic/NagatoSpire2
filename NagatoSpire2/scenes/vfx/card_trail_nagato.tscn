@@ -1,30 +1,43 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene load_steps=15 format=3]
 
 [ext_resource type="Script" path="res://NagatoSpire2Code/Scripts/NCardTrailVfxNagato.cs" id="1_root"]
 [ext_resource type="Texture2D" path="res://NagatoSpire2/images/vfx/trail.png" id="2_trail"]
 [ext_resource type="Texture2D" path="res://NagatoSpire2/images/vfx/sakura.png" id="3_sakura"]
 [ext_resource type="Script" path="res://NagatoSpire2Code/Scripts/NCardTrailNagato.cs" id="4_line"]
 [ext_resource type="Texture2D" path="res://NagatoSpire2/images/vfx/small_card_silhouette.png" id="5_card"]
+[ext_resource type="Shader" path="res://NagatoSpire2/shaders/vfx/nagato_card_trail.gdshader" id="6_silk"]
 
-[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_w018a"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rose"]
+shader = ExtResource("6_silk")
+shader_parameter/layer = 0
 
 [sub_resource type="Curve" id="Curve_xaxga"]
-_data = [Vector2(0, 0.111), 0.0, 0.0, 0, 0, Vector2(0.84, 0.664), -2.61, -2.61, 0, 0, Vector2(0.922, 0.943), 0.0, 0.0, 0, 0, Vector2(1, 0.686), 0.0, 0.0, 0, 0]
+_data = [Vector2(0, 0.09), 0.0, 0.88, 0, 0, Vector2(0.58, 0.72), 0.83, 0.83, 0, 0, Vector2(0.86, 0.94), 0.0, 0.0, 0, 0, Vector2(1, 0.62), -3.2, 0.0, 0, 0]
 point_count = 4
 
 [sub_resource type="Gradient" id="Gradient_xaxga"]
 offsets = PackedFloat32Array(0, 0.16994382, 0.8848315, 1)
-colors = PackedColorArray(0, 0, 0, 1, 0.10674157, 0.10674157, 0.10674157, 1, 1, 1, 1, 1, 1, 1, 1, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.31, 1, 1, 1, 0.95, 1, 1, 1, 0.82)
 
-[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_gu6k8"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gold"]
+shader = ExtResource("6_silk")
+shader_parameter/layer = 1
 
 [sub_resource type="Curve" id="Curve_gu6k8"]
-_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.801, 0.517), -3.158, -3.158, 0, 0, Vector2(0.901, 0.367), 0.0, 0.0, 0, 0, Vector2(0.938, 0.931), 0.0, 0.0, 0, 0, Vector2(1, 0.742), 0.0, 0.0, 0, 0]
-point_count = 5
+_data = [Vector2(0, 0), 0.0, 1.05, 0, 0, Vector2(0.47, 0.56), 1.07, 1.07, 0, 0, Vector2(0.81, 0.8), 0.0, 0.0, 0, 0, Vector2(1, 0.32), -3.72, 0.0, 0, 0]
+point_count = 4
 
-[sub_resource type="Gradient" id="Gradient_e05df"]
+[sub_resource type="Gradient" id="Gradient_sparks"]
+offsets = PackedFloat32Array(0, 0.15, 0.57, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 0.78, 0.72, 0.92, 1, 0.37, 0.38, 0)
 
-[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_cp3bt"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_stars"]
+shader = ExtResource("6_silk")
+shader_parameter/layer = 2
+
+[sub_resource type="Gradient" id="Gradient_petals"]
+offsets = PackedFloat32Array(0, 0.1, 0.7, 1)
+colors = PackedColorArray(1, 1, 1, 0.25, 1, 1, 1, 1, 1, 0.85, 0.96, 0.9, 1, 0.74, 0.81, 0)
 
 [node name="CardTrailNagato" type="Node2D"]
 show_behind_parent = true
@@ -33,8 +46,7 @@ script = ExtResource("1_root")
 [node name="Trails" type="Node2D" parent="."]
 
 [node name="OuterTrail" type="Line2D" parent="Trails"]
-modulate = Color(0.61960787, 1, 1, 1)
-material = SubResource("CanvasItemMaterial_w018a")
+material = SubResource("ShaderMaterial_rose")
 width = 96.0
 width_curve = SubResource("Curve_xaxga")
 gradient = SubResource("Gradient_xaxga")
@@ -44,11 +56,10 @@ joint_mode = 2
 script = ExtResource("4_line")
 
 [node name="InnerTrail" type="Line2D" parent="Trails"]
-modulate = Color(1, 0.69803923, 1, 1)
-material = SubResource("CanvasItemMaterial_gu6k8")
+material = SubResource("ShaderMaterial_gold")
 width = 64.0
 width_curve = SubResource("Curve_gu6k8")
-gradient = SubResource("Gradient_e05df")
+gradient = SubResource("Gradient_xaxga")
 texture = ExtResource("2_trail")
 texture_mode = 2
 joint_mode = 2
@@ -57,7 +68,6 @@ script = ExtResource("4_line")
 [node name="Sprites" type="Node2D" parent="."]
 
 [node name="BigSparks" type="CPUParticles2D" parent="Sprites"]
-material = SubResource("CanvasItemMaterial_cp3bt")
 amount = 24
 texture = ExtResource("3_sakura")
 lifetime = 3.0
@@ -78,16 +88,31 @@ angle_min = -180.0
 angle_max = 180.0
 scale_amount_min = 0.2
 scale_amount_max = 0.8
-color = Color(0.8352941, 0.87058824, 1, 1)
+color_ramp = SubResource("Gradient_petals")
 
 [node name="LittleSparks" type="CPUParticles2D" parent="Sprites"]
+material = SubResource("ShaderMaterial_stars")
 amount = 24
-lifetime = 2.0
+texture = ExtResource("5_card")
+lifetime = 0.74
+lifetime_randomness = 0.32
+emission_shape = 3
+emission_rect_extents = Vector2(15, 21)
+direction = Vector2(-1, -1)
+spread = 120.0
+gravity = Vector2(0, 36)
+initial_velocity_min = 26.0
+initial_velocity_max = 94.0
+scale_amount_min = 0.15
+scale_amount_max = 0.48
+color_ramp = SubResource("Gradient_sparks")
 
 [node name="Sprite2D" type="Sprite2D" parent="Sprites"]
+modulate = Color(1, 0.36, 0.52, 0.83)
 scale = Vector2(1.1, 1.054)
 texture = ExtResource("5_card")
 
 [node name="Sprite2D2" type="Sprite2D" parent="Sprites"]
+modulate = Color(1, 0.83, 0.56, 1)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("5_card")

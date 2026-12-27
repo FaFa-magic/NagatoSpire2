@@ -1,7 +1,12 @@
 using Godot;
+using MegaCrit.Sts2.Core.Commands.Builders;
 using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Models;
 using NagatoSpire2.NagatoSpire2Code.Characters;
 using NagatoSpire2.NagatoSpire2Code.Configs;
+using NagatoSpire2.NagatoSpire2Code.Nodes.Vfx;
 using STS2RitsuLib.Interop.AutoRegistration;
 using STS2RitsuLib.Scaffolding.Content;
 
@@ -24,6 +29,31 @@ public abstract class NagatoCardModel : ModCardTemplate
 	internal virtual bool UsesDedicatedCardChrome => false;
 
 	internal virtual string? CustomTypePlaquePath => null;
+
+	protected override IEnumerable<string> ExtraRunAssetPaths =>
+		[.. base.ExtraRunAssetPaths, NNagatoCardVfx.ShaderPath];
+
+	public override Task BeforeAttack(AttackCommand command)
+	{
+		if (command.ModelSource == this)
+			NNagatoCardVfx.Attach(command);
+		return base.BeforeAttack(command);
+	}
+
+	public override Task BeforeCardPlayed(CardPlay cardPlay)
+	{
+		if (cardPlay.Card == this)
+			NNagatoCardVfx.Cast(this);
+		return base.BeforeCardPlayed(cardPlay);
+	}
+
+	public override Task AfterPowerAmountChanged(PlayerChoiceContext choiceContext, PowerModel power, decimal amount,
+		Creature? applier, CardModel? cardSource)
+	{
+		if (cardSource == this && amount > 0)
+			NNagatoCardVfx.Empower(power);
+		return base.AfterPowerAmountChanged(choiceContext, power, amount, applier, cardSource);
+	}
 
 	protected CardAssetProfile CreateOrdnanceAssetProfile(string typeSuffix) => new(
 		PortraitPath: $"res://NagatoSpire2/images/cards/{GetType().Name}.png",

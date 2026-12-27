@@ -1,6 +1,23 @@
-[gd_scene load_steps=2 format=3 uid="uid://dsv2vhtcobu2s"]
+[gd_scene load_steps=9 format=3 uid="uid://dsv2vhtcobu2s"]
 
 [ext_resource type="Texture2D" uid="uid://ckhi3emus0q15" path="res://NagatoSpire2/images/characters/char_select_bg_nagato.png" id="1_background"]
+
+[ext_resource type="Shader" path="res://NagatoSpire2/shaders/vfx/nagato_shrine_light.gdshader" id="2_light"]
+[ext_resource type="Texture2D" path="res://NagatoSpire2/images/story/chapter05/oath_petal_1.png" id="3_petal"]
+[ext_resource type="Texture2D" path="res://NagatoSpire2/images/story/chapter05/oath_petal_3_blur.png" id="4_petal"]
+
+[ext_resource type="Shader" path="res://NagatoSpire2/shaders/vfx/nagato_shrine_petals.gdshader" id="5_wind"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_light"]
+shader = ExtResource("2_light")
+
+[sub_resource type="ShaderMaterial" id="Petal_far"]
+shader = ExtResource("5_wind")
+shader_parameter/depth = 0.0
+
+[sub_resource type="ShaderMaterial" id="Petal_near"]
+shader = ExtResource("5_wind")
+shader_parameter/depth = 1.0
 
 [node name="CharSelectBgNagato" type="Control"]
 layout_mode = 3
@@ -19,6 +36,23 @@ pivot_offset = Vector2(1280, 600)
 mouse_filter = 2
 
 [node name="CharSelectBgNagato" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_light")
 position = Vector2(958.00006, 525)
 scale = Vector2(1.17, 1.17)
 texture = ExtResource("1_background")
+
+[node name="Petals" type="GPUParticles2D" parent="."]
+amount = 87
+texture = ExtResource("3_petal")
+explosiveness = 1.0
+visibility_rect = Rect2(-220, -176, 2410, 1520)
+local_coords = true
+process_material = SubResource("Petal_far")
+
+[node name="NearPetals" type="GPUParticles2D" parent="."]
+amount = 19
+texture = ExtResource("4_petal")
+explosiveness = 1.0
+visibility_rect = Rect2(-220, -176, 2410, 1520)
+local_coords = true
+process_material = SubResource("Petal_near")

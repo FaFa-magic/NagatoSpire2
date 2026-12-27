@@ -106,6 +106,7 @@ public class NagatoCharacter : ModCharacterTemplate<NagatoCardPool, NagatoRelicP
 		FleetRegisterGlint.ShaderPath,
 		.. NSakuraBarrageVfx.AssetPaths,
 		NLoadingShellArt.AtlasPath,
+		NLoadingShellArt.CrestPath,
 		NLoadingShellArt.GroundPath,
 		NNagatoCardPileFrame.CornerTexturePath
 	];
