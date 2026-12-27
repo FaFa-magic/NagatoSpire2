@@ -4,6 +4,7 @@ using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Hooks;
 using MegaCrit.Sts2.Core.Modding;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
@@ -25,6 +26,7 @@ public sealed class ShrineGuardElite : ModEncounterTemplate
     internal const int SupportInterval = 3;
     internal const int SupportHits = 4;
     private int _wave;
+    private ICombatState? _enemyTurn;
     internal int SupportCountdown { get; private set; } = SupportInterval;
     internal int SupportStrength { get; private set; }
     internal int SupportDamage => 3 + SupportStrength;
@@ -62,10 +64,26 @@ public sealed class ShrineGuardElite : ModEncounterTemplate
 
     public override bool ShouldStopCombatFromEnding() => _wave < 2;
 
+    private static decimal DirectionMultiplier(Creature? target) =>
+        target?.GetPower<SurroundedPower>()?.Facing == SurroundedPower.Direction.Left ? 1.5m : 1m;
+
     public override decimal ModifyDamageMultiplicative(Creature? target, decimal amount, ValueProp props,
         Creature? dealer, CardModel? cardSource, CardPlay? cardPlay) =>
-        SupportCountdown == 0 && dealer == null && cardSource == null && props == ValueProp.Move &&
-        target?.GetPower<SurroundedPower>()?.Facing == SurroundedPower.Direction.Left ? 1.5m : 1m;
+        SupportCountdown == 0 && dealer == null && cardSource == null && props == ValueProp.Move
+            ? DirectionMultiplier(target) : 1m;
+
+    internal int PreviewSupportDamage(Creature target)
+    {
+        if (target.CombatState is not { } combat)
+            return SupportDamage;
+
+        var damage = Hook.ModifyDamage(combat.RunState, combat, target, null, SupportDamage, ValueProp.Move,
+            null, null, ModifyDamageHookType.Additive | ModifyDamageHookType.Multiplicative, CardPreviewMode.None, out _);
+        if (SupportCountdown != 0)
+            damage *= DirectionMultiplier(target);
+        return (int)Hook.ModifyDamage(combat.RunState, combat, target, null, damage, ValueProp.Move,
+            null, null, ModifyDamageHookType.Cap, CardPreviewMode.None, out _);
+    }
 
     public override async Task BeforeSideTurnStart(PlayerChoiceContext choiceContext, CombatSide side,
         IReadOnlyList<Creature> participants, ICombatState combatState)
@@ -75,13 +93,7 @@ public sealed class ShrineGuardElite : ModEncounterTemplate
 
         if (side == CombatSide.Enemy)
         {
-            if (--SupportCountdown == 0)
-            {
-                await Bombard(choiceContext, combatState);
-                SupportStrength++;
-                SupportCountdown = SupportInterval;
-            }
-            NMutsuSupport.Refresh(this, combatState);
+            _enemyTurn = combatState;
             return;
         }
 
@@ -106,6 +118,25 @@ public sealed class ShrineGuardElite : ModEncounterTemplate
         MonsterModel next = _wave == 0 ? ModelDb.Monster<Kawakaze>() : ModelDb.Monster<Mutsu>();
         await CreatureCmd.Add(next.ToMutable(), combatState, CombatSide.Enemy, "Approach");
         _wave++;
+    }
+
+    public override async Task BeforeSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side,
+        IEnumerable<Creature> participants)
+    {
+        if (side != CombatSide.Enemy || _enemyTurn is not { } combat)
+            return;
+
+        _enemyTurn = null;
+        if (_wave >= 2 || !combat.PlayerCreatures.Any(player => player.IsAlive))
+            return;
+
+        if (--SupportCountdown == 0)
+        {
+            await Bombard(choiceContext, combat);
+            SupportStrength++;
+            SupportCountdown = SupportInterval;
+        }
+        NMutsuSupport.Refresh(this, combat);
     }
 
     private async Task Bombard(PlayerChoiceContext context, ICombatState combat)

@@ -15,6 +15,8 @@ namespace NagatoSpire2.NagatoSpire2Code.Monsters;
 [RegisterMonster]
 public sealed class Mutsu() : ShrineGuard("mutsu")
 {
+    internal const string CannonSfx = "event:/sfx/enemy/enemy_attacks/magi_knight/magi_knight_attack_bomb";
+    protected override string AttackSfx => CannonSfx;
     private const int SalvoDamage = 6;
     private const int SalvoHits = 4;
     private const int ShellDamage = 22;

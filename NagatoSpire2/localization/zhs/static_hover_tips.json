@@ -7,7 +7,7 @@
   "NAGATO_SPIRE2_CARDPILE_LOADING_PILE.description": "卡牌按装填先后顺序排列。\n回合结束时打包为炮弹，打出炮弹时依次打出其中的牌。",
   "NAGATO_SPIRE2_CARDPILE_LOADING_PILE.empty": "装填区为空。",
   "NAGATO_SPIRE2_MUTSU_SUPPORT.title": "陆奥·炮击支援",
-  "NAGATO_SPIRE2_MUTSU_SUPPORT.description": "陆奥登场前，每[blue]3[/blue]个敌方回合从右侧炮击所有玩家，随后获得[blue]1[/blue]点[gold]力量[/gold]。\n距下次炮击还剩[blue]{Turns}[/blue]个敌方回合，基础伤害为[blue]{Damage}[/blue]点[blue]{Hits}[/blue]次。",
+  "NAGATO_SPIRE2_MUTSU_SUPPORT.description": "陆奥登场前，每[blue]3[/blue]个敌方回合，在所有敌人行动后从右侧炮击所有玩家，随后获得[blue]1[/blue]点[gold]力量[/gold]。\n距下次炮击还剩[blue]{Turns}[/blue]个敌方回合。",
   "NAGATO_SPIRE2_TEMPORARY_POWER.title": "临时能力",
   "NAGATO_SPIRE2_TEMPORARY_POWER.description": "回合结束时到期的临时增益与减益。"
 }

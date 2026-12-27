@@ -8,12 +8,11 @@ namespace NagatoSpire2.NagatoSpire2Code.Powers;
 
 public sealed class LightningReprisalPower : ShrineTwinPower
 {
-    protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
-        [.. base.AdditionalHoverTips, HoverTipFactory.FromCard<Wound>()];
+    protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.FromCard<Wound>()];
 
     internal override Task OnFaced(Creature player)
     {
         Flash();
-        return CardPileCmd.AddToCombatAndPreview<Wound>(player, PileType.Discard, 1, null);
+        return CardPileCmd.AddToCombatAndPreview<Wound>(player, PileType.Discard, Amount, null);
     }
 }

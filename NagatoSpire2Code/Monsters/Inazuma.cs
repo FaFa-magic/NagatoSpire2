@@ -23,6 +23,7 @@ public sealed class Inazuma() : ShrineTwin("inazuma")
         var context = new ThrowingPlayerChoiceContext();
         await PowerCmd.Apply<BackAttackRightPower>(context, Creature, 1m, Creature, null);
         await PowerCmd.Apply<LightningReprisalPower>(context, Creature, 1m, Creature, null);
+        await PowerCmd.Apply<SisterlyBondPower>(context, Creature, 1m, Creature, null);
         await PowerCmd.Apply<SurroundedPower>(context, CombatState.GetOpponentsOf(Creature), 1m, Creature, null);
     }
 

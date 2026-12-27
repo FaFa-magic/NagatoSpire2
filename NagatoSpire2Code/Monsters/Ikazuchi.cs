@@ -21,7 +21,8 @@ public sealed class Ikazuchi() : ShrineTwin("ikazuchi")
         await base.AfterAddedToRoom();
         var context = new ThrowingPlayerChoiceContext();
         await PowerCmd.Apply<BackAttackLeftPower>(context, Creature, 1m, Creature, null);
-        await PowerCmd.Apply<ThunderWardPower>(context, Creature, 1m, Creature, null);
+        await PowerCmd.Apply<ThunderWardPower>(context, Creature, 20m, Creature, null);
+        await PowerCmd.Apply<SisterlyBondPower>(context, Creature, 1m, Creature, null);
     }
 
     protected override MonsterMoveStateMachine GenerateMoveStateMachine()

@@ -16,8 +16,7 @@ public abstract class ShrineGuard(string scene) : ModMonsterTemplate
 
     public override int MaxInitialHp => MinInitialHp;
     public override MonsterAssetProfile AssetProfile => new(VisualsScenePath);
-    protected override string AttackSfx => this is Mutsu ? NagatoAudio.AttackEvent :
-        "event:/sfx/enemy/enemy_attacks/test_subject/test_subject_slash";
+    protected override string AttackSfx => "event:/sfx/enemy/enemy_attacks/test_subject/test_subject_slash";
     public override string DeathSfx => NagatoAudio.ShipDeathEvent;
 
     protected override NCreatureVisuals? TryCreateCreatureVisuals() =>

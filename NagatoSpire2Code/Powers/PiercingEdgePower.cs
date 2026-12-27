@@ -11,7 +11,7 @@ namespace NagatoSpire2.NagatoSpire2Code.Powers;
 public sealed class PiercingEdgePower : NagatoPowerModel
 {
     public override PowerType Type => PowerType.Buff;
-    public override PowerStackType StackType => PowerStackType.Single;
+    public override PowerStackType StackType => PowerStackType.Counter;
     protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.FromPower<BreachPower>()];
 
     public override async Task AfterDamageGiven(PlayerChoiceContext choiceContext, Creature? dealer, DamageResult result,
@@ -21,6 +21,6 @@ public sealed class PiercingEdgePower : NagatoPowerModel
             return;
 
         Flash();
-        await PowerCmd.Apply<BreachPower>(choiceContext, target, 1m, Owner, null);
+        await PowerCmd.Apply<BreachPower>(choiceContext, target, Amount, Owner, null);
     }
 }

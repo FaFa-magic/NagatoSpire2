@@ -7,7 +7,7 @@
   "NAGATO_SPIRE2_CARDPILE_LOADING_PILE.description": "카드는 장전한 순서대로 정렬됩니다.\n턴 종료 시 포탄 1장으로 묶입니다. 포탄을 사용하면 안에 든 카드를 순서대로 사용합니다.",
   "NAGATO_SPIRE2_CARDPILE_LOADING_PILE.empty": "장전 구역이 비어 있습니다.",
   "NAGATO_SPIRE2_MUTSU_SUPPORT.title": "무츠의 지원 포격",
-  "NAGATO_SPIRE2_MUTSU_SUPPORT.description": "무츠가 참전하기 전까지 적 턴 [blue]3[/blue]회마다 오른쪽에서 모든 플레이어를 포격한 뒤 [gold]힘[/gold]을 [blue]1[/blue] 얻습니다.\n다음 포격까지 적 턴 [blue]{Turns}[/blue]회 남았습니다. 기본 피해는 [blue]{Damage}[/blue]씩 [blue]{Hits}[/blue]번입니다.",
+  "NAGATO_SPIRE2_MUTSU_SUPPORT.description": "무츠가 참전하기 전까지 적 턴 [blue]3[/blue]회마다 모든 적이 행동한 후 오른쪽에서 모든 플레이어를 포격하고 [gold]힘[/gold]을 [blue]1[/blue] 얻습니다.\n다음 포격까지 적 턴 [blue]{Turns}[/blue]회 남았습니다.",
   "NAGATO_SPIRE2_TEMPORARY_POWER.title": "임시 능력",
   "NAGATO_SPIRE2_TEMPORARY_POWER.description": "턴 종료 시 사라지는 일시적인 강화 효과와 약화 효과입니다."
 }

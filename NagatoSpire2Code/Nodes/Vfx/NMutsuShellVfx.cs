@@ -8,7 +8,7 @@ using MegaCrit.Sts2.Core.Nodes.Rooms;
 using MegaCrit.Sts2.Core.Saves;
 using MegaCrit.Sts2.Core.Settings;
 using MegaCrit.Sts2.Core.TestSupport;
-using NagatoSpire2.NagatoSpire2Code.Audio;
+using NagatoSpire2.NagatoSpire2Code.Monsters;
 
 namespace NagatoSpire2.NagatoSpire2Code.Nodes.Vfx;
 
@@ -36,7 +36,7 @@ public partial class NMutsuShellVfx : Node2D
         var screenToLocal = holder.GetGlobalTransformWithCanvas().AffineInverse();
         var bounds = room.GetViewportRect();
         var start = screenToLocal * new Vector2(bounds.End.X + 160, bounds.Size.Y * (.32f + .035f * hit));
-        SfxCmd.Play(NagatoAudio.AttackEvent, hit == 0 ? .65f : .36f);
+        SfxCmd.Play(Mutsu.CannonSfx, hit == 0 ? .65f : .36f);
         foreach (var target in targets)
         {
             if (room.GetCreatureNode(target) is not { } actor)
