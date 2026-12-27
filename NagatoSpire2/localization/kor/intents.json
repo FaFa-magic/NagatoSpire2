@@ -1,0 +1,7 @@
+{
+  "NAGATO_SPIRE2_KAWAKAZE_DUST.description": "내 손에 [gold]규칙 준수[/gold]를 [blue]{CardCount}[/blue]장 추가합니다.",
+  "NAGATO_SPIRE2_KAWAKAZE_SEAL.description": "내 [gold]뽑을 카드 더미[/gold]에서 무작위 카드 [blue]{CardCount}[/blue]장에 [gold]봉인[/gold]을 부여합니다. 고난이 없는 카드를 우선합니다.",
+  "NAGATO_SPIRE2_KAWAKAZE_SHEATHE.description": "[gold]활력[/gold]을 [blue]{Vigor}[/blue], [gold]연막[/gold]을 [blue]1[/blue] 얻습니다.",
+  "NAGATO_SPIRE2_PILLAR.title": "붕괴",
+  "NAGATO_SPIRE2_PILLAR.description": "파괴되면 같은 쪽의 수호자를 1턴 동안 [gold]기절[/gold]시킵니다."
+}

@@ -69,6 +69,6 @@ public sealed class ShrinePillar : ModMonsterTemplate
         if (NCombatRoom.Instance?.Background is NShrineApproach stage)
             stage.CollapsePillar(IsLeft);
         if (guard != null)
-            await CreatureCmd.Stun(guard, "STRIKE_MOVE");
+            await CreatureCmd.Stun(guard);
     }
 }

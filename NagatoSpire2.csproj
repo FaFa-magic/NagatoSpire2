@@ -94,6 +94,7 @@
         <EmbeddedResource Include="NagatoSpire2/localization/eng/setting.json" LogicalName="NagatoSpire2.Settings.eng.json" />
         <EmbeddedResource Include="NagatoSpire2/localization/zhs/setting.json" LogicalName="NagatoSpire2.Settings.zhs.json" />
         <EmbeddedResource Include="NagatoSpire2/localization/jpn/setting.json" LogicalName="NagatoSpire2.Settings.jpn.json" />
+        <EmbeddedResource Include="NagatoSpire2/localization/kor/setting.json" LogicalName="NagatoSpire2.Settings.kor.json" />
     </ItemGroup>
 
     <ItemGroup>

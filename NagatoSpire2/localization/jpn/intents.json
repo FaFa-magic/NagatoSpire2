@@ -1,4 +1,7 @@
 {
+  "NAGATO_SPIRE2_KAWAKAZE_DUST.description": "あなたの手札に[gold]凡庸[/gold]を[blue]{CardCount}[/blue]枚加える。",
+  "NAGATO_SPIRE2_KAWAKAZE_SEAL.description": "あなたの[gold]山札[/gold]からランダムなカード[blue]{CardCount}[/blue]枚に[gold]封印[/gold]を付与する。災禍のないカードを優先する。",
+  "NAGATO_SPIRE2_KAWAKAZE_SHEATHE.description": "[gold]活力[/gold]を[blue]{Vigor}[/blue]、[gold]煙幕[/gold]を[blue]1[/blue]得る。",
   "NAGATO_SPIRE2_PILLAR.title": "倒壊",
   "NAGATO_SPIRE2_PILLAR.description": "破壊されると、同じ側の守り手を1ターン[gold]スタン[/gold]させる。"
 }

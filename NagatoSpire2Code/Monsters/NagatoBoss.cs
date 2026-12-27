@@ -21,7 +21,7 @@ namespace NagatoSpire2.NagatoSpire2Code.Monsters;
 [RegisterMonster]
 public sealed class NagatoBoss : ModMonsterTemplate
 {
-    private const int KamuiHp = 500;
+    private const int KamuiHp = 800;
     public const int AttackDamage = 20;
     public const string VisualsScenePath = "res://NagatoSpire2/scenes/monsters/nagato_boss.tscn";
     private const string AuraName = "KamuiAura";

@@ -80,7 +80,7 @@
   "NAGATO_SPIRE2_CARD_FLEET_REGISTER.title": "舰队名册",
   "NAGATO_SPIRE2_CARD_FLEET_REGISTER.description": "本场战斗中，每种牌名的牌首次由你打出后，抽1张牌。",
   "NAGATO_SPIRE2_CARD_FLEET_REGROUP.title": "再集结",
-  "NAGATO_SPIRE2_CARD_FLEET_REGROUP.description": "回合结束时，你可以从弃牌堆选择至多{FleetRegroupPower:diff()}张牌，依次放回抽牌堆顶并抽{FleetRegroupPower:diff()}张牌。",
+  "NAGATO_SPIRE2_CARD_FLEET_REGROUP.description": "回合结束时，你可以从弃牌堆选择至多{FleetRegroupPower:diff()}张牌，依次放回抽牌堆顶并抽等量的牌。",
   "NAGATO_SPIRE2_CARD_MARTIAL_BEARING.title": "武者之势",
   "NAGATO_SPIRE2_CARD_MARTIAL_BEARING.description": "每当你的[gold]覆甲[/gold]触发时，获得{MartialBearingPower:diff()}层[gold]蓄势[/gold]。",
   "NAGATO_SPIRE2_CARD_OFUDA.title": "御札",

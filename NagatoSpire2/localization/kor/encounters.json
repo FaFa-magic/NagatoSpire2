@@ -1,0 +1,14 @@
+{
+  "NAGATO_SPIRE2_ENCOUNTER_SHRINE_GUARD_ELITE.title": "신사 참배로의 파수꾼들",
+  "NAGATO_SPIRE2_ENCOUNTER_SHRINE_GUARD_ELITE.loss": "{character}(은)는 신목으로 이어지는 참배로에서 쓰러졌습니다.",
+  "NAGATO_SPIRE2_ENCOUNTER_NAGATO_BOSS_ENCOUNTER.title": "나가토",
+  "NAGATO_SPIRE2_ENCOUNTER_NAGATO_BOSS_ENCOUNTER.loss": "나가토가 떨친 신의 위광 앞에서 {character}의 등반이 끝났습니다.",
+  "NAGATO_SPIRE2_ENCOUNTER_MIRROR_SEA_BOSS_ENCOUNTER.title": "나가토·META",
+  "NAGATO_SPIRE2_ENCOUNTER_MIRROR_SEA_BOSS_ENCOUNTER.loss": "{character}(은)는 거울 해역의 진홍빛 벚꽃 소용돌이에서 빠져나오지 못했습니다.",
+  "NAGATO_SPIRE2_ENCOUNTER_YUUDACHI_META_ELITE.title": "유다치·META",
+  "NAGATO_SPIRE2_ENCOUNTER_YUUDACHI_META_ELITE.loss": "{character}(은)는 유다치·META의 날카로운 발톱에 쓰러졌습니다.",
+  "NAGATO_SPIRE2_ENCOUNTER_TAIHOU_META_ELITE.title": "타이호·META",
+  "NAGATO_SPIRE2_ENCOUNTER_TAIHOU_META_ELITE.loss": "{character}(은)는 타이호·META가 피워 낸 드넓은 피안화 꽃밭에서 목숨을 잃었습니다.",
+  "NAGATO_SPIRE2_ENCOUNTER_KAWAKAZE_META_ELITE.title": "카와카제·META",
+  "NAGATO_SPIRE2_ENCOUNTER_KAWAKAZE_META_ELITE.loss": "{character}(은)는 카와카제·META가 달빛 아래 휘두른 칼날에 쓰러졌습니다."
+}

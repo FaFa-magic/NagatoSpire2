@@ -3,7 +3,8 @@
   "title": {
     "zhs": "第一章 · 神木之外，无海之塔",
     "jpn": "第一章・神木の外、海なき塔",
-    "eng": "Chapter 1 · Beyond the Sacred Tree, Tower Without a Sea"
+    "eng": "Chapter 1 · Beyond the Sacred Tree, Tower Without a Sea",
+    "kor": "제1장 · 신목 너머, 바다 없는 탑"
   },
   "voice_root": "res://NagatoSpire2/audio/story/chapter01/",
   "portrait_profiles": {
@@ -169,7 +170,8 @@
       "text": {
         "zhs": "暮色沉在重樱港区的石阶尽头。风从海面吹来，卷起几瓣迟暮的樱花，轻轻掠过朱红鸟居的檐角。",
         "jpn": "暮色が重桜母港の石段の果てに沈んでゆく。海から吹き寄せる風が名残の桜を数片さらって、朱塗りの鳥居の軒先をそっと掠めた。",
-        "eng": "Twilight settled at the foot of the Sakura Empire port's stone steps. A sea breeze swept up a few lingering cherry blossoms, brushing them lightly past the eaves of the vermilion torii gate."
+        "eng": "Twilight settled at the foot of the Sakura Empire port's stone steps. A sea breeze swept up a few lingering cherry blossoms, brushing them lightly past the eaves of the vermilion torii gate.",
+        "kor": "사쿠라 엠파이어 모항의 돌계단 끝에 땅거미가 내려앉았다. 바다에서 불어온 바람에 뒤늦게 지는 벚꽃잎 몇 장이 날려, 주홍빛 도리이의 처마 끝을 살며시 스쳤다."
       },
       "expression": "normal",
       "portrait": true
@@ -181,7 +183,8 @@
       "text": {
         "zhs": "原本这只是一趟再平常不过的傍晚巡视。长门披着红白巫女振袖走在前头半步，黑色的狐耳在晚风里微微一动，金色的双瞳平静地望着海平线。",
         "jpn": "本来であれば、それはごくありふれた夕暮れの見回りのはずだった。紅白の巫女装束をまとった長門が半歩前を歩き、黒き狐耳が夜風にわずかに揺れ、金色の双眸は穏やかに水平線を見つめていた。",
-        "eng": "It was meant to be nothing more than an ordinary evening patrol. Clad in her red-and-white shrine maiden furisode, Nagato walked half a pace ahead, her black fox ears twitching faintly in the evening breeze as her golden eyes gazed calmly across the horizon."
+        "eng": "It was meant to be nothing more than an ordinary evening patrol. Clad in her red-and-white shrine maiden furisode, Nagato walked half a pace ahead, her black fox ears twitching faintly in the evening breeze as her golden eyes gazed calmly across the horizon.",
+        "kor": "그저 여느 때와 다름없는 저녁 순찰이었다. 붉고 흰 무녀복의 긴 소매를 드리운 나가토가 나보다 반 걸음 앞서 걸었다. 저녁 바람에 검은 여우 귀가 살짝 움직였다. 금빛 두 눈은 고요히 수평선을 바라보고 있었다."
       },
       "expression": "normal",
       "portrait": true
@@ -193,7 +196,8 @@
       "text": {
         "zhs": "海雾起得比往日早了些……指挥官，巡查完毕后便早些回执务室吧。陆奥那家伙若见吾归迟，又该闹着要翻点心匣了。",
         "jpn": "海霧がいつもより早いな……指揮官、見回りが済んだら早めに執務室へ戻るとしよう。陸奥の奴、余の帰りが遅ければまた菓子箱を漁りかねん。",
-        "eng": "The sea mist rises earlier than usual... Commander, once our patrol is concluded, let us make haste back to the office. Should I tarry, Mutsu is liable to raid the confection box again."
+        "eng": "The sea mist rises earlier than usual... Commander, once our patrol is concluded, let us make haste back to the office. Should I tarry, Mutsu is liable to raid the confection box again.",
+        "kor": "오늘은 여느 때보다 해무가 일찍 끼는구려…… 지휘관, 순찰을 마치거든 서둘러 집무실로 돌아갑시다. 짐이 늦게 돌아오면 무츠 녀석이 또 과자 상자를 뒤지겠다고 성화를 부릴 테니."
       },
       "expression": "normal",
       "voice": "ch01_003.ogg",
@@ -210,7 +214,8 @@
       "text": {
         "zhs": "正好，我也想趁着樱花还没落完，找个清静的地方把一样东西交给你。",
         "jpn": "ちょうどよかった。私も桜が散りきらないうちに、どこか静かな場所で渡したいものがあったんだ。",
-        "eng": "Good timing, actually. Before the last of the blossoms fall, I was hoping to find a quiet spot to hand something over to you."
+        "eng": "Good timing, actually. Before the last of the blossoms fall, I was hoping to find a quiet spot to hand something over to you.",
+        "kor": "마침 잘됐네. 나도 벚꽃이 다 지기 전에 어디 조용한 곳에서 너한테 줄 게 있었거든."
       },
       "expression": "normal"
     },
@@ -221,7 +226,8 @@
       "text": {
         "zhs": "我下意识抬手，隔着深蓝色的海军外套轻轻按了按左胸内袋。那里隔着两层棉布手帕，稳稳藏着一只巴掌大小的硬质白色方盒。",
         "jpn": "私は無意識に手を伸ばし、濃紺の海軍外套越しに左胸の内ポケットをそっと押さえた。そこには二重の綿のハンカチに包まれた、手のひらほどの硬質な白い小箱が確かに収まっている。",
-        "eng": "Unconsciously, I raised a hand and pressed lightly against the inside left breast pocket of my navy-blue coat. Wrapped in two layers of cotton handkerchief, a rigid, palm-sized white box rested safely inside."
+        "eng": "Unconsciously, I raised a hand and pressed lightly against the inside left breast pocket of my navy-blue coat. Wrapped in two layers of cotton handkerchief, a rigid, palm-sized white box rested safely inside.",
+        "kor": "나는 무심코 손을 들어 짙은 남색 해군 외투 위로 왼쪽 가슴 안주머니를 살짝 눌러 보았다. 그 안에는 손바닥만 한 단단한 흰색 네모 상자가 면 손수건 두 겹에 싸여 고이 숨겨져 있었다."
       },
       "expression": "normal",
       "portrait": true,
@@ -236,7 +242,8 @@
       "text": {
         "zhs": "唔……？要交给吾的物事？莫非是新的演习名册，抑或是……什么稀罕的茶点？",
         "jpn": "む……？余に渡す物とな？まさか新しい演習名簿か、それとも……珍しい茶菓子でも用意したのか？",
-        "eng": "Hmm...? Something to bestow upon me? Could it be a new exercise roster, or perhaps... have you procured some rare tea sweets?"
+        "eng": "Hmm...? Something to bestow upon me? Could it be a new exercise roster, or perhaps... have you procured some rare tea sweets?",
+        "kor": "으음……? 짐에게 줄 것이 있다 하였소? 혹 새로 짠 연습전 명단이오? 아니면…… 어디서 귀한 다과라도 구해 온 게요?"
       },
       "expression": "surprised",
       "voice": "ch01_006.ogg",
@@ -254,7 +261,8 @@
       "text": {
         "zhs": "她的狐耳不易察觉地轻轻竖起了一瞬，又赶紧端正神色，把那抹期待藏进一本正经的端庄里。",
         "jpn": "彼女の狐耳が気づかれないほど一瞬だけぴんと立ち、すぐさま真面目な表情を取り繕って、その微かな期待を端正な威厳の奥へとしまい込んだ。",
-        "eng": "Her fox ears perked up for the briefest instant before she hastily composed her expression, tucking that flicker of anticipation behind a mask of solemn dignity."
+        "eng": "Her fox ears perked up for the briefest instant before she hastily composed her expression, tucking that flicker of anticipation behind a mask of solemn dignity.",
+        "kor": "나가토의 여우 귀가 아주 잠깐, 눈치채기 어려울 만큼 살짝 쫑긋 섰다. 나가토는 얼른 표정을 가다듬고 짐짓 근엄하고 단정한 낯빛 뒤로 그 작은 기대를 감추었다."
       },
       "expression": "normal",
       "portrait": true
@@ -266,7 +274,8 @@
       "text": {
         "zhs": "可话音尚未落地，脚下的石阶忽然发出一声低沉得令人牙酸的闷响。海面上的樱雾骤然翻卷成暗紫色的漩涡，仿佛整片天空被一只无形巨手撕开了豁口！",
         "jpn": "だがその言葉が落ちきらぬうちに、足元の石段が歯の浮くような低く重苦しい唸りを上げた。海面を漂っていた桜霧が突如として暗紫色の渦へと巻き上がり、まるで空そのものが目に見えぬ巨手によって引き裂かれたかのようだった！",
-        "eng": "Yet before the words had even faded, the stone steps beneath our feet let out a low, bone-deep groan. The blossom-laced mist over the sea violently churned into a dark violet vortex, as though an unseen giant hand had torn a gash straight across the sky!"
+        "eng": "Yet before the words had even faded, the stone steps beneath our feet let out a low, bone-deep groan. The blossom-laced mist over the sea violently churned into a dark violet vortex, as though an unseen giant hand had torn a gash straight across the sky!",
+        "kor": "그 말이 채 끝나기도 전에 발밑의 돌계단이 별안간 이가 시릴 만큼 낮고 둔탁한 소리를 내며 울렸다. 바다를 덮은 벚꽃빛 안개가 솟구쳐 짙은 보랏빛 소용돌이로 변했다. 마치 보이지 않는 거대한 손이 하늘을 통째로 찢어 놓은 듯했다!"
       },
       "expression": "normal",
       "portrait": false,
@@ -279,7 +288,8 @@
       "text": {
         "zhs": "——镜面海域？！不对，这股灵压的走向全乱了！指挥官，退到吾身后！",
         "jpn": "――鏡面海域か！？いや、この気配はまるで違う……！指揮官、余の後ろへ下がれっ！",
-        "eng": "—A Mirror Sea?! No, this presence is entirely different...! Commander, get behind me at once!"
+        "eng": "—A Mirror Sea?! No, this presence is entirely different...! Commander, get behind me at once!",
+        "kor": "―거울 해역?! 아니, 영압의 흐름이 온통 뒤죽박죽이오! 지휘관, 짐의 뒤로 물러서시오!"
       },
       "expression": "surprised",
       "effect": "shake",
@@ -297,7 +307,8 @@
       "text": {
         "zhs": "沉重厚实的重樱战列舰装几乎在同一刹那自樱光中展开！她毫不犹豫地横跨一步挡在我身前，宽大的绯红振袖在狂风里猎猎作响。",
         "jpn": "重厚な重桜戦艦の艤装が、桜色の光とともにほぼ同じ瞬間に展開される。彼女は迷うことなく一歩踏み出して私の前に立ちはだかり、広やかな緋色の振袖が烈風の中で激しくはためいた。",
-        "eng": "In that very instant, her massive Sakura Empire battleship rigging materialized in a burst of sakura light. Without a shred of hesitation, she stepped across in front of me, her wide crimson sleeves snapping furiously in the gale."
+        "eng": "In that very instant, her massive Sakura Empire battleship rigging materialized in a burst of sakura light. Without a shred of hesitation, she stepped across in front of me, her wide crimson sleeves snapping furiously in the gale.",
+        "kor": "거의 동시에 벚꽃빛 광채 속에서 육중하고 견고한 사쿠라 엠파이어의 전함 의장이 펼쳐졌다! 나가토는 한 치의 망설임도 없이 옆으로 한 걸음 내디뎌 내 앞을 막아섰다. 넓고 긴 진홍빛 소매가 광풍에 거세게 펄럭였다."
       },
       "expression": "normal",
       "portrait": false,
@@ -310,7 +321,8 @@
       "text": {
         "zhs": "刺目的白光瞬间吞没了大海、鸟居与樱林。坠落失重的眩晕感扑面而来，我在天旋地转里伸手死死攥住了她的手腕，另一只手则本能地护住了左胸内袋。",
         "jpn": "目を眩ませる白光が一瞬で海も鳥居も桜林も呑み込んだ。底知れぬ落下の浮遊感が押し寄せる中、私は天地が逆転する渦の中で必死に彼女の手首を掴み、もう片方の手で本能的に左胸の内ポケットを庇った。",
-        "eng": "Blinding white light swallowed sea, torii, and sakura grove alike. As a dizzying sensation of freefall overwhelmed me, I clutched desperately at her wrist amidst the spinning void, my other hand instinctively shielding my left breast pocket."
+        "eng": "Blinding white light swallowed sea, torii, and sakura grove alike. As a dizzying sensation of freefall overwhelmed me, I clutched desperately at her wrist amidst the spinning void, my other hand instinctively shielding my left breast pocket.",
+        "kor": "눈부신 백광이 순식간에 바다와 도리이, 벚나무 숲을 집어삼켰다. 몸이 붕 떴다가 아래로 곤두박질쳤다. 아찔한 현기증이 밀려왔다. 하늘과 땅이 뒤집히는 와중에도 나는 손을 뻗어 나가토의 손목을 힘껏 움켜잡았다. 다른 한 손은 본능적으로 왼쪽 가슴 안주머니를 감싸고 있었다."
       },
       "expression": "normal",
       "portrait": false,
@@ -323,7 +335,8 @@
       "text": {
         "zhs": "指、指挥官！抓紧吾的手，绝不可松开——！",
         "jpn": "し、指揮官っ！余の手を離すでないぞ――！",
-        "eng": "C-Commander! Do not dare let go of my hand—!"
+        "eng": "C-Commander! Do not dare let go of my hand—!",
+        "kor": "지, 지휘관! 짐의 손을 꼭 잡으시오. 절대로 놓아선 안 되오―!"
       },
       "expression": "surprised",
       "voice": "ch01_012.ogg",
@@ -340,7 +353,8 @@
       "text": {
         "zhs": "失重感戛然而止。后背重重撞在冰冷粗糙的石砖上，空气中再没有一丝海风的咸涩，取而代之的，是陈年石苔、铁锈与微弱余烬混杂的阴冷气息。",
         "jpn": "無重力の感覚がぷつりと途絶えた。背中が冷たくざらついた石畳に強く叩きつけられ、空気からは潮風の塩気も消え失せ、代わりに古びた苔と鉄錆、そして微かな残り火が混ざり合った陰鬱な冷気が鼻を突いた。",
-        "eng": "The weightlessness snapped to an abrupt halt. My back slammed hard against cold, rough flagstones. Not a trace of salty sea breeze remained in the air—only a dank, chilly stench of ancient moss, rusted iron, and faint, dying embers."
+        "eng": "The weightlessness snapped to an abrupt halt. My back slammed hard against cold, rough flagstones. Not a trace of salty sea breeze remained in the air—only a dank, chilly stench of ancient moss, rusted iron, and faint, dying embers.",
+        "kor": "허공에 뜬 듯한 감각이 뚝 끊겼다. 차갑고 거친 돌바닥에 등을 세게 부딪쳤다. 바닷바람의 짭조름한 기운은 온데간데없었다. 오래 묵은 돌이끼와 녹슨 쇠, 사위어 가는 잿불 냄새가 뒤섞인 음산한 냉기가 감돌았다."
       },
       "expression": "normal",
       "portrait": false,
@@ -353,7 +367,8 @@
       "text": {
         "zhs": "我咳了两声撑起身，抬头望去——四周是望不到顶的漆黑巨石回廊，惨白的幽光沿着古老的拱顶蜿蜒向上，看不到海，也看不到一寸天空。",
         "jpn": "私は二度ほど咳き込みながら身を起こし、見上げた。――周囲は天井すら見通せぬ漆黒の巨石回廊。青白い幽光が古びたアーチに沿って上へと這い上がり、海も、一寸の空さえもどこにも見えなかった。",
-        "eng": "Coughing twice, I pushed myself up and looked around. Towering corridors of pitch-black stone stretched endlessly upward, pale spectral light snaking along ancient vaulted arches. There was no sea, nor even a sliver of sky."
+        "eng": "Coughing twice, I pushed myself up and looked around. Towering corridors of pitch-black stone stretched endlessly upward, pale spectral light snaking along ancient vaulted arches. There was no sea, nor even a sliver of sky.",
+        "kor": "두어 번 기침을 하고 바닥을 짚어 몸을 일으켰다. 고개를 드니 사방이 온통 검은 거석으로 쌓아 올린 회랑이었다. 까마득히 높은 아치형 천장을 따라 창백하고 희미한 빛이 구불구불 위로 뻗어 있었다. 바다도, 한 뼘의 하늘도 보이지 않았다."
       },
       "expression": "normal",
       "portrait": false
@@ -365,7 +380,8 @@
       "text": {
         "zhs": "长门！你没事吧？有没有哪里磕伤？",
         "jpn": "長門！大丈夫か？どこか打ったりしていないか？",
-        "eng": "Nagato! Are you alright? Did you get hurt anywhere?"
+        "eng": "Nagato! Are you alright? Did you get hurt anywhere?",
+        "kor": "나가토! 괜찮아? 어디 부딪쳐서 다친 데는 없어?"
       },
       "expression": "normal"
     },
@@ -376,7 +392,8 @@
       "text": {
         "zhs": "几步之外，长门正单膝点地稳住身形。她第一时间抬起右手护住主炮炮管，左手却下意识飞快地轻按了一下右鬓那枚标志性的金色花饰发簪，确认发冠端正后，才缓缓站直身子。",
         "jpn": "数歩先で、長門が片膝をついて体勢を立て直していた。彼女はとっさに右手を挙げて主砲の砲身を庇うと同時に、左手は無意識のうちに素早く右の鬢に差した金色の花飾りの簪をそっと押さえ、髪冠の乱れがないことを確かめてからゆっくりと立ち上がった。",
-        "eng": "A few paces away, Nagato steadied herself on one knee. Her first instinct was to raise her right hand to guard her main gun barrels, while her left darted up to lightly touch the signature golden floral hairpin at her right temple—only rising to her feet once she was sure her ornament sat straight."
+        "eng": "A few paces away, Nagato steadied herself on one knee. Her first instinct was to raise her right hand to guard her main gun barrels, while her left darted up to lightly touch the signature golden floral hairpin at her right temple—only rising to her feet once she was sure her ornament sat straight.",
+        "kor": "몇 걸음 떨어진 곳에서 나가토가 한쪽 무릎을 짚고 몸을 가누고 있었다. 제일 먼저 오른손을 들어 주포의 포신을 감싼 나가토는, 저도 모르게 왼손으로 오른쪽 귀밑머리를 장식한 특유의 금빛 꽃비녀를 얼른 눌러 보았다. 머리의 관이 반듯한 걸 확인하고서야 천천히 몸을 일으켰다."
       },
       "expression": "normal",
       "portrait": true
@@ -388,7 +405,8 @@
       "text": {
         "zhs": "哼……区区空间震荡，还伤不到重樱的联合舰队旗舰。倒是汝——方才落地时还护着胸口，可有伤到筋骨？",
         "jpn": "ふっ……これしき空間の揺らぎ、重桜連合艦隊旗艦たる余を傷つけるには足りん。それよりお主――落ちた時、胸元を庇っておったな。骨に別状はないか？",
-        "eng": "Hmph... A mere tremor of space is scarcely enough to harm the flagship of the Sakura Empire's Combined Fleet. More importantly, you—you were shielding your chest as we fell. Are your bones intact?"
+        "eng": "Hmph... A mere tremor of space is scarcely enough to harm the flagship of the Sakura Empire's Combined Fleet. More importantly, you—you were shielding your chest as we fell. Are your bones intact?",
+        "kor": "흥…… 이깟 공간의 진동으로 사쿠라 엠파이어 연합함대의 기함을 다치게 할 성싶소? 그보다 그대야말로, 아까 떨어질 때도 가슴을 감싸고 있던데, 뼈나 근육을 다친 건 아니오?"
       },
       "expression": "normal",
       "voice": "ch01_017.ogg",
@@ -405,7 +423,8 @@
       "text": {
         "zhs": "我没事，只是把怀里一样很重要的东西护住了。倒是你……刚才那一下震得那么狠，舰装真的没受损吗？",
         "jpn": "私は平気だ、懐の大事なものを守っていただけだよ。それより君の方こそ……さっきあれだけ強く揺れたのに、艤装は本当に無傷なのか？",
-        "eng": "I'm fine—just protecting something important in my coat. What about you? After an impact that violent, is your rigging truly undamaged?"
+        "eng": "I'm fine—just protecting something important in my coat. What about you? After an impact that violent, is your rigging truly undamaged?",
+        "kor": "난 괜찮아. 품에 아주 소중한 게 있어서 그걸 지키느라 그랬어. 그런데 너…… 아까 그렇게 세게 부딪쳤는데 의장은 정말 멀쩡해?"
       },
       "expression": "normal"
     },
@@ -416,7 +435,8 @@
       "text": {
         "zhs": "长门目光微微一晃，极快地从我左胸口掠过，旋即转开视线望向幽暗无尽的石廊深处。她身后的狐尾紧绷着垂在裙摆旁，显然并不像嘴上说得那样镇定。",
         "jpn": "長門の視線がわずかに揺れ、素早く私の左胸元を掠めると、すぐさま暗い石廊の奥へと逸らされた。裾の脇に垂れた狐尾が張り詰めており、口で言うほど落ち着いているわけではないのは明らかだった。",
-        "eng": "Nagato's gaze wavered slightly, flicking swiftly over my left chest before turning away toward the shadowy depths of the corridor. Behind her skirt, her fox tail hung taut—betraying that she was far less composed than her words claimed."
+        "eng": "Nagato's gaze wavered slightly, flicking swiftly over my left chest before turning away toward the shadowy depths of the corridor. Behind her skirt, her fox tail hung taut—betraying that she was far less composed than her words claimed.",
+        "kor": "나가토의 눈빛이 살짝 흔들렸다. 내 왼쪽 가슴을 빠르게 훑고는 이내 끝없이 어두운 돌 회랑 깊숙한 곳으로 시선을 돌렸다. 치맛자락 옆으로 늘어뜨린 여우 꼬리가 잔뜩 굳어 있었다. 아무래도 말처럼 태연하지는 않은 모양이었다."
       },
       "expression": "normal",
       "portrait": true
@@ -428,7 +448,8 @@
       "text": {
         "zhs": "没有浪声，没有海风，连神木的灵脉都感应不到半分……这里究竟是什么鬼地方？",
         "jpn": "波の音も、潮風も、神木の気配すら一切感じられん……ここはいったい、何処なのだ？",
-        "eng": "No sound of waves, no sea breeze, not even a whisper of the Sacred Sakura's spiritual veins... Just what is this cursed place?"
+        "eng": "No sound of waves, no sea breeze, not even a whisper of the Sacred Sakura's spiritual veins... Just what is this cursed place?",
+        "kor": "파도 소리도, 바닷바람도 없고 신목의 영맥조차 조금도 느껴지지 않는구려…… 여긴 대체 어디란 말이오?"
       },
       "expression": "worried",
       "voice": "ch01_020.ogg",
@@ -445,7 +466,8 @@
       "text": {
         "zhs": "就在这时，昏暗石廊的尽头响起一阵沉闷而粘腻的拖行声。两道披着残破甲胄、眼眶里燃烧着浑浊幽火的异形身影，正提着锈迹斑斑的骨棒朝我们逼近！",
         "jpn": "まさにその時、薄暗い石廊の突き当たりから鈍く湿った引きずるような音が響いた。朽ちた甲冑を纏い、眼窩に濁った鬼火を宿した異形の影が二体、錆びだらけの骨棍棒を提げてこちらへ迫ってくる！",
-        "eng": "Just then, a dull, slimy dragging sound echoed from the far end of the dim corridor. Two grotesque silhouettes clad in tattered armor, murky phantom flames burning in their eye sockets, were advancing toward us with rusted bone clubs in hand!"
+        "eng": "Just then, a dull, slimy dragging sound echoed from the far end of the dim corridor. Two grotesque silhouettes clad in tattered armor, murky phantom flames burning in their eye sockets, were advancing toward us with rusted bone clubs in hand!",
+        "kor": "그때 어두운 회랑 끝에서 무언가 끈적끈적한 것이 묵직하게 바닥에 끌리는 소리가 났다. 너덜너덜한 갑옷을 걸치고 텅 빈 눈구멍에 탁한 도깨비불을 피운 괴물 두 마리가 녹투성이 뼈몽둥이를 들고 우리를 향해 다가오고 있었다!"
       },
       "expression": "normal",
       "portrait": true
@@ -457,7 +479,8 @@
       "text": {
         "zhs": "更诡异的是，随着敌意逼近，长门身侧的空气里竟无声浮现出数张流转着樱色朱纹的浮空卡牌——其中一枚朱红鸟居形制的遗物虚影，正沉静地悬在她左肩上方，隐隐散发出炽烈的炮火威压。",
         "jpn": "さらに異様なことに、敵意が近づくにつれ、長門の傍らの虚空に桜色の朱紋を帯びた数枚の札が音もなく浮かび上がった――その傍らでは朱塗りの鳥居を象った遺物の虚影が左肩の上に静かに佇み、烈々たる砲火の威圧を密かに放っていた。",
-        "eng": "Stranger still, as their hostility drew near, several floating cards traced with crimson sakura sigils materialized silently in the air beside Nagato—while the spectral form of a vermilion torii relic hovered calmly above her left shoulder, radiating a fierce, smoldering pressure of artillery fire."
+        "eng": "Stranger still, as their hostility drew near, several floating cards traced with crimson sakura sigils materialized silently in the air beside Nagato—while the spectral form of a vermilion torii relic hovered calmly above her left shoulder, radiating a fierce, smoldering pressure of artillery fire.",
+        "kor": "더 기이한 일은 그다음이었다. 적의가 다가오자 나가토 곁의 허공에 카드 몇 장이 소리도 없이 떠올랐다. 카드 위로 벚꽃빛을 머금은 붉은 무늬가 흘렀다. 그중 주홍빛 도리이를 본뜬 유물의 환영 하나가 왼쪽 어깨 위에 고요히 떠서 불을 뿜기 직전의 대포 같은 위압감을 은은히 내뿜고 있었다."
       },
       "expression": "normal",
       "portrait": true,
@@ -472,7 +495,8 @@
       "text": {
         "zhs": "这、这些符纸般的牌面是……「大舰巨炮」？还有「装填」的印记？吾之灵力竟被此地法则化作了牌阵！",
         "jpn": "こ、この札のようなものは……「大艦巨砲」？それに「装填」の印だと？余の霊力が、この地の理によって札に変わっておるのか！",
-        "eng": "Th-these talisman-like cards are... 'Big Ships, Big Guns'? And a seal of 'Load' as well? My spiritual power is being reshaped into cards by the laws of this realm!"
+        "eng": "Th-these talisman-like cards are... 'Big Ships, Big Guns'? And a seal of 'Load' as well? My spiritual power is being reshaped into cards by the laws of this realm!",
+        "kor": "이, 이 부적처럼 생긴 카드들은…… 「거함거포」? 게다가 「장전」의 문양까지? 이곳의 법칙이 짐의 영력을 카드로 바꾸어 진을 친 게로구나!"
       },
       "expression": "surprised",
       "voice": "ch01_023.ogg",
@@ -492,7 +516,8 @@
       "text": {
         "zhs": "别慌，这是某种强加的战斗规则——我看得懂！这些牌记录着你的炮击与术式，每回合有固定的能量。长门，听我口令，咱们边打边摸清它的规律！",
         "jpn": "慌てるな、これはある種の強制された戦闘ルールだ――私には読める！その札はお前の砲撃や術式を記録していて、毎ターン決まったコストで動かせる。長門、私の指示に合わせて、戦いながら法則を掴もう！",
-        "eng": "Stay calm—it's a kind of forced combat rule, and I can read it! These cards record your barrages and arts, with fixed energy each turn. Nagato, follow my lead, and we'll figure out its rules as we fight!"
+        "eng": "Stay calm—it's a kind of forced combat rule, and I can read it! These cards record your barrages and arts, with fixed energy each turn. Nagato, follow my lead, and we'll figure out its rules as we fight!",
+        "kor": "당황하지 마. 이곳에선 정해진 규칙에 따라 싸워야 하나 봐. 어떻게 하는지 알겠어! 이 카드들에 네 포격과 술식이 기록돼 있어. 매 턴 쓸 수 있는 에너지는 정해져 있고. 나가토, 내 신호에 맞춰 줘. 싸우면서 규칙을 하나씩 알아내자!"
       },
       "expression": "normal"
     },
@@ -503,7 +528,8 @@
       "text": {
         "zhs": "第一头石廊守卫发出刺耳嘶吼，挥起沉重骨棒当头砸下！阴冷的劲风瞬间刮得长门黑发翻飞。",
         "jpn": "一体目の石廊の番兵が耳を劈く咆哮を上げ、重々しい骨棍棒を頭上から振り下ろした！冷え切った烈風が長門の黒髪を激しく煽り立てる。",
-        "eng": "The first corridor sentinel let out a piercing shriek and swung its heavy bone club straight down! A freezing gust whipped Nagato's black hair violently through the air."
+        "eng": "The first corridor sentinel let out a piercing shriek and swung its heavy bone club straight down! A freezing gust whipped Nagato's black hair violently through the air.",
+        "kor": "앞서 다가온 회랑의 파수꾼이 귀를 찢는 듯한 포효와 함께 육중한 뼈몽둥이를 머리 위로 내리쳤다! 서늘한 돌풍에 나가토의 검은 머리칼이 사방으로 흩날렸다."
       },
       "expression": "normal",
       "portrait": true,
@@ -517,7 +543,8 @@
       "text": {
         "zhs": "放肆的孽物！纵使身处无海之境，吾之主炮亦不容尔等宵小近身！",
         "jpn": "無礼な妖め！海なき地であろうと、余の主砲は貴様らの接近を許さん！",
-        "eng": "Insolent wretches! Even in a sea-forsaken land, my main batteries shall never suffer your approach!"
+        "eng": "Insolent wretches! Even in a sea-forsaken land, my main batteries shall never suffer your approach!",
+        "kor": "감히 어디서 날뛰느냐, 이 흉물들아! 비록 바다 없는 땅에 서 있기로서니, 짐의 주포가 네놈들 따위를 가까이 오도록 두겠느냐!"
       },
       "expression": "normal",
       "voice": "ch01_026.ogg",
@@ -534,7 +561,8 @@
       "text": {
         "zhs": "左边那只准备挥击，先别硬拼！先架起守势，把防护叠起来！",
         "jpn": "左の奴が振りかぶっている、無理に撃ち合うな！まずは守りを固めて、防御を重ねるんだ！",
-        "eng": "The one on the left is winding up—don't trade blows head-on! Raise your guard first and stack up your defenses!"
+        "eng": "The one on the left is winding up—don't trade blows head-on! Raise your guard first and stack up your defenses!",
+        "kor": "왼쪽 녀석이 휘두르려 해. 지금은 맞붙지 마! 먼저 수비 태세를 갖추고 방어도를 쌓아!"
       },
       "expression": "normal"
     },
@@ -545,7 +573,8 @@
       "text": {
         "zhs": "明白了！起盾护身——唔，随着鸟居遗物共鸣，护盾直接化作了厚重的战舰装甲！",
         "jpn": "心得た！守りを固める――むっ、鳥居の遺物に呼応し、防壁が厚き戦艦の装甲へと変わったぞ！",
-        "eng": "Understood! Raising defenses—hmph! Resonating with the torii relic, the barrier has forged itself into thick battleship armor!"
+        "eng": "Understood! Raising defenses—hmph! Resonating with the torii relic, the barrier has forged itself into thick battleship armor!",
+        "kor": "알겠소! 방패를 펼쳐 이 몸을 지켜라―으음, 도리이 유물과 공명하니 방패가 곧장 두터운 전함 장갑으로 변하는구려!"
       },
       "expression": "normal",
       "voice": "ch01_028.ogg",
@@ -562,7 +591,8 @@
       "text": {
         "zhs": "樱色灵光凝作半透明的战列舰重甲虚影横亘身前。骨棒重重砸在装甲上，爆出刺耳的金铁交鸣，却连长门裙角都未能撼动半分！",
         "jpn": "桜色の霊光が半透明の戦艦重装甲の虚影となって目の前に立ち塞がる。骨棍棒が装甲へ真っ向から叩きつけられ、耳障りな金鉄の響きを爆ぜさせたが、長門の裾一つ揺らすことさえできなかった！",
-        "eng": "Sakura-tinted spirit light condensed into the translucent bulwark of a battleship's heavy armor before her. The bone club crashed down with a deafening clang of metal on stone, yet failed to stir even the hem of Nagato's robe!"
+        "eng": "Sakura-tinted spirit light condensed into the translucent bulwark of a battleship's heavy armor before her. The bone club crashed down with a deafening clang of metal on stone, yet failed to stir even the hem of Nagato's robe!",
+        "kor": "벚꽃빛 영기가 한데 엉기더니 전함의 두터운 장갑을 본뜬 반투명한 환영이 되어 앞을 가로막았다. 뼈몽둥이가 장갑에 세차게 부딪치며 쇳소리가 귀를 날카롭게 파고들었다. 나가토의 치맛자락은 미동조차 하지 않았다!"
       },
       "expression": "normal",
       "portrait": true,
@@ -575,7 +605,8 @@
       "text": {
         "zhs": "然而长门看着手边悬浮的几张攻击牌，眉头却微微蹙了起来——她盯着身旁那枚空着的漆金炮弹匣，目光骤然一亮。",
         "jpn": "だが長門は手元に浮かぶ数枚の攻撃札を見やり、わずかに眉をひそめた――そして傍らに浮かぶ空の漆金色の砲弾匣へ目を留めた瞬間、その瞳が鋭く輝いた。",
-        "eng": "Yet as Nagato glanced at the attack cards hovering beside her, her brows knitted slightly—until her gaze fell upon the empty, gold-lacquered shell casing floating at her side, and her eyes lit up."
+        "eng": "Yet as Nagato glanced at the attack cards hovering beside her, her brows knitted slightly—until her gaze fell upon the empty, gold-lacquered shell casing floating at her side, and her eyes lit up.",
+        "kor": "그런데 손끝에 떠 있는 공격 카드 몇 장을 살펴보던 나가토의 미간이 살짝 좁아졌다. 곁에 놓인 텅 빈 금칠 포탄함을 빤히 들여다보던 눈이 문득 반짝였다."
       },
       "expression": "normal",
       "portrait": true
@@ -587,7 +618,8 @@
       "text": {
         "zhs": "原来如此……「装填」之意，便是将未发之术与炮击按序压入巨型炮弹之中，待下一轮齐射引爆。",
         "jpn": "なるほど……「装填」とは、撃ちきれぬ術と砲撃を順々に巨砲弾へ込め、次なる斉射で一気に解き放つ理か。",
-        "eng": "I see... To 'Load' is to pack unspent arts and barrages in sequence into a massive shell, only to unleash them all in the next salvo."
+        "eng": "I see... To 'Load' is to pack unspent arts and barrages in sequence into a massive shell, only to unleash them all in the next salvo.",
+        "kor": "그런 것이었군…… 「장전」이란 아직 펼치지 않은 술식과 쏘지 않은 포격을 차례로 거대한 포탄 안에 밀어 넣었다가, 다음 일제사격 때 터뜨리는 것이로구나."
       },
       "expression": "normal",
       "voice": "ch01_031.ogg",
@@ -604,7 +636,8 @@
       "text": {
         "zhs": "对！不过装填顺序很讲究——这回合先用连射消耗掉敌人的外壳，再把重击留在后段收尾怎么样？",
         "jpn": "その通り！ただ装填の順番が肝心なんだ――このターンは先に連射で敵の外殻を削って、重い一撃を後ろに回してトドメにするのはどうだ？",
-        "eng": "Exactly! Though the loading order matters a lot—what if we load rapid fire first to chip away their armor, and save the heavy strike for the end as the finisher?"
+        "eng": "Exactly! Though the loading order matters a lot—what if we load rapid fire first to chip away their armor, and save the heavy strike for the end as the finisher?",
+        "kor": "맞아! 다만 장전 순서를 잘 짜야겠어. 이번 턴엔 연사로 적의 껍질을 먼저 깎아 내고 강타를 뒤로 빼서 마무리에 쓰는 건 어때?"
       },
       "expression": "normal"
     },
@@ -615,7 +648,8 @@
       "text": {
         "zhs": "不可！穿甲破防之弹理应压在整枚炮弹的最前头撕开敌甲，再以双联重炮紧随其后贯入要害！",
         "jpn": "ならぬ！装甲を砕く徹甲弾こそ砲弾の先頭へ込めて敵陣を崩し、すかさず連装主砲を急所へ叩き込むべきだ！",
-        "eng": "Unacceptable! An armor-piercing round meant to shatter plating must be loaded at the very fore of the shell to break the foe, followed instantaneously by twin main guns driving into their vitals!"
+        "eng": "Unacceptable! An armor-piercing round meant to shatter plating must be loaded at the very fore of the shell to break the foe, followed instantaneously by twin main guns driving into their vitals!",
+        "kor": "아니 되오! 적의 방어를 뚫을 철갑탄을 맨 앞에 넣어 장갑을 찢어 놓고, 곧바로 2연장 중포로 급소를 꿰뚫어야 하오!"
       },
       "expression": "normal",
       "voice": "ch01_033.ogg",
@@ -632,7 +666,8 @@
       "text": {
         "zhs": "说这话时，她神色陡然锐利起来，纤细的手指干脆利落地一挥，硬是按自己的铁律重新排定了装填次序。",
         "jpn": "そう告げた瞬間、彼女の眼差しは一気に鋭利な刃へと変わり、華奢な指先を迷いなく一閃させて、己の鉄則通りに装填の順番をきっぱりと組み替えてしまった。",
-        "eng": "As she spoke, her expression sharpened instantly; with one crisp flick of her slender fingers, she rearranged the loading order entirely according to her own ironclad doctrine."
+        "eng": "As she spoke, her expression sharpened instantly; with one crisp flick of her slender fingers, she rearranged the loading order entirely according to her own ironclad doctrine.",
+        "kor": "그렇게 말하는 나가토의 눈매가 돌연 매서워졌다. 가느다란 손가락을 거침없이 휙 내저어, 기어이 스스로 정한 철칙에 따라 장전 순서를 새로 짰다."
       },
       "expression": "normal",
       "portrait": true
@@ -644,7 +679,8 @@
       "text": {
         "zhs": "重樱旗舰从不留后手。最锋利、最决绝的那一发，永远要装填在炮弹的最前段！指挥官，看着便是！",
         "jpn": "重桜の旗艦は後手など踏まぬ。最も鋭く、最も苛烈な一撃こそ、常に砲弾の最前へ装填するものよ！指揮官、しかと見ているがよい！",
-        "eng": "The Sakura Empire's flagship never yields the initiative! The sharpest, fiercest blow must always be loaded at the very tip of the shell! Watch closely, Commander!"
+        "eng": "The Sakura Empire's flagship never yields the initiative! The sharpest, fiercest blow must always be loaded at the very tip of the shell! Watch closely, Commander!",
+        "kor": "사쿠라 엠파이어의 기함은 결코 비장의 한 수를 아껴 두지 않소. 가장 날카롭게, 가장 단호하게 적을 꿰뚫을 일격은 언제나 포탄 맨 앞에 장전하는 법! 지휘관, 잘 지켜보시오!"
       },
       "expression": "normal",
       "voice": "ch01_035.ogg",
@@ -661,7 +697,8 @@
       "text": {
         "zhs": "炮闩发出清脆厚重的「咔哒」合拢声。几张樱色卡牌化作流光钻入炮弹壳内，随即滑入抽牌堆深处。",
         "jpn": "鎖栓が小気味よくも重厚な「カチャリ」という音を立てて閉じた。数枚の桜色の札が光の筋となって砲弾殻の内部へと吸い込まれ、そのまま山札の奥深くへと滑り込んでゆく。",
-        "eng": "The breechblock snapped shut with a crisp, weighty clack. Several sakura-hued cards dissolved into streams of light, spiraling inside the shell casing before slipping deep into the draw pile."
+        "eng": "The breechblock snapped shut with a crisp, weighty clack. Several sakura-hued cards dissolved into streams of light, spiraling inside the shell casing before slipping deep into the draw pile.",
+        "kor": "철컥. 맑고도 묵직한 소리와 함께 포미의 폐쇄기가 닫혔다. 벚꽃빛 카드 몇 장이 빛줄기로 변해 포탄 안으로 스며들더니, 그대로 뽑을 카드 더미 깊숙이 미끄러져 들어갔다."
       },
       "expression": "normal",
       "portrait": true
@@ -673,7 +710,8 @@
       "text": {
         "zhs": "下一回合伊始，敌人刚刚举起武器，那枚沉甸甸的「炮弹」牌便已赫然跃入长门指尖！",
         "jpn": "次のターンが始まった瞬間、敵が武器を振り上げるよりも早く、あのずっしりと重い「砲弾」の札が堂々と長門の指先へ躍り出た！",
-        "eng": "At the dawn of the very next turn, before the foes could even raise their weapons, that weighty 'Shell' card leaped right into Nagato's fingertips!"
+        "eng": "At the dawn of the very next turn, before the foes could even raise their weapons, that weighty 'Shell' card leaped right into Nagato's fingertips!",
+        "kor": "다음 턴이 시작되고 적이 막 무기를 들어 올리는 순간, 어느새 그 묵직한 「포탄」 카드가 나가토의 손끝으로 튀어 올랐다!"
       },
       "expression": "normal",
       "portrait": true
@@ -685,7 +723,8 @@
       "text": {
         "zhs": "就是现在！先按你的顺序引爆炮弹，再借「大舰巨炮」的余威收尾！",
         "jpn": "今だ！お前の順番通りに砲弾を撃ち放って、そのまま「大艦巨砲」の余勢で決めろ！",
-        "eng": "Now! Detonate the shell in the exact order you set, then ride the momentum of 'Big Ships, Big Guns' to finish them!"
+        "eng": "Now! Detonate the shell in the exact order you set, then ride the momentum of 'Big Ships, Big Guns' to finish them!",
+        "kor": "지금이야! 네가 정한 순서대로 포탄을 터뜨리고 「거함거포」의 여세를 몰아 끝내 버려!"
       },
       "expression": "normal",
       "props": [
@@ -699,7 +738,8 @@
       "text": {
         "zhs": "——全炮门，放！重樱「BIG SEVEN」，在此显威！！",
         "jpn": "――全砲門、斉射っ！重桜の「ビッグセブン」、ここに見参っ！！",
-        "eng": "—All batteries, open fire! Behold the might of the Sakura Empire's 'BIG SEVEN'!!"
+        "eng": "—All batteries, open fire! Behold the might of the Sakura Empire's 'BIG SEVEN'!!",
+        "kor": "―전 포문, 발사! 사쿠라 엠파이어의 「BIG SEVEN」이여, 여기서 그 위용을 떨쳐라!!"
       },
       "expression": "normal",
       "effect": "sakura_salvo",
@@ -720,7 +760,8 @@
       "text": {
         "zhs": "震耳欲聋的炮鸣在石廊间轰然回荡！炽热的穿甲弹率先炸碎怪物浑身黑甲，紧接着双联炮火如骤雨倾泻，最后朱红鸟居虚影骤亮，漫天樱花化作凌厉弹幕横扫全廊！",
         "jpn": "耳をつんざく砲声が石廊いっぱいに轟き渡った！熾烈な徹甲弾が真っ先に怪物の漆黒の甲冑を粉砕し、続いて連装砲火が驟雨のように降り注ぎ、最後には朱塗りの鳥居の虚影が煌めいて、空を覆う桜吹雪が容赦ない弾幕となって回廊を掃討した！",
-        "eng": "Thunderous cannon fire roared through the stone corridor! First, the searing armor-piercing round blew apart the monsters' black plating; next, twin-mounted salvos rained down like a storm; finally, the vermilion torii phantom blazed bright, unleashing a sweeping barrage of razor-sharp cherry blossoms across the entire hall!"
+        "eng": "Thunderous cannon fire roared through the stone corridor! First, the searing armor-piercing round blew apart the monsters' black plating; next, twin-mounted salvos rained down like a storm; finally, the vermilion torii phantom blazed bright, unleashing a sweeping barrage of razor-sharp cherry blossoms across the entire hall!",
+        "kor": "귀청을 찢을 듯한 포성이 회랑을 뒤흔들었다! 달아오른 철갑탄이 먼저 괴물의 온몸을 뒤덮은 검은 갑옷을 산산이 부수고, 곧이어 2연장포가 소나기처럼 포화를 퍼부었다. 마지막으로 주홍빛 도리이의 환영이 번쩍이자 허공을 가득 메운 벚꽃이 매서운 탄막으로 변해 회랑 전체를 휩쓸었다!"
       },
       "expression": "normal",
       "portrait": true,
@@ -734,7 +775,8 @@
       "text": {
         "zhs": "烟尘散尽。两头狰狞的异形守卫在漫天零落的樱瓣里化作飞灰，石廊重新归于寂静。",
         "jpn": "硝煙と塵が晴れてゆく。二体の悍ましい異形の番兵は舞い散る桜の花びらの中で灰燼と化し、石廊には再び静寂が戻った。",
-        "eng": "The smoke and dust cleared. Amidst drifting cherry petals, the two hideous sentinels crumbled into ash, leaving the corridor silent once more."
+        "eng": "The smoke and dust cleared. Amidst drifting cherry petals, the two hideous sentinels crumbled into ash, leaving the corridor silent once more.",
+        "kor": "자욱하던 연기와 먼지가 걷혔다. 흉측한 몰골의 파수꾼 두 마리가 허공에 흩날리는 벚꽃잎 사이로 한 줌 재가 되어 흩어졌다. 회랑에는 다시 적막이 내려앉았다."
       },
       "expression": "normal",
       "portrait": true,
@@ -747,7 +789,8 @@
       "text": {
         "zhs": "长门缓缓放下抬起的手臂，炮口仍飘着一缕淡淡的硝烟。只是在确认危机解除的那一秒，我看见她悄悄吐出一口憋了许久的气，左手又极快地轻按了一下右侧的金色发饰。",
         "jpn": "長門は掲げていた腕をゆっくりと下ろし、砲口からはなお淡い硝煙がひと筋立ち昇っていた。ただ、危機が去ったと確かめたその一秒、彼女がずっと息を詰めていたように小さく息を吐き、左手でまたも素早く右の金色髪飾りをそっと押さえるのを私は見逃さなかった。",
-        "eng": "Nagato slowly lowered her arm, a wisp of pale gunsmoke still curling from her barrels. Yet in the exact second she confirmed the threat was gone, I caught her quietly letting out a breath she'd been holding—and her left hand darting up once more to lightly press the golden ornament at her right temple."
+        "eng": "Nagato slowly lowered her arm, a wisp of pale gunsmoke still curling from her barrels. Yet in the exact second she confirmed the threat was gone, I caught her quietly letting out a breath she'd been holding—and her left hand darting up once more to lightly press the golden ornament at her right temple.",
+        "kor": "나가토가 치켜들었던 팔을 천천히 내렸다. 포구에선 아직도 희미한 포연 한 줄기가 피어오르고 있었다. 나는 보았다. 이제 안전하다는 걸 확인한 그 순간, 나가토가 한참을 참았던 숨을 남몰래 내쉬며 왼손으로 오른쪽 금빛 머리 장식을 또 한 번 얼른 눌러 보는 것을."
       },
       "expression": "normal",
       "portrait": true
@@ -759,19 +802,22 @@
       "text": {
         "zhs": "硝烟慢慢散去，我走上前拍了拍肩上的石灰，笑着望向依然挺直脊背的小小旗舰。",
         "jpn": "硝煙がゆっくりと薄れる中、私は歩み寄って肩についた漆喰の粉を払い、なお背筋をぴんと伸ばし続ける小さな旗艦へ微笑みかけた。",
-        "eng": "As the gunsmoke slowly thinned, I stepped forward, brushed the stone dust off my shoulder, and smiled down at the petite flagship still keeping her spine ramrod straight."
+        "eng": "As the gunsmoke slowly thinned, I stepped forward, brushed the stone dust off my shoulder, and smiled down at the petite flagship still keeping her spine ramrod straight.",
+        "kor": "포연이 서서히 걷히는 가운데 나는 어깨에 묻은 돌가루를 툭툭 털며 다가갔다. 여전히 허리를 꼿꼿이 세운 자그마한 기함을 보며 절로 웃음이 났다."
       },
       "expression": "normal",
       "choices": [
         {
           "zhs": "「不愧是重樱的 BIG SEVEN，刚才那套装填顺序漂亮得没话说。」",
           "jpn": "「さすが重桜の BIG SEVEN だ。さっきの装填順、文句なしの美しさだったよ。」",
-          "eng": "\"Befitting a BIG SEVEN of the Sakura Empire. That loading order was flawless.\""
+          "eng": "\"Befitting a BIG SEVEN of the Sakura Empire. That loading order was flawless.\"",
+          "kor": "「역시 사쿠라 엠파이어의 BIG SEVEN이야. 아까 그 장전 순서는 정말 나무랄 데가 없었어.」"
         },
         {
           "zhs": "「打得很帅，不过刚才你按发饰那一下——其实一开始还是有点紧张吧？」",
           "jpn": "「見事な戦いぶりだったな。ただ、さっき髪飾りを押さえたの――最初はやっぱり少し緊張してたんじゃないか？」",
-          "eng": "\"That was an impressive fight. Though catching you touch your hairpin just now... were you actually a little nervous at first?\""
+          "eng": "\"That was an impressive fight. Though catching you touch your hairpin just now... were you actually a little nervous at first?\"",
+          "kor": "「멋지게 싸우던데. 그런데 아까 머리 장식을 만지던 걸 보니―사실 처음엔 좀 긴장했지?」"
         }
       ]
     },
@@ -782,7 +828,8 @@
       "text": {
         "zhs": "哼、哼哼……那、那自然是理所当然的！若是回应夸奖便飘飘然，岂不有失旗舰威仪？……至于紧张什么的，胡言乱语！吾只是确认发冠没有被狂风吹歪罢了！",
         "jpn": "ふ、ふふん……そ、それは当然のことよ！褒められた程度で浮かれていては、旗艦の威厳に関わるではないか！……緊張など、戯言を！余はただ、髪飾りが風で乱れておらぬか確かめただけだっ！",
-        "eng": "H-hmph...! Th-that goes without saying! It would ill befit a flagship's dignity to grow giddy over mere praise! ...Nervous? Absurd nonsense! I was merely verifying the gale had not knocked my hair ornament askew!"
+        "eng": "H-hmph...! Th-that goes without saying! It would ill befit a flagship's dignity to grow giddy over mere praise! ...Nervous? Absurd nonsense! I was merely verifying the gale had not knocked my hair ornament askew!",
+        "kor": "흐, 흐흥…… 그, 그쯤이야 당연한 일 아니겠소! 칭찬 좀 들었다고 들뜨면 기함의 위신이 뭐가 되겠소? ……그나저나 긴장이라니, 당치도 않은 소리! 짐은 그저 거센 바람에 관이 비뚤어지지 않았나 살폈을 뿐이오!"
       },
       "expression": "shy",
       "voice": "ch01_044.ogg",
@@ -799,7 +846,8 @@
       "text": {
         "zhs": "她嘴上严词否认，两只黑色狐耳却诚实地微微发烫、往两侧斜了斜，连尾尖都在裙摆后头不自然地轻晃了两下。",
         "jpn": "口ではきっぱりと否定しながらも、一対の黒き狐耳は正直にじんわりと熱を帯びて左右へ傾き、尻尾の先までが裾の後ろでぎこちなく二度ほど揺れた。",
-        "eng": "Her words denied it flatly, yet her pair of black fox ears flushed warmly and tilted outward in betrayal, while even the tip of her tail twitched stiffly twice behind her skirt."
+        "eng": "Her words denied it flatly, yet her pair of black fox ears flushed warmly and tilted outward in betrayal, while even the tip of her tail twitched stiffly twice behind her skirt.",
+        "kor": "나가토는 말로는 단호히 부인했지만 검은 여우 귀 한 쌍은 솔직했다. 발그레 달아오른 귀가 양옆으로 살짝 기울고 치맛자락 뒤의 꼬리 끝마저 어색하게 두어 번 살랑였다."
       },
       "expression": "normal",
       "portrait": true
@@ -811,7 +859,8 @@
       "text": {
         "zhs": "好好好，是发冠的事。看来以后只要看到你按右鬓的金簪，我就知道你是在强撑着端架子了。",
         "jpn": "はいはい、髪飾りのことだったな。これからは右の鬢の金簪を押さえるたび、無理して貫禄を保ってる合図だって覚えておくよ。",
-        "eng": "Right, right, just the ornament. From now on, whenever I see you press that golden hairpin at your right temple, I'll know you're putting on a brave front."
+        "eng": "Right, right, just the ornament. From now on, whenever I see you press that golden hairpin at your right temple, I'll know you're putting on a brave front.",
+        "kor": "그래, 그래. 관 때문이었구나. 이제부터 오른쪽 귀밑의 금비녀를 만지는 걸 보면 알겠네. 네가 애써 위엄을 지키는 중이라는 걸."
       },
       "expression": "normal"
     },
@@ -822,7 +871,8 @@
       "text": {
         "zhs": "无、无礼之徒！不许把这种奇怪的臆测记在心里！",
         "jpn": "ぶ、無礼者めっ！そのような勝手な決めつけを胸に刻むでないっ！",
-        "eng": "I-impudent fool! Do not go etching such baseless presumptions into your memory!"
+        "eng": "I-impudent fool! Do not go etching such baseless presumptions into your memory!",
+        "kor": "무, 무엄한 자 같으니! 그런 해괴한 억측 따위는 당장 머릿속에서 지워 버리시오!"
       },
       "expression": "surprised",
       "voice": "ch01_047.ogg",
@@ -839,7 +889,8 @@
       "text": {
         "zhs": "可看着她气鼓鼓却又迅速恢复神采的模样，刚坠入异界时那股令人窒息的冰冷压迫感，反倒在这几句斗嘴里散去了大半。",
         "jpn": "けれど頬を膨らませつつもたちまち生気を取り戻した彼女を見ていると、異界へ落ちたばかりの頃に胸を締めつけていた凍てつく圧迫感も、この軽口の中で半分以上霧散していた。",
-        "eng": "Still, watching her puff out her cheeks only to recover her vigor right away melted away most of the suffocating chill that had gripped us upon falling into this strange world."
+        "eng": "Still, watching her puff out her cheeks only to recover her vigor right away melted away most of the suffocating chill that had gripped us upon falling into this strange world.",
+        "kor": "볼을 부풀리고 토라졌다가도 금세 생기를 되찾는 나가토를 보니, 낯선 세계에 떨어진 순간 숨통을 조이던 차디찬 압박감이 잠깐 티격태격하는 사이에 절반 넘게 가셔 있었다."
       },
       "expression": "normal",
       "portrait": true
@@ -851,7 +902,8 @@
       "text": {
         "zhs": "穿过石廊，前方出现一处稍微开阔的圆形石台。台心残留着一盏幽蓝的冷火，旁边的石柱上钉着一卷泛黄的羊皮地图。",
         "jpn": "石廊を通り抜けると、その先はやや開けた円形の石台になっていた。台座の中央には青白い冷火がひとつ灯り、傍らの石柱には黄ばんだ羊皮紙の地図が打ちつけられていた。",
-        "eng": "Beyond the corridor lay a slightly wider circular stone dais. A single pale-blue cold flame lingered at its center, and pinned to a nearby stone pillar was a yellowed parchment map."
+        "eng": "Beyond the corridor lay a slightly wider circular stone dais. A single pale-blue cold flame lingered at its center, and pinned to a nearby stone pillar was a yellowed parchment map.",
+        "kor": "회랑을 빠져나오자 앞이 조금 트이면서 둥근 석대가 나타났다. 한복판에는 푸르스름하고 서늘한 불꽃 한 점이 남아 있었고, 옆의 돌기둥에는 누렇게 바랜 양피지 지도 한 장이 못에 걸려 있었다."
       },
       "expression": "normal",
       "portrait": true
@@ -863,7 +915,8 @@
       "text": {
         "zhs": "我走上前取下羊皮纸摊开。上面密密麻麻绘着蜿蜒向上的阶梯与房间标记——营火、怪群、未知的问号、商铺，以及最顶端一颗漆黑如心脏般的印记。",
         "jpn": "私は歩み寄って羊皮紙を外し、広げてみた。そこには上へと連なる螺旋の階段と無数の部屋の印――焚き火、魔物の群れ、未知の疑問符、商店、そして最頂部に漆黒の心臓を象った印がびっしりと描かれていた。",
-        "eng": "I stepped up, pulled down the parchment, and unrolled it. Crowded across the sheet were winding stairs ascending upward and markings for countless chambers—campfires, monster packs, mysterious question marks, a merchant's stall, and at the very summit, an emblem shaped like a pitch-black heart."
+        "eng": "I stepped up, pulled down the parchment, and unrolled it. Crowded across the sheet were winding stairs ascending upward and markings for countless chambers—campfires, monster packs, mysterious question marks, a merchant's stall, and at the very summit, an emblem shaped like a pitch-black heart.",
+        "kor": "다가가 양피지를 내려 펼쳤다. 굽이굽이 위로 이어지는 계단과 방을 나타내는 표식들이 빼곡히 그려져 있었다. 모닥불과 괴물 무리, 정체를 알 수 없는 물음표, 상점, 그리고 맨 꼭대기에는 심장을 닮은 새까만 표식 하나."
       },
       "expression": "normal",
       "portrait": true
@@ -875,7 +928,8 @@
       "text": {
         "zhs": "是一座高塔的路线图。从刚才坠落的位置来看，我们正处在最底层，而且四周没有任何向下的出口。",
         "jpn": "高い塔の道順だな。さっき落ちた場所からすると、私たちは今いちばん下の階にいて、下へ向かう出口はどこにもないみたいだ。",
-        "eng": "It's a route map of a colossal tower. Judging by where we landed, we're at the very bottom floor—and there doesn't seem to be any exit leading downward."
+        "eng": "It's a route map of a colossal tower. Judging by where we landed, we're at the very bottom floor—and there doesn't seem to be any exit leading downward.",
+        "kor": "높은 탑의 길을 그린 지도야. 우리가 떨어진 위치를 보니 여기가 맨 아래층인 것 같아. 주위엔 밑으로 내려가는 출구도 전혀 없어."
       },
       "expression": "normal"
     },
@@ -886,7 +940,8 @@
       "text": {
         "zhs": "也就是说，想要查明空间畸变的源头、找到返回重樱港区的航路，便只有一路向上打穿这座无海之塔了。",
         "jpn": "つまり、空間異変の元凶を突き止め、重桜の母港へ帰る航路を見出すには、この海なき塔をひたすら上へ切り拓くほかないということか。",
-        "eng": "In other words, to uncover the cause of this spatial anomaly and chart a course home to the Sakura Empire port, we have no choice but to carve our way straight up this sea-less spire."
+        "eng": "In other words, to uncover the cause of this spatial anomaly and chart a course home to the Sakura Empire port, we have no choice but to carve our way straight up this sea-less spire.",
+        "kor": "그렇다면 공간이 뒤틀린 근원을 알아내고 사쿠라 엠파이어 모항으로 돌아갈 뱃길을 찾으려면, 이 바다 없는 탑을 싸워 가며 끝까지 오를 수밖에 없겠구려."
       },
       "expression": "normal",
       "voice": "ch01_052.ogg",
@@ -903,7 +958,8 @@
       "text": {
         "zhs": "她凑到地图边上仔细端详。因为身高比我矮上不少，她不得不微微踮起脚尖，一缕黑亮的长发顺着肩头滑落下来，带着港区樱林里特有的淡雅熏香。",
         "jpn": "彼女も地図の脇に顔を寄せてじっくりと見入った。私より随分と小柄なため、わずかに爪先立ちにならねばならず、艶やかな黒髪が一房肩口から滑り落ちて、重桜の桜林特有の清らかな残り香がふわりと漂った。",
-        "eng": "She leaned in beside the map to study it closely. Being quite a bit shorter than me, she had to rise slightly onto her tiptoes; a lock of lustrous black hair slipped down over her shoulder, carrying the faint, delicate fragrance of the port's sakura groves."
+        "eng": "She leaned in beside the map to study it closely. Being quite a bit shorter than me, she had to rise slightly onto her tiptoes; a lock of lustrous black hair slipped down over her shoulder, carrying the faint, delicate fragrance of the port's sakura groves.",
+        "kor": "나가토가 지도 가까이 다가와 찬찬히 들여다보았다. 나보다 키가 한참 작은 탓에 까치발을 살짝 들어야 했다. 어깨를 타고 윤기 흐르는 긴 흑발 한 가닥이 흘러내렸다. 모항의 벚나무 숲에서만 맡을 수 있는 은은한 향내가 났다."
       },
       "expression": "normal",
       "portrait": true
@@ -915,7 +971,8 @@
       "text": {
         "zhs": "我蹲低一点给你看吧，踮着脚累。",
         "jpn": "少し屈んで見せてやろうか。爪先立ちは疲れるだろう。",
-        "eng": "Let me crouch down a little for you. Standing on tiptoe like that must be tiring."
+        "eng": "Let me crouch down a little for you. Standing on tiptoe like that must be tiring.",
+        "kor": "내가 좀 더 낮춰 앉을게. 까치발 들고 있으면 힘들잖아."
       },
       "expression": "normal"
     },
@@ -926,7 +983,8 @@
       "text": {
         "zhs": "唔——！谁、谁说吾需要迁就高度了！……咳，既然指挥官执意要单膝凑近，吾便勉为其难领汝这份情。",
         "jpn": "むぅっ――！だ、誰が高さを合わせよと申した！……こほん。指揮官がそこまで言うのなら、ありがたく好意を受け取ってやろう。",
-        "eng": "Mmph—! Wh-who asked you to stoop to my height?! ...Ahem. Very well, if you insist upon kneeling closer, Commander, I shall graciously accept your consideration."
+        "eng": "Mmph—! Wh-who asked you to stoop to my height?! ...Ahem. Very well, if you insist upon kneeling closer, Commander, I shall graciously accept your consideration.",
+        "kor": "으읏―! 누, 누가 짐의 키에 맞춰 달라 하였소! ……흠, 지휘관이 정 한쪽 무릎을 꿇고 가까이 오겠다니, 그 성의를 보아 못 이기는 척 받아 주겠소."
       },
       "expression": "shy",
       "voice": "ch01_055.ogg",
@@ -943,7 +1001,8 @@
       "text": {
         "zhs": "我忍住笑意将地图微微放低。石台上的冷火映在她清澈的金色瞳孔里，也映出了她眼底那一闪而逝的沉重。",
         "jpn": "私は笑いを噛み殺して地図を少し低く構えた。石台の冷火が彼女の澄んだ金色の瞳に映り込み、その瞳の奥に一瞬だけ過った重苦しい影をも映し出していた。",
-        "eng": "Suppressing a smile, I lowered the map slightly. The cold flame on the dais reflected in her clear golden eyes—catching, for a fleeting moment, a solemn heaviness beneath them."
+        "eng": "Suppressing a smile, I lowered the map slightly. The cold flame on the dais reflected in her clear golden eyes—catching, for a fleeting moment, a solemn heaviness beneath them.",
+        "kor": "나는 웃음을 꾹 참고 지도를 조금 내렸다. 석대 위의 서늘한 불꽃이 맑은 금빛 눈동자에 비쳤다. 그 눈 깊은 곳에 스쳤다 사라지는 짙은 그늘도 함께 비추었다."
       },
       "expression": "normal",
       "portrait": true
@@ -955,7 +1014,8 @@
       "text": {
         "zhs": "我忽然注意到，在地图边缘一处被墨水刻意涂抹过的岔路旁，用尖锐如爪痕的字体刻着一行极小的古语——似乎在警告攀登者切勿在疲惫时回应暗影里的交易。",
         "jpn": "ふと、地図の端でインクに塗り潰された脇道の傍らに、爪痕のように鋭利な筆致で極小の古語が刻まれているのに気づいた――疲弊した折に闇の取引へ応じるな、と登攀者に警告しているようだった。",
-        "eng": "Then I noticed something along the map's margin: beside a branching path deliberately blotted out with ink, a tiny line of archaic script was etched in strokes sharp as claw marks—warning climbers never to answer bargains whispered from the shadows when weary."
+        "eng": "Then I noticed something along the map's margin: beside a branching path deliberately blotted out with ink, a tiny line of archaic script was etched in strokes sharp as claw marks—warning climbers never to answer bargains whispered from the shadows when weary.",
+        "kor": "문득 지도 가장자리에서 일부러 잉크를 덧칠해 지운 갈림길 하나가 눈에 띄었다. 그 옆에 할퀸 자국처럼 날카로운 고대 문자가 아주 조그맣게 한 줄 새겨져 있었다. 탑을 오르는 자들에게, 지쳤을 때는 어둠 속에서 건네는 거래에 절대 응하지 말라는 경고 같았다."
       },
       "expression": "normal",
       "portrait": true
@@ -967,7 +1027,8 @@
       "text": {
         "zhs": "这里写着什么……“勿听恶魔之低语，勿签无底之契”？看来塔里除了怪物，还有会做交易的麻烦家伙。",
         "jpn": "ここに何か書いてあるな……『悪魔の囁きに耳を貸すな、底なしの契りを結ぶな』か？この塔には魔物だけじゃなく、取引を持ちかけてくる厄介な連中もいるらしい。",
-        "eng": "There's something written here... 'Heed not the whispers of fiends, nor sign a bottomless pact'? Looks like this spire holds more than monsters—there are troublesome characters willing to make deals, too."
+        "eng": "There's something written here... 'Heed not the whispers of fiends, nor sign a bottomless pact'? Looks like this spire holds more than monsters—there are troublesome characters willing to make deals, too.",
+        "kor": "여기 뭐라고 적힌 거지…… “악마의 속삭임에 귀 기울이지 말라. 끝 모를 계약에 서명하지 말라”? 탑 안엔 괴물 말고도 거래를 걸어오는 골치 아픈 녀석이 있나 봐."
       },
       "expression": "normal"
     },
@@ -978,7 +1039,8 @@
       "text": {
         "zhs": "妖魔鬼怪的蛊惑伎俩罢了。吾乃重樱神子，奉神木之庇佑，岂会为区区邪祟之言所动。",
         "jpn": "妖や魔の甘言など取るに足らぬ。余は重桜の神子、神木の加護を背負う身。邪な囁きごときに揺らぐはずがなかろう。",
-        "eng": "The honeyed snares of fiends and phantoms are beneath notice. I am the miko of the Sakura Empire, bearer of the Sacred Sakura's blessing. No wicked whisper could ever sway me."
+        "eng": "The honeyed snares of fiends and phantoms are beneath notice. I am the miko of the Sakura Empire, bearer of the Sacred Sakura's blessing. No wicked whisper could ever sway me.",
+        "kor": "요사한 것들이 사람을 홀리는 잔재주에 불과하오. 짐은 사쿠라 엠파이어의 신의 아이로서 신목의 가호를 받는 몸이오. 하찮은 사귀의 말 몇 마디에 어찌 마음이 흔들리겠소."
       },
       "expression": "normal",
       "voice": "ch01_059.ogg",
@@ -995,7 +1057,8 @@
       "text": {
         "zhs": "她说得斩钉截铁，语气里透着重樱旗舰与生俱来的骄傲。可不知为何，当她望向那条蜿蜒得仿佛没有尽头的黑暗阶梯时，垂在身侧的手指却悄悄收紧了。",
         "jpn": "その口調は断固としていて、重桜の旗艦が生まれながらに持つ誇りに満ちていた。だがなぜか、どこまでも続くかのように曲がりくねる闇の階段を見つめるうち、体の横に垂らした指先がそっと握り締められた。",
-        "eng": "Her declaration rang resolute, steeped in the innate pride of the Sakura Empire's flagship. Yet for some reason, as she stared into the endlessly winding staircase of darkness, the fingers hanging at her side quietly curled into a fist."
+        "eng": "Her declaration rang resolute, steeped in the innate pride of the Sakura Empire's flagship. Yet for some reason, as she stared into the endlessly winding staircase of darkness, the fingers hanging at her side quietly curled into a fist.",
+        "kor": "딱 잘라 말하는 목소리에 사쿠라 엠파이어 기함으로서 타고난 긍지가 배어 있었다. 그런데 어찌 된 일인지, 끝도 없이 굽이치는 어둠 속 계단을 바라보는 사이 나가토는 슬그머니 주먹을 쥐었다."
       },
       "expression": "normal",
       "portrait": true
@@ -1007,7 +1070,8 @@
       "text": {
         "zhs": "离开大海、离开重樱神木、离开陆奥与江风，也离开了整支联合舰队。在这座未知而森严的高塔里，她第一次只剩下自己——和身旁毫无战舰装甲护身的指挥官。",
         "jpn": "海を離れ、重桜の神木を離れ、陸奥や江風、そして連合艦隊のすべてから切り離された。この未知で厳粛な高塔の中、彼女は生まれて初めてただ一人――戦艦の装甲も持たぬ指揮官だけを傍らに置いて立っていた。",
-        "eng": "Severed from the sea, from the Sacred Sakura, from Mutsu and Kawakaze, and from the entire Combined Fleet. Inside this grim, uncharted spire, she stood alone for the very first time—with only a Commander devoid of battleship armor at her side."
+        "eng": "Severed from the sea, from the Sacred Sakura, from Mutsu and Kawakaze, and from the entire Combined Fleet. Inside this grim, uncharted spire, she stood alone for the very first time—with only a Commander devoid of battleship armor at her side.",
+        "kor": "바다와도, 사쿠라 엠파이어의 신목과도, 무츠와 카와카제와도 멀어졌다. 연합함대 전체와도 떨어졌다. 낯설고 삼엄한 이 탑에서 나가토는 처음으로 혼자 남았다. 곁에는 몸을 지킬 전함 장갑 한 겹 없는 지휘관만이 있었다."
       },
       "expression": "normal",
       "portrait": true
@@ -1019,7 +1083,8 @@
       "text": {
         "zhs": "指挥官……方才那一战，敌人虽然不堪一击，可这座塔越往上，怪物只会越强吧。",
         "jpn": "指揮官……先ほどの敵こそ脆かったが、この塔は上へ行くほど、魔物も強くなるのだろうな。",
-        "eng": "Commander... Though those earlier foes were brittle enough, the higher we climb this spire, the stronger its monsters will surely grow."
+        "eng": "Commander... Though those earlier foes were brittle enough, the higher we climb this spire, the stronger its monsters will surely grow.",
+        "kor": "지휘관…… 방금 맞선 적들은 일격조차 견디지 못했으나, 이 탑을 오를수록 괴물들은 더 강해지지 않겠소?"
       },
       "expression": "worried",
       "voice": "ch01_062.ogg",
@@ -1036,7 +1101,8 @@
       "text": {
         "zhs": "大概会。而且这里的规则和平时的海战不同，我们得一步步积攒牌组和遗物，不能急。",
         "jpn": "おそらくはな。それにここの戦いは普段の海戦とは仕組みが違う。焦らず一歩ずつ、札と遺物を蓄えていかなければ。",
-        "eng": "Most likely. And the rules here aren't like our usual naval battles—we'll have to build up our deck and relics step by step without rushing."
+        "eng": "Most likely. And the rules here aren't like our usual naval battles—we'll have to build up our deck and relics step by step without rushing.",
+        "kor": "아마 그럴 거야. 게다가 여기 규칙은 우리가 늘 하던 해전과 달라. 차근차근 덱을 갖춰 가며 유물도 모아야 해. 서두르면 안 돼."
       },
       "expression": "normal"
     },
@@ -1047,7 +1113,8 @@
       "text": {
         "zhs": "……汝没有舰装，亦没有战舰的钢铁护甲。在这座高塔里，汝是血肉之躯，一旦受伤便极度凶险。",
         "jpn": "……お主には艤装も、戦艦の鋼鉄もない。この塔では生身の身――ひとたび傷つけば、命に関わろう。",
-        "eng": "...You possess neither rigging nor the steel hull of a warship. Within this spire, you are mere flesh and blood—a single grave wound could cost your life."
+        "eng": "...You possess neither rigging nor the steel hull of a warship. Within this spire, you are mere flesh and blood—a single grave wound could cost your life.",
+        "kor": "……그대에게는 의장도, 전함의 강철 장갑도 없소. 이 탑에서 그대는 맨몸으로 싸워야 하니, 한 번이라도 다쳤다간 목숨이 위태롭소."
       },
       "expression": "normal",
       "voice": "ch01_064.ogg",
@@ -1064,7 +1131,8 @@
       "text": {
         "zhs": "她转过身，金色眼眸异常认真地直视着我。那双平日里总带着几分故作老成威严的眼底，此刻却亮得近乎倔强。",
         "jpn": "彼女は振り返り、金色の瞳で異常なほど真っ直ぐに私を見据えた。普段は少し背伸びをして威厳を繕っているその瞳の奥が、今は頑ななほどに澄んで輝いていた。",
-        "eng": "She turned to face me, locking her golden eyes onto mine with startling earnestness. Those eyes, so often narrowed in practiced, solemn dignity, now shone with an almost stubborn clarity."
+        "eng": "She turned to face me, locking her golden eyes onto mine with startling earnestness. Those eyes, so often narrowed in practiced, solemn dignity, now shone with an almost stubborn clarity.",
+        "kor": "나가토가 돌아섰다. 어느 때보다 진지한 금빛 눈이 나를 똑바로 바라보았다. 평소엔 짐짓 어른스럽게 위엄을 내세우던 두 눈이 지금은 고집스러우리만큼 밝게 빛났다."
       },
       "expression": "normal",
       "portrait": true
@@ -1076,7 +1144,8 @@
       "text": {
         "zhs": "所以听好了，指挥官。从踏上第一级台阶起，无论前方有什么样的怪物与灾厄，都由吾一人挡在最前头。",
         "jpn": "ゆえによく聞け、指揮官。最初の一歩を踏み出したその時から、前方にいかなる魔物や災厄が立ち塞がろうと、すべて余が一人で最前に立って退けてみせる。",
-        "eng": "Therefore listen well, Commander. From the moment we set foot upon the first step, whatever monsters or calamities bar our path ahead, I alone shall stand at the vanguard and strike them all down."
+        "eng": "Therefore listen well, Commander. From the moment we set foot upon the first step, whatever monsters or calamities bar our path ahead, I alone shall stand at the vanguard and strike them all down.",
+        "kor": "그러니 잘 들으시오, 지휘관. 첫 계단에 발을 올리는 순간부터, 앞길에 어떤 괴물이 나타나고 어떤 재앙이 닥치든 맨 앞에 서서 막아 내는 건 오로지 짐의 몫이오."
       },
       "expression": "normal",
       "voice": "ch01_066.ogg",
@@ -1093,7 +1162,8 @@
       "text": {
         "zhs": "吾决不容许汝在这座鬼地方受哪怕半分擦伤——吾乃长门，定会亲手把汝平安带回重樱的海边！",
         "jpn": "このような場所で、お主に掠り傷一つ負わせるわけにはいかぬ――余は長門。必ずやこの手で、お主を重桜の海へ連れ帰ってみせよう！",
-        "eng": "I will not suffer you to take even a single scratch in a wretched place like this—I am Nagato, and by my own hand, I swear to bring you safely back to the seas of the Sakura Empire!"
+        "eng": "I will not suffer you to take even a single scratch in a wretched place like this—I am Nagato, and by my own hand, I swear to bring you safely back to the seas of the Sakura Empire!",
+        "kor": "이 끔찍한 곳에서 그대 몸에 생채기 하나 나는 것조차 용납하지 않겠소―이 나가토가 기필코 그대를 무사히 사쿠라 엠파이어의 바닷가로 데려가겠소!"
       },
       "expression": "normal",
       "voice": "ch01_067.ogg",
@@ -1110,19 +1180,22 @@
       "text": {
         "zhs": "看着眼前明明自己也第一次踏入异界、却硬要把整座高塔扛在纤细双肩上的少女，我向前迈了半步。",
         "jpn": "自身にとっても初めての異界であるはずなのに、その華奢な両肩だけでこの高塔のすべてを背負い込もうとする少女を見つめ、私は半歩前へと踏み出した。",
-        "eng": "Looking at the girl who was stepping into an unknown world for the very first time herself, yet insisting on shouldering the entire spire on her slender frame alone, I took half a step forward."
+        "eng": "Looking at the girl who was stepping into an unknown world for the very first time herself, yet insisting on shouldering the entire spire on her slender frame alone, I took half a step forward.",
+        "kor": "낯선 세계에 발을 들여 본 건 자신도 처음이면서, 저 가느다란 두 어깨에 기어이 탑 전체를 짊어지려는 소녀를 바라보며 나는 반 걸음 앞으로 나섰다."
       },
       "expression": "normal",
       "choices": [
         {
           "zhs": "「好，那前线就交给旗舰大人了。不过战术和你的后背，归我来守。」",
           "jpn": "「わかった、前線は旗艦殿に任せるよ。ただし戦術と、お前の背中は私が守る。」",
-          "eng": "\"Alright, then the vanguard is yours, Lady Flagship. But the tactics—and your back—are mine to guard.\""
+          "eng": "\"Alright, then the vanguard is yours, Lady Flagship. But the tactics—and your back—are mine to guard.\"",
+          "kor": "「좋아, 그럼 최전선은 기함님께 맡길게. 대신 작전을 짜고 네 뒤를 지키는 건 내 몫이야.」"
         },
         {
           "zhs": "「别总是说『你一个人』啊，长门。我们是一起掉进来的，也要一起打出去。」",
           "jpn": "「そうやってすぐ『余が一人で』って言うなよ、長門。一緒に落ちてきたんだ、一緒にここを切り抜けよう。」",
-          "eng": "\"Don't always shoulder everything 'alone,' Nagato. We fell in here together, and we'll fight our way out together.\""
+          "eng": "\"Don't always shoulder everything 'alone,' Nagato. We fell in here together, and we'll fight our way out together.\"",
+          "kor": "「자꾸 『혼자서』라고 하지 마, 나가토. 함께 떨어졌으니 함께 싸워서 나가야지.」"
         }
       ]
     },
@@ -1133,7 +1206,8 @@
       "text": {
         "zhs": "听到我的回答，长门明显怔了一下。她嘴唇微张，似乎想再摆出旗舰不容置疑的架子反驳两句，可对上我平静的眼神，那句硬邦邦的训斥终究还是咽了回去。",
         "jpn": "私の答えを聞いた長門は、明らかに一瞬息を呑んだ。唇をわずかに開き、再び旗艦としての有無を言わさぬ体面で言い返そうとしたものの、私の穏やかな視線とぶつかると、その堅苦しい叱責もついに喉の奥へと飲み込まれた。",
-        "eng": "Hearing my reply, Nagato visibly froze. Her lips parted slightly, as though about to summon her unquestionable flagship authority to retort—yet meeting my steady gaze, she swallowed those stiff words back down."
+        "eng": "Hearing my reply, Nagato visibly froze. Her lips parted slightly, as though about to summon her unquestionable flagship authority to retort—yet meeting my steady gaze, she swallowed those stiff words back down.",
+        "kor": "내 대답에 나가토는 눈에 띄게 흠칫했다. 살짝 입을 여는 걸 보니 이견을 허락하지 않는 기함의 위엄을 앞세워 한두 마디 반박할 참인 듯했다. 하지만 내 차분한 눈과 마주치자 끝내 그 딱딱한 꾸지람을 삼켰다."
       },
       "expression": "normal",
       "portrait": true
@@ -1145,7 +1219,8 @@
       "text": {
         "zhs": "……哼。总是这般不听劝谏的指挥官。也罢……既然汝坚持要与吾并肩，那便把后背交予汝看顾吧。",
         "jpn": "……ふっ。まったく、いつも余の言葉に素直に従わぬ指揮官だな。よかろう……そこまで並び立つと言うなら、余の背はお主に預けてやろう。",
-        "eng": "...Hmph. Truly, you are forever a Commander who refuses to heed my commands obediently. Very well... if you insist on standing beside me, then I shall entrust my back to your keeping."
+        "eng": "...Hmph. Truly, you are forever a Commander who refuses to heed my commands obediently. Very well... if you insist on standing beside me, then I shall entrust my back to your keeping.",
+        "kor": "……흥. 지휘관은 늘 이리도 충고를 듣지 않는구려. 좋소…… 그대가 굳이 짐과 어깨를 나란히 하겠다니, 등 뒤는 그대에게 맡기겠소."
       },
       "expression": "shy",
       "voice": "ch01_070.ogg",
@@ -1162,7 +1237,8 @@
       "text": {
         "zhs": "她的声音低了几分，却多了一丝真切的温度。一直紧绷着的狐耳也稍稍放松，轻轻抖落了上面沾着的一星石尘。",
         "jpn": "彼女の声はわずかに低くなり、それでいて確かな温もりが宿っていた。ずっと張り詰めていた狐耳もほんの少し解け、耳先に付着していたひと粒の石塵をそっと払い落とした。",
-        "eng": "Her voice dropped a touch, carrying a quiet, genuine warmth. Her taut fox ears relaxed ever so slightly, gently shaking off a stray speck of stone dust."
+        "eng": "Her voice dropped a touch, carrying a quiet, genuine warmth. Her taut fox ears relaxed ever so slightly, gently shaking off a stray speck of stone dust.",
+        "kor": "목소리가 한결 낮아진 대신 진심 어린 온기가 살짝 묻어났다. 잔뜩 긴장해 있던 여우 귀도 조금 풀어져, 귀에 내려앉은 돌가루 한 점을 가볍게 털어 냈다."
       },
       "expression": "normal",
       "portrait": true
@@ -1174,7 +1250,8 @@
       "text": {
         "zhs": "对了，刚才还没来得及问——进塔前你问我怀里护着什么东西。等咱们顺利走出这座塔、回到樱林里，我再亲手交给你。",
         "jpn": "そうだ、さっき聞きそびれていたな――塔に落ちる前、私が懐に何を守っていたのかって話。無事にこの塔を出て桜林へ帰ったら、改めて直接お前に渡すよ。",
-        "eng": "Oh, right—before I forget. Earlier you asked what I was guarding inside my coat. Once we make it out of this tower and back to the cherry blossoms, I'll put it right in your hands."
+        "eng": "Oh, right—before I forget. Earlier you asked what I was guarding inside my coat. Once we make it out of this tower and back to the cherry blossoms, I'll put it right in your hands.",
+        "kor": "참, 아까는 미처 얘기 못 했는데…… 탑에 들어오기 전에 내가 품에 뭘 그렇게 감싸고 있었냐고 물었지? 이 탑을 무사히 빠져나가 벚나무 숲에 돌아가면, 그때 내 손으로 직접 건네줄게."
       },
       "expression": "normal"
     },
@@ -1185,7 +1262,8 @@
       "text": {
         "zhs": "我再次隔着衣料确认了左胸内袋的轮廓。方盒完好无损，边角也没有磕变形。",
         "jpn": "私は改めて服越しに左胸の内ポケットの輪郭を確かめた。白い方箱は無傷で、角もどこも潰れてはいなかった。",
-        "eng": "Through the fabric, I checked the outline of my left inner pocket once more. The square box was completely intact, not even a corner dented."
+        "eng": "Through the fabric, I checked the outline of my left inner pocket once more. The square box was completely intact, not even a corner dented.",
+        "kor": "나는 옷감 너머로 왼쪽 가슴 안주머니의 윤곽을 다시 한 번 짚어 보았다. 네모 상자는 모서리 한 군데 찌그러진 데 없이 멀쩡했다."
       },
       "expression": "normal",
       "portrait": true,
@@ -1200,7 +1278,8 @@
       "text": {
         "zhs": "竟、竟还要卖关子到归航之后么……真是恶劣的性子。",
         "jpn": "わ、わざわざ帰還の後まで焦らすとは……実に意地の悪い性分だな。",
-        "eng": "T-to leave me in suspense all the way until our return... What a terribly mischievous disposition you have."
+        "eng": "T-to leave me in suspense all the way until our return... What a terribly mischievous disposition you have.",
+        "kor": "도, 돌아가고 나서야 알려 주겠다니…… 참으로 짓궂은 성미로구려."
       },
       "expression": "surprised",
       "voice": "ch01_074.ogg",
@@ -1218,7 +1297,8 @@
       "text": {
         "zhs": "不过既然如此，吾便更没有理由在此止步了。——走吧，指挥官。第一处营火就在前方的岔路尽头。",
         "jpn": "だが、そうと決まればなおさら、ここで立ち止まるわけにはいかぬな。――参ろう、指揮官。最初の焚き火は、この先の分かれ道だ。",
-        "eng": "Yet all the more reason, then, that we cannot linger here. —Come, Commander. The first campfire awaits just beyond the fork ahead."
+        "eng": "Yet all the more reason, then, that we cannot linger here. —Come, Commander. The first campfire awaits just beyond the fork ahead.",
+        "kor": "허나 그렇다면 짐이 여기서 걸음을 멈출 까닭은 더더욱 없겠구려. ―갑시다, 지휘관. 첫 모닥불은 저 앞 갈림길 끝에 있소."
       },
       "expression": "normal",
       "voice": "ch01_075.ogg",
@@ -1235,7 +1315,8 @@
       "text": {
         "zhs": "长门率先转身迈向通往塔上的石阶，沉重的舰装主炮在幽暗里泛着沉稳的钢铁微光。",
         "jpn": "長門は率先して踵を返し、塔の上へと続く石段へ踏み出した。重厚な艤装の主砲が薄闇の中で落ち着いた鋼の微光を放っている。",
-        "eng": "Nagato turned first and strode toward the stone steps climbing into the spire. In the gloom, her heavy main battery rigging gleamed with a steady, steely sheen."
+        "eng": "Nagato turned first and strode toward the stone steps climbing into the spire. In the gloom, her heavy main battery rigging gleamed with a steady, steely sheen.",
+        "kor": "나가토가 먼저 돌아서서 탑 위로 이어지는 돌계단을 향해 발을 내디뎠다. 등에 짊어진 육중한 의장의 주포가 어둑한 빛 속에서 묵직한 강철의 광택을 띠었다."
       },
       "expression": "normal",
       "portrait": true
@@ -1247,7 +1328,8 @@
       "text": {
         "zhs": "我跟在她身侧半步之后，顺手拾起一张方才战后凝结在石台边的樱色术牌，牌背还残留着一点温暖的灵力余温。",
         "jpn": "私は彼女の半歩後ろに付き従いながら、先ほどの戦いの後に石台の脇で凝結していた桜色の術札を一枚拾い上げた。札の裏には、まだほのかな霊力の余温が残っていた。",
-        "eng": "Falling in half a step beside her, I scooped up a sakura-tinted spell card that had crystallized near the edge of the dais after the battle; its back still held a faint, lingering warmth of spirit power."
+        "eng": "Falling in half a step beside her, I scooped up a sakura-tinted spell card that had crystallized near the edge of the dais after the battle; its back still held a faint, lingering warmth of spirit power.",
+        "kor": "나는 나가토의 곁에서 반 걸음 뒤따라 걷다가, 아까 전투가 끝난 뒤 석대 가장자리에 맺힌 벚꽃빛 술식 카드 한 장을 집어 들었다. 카드 뒷면에는 아직 영력의 온기가 조금 남아 있었다."
       },
       "expression": "normal",
       "portrait": true
@@ -1259,7 +1341,8 @@
       "text": {
         "zhs": "走吧，长门。先看看第一层的风向。",
         "jpn": "行こうか、長門。まずは一階の様子を確かめよう。",
-        "eng": "Let's go, Nagato. First, let's see what awaits us on the opening floor."
+        "eng": "Let's go, Nagato. First, let's see what awaits us on the opening floor.",
+        "kor": "가자, 나가토. 우선 1층에선 바람이 어느 쪽으로 부는지 보자고."
       },
       "expression": "normal"
     },
@@ -1270,7 +1353,8 @@
       "text": {
         "zhs": "嗯！无论前面是何等魑魅魍魉，只要有吾的巨炮与汝的谋略在，便无所畏惧！",
         "jpn": "うむ！この先にいかなる魑魅魍魎が待ち受けようと、余の巨砲とお主の策があれば恐るるに足らん！",
-        "eng": "Indeed! No matter what ghouls or phantoms lie in wait ahead, with my great cannons and your stratagems, there is nothing to fear!"
+        "eng": "Indeed! No matter what ghouls or phantoms lie in wait ahead, with my great cannons and your stratagems, there is nothing to fear!",
+        "kor": "음! 앞을 가로막는 것이 그 어떤 이매망량이든, 짐의 거포와 그대의 지략이 함께하는 한 두려울 게 없소!"
       },
       "expression": "normal",
       "voice": "ch01_079.ogg",
@@ -1287,7 +1371,8 @@
       "text": {
         "zhs": "石阶一路蜿蜒没入浓重的暗影。两道身影并肩踩着碎石向前，脚步声在空旷的高塔里清晰而笃定。",
         "jpn": "石段はそのまま濃密な暗影の中へと曲がりくねりながら消えてゆく。二つの影は並んで砕石を踏みしめ進み、足音は広大な高塔に澄み切って力強く響いた。",
-        "eng": "The stone stairs wound steadily into thick shadow. Side by side, our two silhouettes trod across the crushed gravel, our footsteps ringing clear and resolute through the vast spire."
+        "eng": "The stone stairs wound steadily into thick shadow. Side by side, our two silhouettes trod across the crushed gravel, our footsteps ringing clear and resolute through the vast spire.",
+        "kor": "돌계단은 구불구불 이어지다 짙은 그림자 속으로 자취를 감추었다. 두 사람이 나란히 돌부스러기를 밟으며 앞으로 나아갔다. 텅 빈 탑 안에 발소리가 또렷하고 힘차게 울렸다."
       },
       "expression": "normal",
       "portrait": true
@@ -1299,7 +1384,8 @@
       "text": {
         "zhs": "彼时的我们谁也没有想到——这座沉默耸立的高塔，最锋利的刀刃从来不是明面上的怪物与炮火。",
         "jpn": "その時の私たちは、思いもよらなかった――この沈黙して聳える高塔において、最も鋭利な刃とは決して眼前に立ち塞がる魔物や砲火などではないことを。",
-        "eng": "Neither of us realized it then—that in this silent, towering spire, the sharpest blades are never the monsters or cannon fire standing in plain sight."
+        "eng": "Neither of us realized it then—that in this silent, towering spire, the sharpest blades are never the monsters or cannon fire standing in plain sight.",
+        "kor": "그때 우리 둘 중 누구도 짐작하지 못했다. 말없이 솟아 있는 이 탑에서 가장 날카로운 칼날은 눈앞에 드러난 괴물도, 포화도 아니라는 걸."
       },
       "expression": "normal",
       "portrait": true
@@ -1311,7 +1397,8 @@
       "text": {
         "zhs": "而是那些藏在微笑、逞强与骄傲背后的，最隐秘的裂隙。",
         "jpn": "それはむしろ、微笑みや強がり、そして誇りの背後に隠された、最も人知れぬ亀裂なのだと。",
-        "eng": "Rather, they are the hidden fractures concealed behind smiles, bravado, and pride."
+        "eng": "Rather, they are the hidden fractures concealed behind smiles, bravado, and pride.",
+        "kor": "미소와 허세와 긍지 뒤에 꼭꼭 숨겨 둔, 가장 내밀한 마음의 균열이라는 걸."
       },
       "expression": "normal",
       "portrait": true
@@ -1323,7 +1410,8 @@
       "text": {
         "zhs": "（石廊深处，一声极轻极滑、仿佛隔着无数石壁传来的笑声悄然消散在风里，无人察觉。）",
         "jpn": "（石廊の奥底で、幾重もの石壁を隔てて届いたかのような極めて軽く滑らかな笑い声がふっと風に溶け、誰に気づかれることもなく消えた。）",
-        "eng": "(Deep within the stone passages, an impossibly faint, silky laugh—as though drifting through countless walls of rock—dissolved quietly into the draft, noticed by none.)"
+        "eng": "(Deep within the stone passages, an impossibly faint, silky laugh—as though drifting through countless walls of rock—dissolved quietly into the draft, noticed by none.)",
+        "kor": "(회랑 깊은 곳, 겹겹이 돌벽을 사이에 두고 들려오는 듯한 가늘고도 매끄러운 웃음소리가 아무도 모르게 바람 속으로 사라졌다.)"
       },
       "expression": "normal",
       "portrait": false,
@@ -1336,7 +1424,8 @@
       "text": {
         "zhs": "……嗯？指挥官，方才汝可有听见什么声音？像是……纸页翻动的声响。",
         "jpn": "……ん？指揮官、今なにか聞こえなかったか？まるで……紙をめくるような音が。",
-        "eng": "...Hmm? Commander, did you hear something just now? It sounded almost like... pages turning."
+        "eng": "...Hmm? Commander, did you hear something just now? It sounded almost like... pages turning.",
+        "kor": "……음? 지휘관, 방금 무슨 소리 듣지 못했소? 마치…… 종이를 넘기는 듯한 소리였는데."
       },
       "expression": "surprised",
       "voice": "ch01_084.ogg",
@@ -1353,7 +1442,8 @@
       "text": {
         "zhs": "可能是风吹过上面的石缝吧。怎么了？",
         "jpn": "上の石の隙間を風が吹き抜けた音じゃないかな。どうした？",
-        "eng": "Probably just wind whistling through a crack above. Why, what's wrong?"
+        "eng": "Probably just wind whistling through a crack above. Why, what's wrong?",
+        "kor": "위쪽 돌 틈으로 바람이 새는 소리일 거야. 왜 그래?"
       },
       "expression": "normal"
     },
@@ -1364,7 +1454,8 @@
       "text": {
         "zhs": "不……许是吾多心了。走吧，切莫在原地耽搁太久。",
         "jpn": "いや……余の気のせいだろう。行こう、ここに長居は無用だ。",
-        "eng": "No... merely my imagination, I suppose. Come, there is no sense lingering here."
+        "eng": "No... merely my imagination, I suppose. Come, there is no sense lingering here.",
+        "kor": "아니…… 짐이 괜한 신경을 쓴 모양이오. 갑시다. 한곳에 너무 오래 머물러선 안 되오."
       },
       "expression": "normal",
       "voice": "ch01_086.ogg",
@@ -1381,7 +1472,8 @@
       "text": {
         "zhs": "她微微侧眸，最后回头看了一眼来处空荡荡的漆黑石壁。",
         "jpn": "彼女はわずかに視線を横へ流し、最後に一度だけ来た道――何もない漆黒の石壁を振り返った。",
-        "eng": "Glancing slightly sideways, she looked back one last time at the empty, pitch-black stone walls behind us."
+        "eng": "Glancing slightly sideways, she looked back one last time at the empty, pitch-black stone walls behind us.",
+        "kor": "나가토는 살짝 곁눈질을 하더니 마지막으로 뒤를 돌아보았다. 우리가 지나온 곳에는 새까만 돌벽만 덩그러니 남아 있었다."
       },
       "expression": "normal",
       "portrait": true
@@ -1393,7 +1485,8 @@
       "text": {
         "zhs": "不知为何，那一瞬间她忽然觉得肩上的舰装比平时沉重了一星半点——可她只是不动声色地把脊背挺得更直，大步跨上了第一级高阶。",
         "jpn": "なぜかその瞬間、彼女は肩の上の艤装が普段よりほんの少しだけ重くなったような気がした――それでも表情ひとつ変えず背筋をいっそう真っ直ぐに伸ばし、一段目の高い石段へと大股で足を掛けた。",
-        "eng": "For some reason, in that instant, the rigging upon her shoulders felt just a fraction heavier than usual—yet without betraying a flicker of unease, she straightened her spine all the higher and strode boldly onto the first steep step."
+        "eng": "For some reason, in that instant, the rigging upon her shoulders felt just a fraction heavier than usual—yet without betraying a flicker of unease, she straightened her spine all the higher and strode boldly onto the first steep step.",
+        "kor": "어쩐지 그 순간 어깨 위의 의장이 평소보다 아주 조금 무거워진 듯했다. 나가토는 내색도 없이 등을 더 꼿꼿이 펴고는 성큼 발을 내디뎌 높다란 첫 계단에 올랐다."
       },
       "expression": "normal",
       "portrait": true
@@ -1405,7 +1498,8 @@
       "text": {
         "zhs": "我望了一眼她被幽光照得格外瘦削的背影，加快两步追上去，与她走在了同一条线上。",
         "jpn": "幽かな光に照らされていっそう華奢に見えるその背中を見つめ、私は二歩ほど駆け足で追いつき、彼女と同じ線上に並んで歩いた。",
-        "eng": "Watching her back, made to look all the slimmer beneath the pale glow, I quickened my pace to catch up and fell into step right beside her."
+        "eng": "Watching her back, made to look all the slimmer beneath the pale glow, I quickened my pace to catch up and fell into step right beside her.",
+        "kor": "희미한 빛을 받아 유난히 가냘파 보이는 뒷모습을 바라보다 나는 두어 걸음 서둘러 따라붙어 나가토와 나란히 걸었다."
       },
       "expression": "normal",
       "portrait": true
@@ -1417,7 +1511,8 @@
       "text": {
         "zhs": "别走太快，长门。台阶上有青苔，当心脚下。",
         "jpn": "あんまり急ぐなよ、長門。段に苔が生えてるから、足元に気をつけて。",
-        "eng": "Don't rush ahead too fast, Nagato. There's moss on the steps—watch your footing."
+        "eng": "Don't rush ahead too fast, Nagato. There's moss on the steps—watch your footing.",
+        "kor": "너무 빨리 걷지 마, 나가토. 계단에 이끼가 꼈으니 발밑 조심해."
       },
       "expression": "normal"
     },
@@ -1428,7 +1523,8 @@
       "text": {
         "zhs": "吾、吾才不会在区区青苔上失足！……不过，石阶确实阴滑，汝自己才要紧跟着吾的步伐！",
         "jpn": "よ、余がたかが苔ごときで足を滑らせるものかっ！……だが、石段が滑りやすいのは確かだ。お主こそ、余の歩調から遅れるでないぞ！",
-        "eng": "A-as if I would ever lose my footing over mere moss! ...Though the stone steps are undeniably slick. See to it that you do not fall behind my pace!"
+        "eng": "A-as if I would ever lose my footing over mere moss! ...Though the stone steps are undeniably slick. See to it that you do not fall behind my pace!",
+        "kor": "지, 짐이 고작 이끼에 발을 헛디딜 성싶소! ……허나 돌계단이 습하고 미끄러운 건 사실이니, 그대야말로 짐의 뒤를 바짝 따라오시오!"
       },
       "expression": "shy",
       "voice": "ch01_091.ogg",
@@ -1445,7 +1541,8 @@
       "text": {
         "zhs": "嘴上说着训斥的话，她的步子却真真切切地放慢了半拍，正好留出足够我并肩而行的距离。",
         "jpn": "口では小言を言いながらも、彼女の歩みは確かに半拍だけ緩められ、ちょうど私が肩を並べて歩けるだけの幅が空けられていた。",
-        "eng": "For all her scolding words, her stride genuinely slowed by half a beat—leaving just enough room for me to walk shoulder to shoulder beside her."
+        "eng": "For all her scolding words, her stride genuinely slowed by half a beat—leaving just enough room for me to walk shoulder to shoulder beside her.",
+        "kor": "말로는 꾸짖으면서도 나가토의 걸음은 분명 반 박자 느려졌다. 내가 나란히 걸을 수 있게, 꼭 그만큼만."
       },
       "expression": "normal",
       "portrait": true
@@ -1457,7 +1554,8 @@
       "text": {
         "zhs": "远离大海的第一夜，樱色的火光与沉重的炮影，就这样在这座沉默无尽的高塔里迈出了第一步。",
         "jpn": "海を離れた最初の夜、桜色の灯火と重厚な砲影は、こうして沈黙果てしなき高塔の内で最初の一歩を踏み出した。",
-        "eng": "On their first night far from the sea, a sakura-hued light and the heavy silhouette of naval guns took their very first step into the boundless silence of the spire."
+        "eng": "On their first night far from the sea, a sakura-hued light and the heavy silhouette of naval guns took their very first step into the boundless silence of the spire.",
+        "kor": "바다를 멀리 떠나온 첫날밤, 벚꽃빛 불길과 육중한 대포의 그림자는 그렇게 침묵 속에 끝없이 솟은 탑 안으로 첫발을 내디뎠다."
       },
       "expression": "normal",
       "portrait": true
@@ -1469,7 +1567,8 @@
       "text": {
         "zhs": "前方隐约透出一缕橙红温暖的火光——第一座可供歇脚的营火，已近在眼前。",
         "jpn": "前方の闇の奥に、橙色の温かな火影がほのかに揺らいでいる――最初の休息となる焚き火は、もう目の前だった。",
-        "eng": "Ahead, a warm flicker of amber firelight glowed faintly in the dark—our first campfire to rest by was already right before our eyes."
+        "eng": "Ahead, a warm flicker of amber firelight glowed faintly in the dark—our first campfire to rest by was already right before our eyes.",
+        "kor": "저 앞에서 따스한 주홍빛 한 줄기가 어렴풋이 새어 나왔다. 잠시 쉬어 갈 수 있는 첫 번째 모닥불이 벌써 지척이었다."
       },
       "expression": "normal",
       "portrait": true
@@ -1481,7 +1580,8 @@
       "text": {
         "zhs": "前头有火光……看来今夜总算能寻一处避风之地整备炮弹与牌阵了。",
         "jpn": "先に火の気があるな……今宵はようやく、風を凌いで砲弾と札を整えられそうだ。",
-        "eng": "There is firelight ahead... At last, tonight we may shelter from the draft and ready our shells and cards."
+        "eng": "There is firelight ahead... At last, tonight we may shelter from the draft and ready our shells and cards.",
+        "kor": "앞에 불빛이 보이는구려…… 오늘 밤은 드디어 바람을 피하며 포탄을 손보고 카드의 진형을 가다듬을 곳을 찾은 모양이오."
       },
       "expression": "normal",
       "voice": "ch01_095.ogg",
@@ -1498,7 +1598,8 @@
       "text": {
         "zhs": "（第一章 · 完）",
         "jpn": "（第一章・完）",
-        "eng": "(Chapter 1 — End)"
+        "eng": "(Chapter 1 — End)",
+        "kor": "(제1장 · 끝)"
       },
       "expression": "normal",
       "portrait": false,

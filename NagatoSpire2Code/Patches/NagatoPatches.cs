@@ -7,6 +7,7 @@ using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Nodes.Cards;
 using NagatoSpire2.NagatoSpire2Code.Cards;
 using NagatoSpire2.NagatoSpire2Code.Configs;
+using NagatoSpire2.NagatoSpire2Code.Nodes.Vfx;
 using STS2RitsuLib.Patching.Models;
 
 namespace NagatoSpire2.NagatoSpire2Code.Patches;
@@ -64,6 +65,9 @@ internal sealed class NagatoCardChromePatch : IPatchMethod
 	[HarmonyPostfix]
 	private static void Postfix(NCard __instance, MethodBase __originalMethod)
 	{
+		if (__originalMethod.Name == "UpdatePortrait")
+			FleetRegisterGlint.Refresh(__instance);
+
 		if (__instance.Model is NagatoCardModel nagatoModel)
 		{
 			if (nagatoModel.UsesDedicatedCardChrome)

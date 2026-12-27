@@ -17,6 +17,7 @@ public partial class NShrineApproach : NCombatBackground
     private readonly MeshInstance3D[] _pillars = new MeshInstance3D[2];
     private readonly float[] _impact = [-1, -1];
     private Camera3D _camera = null!;
+    private SubViewport? _pillarView;
     private GradientTexture2D _light = null!;
     private float _travel;
     private float _time;
@@ -52,7 +53,10 @@ public partial class NShrineApproach : NCombatBackground
         world.AddChild(new ShrineArchitecture().Build(LacquerShader));
         for (int i = 0; i < _pillars.Length; i++)
         {
+            var pedestal = new ShrineArchitecture().BuildPillarBase(LacquerShader, i == 0);
             _pillars[i] = new ShrineArchitecture().BuildPillar(LacquerShader, i == 0);
+            pedestal.Layers = _pillars[i].Layers = 2u << i;
+            world.AddChild(pedestal);
             world.AddChild(_pillars[i]);
         }
         if (NCombatRoom.Instance is { } room && room.Background == this)
@@ -80,6 +84,51 @@ public partial class NShrineApproach : NCombatBackground
         };
     }
 
+    internal void ShowPillarsAbove(SakuraFormBackground layer)
+    {
+        if (!_pillars.Any(pillar => pillar.Visible))
+            return;
+
+        var view = GetNode<Sprite2D>("View");
+        var overlay = new Sprite2D { Transform = view.Transform };
+        var viewport = new SubViewport
+        {
+            World3D = _camera.GetWorld3D(),
+            Size = GetNode<SubViewport>("Diorama").Size,
+            TransparentBg = true,
+            GuiDisableInput = true,
+            RenderTargetUpdateMode = SubViewport.UpdateMode.Once
+        };
+        viewport.AddChild(_camera.Duplicate());
+        overlay.AddChild(viewport);
+        GetNode("Foreground").AddChild(overlay);
+        overlay.Texture = viewport.GetTexture();
+        _pillarView = viewport;
+        RefreshPillars();
+        layer.TreeExiting += overlay.QueueFree;
+        overlay.TreeExiting += () =>
+        {
+            if (_pillarView == viewport)
+                _pillarView = null;
+        };
+    }
+
+    private void RefreshPillars()
+    {
+        if (_pillarView?.GetCamera3D() is not { } camera)
+            return;
+
+        camera.Transform = _camera.Transform;
+        camera.CullMask = (_pillars[0].Visible ? _pillars[0].Layers : 0)
+            | (_pillars[1].Visible ? _pillars[1].Layers : 0);
+        if (camera.CullMask == 0)
+        {
+            _pillarView.GetParent().QueueFree();
+            return;
+        }
+        _pillarView.RenderTargetUpdateMode = SubViewport.UpdateMode.Once;
+    }
+
     private void AlignStage()
     {
         if (NCombatRoom.Instance is not { } room || room.Background != this)
@@ -92,10 +141,16 @@ public partial class NShrineApproach : NCombatBackground
     {
         int index = left ? 0 : 1;
         var pillar = _pillars[index];
+        void HidePillar()
+        {
+            pillar.Hide();
+            RefreshPillars();
+        }
+
         var mode = SaveManager.Instance.PrefsSave.FastMode;
         if (mode == FastModeType.Instant)
         {
-            pillar.Hide();
+            HidePillar();
             return;
         }
 
@@ -103,18 +158,27 @@ public partial class NShrineApproach : NCombatBackground
         var axis = new Vector3(-.76f, 0, -direction * .65f).Normalized();
         var pivot = pillar.Position;
         var fall = pillar.CreateTween().SetSpeedScale(mode == FastModeType.Fast ? 1.85f : 1f);
-        fall.TweenMethod(Callable.From<float>(angle => pillar.Basis = new Basis(axis, angle)), 0f, 1.80f, .47)
+        fall.TweenMethod(Callable.From<float>(angle =>
+        {
+            pillar.Basis = new Basis(axis, angle);
+            RefreshPillars();
+        }), 0f, 1.80f, .47)
             .SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.In);
         fall.TweenCallback(Callable.From(() => _impact[index] = _time));
-        fall.TweenProperty(pillar, "position", pivot + Vector3.Down * 1.9f, .42)
+        fall.TweenMethod(Callable.From<Vector3>(position =>
+        {
+            pillar.Position = position;
+            RefreshPillars();
+        }), pivot, pivot + Vector3.Down * 1.9f, .42)
             .SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.In);
-        fall.TweenCallback(Callable.From(pillar.Hide));
+        fall.TweenCallback(Callable.From(HidePillar));
     }
 
     public void Follow(float progress, float gust)
     {
         _travel = Stride * (progress + .5f * Mathf.Min(1, progress));
         _camera.Position = Vector3.Right * _travel;
+        RefreshPillars();
         _gust = gust;
     }
 

@@ -3,7 +3,8 @@
   "title": {
     "zhs": "第五章 · 破契之局，白樱誓约",
     "jpn": "第五章・破契の局、白桜の誓い",
-    "eng": "Chapter 5 · Shattered Pact, White Sakura Oath"
+    "eng": "Chapter 5 · Shattered Pact, White Sakura Oath",
+    "kor": "제5장 · 계약을 깨는 한 수, 흰 벚꽃의 서약"
   },
   "voice_root": "res://NagatoSpire2/audio/story/chapter05/",
   "portrait_profiles": {
@@ -210,7 +211,8 @@
       "text": {
         "zhs": "黑炎炮口的毁灭光球已蓄至临界！炽热刺目的暗红强光将我全身照得如同白昼，连空气都在恐怖高温里发出玻璃碎裂般的脆响！",
         "jpn": "黒炎の砲口に渦巻く破滅の光球が臨界点へと達した！目も眩む灼熱の暗紅の光が俺の全身を白昼のように照らし出し、空気さえも凄まじい高熱に悲鳴を上げ、硝子が砕けるような鋭い音を軋ませた！",
-        "eng": "The orb of annihilation swelling inside the black-flamed muzzle reached its critical threshold! Blinding, searing crimson light bathed me like high noon, and even the air shrieked under the monstrous heat with the brittle crackle of shattering glass!"
+        "eng": "The orb of annihilation swelling inside the black-flamed muzzle reached its critical threshold! Blinding, searing crimson light bathed me like high noon, and even the air shrieked under the monstrous heat with the brittle crackle of shattering glass!",
+        "kor": "흑염을 두른 포구에서 파멸을 머금은 빛의 구체가 터지기 직전까지 부풀어 올랐다! 눈을 찌르는 검붉은 섬광이 내 온몸을 대낮처럼 환히 비추고, 무시무시한 열기에 공기마저 유리 깨지는 소리를 내며 쩍쩍 갈라졌다!"
       },
       "expression": "normal",
       "portrait": true,
@@ -223,7 +225,8 @@
       "text": {
         "zhs": "三步之遥。手无寸铁。没有半点格挡，也没有退路。",
         "jpn": "距離、わずか三歩。丸腰。防ぐ術もなければ、退く道もない。",
-        "eng": "Three paces away. Unarmed. No guard to raise, and nowhere left to retreat."
+        "eng": "Three paces away. Unarmed. No guard to raise, and nowhere left to retreat.",
+        "kor": "불과 세 걸음. 맨손이었다. 방어도는 한 점도 없었고, 물러설 곳도 없었다."
       },
       "expression": "normal",
       "portrait": true
@@ -235,7 +238,8 @@
       "text": {
         "zhs": "我死死盯着黑炎后方那双猩红的眼眸，在炮闩扣下前的最后零点零一秒，迎着死神的锋刃，喊出了那个在营火夜里听她亲口立下的誓言——",
         "jpn": "俺は黒炎の向こう側に灯る真紅の両目をじっと見据え、引き金が引かれる直前のコンマ一秒、死神の刃を真っ向から見据えたまま、焚き火の夜に彼女が自ら口にしたあの誓いを叫んだ――",
-        "eng": "I locked my gaze onto the crimson eyes behind those black flames, and in the final hundredth of a second before the breech snapped shut, staring straight into the jaws of death, I shouted back the vow she herself had sworn on that campfire night—"
+        "eng": "I locked my gaze onto the crimson eyes behind those black flames, and in the final hundredth of a second before the breech snapped shut, staring straight into the jaws of death, I shouted back the vow she herself had sworn on that campfire night—",
+        "kor": "나는 흑염 너머로 핏빛 두 눈을 뚫어져라 응시했다. 격발까지 남은 시간은 단 0.01초. 목전에 닥친 사신의 칼날을 정면으로 마주하고, 그날 밤 모닥불가에서 나가토가 내게 직접 들려준 맹세를 소리 높여 외쳤다―"
       },
       "expression": "normal",
       "portrait": true
@@ -247,7 +251,8 @@
       "text": {
         "zhs": "长门！！你说过——「面对珍视之人，你的指尖绝无可能真正压下扳机」！你给我看清楚，站在你炮口前面的到底是谁！！",
         "jpn": "長門！！お前は言ったはずだ――「大切な者を前にして、この指先が引き金を引けるはずがない」と！！よく見ろ、お前の砲口の前に立っているのは誰だ！！",
-        "eng": "Nagato!! You told me yourself—\"Facing someone I hold dear, my fingers could never pull that trigger\"!! Open your eyes and look at who is standing right in front of your guns!!"
+        "eng": "Nagato!! You told me yourself—\"Facing someone I hold dear, my fingers could never pull that trigger\"!! Open your eyes and look at who is standing right in front of your guns!!",
+        "kor": "나가토!! 네가 그랬잖아―「소중한 사람을 향해서는 짐의 손가락이 결코 방아쇠를 당기는 일은 없을 것이오」라고! 똑똑히 봐, 지금 네 포구 앞에 서 있는 게 대체 누군지!!"
       },
       "expression": "normal"
     },
@@ -258,7 +263,8 @@
       "text": {
         "zhs": "轰——！！",
         "jpn": "轟――っ！！",
-        "eng": "KRAAK—OOM!!"
+        "eng": "KRAAK—OOM!!",
+        "kor": "콰앙―!!"
       },
       "expression": "normal",
       "portrait": true,
@@ -271,7 +277,8 @@
       "text": {
         "zhs": "仿佛一道贯穿九霄的惊雷，狠狠劈开了瓦库死死压在长门神识上的漆黑牢笼！",
         "jpn": "九天を貫く凄絶な雷鳴のように、その声はヴァクーが長門の神識に被せていた漆黒の牢獄を真っ二つに叩き斬った！",
-        "eng": "Like a thunderbolt cleaving the heavens, my cry tore straight through the pitch-black prison Vakuu had clamped over Nagato's mind!"
+        "eng": "Like a thunderbolt cleaving the heavens, my cry tore straight through the pitch-black prison Vakuu had clamped over Nagato's mind!",
+        "kor": "하늘 끝까지 꿰뚫는 벼락이 내리꽂히듯, 바쿠가 나가토의 정신을 옭아맨 칠흑의 감옥이 쩍 갈라졌다!"
       },
       "expression": "normal",
       "portrait": true
@@ -283,7 +290,8 @@
       "text": {
         "zhs": "那双完全被恶魔掌控的猩红瞳孔，在看清我近在咫尺、毫不躲闪的双眼的刹那，猛地剧烈收缩，骤然裂开两道耀眼刺目的纯粹金芒！",
         "jpn": "悪魔に完全に支配されていたはずの真紅の瞳が、至近距離で微塵も怯まず立ち尽くす俺の目を捉えた瞬間、激しく収縮し――その奥から、眩いほど純粋な金色の光芒が閃き裂けた！",
-        "eng": "The instant those demon-possessed crimson pupils caught sight of my unflinching eyes mere steps away, they contracted violently—and from deep within them, two streaks of dazzling, pure golden light burst back to life!"
+        "eng": "The instant those demon-possessed crimson pupils caught sight of my unflinching eyes mere steps away, they contracted violently—and from deep within them, two streaks of dazzling, pure golden light burst back to life!",
+        "kor": "악마에게 완전히 사로잡힌 핏빛 눈동자. 코앞에서도 한 치도 피하지 않는 내 두 눈이 그 안에 또렷이 비친 순간, 동공이 확 오그라들더니 그 틈을 찢고 눈부시도록 맑은 금빛 두 줄기가 터져 나왔다!"
       },
       "expression": "normal",
       "portrait": true
@@ -295,7 +303,8 @@
       "text": {
         "zhs": "——滚开啊，恶魔！！休想碰指挥官一根汗毛——给吾偏开啊！！",
         "jpn": "――退けっ、悪魔め！！指揮官に指一本触れさせるものか――逸れろぉぉっ！！",
-        "eng": "—Get back, you fiend!! I won't let you lay a single finger on the Commander—TURN ASIDE!!"
+        "eng": "—Get back, you fiend!! I won't let you lay a single finger on the Commander—TURN ASIDE!!",
+        "kor": "―썩 꺼져라, 악마야!! 지휘관의 털끝 하나라도 건드릴 생각 마라―제발, 빗나가란 말이다!!"
       },
       "expression": "surprised",
       "effect": "cannon_deflect",
@@ -313,7 +322,8 @@
       "text": {
         "zhs": "令人灵魂震颤的一幕发生了！",
         "jpn": "魂を震わせるような一幕が、まさにその場で起きた！",
-        "eng": "A sight that shook the very soul unfolded before my eyes!"
+        "eng": "A sight that shook the very soul unfolded before my eyes!",
+        "kor": "온몸이 떨리다 못해 영혼마저 전율할 광경이 펼쳐졌다!"
       },
       "expression": "normal",
       "portrait": true,
@@ -326,7 +336,8 @@
       "text": {
         "zhs": "无法违抗右臂炮闩机械下压的长门，竟在一声凄厉痛呼里，直接用自己的左手赤手空拳死死攥住了滚烫燃烧着漆黑烈焰的主炮炮管！！",
         "jpn": "機械のように強制的に引き金を引かれようとする右腕に抗い、長門は悲痛な叫びとともに、己の左の素手で、漆黒の炎を纏い灼けつく主砲の砲身を力任せに握り締めたのだ！！",
-        "eng": "Unable to stop her right arm from mechanically depressing the firing lock, Nagato let out a harrowing cry and clamped her bare left hand straight around the searing, black-flamed barrel of her own main battery!!"
+        "eng": "Unable to stop her right arm from mechanically depressing the firing lock, Nagato let out a harrowing cry and clamped her bare left hand straight around the searing, black-flamed barrel of her own main battery!!",
+        "kor": "오른팔의 격발 장치가 저절로 내리눌리는 걸 막을 수 없었던 나가토가 처절한 비명을 내질렀다. 그러고는 시커먼 불길에 휩싸여 달아오른 주포 포신을 맨손으로, 왼손 하나로 덥석 움켜쥐었다!!"
       },
       "expression": "normal",
       "portrait": true
@@ -338,7 +349,8 @@
       "text": {
         "zhs": "「嗤啦——！」黑炎瞬间灼伤了她白皙的掌心，焦烟与鲜血在暴雨里同时溅开！可她咬破嘴唇、眼角泣血般死不松手，硬生生凭着重樱神子自己的意志，将那门即将离膛的必杀主炮往外侧死命扯偏了整整半尺！！",
         "jpn": "「ジュッ――！」黒炎が瞬く間に白い掌を焼き爛らせ、焦げた煙と鮮血が豪雨の中へ同時に飛び散る！それでも彼女は唇を噛み割り、血の涙を滲ませながら決して手を離さず、重桜の神子たる己だけの意志で、発射寸前の必殺主砲を無理やり外へと半尺も捩じ曲げてみせた！！",
-        "eng": "With a sickening hiss, the black flames seared her pale palm, sending smoke and bright blood splattering into the storm! Yet biting through her lip, eyes practically weeping blood, she refused to let go—and by the sheer, unbroken will of the Guardian Fox herself, wrenched that fatal salvo half a foot off target at the instant of discharge!!"
+        "eng": "With a sickening hiss, the black flames seared her pale palm, sending smoke and bright blood splattering into the storm! Yet biting through her lip, eyes practically weeping blood, she refused to let go—and by the sheer, unbroken will of the Guardian Fox herself, wrenched that fatal salvo half a foot off target at the instant of discharge!!",
+        "kor": "「치이익―!」 흑염이 순식간에 새하얀 손바닥을 태웠다. 폭우 속으로 검은 연기가 피어오르고 선혈이 튀었다! 입술을 깨물어 피가 흐르고 눈가에서 피눈물이 배어 나올 듯한데도 나가토는 죽어라 손을 놓지 않았다. 사쿠라 엠파이어의 신의 아이로서, 오직 제 의지 하나로 필살의 일격을 토해 내기 직전인 주포를 바깥쪽으로 무려 반 자나 잡아비틀었다!!"
       },
       "expression": "normal",
       "portrait": true
@@ -350,7 +362,8 @@
       "text": {
         "zhs": "轰隆隆隆隆——！！！",
         "jpn": "ズガァァァァン―――っ！！！",
-        "eng": "KABOOOOOOOM—!!!"
+        "eng": "KABOOOOOOOM—!!!",
+        "kor": "콰르르르릉―!!!"
       },
       "expression": "normal",
       "portrait": true,
@@ -363,7 +376,8 @@
       "text": {
         "zhs": "十倍浓缩的漆黑毁灭光柱擦着我的左颊呼啸掠过！灼热气浪瞬间掀飞了我的军帽、削断额前几缕黑发，紧接着狠狠轰击在我身后十丈外的古老石柱上，将整根石柱轰成漫天飞灰！",
         "jpn": "十倍に凝縮された漆黒の滅びの光柱が俺の左頬を掠めて轟然と吹き抜けた！灼熱の爆風が軍帽を吹き飛ばし、額の黒髪を数本焼き切った直後、俺の十丈背後に聳えていた太古の石柱へと直撃し、巨大な柱を跡形もなく灰塵へと変えた！",
-        "eng": "A tenfold-compressed pillar of black annihilation roared past my left cheek! The blistering shockwave ripped my cap from my head and sheared stray locks of hair from my brow before slamming into an ancient stone pillar thirty paces behind me, vaporizing the monolith into drifting ash!"
+        "eng": "A tenfold-compressed pillar of black annihilation roared past my left cheek! The blistering shockwave ripped my cap from my head and sheared stray locks of hair from my brow before slamming into an ancient stone pillar thirty paces behind me, vaporizing the monolith into drifting ash!",
+        "kor": "열 배로 응축된 칠흑의 파멸 광선이 내 왼쪽 뺨을 스치며 굉음을 내고 지나갔다! 작열하는 폭풍에 군모가 날아가고 이마를 덮은 검은 머리칼 몇 가닥이 잘려 나갔다. 뒤이어 내 등 뒤 열 길 너머의 오래된 돌기둥에 광선이 정통으로 내리꽂혔다. 기둥 하나가 통째로 잿가루가 되어 하늘 가득 흩날렸다!"
       },
       "expression": "normal",
       "portrait": true
@@ -375,7 +389,8 @@
       "text": {
         "zhs": "而站在炮口正前三步的我，除了脸颊被气浪擦出一道浅浅血痕外——毫发无损！",
         "jpn": "そして砲口からわずか三歩前に立っていた俺は、爆風で頬に浅い擦り傷を負っただけで――無傷だった！",
-        "eng": "And I, standing three steps dead ahead of that muzzle, bore nothing more than a shallow graze along my cheek—completely unscathed!"
+        "eng": "And I, standing three steps dead ahead of that muzzle, bore nothing more than a shallow graze along my cheek—completely unscathed!",
+        "kor": "포구 바로 앞 세 걸음 거리에 서 있던 나는 뜨거운 바람이 스친 뺨에 가느다란 핏자국 하나가 난 것 말고는―털끝 하나 다치지 않았다!"
       },
       "expression": "normal",
       "portrait": true
@@ -387,7 +402,8 @@
       "text": {
         "zhs": "什……？！这怎么可能？！「低语耳环」的第一回合绝对接管，居然被一个凡人少女生生扯偏了半尺？！你这蠢货，宁可烧废自己的手也要抗命？！",
         "jpn": "なっ……！？馬鹿な、あり得ません……！？「囁きの耳飾り」の初手完全掌握が、たかが人間の娘ごときに半尺も逸らされたというのですか！？己の手を焼き潰してまで命に逆らうとは、何という愚か者だ！！",
-        "eng": "Wh—?! Impossible... How could it be?! The Whispering Earring's absolute first-turn takeover was wrenched off course by a mere mortal girl?! You'd burn your own hand to ruin just to defy my command, you wretched fool?!"
+        "eng": "Wh—?! Impossible... How could it be?! The Whispering Earring's absolute first-turn takeover was wrenched off course by a mere mortal girl?! You'd burn your own hand to ruin just to defy my command, you wretched fool?!",
+        "kor": "뭐……?! 이게 어찌 가능하지?! 「속삭이는 귀걸이」로 첫 번째 턴을 완전히 장악했는데, 한낱 인간 계집아이가 기어이 포구를 반 자나 비틀어 버렸다고?! 이 미련한 것, 제 손을 태워 못 쓰게 되는 한이 있어도 내 명을 거스르겠다 이거냐?!"
       },
       "expression": "normal",
       "portrait": false
@@ -399,7 +415,8 @@
       "text": {
         "zhs": "瓦库优雅从容的声调第一次出现了尖锐的破音！",
         "jpn": "ヴァクーの優雅で余裕ぶった声色に、初めて甲高い破綻の響きが混じった！",
-        "eng": "For the very first time, Vakuu's poised, velvet voice cracked into a shrill, ragged shriek!"
+        "eng": "For the very first time, Vakuu's poised, velvet voice cracked into a shrill, ragged shriek!",
+        "kor": "줄곧 우아하고 여유롭던 바쿠의 목소리가 처음으로 날카롭게 갈라졌다!"
       },
       "expression": "normal",
       "portrait": true
@@ -411,7 +428,8 @@
       "text": {
         "zhs": "——而我等的，正是这一秒！",
         "jpn": "――そして俺が待っていたのは、まさにこの一秒だった！",
-        "eng": "—And that single second was the exact opening I had been waiting for!"
+        "eng": "—And that single second was the exact opening I had been waiting for!",
+        "kor": "―바로 이 순간을 기다렸다!"
       },
       "expression": "normal",
       "portrait": true
@@ -423,7 +441,8 @@
       "text": {
         "zhs": "主炮走空、能量见底，标志着瓦库强行接管的「第一回合」在瞬间宣告终结！左耳耳环的妖异紫光被迫熄灭半拍，长门正处于黑炎与神智激烈冲突、无力重整阵脚的唯一空窗！",
         "jpn": "主砲を外し、霊力も尽きたことで、ヴァクーが強引に奪い取った「第一ターン」は瞬時に終わりを告げた！左耳の耳飾りが放つ妖しい紫光が一拍だけ途絶え、長門は黒炎と意識の激しい激突の狭間で身動きできずにいる――これこそ、二度とない唯一の隙だ！",
-        "eng": "With the main battery spent and its energy bottomed out, the \"First Turn\" Vakuu had forcibly seized came to an abrupt end! The sinister violet gleam in her left earring flickered out for half a beat, leaving Nagato caught in the violent clash between black flame and waking will—my one and only window!"
+        "eng": "With the main battery spent and its energy bottomed out, the \"First Turn\" Vakuu had forcibly seized came to an abrupt end! The sinister violet gleam in her left earring flickered out for half a beat, leaving Nagato caught in the violent clash between black flame and waking will—my one and only window!",
+        "kor": "주포가 빗나가고 에너지가 바닥나는 순간, 바쿠가 억지로 빼앗아 간 「첫 번째 턴」이 끝났다! 왼쪽 귀걸이에서 요사스럽게 빛나던 보랏빛도 잠깐이나마 꺼질 수밖에 없었다. 흑염과 이성이 격렬하게 맞부딪쳐 나가토가 전열을 가다듬을 수 없는 단 한 번의 빈틈이었다!"
       },
       "expression": "normal",
       "portrait": true
@@ -435,7 +454,8 @@
       "text": {
         "zhs": "赌赢了！！瓦库，你算尽了牌面和杀伤，却算漏了长门的心！——第二手，给我彻底锁死！！",
         "jpn": "賭けに勝ったぞ！！ヴァクー、お前は札も火力もすべて計算し尽くしたつもりだろうが、長門の心だけは読み違えたな！――二手目、これで完全に封じ込める！！",
-        "eng": "My gamble paid off!! Vakuu, you calculated every card and every ounce of firepower, yet you misread the one thing that mattered—Nagato's heart! Second move—lock it all down right here!!"
+        "eng": "My gamble paid off!! Vakuu, you calculated every card and every ounce of firepower, yet you misread the one thing that mattered—Nagato's heart! Second move—lock it all down right here!!",
+        "kor": "내 도박이 통했어!! 바쿠, 넌 카드도 피해량도 다 계산에 넣었지만 나가토의 마음을 빼먹었어! ―다음 수는 아예 손도 못 쓰게 막아 주마!!"
       },
       "expression": "normal"
     },
@@ -446,7 +466,8 @@
       "text": {
         "zhs": "我脚下一蹬，在震天雷声里甩出袖中藏着的最后两张王牌——「神绳结界」与「逆流秘术」！",
         "jpn": "俺は地を蹴り、轟く雷鳴の中で袖に隠し持っていた最後の二枚の切り札――「注連結界」と「逆流秘術」を放った！",
-        "eng": "I kicked off the flooded stone and, amid the deafening thunder, flung out the final two trump cards hidden in my sleeve—Sacred Boundary and Tide Reversal!"
+        "eng": "I kicked off the flooded stone and, amid the deafening thunder, flung out the final two trump cards hidden in my sleeve—Sacred Boundary and Tide Reversal!",
+        "kor": "나는 힘껏 땅을 박차며 하늘을 뒤흔드는 천둥 속으로 소매에 숨겨 둔 마지막 비장의 카드 두 장을 던졌다―「금줄 결계」와 「역류의 비술」!"
       },
       "expression": "normal",
       "portrait": true,
@@ -459,7 +480,8 @@
       "text": {
         "zhs": "「神绳结界」——将她身周所有待发黑炎术式全部打上封印！紧接着，「逆流秘术」——把装填与出牌的顺序彻底倒置！！",
         "jpn": "「注連結界」――彼女の周囲に控えていた黒炎の術式をすべて封印せよ！続いて「逆流秘術」――装填と発動の順序を根底から逆転させる！！",
-        "eng": "Sacred Boundary—seal every primed black-flame art around her! Follow it with Tide Reversal—flip the entire order of loading and drawing upside down!!"
+        "eng": "Sacred Boundary—seal every primed black-flame art around her! Follow it with Tide Reversal—flip the entire order of loading and drawing upside down!!",
+        "kor": "「금줄 결계」―나가토 주위에서 발동을 기다리는 흑염 술식을 모조리 봉인해! 곧바로 「역류의 비술」―장전 순서와 카드를 내는 순서를 완전히 뒤집어 버려!!"
       },
       "expression": "normal"
     },
@@ -470,7 +492,8 @@
       "text": {
         "zhs": "无数条散发着清正神木灵光的洁白注连绳凭空缠绕而出，精准锁死了长门炮塔旁尚未成型的黑炎炮弹！紧接着，空间如潮汐倒卷，她牌组里原本由瓦库排布好的漆黑爆发牌序被整个翻了个底朝天！",
         "jpn": "清浄な神木の霊光を帯びた無数の白い注連縄が虚空から奔り出し、長門の砲塔脇で形を成しかけていた黒炎砲弾を寸分の狂いもなく縛り上げた！直後、空間が潮の満ち引きのように逆巻き、ヴァクーが彼女のデッキに組み上げていた漆黒の連撃手順が根こそぎひっくり返される！",
-        "eng": "Countless pure white shimenawa ropes glowing with sacred tree light shot from thin air, binding the half-formed black-flame shells beside Nagato's turrets with pinpoint precision! An instant later, space itself surged backward like a reversing tide, upending the entire pitch-black combo sequence Vakuu had stacked inside her deck!"
+        "eng": "Countless pure white shimenawa ropes glowing with sacred tree light shot from thin air, binding the half-formed black-flame shells beside Nagato's turrets with pinpoint precision! An instant later, space itself surged backward like a reversing tide, upending the entire pitch-black combo sequence Vakuu had stacked inside her deck!",
+        "kor": "신목의 맑고 신령한 빛을 띤 새하얀 금줄이 허공에서 무수히 뻗어 나왔다. 금줄은 나가토의 포탑 옆에서 미처 형체를 갖추지 못한 흑염 포탄들을 정확히 휘감아 꼼짝 못 하게 묶었다! 곧이어 밀물이 거꾸로 쓸려 나가듯 공간이 뒤집혔다. 칠흑의 힘을 단번에 터뜨리려고 바쿠가 나가토의 덱에 짜 둔 카드 순서까지 통째로 뒤집혔다!"
       },
       "expression": "normal",
       "portrait": true,
@@ -483,7 +506,8 @@
       "text": {
         "zhs": "「咔嚓！咔嚓！」黑炎装填回路失去泄压出口，瞬间在炮膛内剧烈卡壳反震！长门闷哼一声捂住灼伤的左手踉跄半步，连带着耳畔那对赤红耳环也发出一声不堪重负的尖利哀鸣！",
         "jpn": "「ガキィッ！バキィッ！」行き場を失った黒炎の装填回路が砲身の内部で激しく詰まり、逆流して爆ぜた！長門は短い呻きを漏らして焼け爛れた左手を庇いながら半歩よろめき、その耳元では真紅の耳飾りもまた、負荷に耐えかねたような甲高い悲鳴を上げた！",
-        "eng": "With a sharp crunch and grind, the black-flame loading circuit choked inside the breech and backfired violently! Nagato let out a muffled groan, clutching her burned left hand as she staggered half a step, while the crimson earring at her ear emitted a shrill, straining whine!"
+        "eng": "With a sharp crunch and grind, the black-flame loading circuit choked inside the breech and backfired violently! Nagato let out a muffled groan, clutching her burned left hand as she staggered half a step, while the crimson earring at her ear emitted a shrill, straining whine!",
+        "kor": "「철컥! 철컥!」 흑염 장전 회로가 압력을 빼낼 곳을 잃었다. 삽시간에 포신 안에서 장전 장치가 걸리며 거센 반동이 일었다! 나가토는 신음을 삼키며 화상을 입은 왼손을 감싸 쥐고 반걸음 휘청거렸다. 양 귓가의 새빨간 귀걸이도 그 여파를 견디지 못하고 날카로운 비명을 내질렀다!"
       },
       "expression": "normal",
       "portrait": true,
@@ -499,7 +523,8 @@
       "text": {
         "zhs": "唔……炮膛的灵力回路被逆转锁死了……黑炎……调动不起来了……？！指挥官，汝方才什么时候换走了这些控序之牌……！",
         "jpn": "ぐっ……砲身の霊力回路が逆転して封じられた……黒炎が、動かぬ……！？指揮官、いつの間にそのような札を仕込んでいたのだ……！",
-        "eng": "Ghh...! The spiritual circuits in my barrels—they've been reversed and sealed... The black flames won't respond...?! Commander, when did you prepare cards like those...?!"
+        "eng": "Ghh...! The spiritual circuits in my barrels—they've been reversed and sealed... The black flames won't respond...?! Commander, when did you prepare cards like those...?!",
+        "kor": "윽…… 포신 안의 영력 회로가 역류하다 그대로 막혔소…… 흑염이…… 꿈쩍도 하질 않소……?! 지휘관, 그대는 대체 어느 틈에 순서를 조종하는 이 카드들을 바꿔 간 게요……!"
       },
       "expression": "surprised",
       "voice": "ch05_024.ogg",
@@ -517,7 +542,8 @@
       "text": {
         "zhs": "就在刚才石殿休整的那十分钟里。既然知道瓦库只会拿你当第一回合的炮台，我只要卡死你的装填序、断掉他的遥控，逼得藏头露尾的恶魔自己跳出来——这一局，我就赢了一半！",
         "jpn": "さっき、石殿の遺跡で休んでいたあの十分間だ。ヴァクーがお前を一ターン目の砲台にしか使えないと分かっていた以上、装填順を詰まらせて遠隔操作を断ち、尻尾を隠した悪魔を自ら引きずり出す――この勝負、俺の半勝ちだ！",
-        "eng": "During those ten minutes we rested in the stone shrine ruins. Once I knew Vakuu could only use you as a first-turn gun platform, all I had to do was jam your loading order, sever his remote leash, and smoke the cowardly fiend out into the open—half this duel is already mine!"
+        "eng": "During those ten minutes we rested in the stone shrine ruins. Once I knew Vakuu could only use you as a first-turn gun platform, all I had to do was jam your loading order, sever his remote leash, and smoke the cowardly fiend out into the open—half this duel is already mine!",
+        "kor": "아까 석전에서 잠깐 쉬던 그 10분 동안에. 바쿠가 널 첫 번째 턴에 써먹을 포대로만 여긴다는 걸 알았으니, 난 네 장전 순서를 꽉 틀어막고 녀석이 널 조종할 수 없게 만들기만 하면 돼. 꽁꽁 숨어 있던 악마가 제 발로 튀어나오게 만들면―이번 판은 벌써 절반이나 이긴 거야!"
       },
       "expression": "normal"
     },
@@ -528,7 +554,8 @@
       "text": {
         "zhs": "仿佛回应了我的话，水面之上的暴雨骤然静止了一瞬。",
         "jpn": "俺の言葉に応えるかのように、水面を叩きつけていた豪雨がぴたりと一瞬だけ静止した。",
-        "eng": "As if answering my words, the torrential downpour battering the pool froze midair for a single heartbeat."
+        "eng": "As if answering my words, the torrential downpour battering the pool froze midair for a single heartbeat.",
+        "kor": "내 말에 화답이라도 하듯 수면 위로 쏟아지던 빗줄기가 일순간 허공에 멎었다."
       },
       "expression": "normal",
       "portrait": false,
@@ -541,7 +568,8 @@
       "text": {
         "zhs": "焦黑神木的阴影剧烈蠕动、撕裂！浓稠的暗红紫雾从中狂涌而出，缓缓凝结成那尊蓝肤四目、头生粗壮弯角、舒展暗红蝠翼、颈悬金冠的巨型恶魔虚影——第一个恶魔 · 瓦库，终于被逼出了真身投影！",
         "jpn": "黒焦げの神木が落とす影が激しく蠢き、引き裂かれた！濃密な暗紅紫の霧がそこからどっと溢れ出し、青い肌に四つの眼、太く曲がった角と暗紅の蝙蝠翼を持ち、首に金の冠を戴いた巨大な悪魔の虚影へと形を結ぶ――「第一の悪魔」ヴァクーが、ついに正体の投影を現したのだ！",
-        "eng": "The shadow beneath the charred Sacred Sakura writhed and tore wide open! Thick crimson-violet miasma billowed out, coalescing into the towering phantom of a blue-skinned, four-eyed demon with heavy curved horns, dark-red bat wings, and a golden collar—Vakuu, The First Demon, had finally been forced to manifest his true projection!"
+        "eng": "The shadow beneath the charred Sacred Sakura writhed and tore wide open! Thick crimson-violet miasma billowed out, coalescing into the towering phantom of a blue-skinned, four-eyed demon with heavy curved horns, dark-red bat wings, and a golden collar—Vakuu, The First Demon, had finally been forced to manifest his true projection!",
+        "kor": "새까맣게 탄 신목의 그림자가 사납게 꿈틀대더니 쩍 찢어졌다! 그 속에서 검붉은 자줏빛 안개가 짙게 쏟아져 나와 서서히 거대한 악마의 형상을 이루었다. 푸른 피부에 눈이 넷, 머리에는 굵게 굽은 뿔이 솟고 목에는 황금 왕관이 걸려 있었다. 검붉은 박쥐 날개가 활짝 펼쳐졌다―최초의 악마 바쿠가 마침내 궁지에 몰려 제 본모습을 이곳에 투영한 것이다!"
       },
       "expression": "normal",
       "portrait": false
@@ -553,7 +581,8 @@
       "text": {
         "zhs": "啪、啪、啪……精彩，真是令人叹为观止的赌徒胆识啊，人类指挥官。用自己的胸口去堵炮管，再卡着我接管权换手的零点五秒逆转牌序……确实让我吃了个不小的闷亏。",
         "jpn": "パチ、パチ、パチ……見事、実に感服いたしましたよ、人間風情の博徒殿。自らの胸で砲口を塞ぎ、私が指揮権を手放すコンマ五秒を狙って札の順をひっくり返すとは……確かに、手痛い一撃を頂戴しました。",
-        "eng": "Clap, clap, clap... Bravo. Truly breathtaking gambler's nerve, little human. Stopping the barrel with your own chest, then flipping the deck order in the half-second my control changed hands... I must admit, you've dealt me quite the stinging setback."
+        "eng": "Clap, clap, clap... Bravo. Truly breathtaking gambler's nerve, little human. Stopping the barrel with your own chest, then flipping the deck order in the half-second my control changed hands... I must admit, you've dealt me quite the stinging setback.",
+        "kor": "짝, 짝, 짝…… 훌륭해. 실로 감탄할 만한 도박사의 배짱이군, 인간 지휘관. 제 가슴으로 포구를 막고, 내게서 턴이 넘어가는 그 0.5초를 노려 카드 순서를 뒤집다니…… 꼼짝없이 한 방 크게 먹었어."
       },
       "expression": "normal",
       "portrait": false
@@ -565,7 +594,8 @@
       "text": {
         "zhs": "瓦库缓缓鼓掌，眼底却已没了半分从容，只剩下被凡人戏耍后阴森冰冷的杀机。",
         "jpn": "ヴァクーはゆっくりと拍手を送ったが、その眼底にはもはや余裕など微塵もなく、人間に翻弄されたことへの陰湿で氷のように冷たい殺気だけが滾っていた。",
-        "eng": "Vakuu clapped slowly, yet not a shred of poise remained in his four eyes—only the cold, venomous malice of a fiend outplayed by a mortal."
+        "eng": "Vakuu clapped slowly, yet not a shred of poise remained in his four eyes—only the cold, venomous malice of a fiend outplayed by a mortal.",
+        "kor": "바쿠가 느릿느릿 박수를 쳤다. 그러나 그 눈에는 여유라곤 한 점도 남아 있지 않았다. 한낱 인간에게 농락당한 자의 음산하고도 차가운 살기만이 서려 있었다."
       },
       "expression": "normal",
       "portrait": true
@@ -577,7 +607,8 @@
       "text": {
         "zhs": "可惜呀，你千算万算，却忘了一件最基本的事实——只要契约本身还在，我随时可以收回她的神智，重开下一局！",
         "jpn": "ですがね、どれだけ知恵を絞ろうと、貴方は一番肝心な事実をお忘れですよ――契約そのものが生きている限り、私はいつでも彼女の神識を奪い返し、次の勝負を始められるのです！",
-        "eng": "Alas, for all your clever scheming, you've overlooked one elementary fact—so long as the pact itself still stands, I can reclaim her mind whenever I please and start the next round anew!"
+        "eng": "Alas, for all your clever scheming, you've overlooked one elementary fact—so long as the pact itself still stands, I can reclaim her mind whenever I please and start the next round anew!",
+        "kor": "아쉽구나. 그토록 치밀하게 계산하고도 가장 기본적인 사실 하나를 잊다니―계약이 남아 있는 한, 난 언제든 저 아이의 정신을 다시 거두어 가고 새 판을 시작할 수 있어!"
       },
       "expression": "normal",
       "portrait": false
@@ -589,7 +620,8 @@
       "text": {
         "zhs": "瓦库五指一扬！那卷昨夜由长门滴血落款的《墨染契约》轰然在暴雨半空中无限放大，燃着森冷的暗紫恶魔火光，将整片水潭映得一片妖红！",
         "jpn": "ヴァクーが五指を振り上げた！昨夜、長門が血を落として署名したあの「墨染めの契約」が豪雨の宙で轟然と膨れ上がり、凍てつくような暗紫の魔炎を燃やして、水潭一帯を妖しい紅に染め上げた！",
-        "eng": "Vakuu swept his five claws upward! The Ink-Stained Pact Nagato had signed in blood the night before ballooned violently into the stormy sky, ablaze with frigid dark-violet hellfire that bathed the entire pool in sinister crimson!"
+        "eng": "Vakuu swept his five claws upward! The Ink-Stained Pact Nagato had signed in blood the night before ballooned violently into the stormy sky, ablaze with frigid dark-violet hellfire that bathed the entire pool in sinister crimson!",
+        "kor": "바쿠가 다섯 손가락을 활짝 펼쳐 치켜들었다! 어젯밤 나가토가 피를 떨어뜨려 서명한 《먹빛 계약》 두루마리가 굉음을 내며 폭우 쏟아지는 허공에서 끝없이 커졌다. 등골이 서늘해지는 짙은 보랏빛 악마의 불꽃이 타올라 못 전체를 요사스러운 붉은빛으로 물들였다!"
       },
       "expression": "normal",
       "portrait": false,
@@ -602,7 +634,8 @@
       "text": {
         "zhs": "小旗舰，你刚才竟敢在我的回合里公然抗命、扯偏炮口，违背了「交出自身配合执契」的承诺呢。",
         "jpn": "小さな旗艦殿、貴女は先ほど私のターンに公然と命に背き、砲口を逸らして「我が身を委ね、契約の執行に従う」という約定を踏みにじりましたね。",
-        "eng": "Little flagship, you openly defied my command during my own turn and wrenched the barrel aside—violating your solemn promise to surrender yourself and cooperate with the pact's execution."
+        "eng": "Little flagship, you openly defied my command during my own turn and wrenched the barrel aside—violating your solemn promise to surrender yourself and cooperate with the pact's execution.",
+        "kor": "꼬마 기함아, 방금 감히 내 턴에 대놓고 명을 거슬러 포구를 틀었더구나. 「제 몸을 내맡겨 계약 이행에 협조하겠다」던 약속을 어겼어."
       },
       "expression": "normal",
       "portrait": false
@@ -614,7 +647,8 @@
       "text": {
         "zhs": "「你不打算完成交易里自己的那一半么？那再来一份契约怎么样？是不是更好一些？」——不，不用你签了，按照末尾违约条款，此刻我便可直接接管你全部的灵魂与神智！",
         "jpn": "「取引の自分の分をこなす気はないの？ならもう一つ契約を交わそうか。その方がもっと良くなるんじゃない？」――いえ、もう書き直すまでもありません。末尾の違約条項に基づき、今この瞬間を以て、貴女の魂と神識のすべてを私が接収いたしましょう！",
-        "eng": "\"Not planning on holding up your end of the deal? How about another pact? Wouldn't that be even nicer?\"—No, there's no need to trouble yourself with a new signature. By the penalty clause in the fine print, I hereby seize full possession of your soul and mind this very instant!"
+        "eng": "\"Not planning on holding up your end of the deal? How about another pact? Wouldn't that be even nicer?\"—No, there's no need to trouble yourself with a new signature. By the penalty clause in the fine print, I hereby seize full possession of your soul and mind this very instant!",
+        "kor": "「계약 조건을 지키지 않을 셈인가? 계약을 하나 더 하는 건 어때? 그게 더 낫지 않겠어?」―아니, 이제 네 서명 따윈 필요 없지. 맨 끝의 위약 조항에 따라 지금 이 순간부터 네 영혼과 정신을 송두리째 내 손에 넣을 수 있으니!"
       },
       "expression": "normal",
       "portrait": false
@@ -626,7 +660,8 @@
       "text": {
         "zhs": "「哗啦啦——！！」长门右腕袖口下的墨色铭文骤然暴涨，化作数条炽热刺骨的漆黑锁链，瞬间勒紧她的双腕与咽喉，硬生生将她往冰冷的水潭里拽跪下去！",
         "jpn": "「ジャラララッ――！！」長門の右腕、袖口の下に隠れていた墨色の契約紋が凄まじく膨張し、焼けつくように冷たい幾条もの黒鎖となって彼女の両手首と喉元を瞬時に締め上げ、冷たい水潭の中へと無慈悲に引き摺り跪かせた！",
-        "eng": "Chains shrieked and rattled—!! Beneath Nagato's right sleeve, the ink-black runes erupted outward into searing, ice-cold chains that lashed tight around her wrists and throat, dragging her violently down to her knees in the frigid water!"
+        "eng": "Chains shrieked and rattled—!! Beneath Nagato's right sleeve, the ink-black runes erupted outward into searing, ice-cold chains that lashed tight around her wrists and throat, dragging her violently down to her knees in the frigid water!",
+        "kor": "「촤르르륵―!!」 나가토의 오른쪽 소맷부리 아래 손목에 새겨진 먹빛 글자가 순식간에 불어나며 뼛속까지 파고들 듯 뜨거운 칠흑의 쇠사슬 여러 줄기로 변했다. 사슬은 눈 깜짝할 새 두 손목과 목을 바짝 옥죄더니 나가토를 얼음장 같은 물속으로 끌어내려 억지로 무릎 꿇렸다!"
       },
       "expression": "normal",
       "portrait": true,
@@ -639,7 +674,8 @@
       "text": {
         "zhs": "呃啊——！！好痛……灵力要被抽干了……指挥官，别过来！！这恶魔要用违约条文吞噬吾……快退后！！",
         "jpn": "ぐあっ――！！痛い……霊力が吸われて……指揮官、来るなっ！！この悪魔、違約の罰で余を呑み込む気だ……早く逃げろっ！！",
-        "eng": "Gahh—!! It burns... my spirit is being drained... Commander, stay back!! This fiend means to devour me under the breach penalty... Run while you still can!!"
+        "eng": "Gahh—!! It burns... my spirit is being drained... Commander, stay back!! This fiend means to devour me under the breach penalty... Run while you still can!!",
+        "kor": "으아악―!! 아파…… 영력이 모조리 빨려 나가고 있소…… 지휘관, 오지 마시오!! 저 악마가 위약 조항을 빌미로 짐을 집어삼키려 하오…… 어서 물러서시오!!"
       },
       "expression": "worried",
       "voice": "ch05_035.ogg",
@@ -656,7 +692,8 @@
       "text": {
         "zhs": "哈哈哈哈！正是你交易应得的哦！谁让你签字的时候不肯仔细把底部小字读完呢？高塔的规矩就是如此——白纸黑字，契约至上，神明也改不了！",
         "jpn": "ハハハハ！これこそ貴女が取引で得た当然の報いですよ！署名する時に、末尾の細かな条文まできちんと読み通さなかったのが悪いのですからね？この塔の理とは斯様なもの――白紙に黒字、契約こそが絶対。たとえ神であっても覆せはしないのです！",
-        "eng": "Hahaha! This is precisely the bargain you earned! Who told you not to read the tiny print at the bottom before signing your name? Such is the law of the Spire—black ink on parchment, the pact is absolute, and not even a god can overturn it!"
+        "eng": "Hahaha! This is precisely the bargain you earned! Who told you not to read the tiny print at the bottom before signing your name? Such is the law of the Spire—black ink on parchment, the pact is absolute, and not even a god can overturn it!",
+        "kor": "하하하하! 네가 거래한 대가를 제대로 받는 것뿐이란다! 그러게 누가 서명할 때 맨 아래의 작은 글씨까지 꼼꼼히 읽어 보지 말라더냐? 첨탑의 법도가 원래 그렇지―백지에 먹으로 쓴 계약이 그 무엇보다 우선한다. 신이라 한들 바꿀 수 없어!"
       },
       "expression": "normal",
       "portrait": false
@@ -668,7 +705,8 @@
       "text": {
         "zhs": "瓦库得意洋洋地张开双臂，准备彻底收割这枚挣扎的灵魂。",
         "jpn": "ヴァクーは勝ち誇ったように両腕を広げ、もがき苦しむその魂を根こそぎ刈り取ろうと構えた。",
-        "eng": "Vakuu spread his arms in smug triumph, poised to reap her struggling soul whole."
+        "eng": "Vakuu spread his arms in smug triumph, poised to reap her struggling soul whole.",
+        "kor": "바쿠는 아직도 발버둥 치는 이 영혼을 마저 거두려 의기양양하게 두 팔을 벌렸다."
       },
       "expression": "normal",
       "portrait": true
@@ -680,7 +718,8 @@
       "text": {
         "zhs": "——可就在这时，一道冷静得近乎冰冽的声音，穿透了锁链的铁鸣与暴雨的喧嚣。",
         "jpn": "――だがその瞬間、氷のように澄み切った一つの冷静な声が、鎖の金属音と豪雨の轟きを真っ直ぐに貫いた。",
-        "eng": "—Yet at that very moment, a voice cold and clear as tempered steel sliced cleanly through the clanking chains and the roar of the rain."
+        "eng": "—Yet at that very moment, a voice cold and clear as tempered steel sliced cleanly through the clanking chains and the roar of the rain.",
+        "kor": "―바로 그때, 쇠사슬이 쩔그럭대는 소리와 폭우의 소란을 뚫고 차갑게 느껴질 만큼 침착한 목소리가 울려 퍼졌다."
       },
       "expression": "normal",
       "portrait": true
@@ -692,7 +731,8 @@
       "text": {
         "zhs": "「白纸黑字，契约至上」——说得好啊，瓦库。我还怕你是个不讲规矩的流氓呢。既然你这位「第一个恶魔」最讲契约法理，那就请你睁大眼睛看看……你手上这份，到底是不是一张彻头彻尾的废纸！",
         "jpn": "「白紙に黒字、契約こそが絶対」――いいことを言うな、ヴァクー。ルールも知らん無頼漢かと思って危うく警戒するところだったぞ。お前ほどの「第一の悪魔」がそこまで契約の法理を重んじるというなら、その目を皿のようにしてよく見てみろ……お前が手にしているそれが、救いようのないただの紙屑かどうかをな！",
-        "eng": "\"Black ink on parchment, the pact is absolute\"—well said, Vakuu. And here I was worried I'd be dealing with a common thug who didn't respect the rules. If The First Demon himself holds contract law in such high esteem, then open those four eyes wide and see whether that scroll in your hand is anything more than worthless scrap paper!"
+        "eng": "\"Black ink on parchment, the pact is absolute\"—well said, Vakuu. And here I was worried I'd be dealing with a common thug who didn't respect the rules. If The First Demon himself holds contract law in such high esteem, then open those four eyes wide and see whether that scroll in your hand is anything more than worthless scrap paper!",
+        "kor": "「백지에 먹으로 쓴 계약이 그 무엇보다 우선한다」―말 한번 잘했어, 바쿠. 혹시나 네가 법도고 뭐고 모르는 무뢰한일까 봐 걱정했거든. 「최초의 악마」께서 그토록 계약의 법리를 중히 여기신다니, 어디 눈을 크게 뜨고 잘 봐…… 네 손에 든 그게 어디 휴지 한 장만큼이라도 쓸모가 있는지!"
       },
       "expression": "normal"
     },
@@ -703,7 +743,8 @@
       "text": {
         "zhs": "我顶着灼人的紫黑气浪大步踏入黑炎禁圈，径直站到跪地的长门身前，伸手探入右胸内袋——",
         "jpn": "俺は肌を刺す紫黒の気流を押しのけて黒炎の禁域へと大股で踏み込み、跪く長門のすぐ前へと立ちはだかると、右胸の内ポケットへ手を差し入れた――",
-        "eng": "Pushing straight through the stinging violet-black gale, I strode into the circle of black flames, planted myself directly in front of the kneeling Nagato, and reached into my right breast pocket—"
+        "eng": "Pushing straight through the stinging violet-black gale, I strode into the circle of black flames, planted myself directly in front of the kneeling Nagato, and reached into my right breast pocket—",
+        "kor": "나는 살갗을 태울 듯한 검보랏빛 열풍을 정면으로 맞으며 흑염이 둘러친 금단의 경계 안으로 성큼성큼 들어갔다. 무릎 꿇은 나가토 바로 앞에 서서 오른쪽 가슴 안주머니에 손을 집어넣었다―"
       },
       "expression": "normal",
       "portrait": true
@@ -715,7 +756,8 @@
       "text": {
         "zhs": "啪！！",
         "jpn": "パシィッ！！",
-        "eng": "SNAP!!"
+        "eng": "SNAP!!",
+        "kor": "촥!!"
       },
       "expression": "normal",
       "portrait": true,
@@ -731,7 +773,8 @@
       "text": {
         "zhs": "我一把抽出那本带着体温、夹着手工纸垂御守的深蓝《联合舰队名册》，直接翻到墨迹与钢印清晰无比的最后一页，迎着瓦库那张悬浮半空的《墨染契约》狠狠亮了出去！！",
         "jpn": "俺は体温の残る濃紺の「連合艦隊名簿」とそこに挟まれた手折りの「紙垂の御守」を勢いよく引き抜き、墨跡も押し印もくっきりと刻まれた最終頁を開き放つと、宙に浮かぶヴァクーの「墨染めの契約」へ向けて真っ向から突きつけた！！",
-        "eng": "I whipped out the warm, navy-blue Combined Fleet Register with the hand-folded Shide Omamori tucked inside, snapped it open to the final page bearing clear ink and stamped seal, and thrust it straight up against Vakuu's floating Ink-Stained Pact!!"
+        "eng": "I whipped out the warm, navy-blue Combined Fleet Register with the hand-folded Shide Omamori tucked inside, snapped it open to the final page bearing clear ink and stamped seal, and thrust it straight up against Vakuu's floating Ink-Stained Pact!!",
+        "kor": "내 체온이 고스란히 배어 있고 손수 만든 시데 부적이 끼워진 짙은 남색의 《연합함대 명부》를 단숨에 꺼내 들었다. 먹 자국과 압인이 선명한 마지막 장을 곧장 펼쳐 허공에 떠 있는 바쿠의 《먹빛 계약》 앞에 보란 듯이 들이밀었다!!"
       },
       "expression": "normal",
       "portrait": true,
@@ -746,7 +789,8 @@
       "text": {
         "zhs": "……哼？一本凡人的破册子，也配拿来和我「第一个恶魔」的灵契相提并论？",
         "jpn": "……ふん？人間のボロ手帳ごときを、この「第一の悪魔」の霊契と並べて語ろうというのですか？",
-        "eng": "...Hmph? You dare compare some shabby mortal notebook to the soul-pact of The First Demon?"
+        "eng": "...Hmph? You dare compare some shabby mortal notebook to the soul-pact of The First Demon?",
+        "kor": "……허? 고작 인간의 낡아 빠진 수첩 따위를 감히 이 「최초의 악마」가 맺은 영혼의 계약에 견주려는 게냐?"
       },
       "expression": "normal",
       "portrait": false
@@ -758,7 +802,8 @@
       "text": {
         "zhs": "破册子？你听好了——这是重樱神子亲笔立下、双方共署落印、而且签署时间足足早于你昨晚那份破羊皮纸整整一天的先占契约！",
         "jpn": "ボロ手帳だと？耳の穴をかっぽじってよく聞け――これは重桜の神子が直々に筆を執り、双方が共署して印を据えた上、お前のその薄汚れた羊皮紙より丸一日も前に結ばれていた先占の契約だ！",
-        "eng": "Shabby notebook? Clean out your ears and listen closely—this was written by the Guardian Fox's own hand, countersigned and sealed by both parties, and executed a full day before your filthy scrap of parchment—a prior, binding contract!"
+        "eng": "Shabby notebook? Clean out your ears and listen closely—this was written by the Guardian Fox's own hand, countersigned and sealed by both parties, and executed a full day before your filthy scrap of parchment—a prior, binding contract!",
+        "kor": "낡아 빠진 수첩이라고? 똑똑히 들어―이건 사쿠라 엠파이어의 신의 아이가 친필로 작성하고 양측이 함께 서명하고 도장까지 찍은 계약서야. 게다가 어젯밤 네 그 구닥다리 양피지보다 꼬박 하루 먼저 체결돼 우선권까지 우리한테 있지!"
       },
       "expression": "normal"
     },
@@ -769,7 +814,8 @@
       "text": {
         "zhs": "一字不漏给我听清楚！！——「重樱联合舰队旗舰长门之身、舰装权柄与归航之命，悉归指挥官直属编制；指挥官之安危与归途，亦由旗舰长门全权承托。双方互为归属，非经共署，不得转授他方！」",
         "jpn": "一字一句、聞き漏らすなよ！！――「茲に臨時連合艦隊名簿を定む。重桜連合艦隊旗艦・長門の身、艤装の権能、並びに帰航の命は、悉く指揮官の直属に編入す。また指揮官の安寧と帰路は、旗艦長門が全権を以てこれを担うものとする。双方互いに帰属を約し、共署を経ずして他へ譲るべからず！」",
-        "eng": "Catch every single word!!—\"Be it hereby entered in the Provisional Combined Fleet Register: the person of Nagato, Flagship of the Sakura Empire Combined Fleet, together with the authority of her rigging and the charge of her homeward voyage, shall fall wholly under the Commander's direct command; likewise, the Commander's safety and return shall rest solely in Flagship Nagato's keeping. Each belongs unto the other, and neither may be yielded to another save by joint signature!\""
+        "eng": "Catch every single word!!—\"Be it hereby entered in the Provisional Combined Fleet Register: the person of Nagato, Flagship of the Sakura Empire Combined Fleet, together with the authority of her rigging and the charge of her homeward voyage, shall fall wholly under the Commander's direct command; likewise, the Commander's safety and return shall rest solely in Flagship Nagato's keeping. Each belongs unto the other, and neither may be yielded to another save by joint signature!\"",
+        "kor": "한 글자도 빠짐없이 잘 들어!! ―「사쿠라 엠파이어 연합함대 기함 나가토의 몸과 의장에 대한 권한, 귀항의 책무는 모두 지휘관의 직접 지휘 아래 둔다. 지휘관의 안위와 귀로 또한 기함 나가토가 전적으로 책임진다. 양인은 서로에게 속하며, 양인의 공동 서명 없이는 그 권한을 타인에게 양도할 수 없다!」"
       },
       "expression": "normal"
     },
@@ -780,7 +826,8 @@
       "text": {
         "zhs": "轰隆——！！",
         "jpn": "ゴゴゴゴ――っ！！",
-        "eng": "RUMBLE—CRACK!!"
+        "eng": "RUMBLE—CRACK!!",
+        "kor": "콰르릉―!!"
       },
       "expression": "normal",
       "portrait": true,
@@ -793,7 +840,8 @@
       "text": {
         "zhs": "话音落下的那一瞬间，不可思议的异象骤然降临！那枚夹在名册末页、原本歪歪扭扭的重樱「纸垂御守」竟骤然迸发出璀璨无瑕的金白神光，精准照在瓦库悬浮的羊皮契约上！",
         "jpn": "読み終えたその刹那、信じがたい奇瑞が天より降り注いだ！名簿の末頁に挟まっていた、少し歪で不格好な重桜の「紙垂の御守」が突如として瑕一つない金白の神光を迸らせ、宙に浮かぶヴァクーの羊皮紙を真っ直ぐ射抜いたのだ！",
-        "eng": "The instant the last word fell, an unbelievable miracle struck! The crooked, handmade Shide Omamori tucked into the register's back page erupted with flawless gold-and-white sacred radiance, piercing straight into Vakuu's suspended parchment!"
+        "eng": "The instant the last word fell, an unbelievable miracle struck! The crooked, handmade Shide Omamori tucked into the register's back page erupted with flawless gold-and-white sacred radiance, piercing straight into Vakuu's suspended parchment!",
+        "kor": "말이 끝난 순간, 믿기 어려운 이변이 일어났다! 명부 마지막 장에 끼워 둔 그 삐뚤빼뚤한 사쿠라 엠파이어의 「시데 부적」에서 티 없이 찬란한 금백색의 신성한 빛이 뿜어져 나와 허공에 뜬 바쿠의 양피지 계약서를 정확히 비췄다!"
       },
       "expression": "normal",
       "portrait": true,
@@ -809,7 +857,8 @@
       "text": {
         "zhs": "原本不可一世的紫黑契约卷轴剧烈震颤起来，「抵押物：重樱旗舰之权柄与长门自身归属」那一行暗金古文竟发出刺耳的撕裂声，爆出一串猩红报错般的法理火花！",
         "jpn": "先ほどまで威圧感を放っていた紫黒の契約書が激しく震え出し、「担保物件：重桜旗艦の権柄並びに長門自身の帰属」と記された暗金の古文字から耳障りな裂傷音が響き、法理の破綻を告げるかのような真紅の火花が弾け飛んだ！",
-        "eng": "The once-imperial violet-black scroll shuddered violently, and the ancient dark-gold line reading \"Collateral: Authority of the Sakura Empire Flagship and the Person of Nagato\" let out an ear-splitting rip, showering crimson sparks like a shattering legal seal!"
+        "eng": "The once-imperial violet-black scroll shuddered violently, and the ancient dark-gold line reading \"Collateral: Authority of the Sakura Empire Flagship and the Person of Nagato\" let out an ear-splitting rip, showering crimson sparks like a shattering legal seal!",
+        "kor": "기세등등하던 검보랏빛 계약 두루마리가 격렬하게 떨리기 시작했다. 「담보물은 사쿠라 엠파이어 기함의 권한 및 나가토 본인에 대한 귀속권으로 한다」라고 적힌 어두운 금빛의 고대 문자 한 줄이 귀를 찢는 소리를 냈다. 법리의 오류를 알리기라도 하듯 핏빛 불꽃이 잇달아 튀었다!"
       },
       "expression": "normal",
       "portrait": true
@@ -821,7 +870,8 @@
       "text": {
         "zhs": "什……？！这、这是什么鬼东西？！上面怎么会有货真价实的神子血脉印记与双向灵契共鸣？！她早就把自己和旗舰权柄签给你了？！",
         "jpn": "なっ……！？な、何だこれは！？なぜ正真正銘、神子の血脈印と双方向の霊契共鳴が宿っている！？彼女はとうの昔に己自身も旗艦の権柄も貴様に譲り渡していたというのか！？",
-        "eng": "Wh—?! What sorcery is this?! How does it bear a genuine Guardian Fox blood-seal and two-way spiritual resonance?! She already pledged herself and her flagship authority to you?!"
+        "eng": "Wh—?! What sorcery is this?! How does it bear a genuine Guardian Fox blood-seal and two-way spiritual resonance?! She already pledged herself and her flagship authority to you?!",
+        "kor": "뭐……?! 이, 이게 대체 무슨 괴상한 물건이냐?! 어째서 여기에 진짜 신의 아이의 혈통을 증명하는 인장이 찍혀 있고, 양쪽 영혼의 계약이 서로 공명하는 거지?! 저 아이가 벌써 자기 자신과 기함의 권한을 너에게 넘기기로 서명했단 말이냐?!"
       },
       "expression": "normal",
       "portrait": false,
@@ -834,7 +884,8 @@
       "text": {
         "zhs": "那、那是……营火夜里吾一时写错的那一页《舰队名册》……？！汝、汝居然一直贴身带在胸口……？！",
         "jpn": "あ、あれは……焚き火の夜に、余が書き間違えた名簿の頁……！？お、お主、ずっと胸元に持っておったのか……！？",
-        "eng": "Th-that's... the page of the register I miswrote by the campfire...?! Y-you've kept it tucked over your heart this whole time...?!"
+        "eng": "Th-that's... the page of the register I miswrote by the campfire...?! Y-you've kept it tucked over your heart this whole time...?!",
+        "kor": "저, 저것은…… 그날 밤 모닥불가에서 짐이 얼결에 잘못 적은 《함대 명부》의 그 한 장……?! 그, 그대가 여태 가슴에 꼭 품고 다녔단 말이오……?!"
       },
       "expression": "surprised",
       "voice": "ch05_050.ogg",
@@ -851,7 +902,8 @@
       "text": {
         "zhs": "第一条，先占归属无效！长门的权柄与自身早有双署先契，未经我共签同意，她根本没有单独处分抵押给你的法理资格！堂堂「第一个恶魔」，居然收了一笔早已押在别人名下的空头典当——传出去，高塔里的先古之民怕是要笑掉大牙吧！",
         "jpn": "第一条、先占帰属の無効！長門の権柄もその身も、とうに双署の先契で縛られている。俺の共署と同意なくして、彼女にお前へ単独で担保を差し出す法理上の資格など最初から存在しない！天下の「第一の悪魔」が、他人の名義に抵当に入った空手形を後生大事に抱え込んでいたとは――塔の先古の民に知れたら、腹を抱えて笑い転げるだろうな！",
-        "eng": "Point one: your claim of collateral is void! Nagato's authority and person were already bound under a prior joint contract. Without my countersignature and consent, she never held the legal standing to pledge them to you in the first place! Imagine The First Demon himself proudly accepting a worthless second mortgage already signed over to someone else—if the Ancients of this Spire ever found out, they'd laugh themselves sick!"
+        "eng": "Point one: your claim of collateral is void! Nagato's authority and person were already bound under a prior joint contract. Without my countersignature and consent, she never held the legal standing to pledge them to you in the first place! Imagine The First Demon himself proudly accepting a worthless second mortgage already signed over to someone else—if the Ancients of this Spire ever found out, they'd laugh themselves sick!",
+        "kor": "첫째, 우선권은 이미 우리에게 있으니 네 귀속 조항은 무효야! 나가토 본인과 그 권한에 관해서는 우리가 먼저 함께 서명한 계약이 있어. 내가 동의하고 같이 서명하지 않는 한 나가토 혼자선 네게 담보로 넘길 법적 자격 자체가 없다고! 천하의 「최초의 악마」가 진작에 남의 명의로 잡힌 물건을 덜컥 담보로 받고 빈손이 됐다니―소문이 나면 첨탑에 사는 고대의 존재들이 배꼽을 잡고 웃겠어!"
       },
       "expression": "normal"
     },
@@ -862,7 +914,8 @@
       "text": {
         "zhs": "闭嘴！！无知凡人休得胡搅蛮缠！！就算先占存疑，她昨晚也亲口承认过是在「完全知情、主动自愿」的条件下落的名！只要她签字时的缔约意愿成立，契约的惩罚效力就依旧有效！",
         "jpn": "黙れ！！無知な凡人め、屁理屈を並べ立てるな！！たとえ先占に疑義があろうと、彼女は昨夜「すべて承知の上、自らの意志で」名を記したと口にしたのだ！署名時の締約意思が成立している以上、契約の罰則効力は依然として生きている！",
-        "eng": "Silence!! Insolent mortal, spare me your sophistry!! Even if prior title is contested, she herself admitted last night that she signed knowingly and of her own free will! So long as her intent at signing stands, the penalty clause remains fully in force!"
+        "eng": "Silence!! Insolent mortal, spare me your sophistry!! Even if prior title is contested, she herself admitted last night that she signed knowingly and of her own free will! So long as her intent at signing stands, the penalty clause remains fully in force!",
+        "kor": "닥쳐라!! 무지한 인간 따위가 어디서 궤변을 늘어놓느냐!! 설령 우선권에 이의가 있다 한들, 어젯밤 저 아이는 「모든 내용을 숙지하고 스스로 원하여」 서명한다고 제 입으로 인정했다! 서명할 당시 계약을 맺을 의사가 있었던 이상 위약 시의 처벌 조항은 여전히 유효해!"
       },
       "expression": "normal",
       "portrait": false
@@ -874,7 +927,8 @@
       "text": {
         "zhs": "好，那我就砸烂你的第二条——恶意欺诈与毁损缔约标的！",
         "jpn": "いいだろう、なら二本目で叩き潰してやる――悪意ある詐欺、ならびに締約目的の毀損だ！",
-        "eng": "Fine—then let's smash your second leg out from under you: malicious fraud, and willful destruction of the contract's sole purpose!"
+        "eng": "Fine—then let's smash your second leg out from under you: malicious fraud, and willful destruction of the contract's sole purpose!",
+        "kor": "좋아, 그럼 두 번째 쟁점도 박살 내 주지―고의로 상대를 속이고 계약의 목적물까지 훼손한 건 어쩔 테냐!"
       },
       "expression": "normal"
     },
@@ -885,7 +939,8 @@
       "text": {
         "zhs": "长门昨晚之所以答应跟你交易，唯一的缔约前置目的就是「护我周全，不让我再受半分伤害」！可你隐瞒了底部奴役细则，更在刚才接管第一回合时，蓄意调转炮口企图将她誓死守护的缔约标的轰杀致死！",
         "jpn": "長門が昨夜お前の取引に応じた唯一の前提目的は、「俺の無事を守り抜き、二度と傷つけさせないこと」だったはずだ！それをお前は末尾の奴隷条項を意図的に隠し、あまつさえ先ほど第一ターンを奪った直後、彼女が命を懸けて守ろうとした契約対象そのものへ主砲を向けて殺そうとしやがった！",
-        "eng": "The single precondition for Nagato agreeing to your deal last night was \"keeping me safe and sparing me from harm\"! Yet you concealed the enslavement fine print, and the moment you hijacked the first turn just now, you deliberately turned her own guns on the very person she contracted to protect, trying to blow me to pieces!"
+        "eng": "The single precondition for Nagato agreeing to your deal last night was \"keeping me safe and sparing me from harm\"! Yet you concealed the enslavement fine print, and the moment you hijacked the first turn just now, you deliberately turned her own guns on the very person she contracted to protect, trying to blow me to pieces!",
+        "kor": "어젯밤 나가토가 너와 거래하기로 한 데는 단 하나의 목적이자 전제 조건이 있었어. 「나를 무사히 지켜 다시는 조금도 다치지 않게 한다」는 것! 그런데 넌 맨 아래에 적힌 노예 계약의 세부 조항을 숨겼어. 심지어 방금 첫 번째 턴을 빼앗자마자 일부러 포구를 돌려 나가토가 목숨 걸고 지키겠다고 맹세한 계약의 목적물을 쏴 죽이려고까지 했지!"
       },
       "expression": "normal"
     },
@@ -896,7 +951,8 @@
       "text": {
         "zhs": "一边欺瞒条款骗取签名，一边亲手毁损客户的唯一缔约标的——瓦库，最先撕毁契约精神、构成根本违约的，根本不是长门，而是你这个恶魔自己！！",
         "jpn": "条項を偽って署名を騙し取り、客が命懸けで守る唯一の対象を自ら破壊しにかかる――ヴァクー、最初に信義を踏み躙り、根本的違約を犯したのは長門じゃない、お前自身だ！！",
-        "eng": "Luring a signature through deceit, then moving to destroy the sole object your client bargained to protect—Vakuu, the one who shattered the pact in bad faith and committed a fundamental breach wasn't Nagato. It was you!!"
+        "eng": "Luring a signature through deceit, then moving to destroy the sole object your client bargained to protect—Vakuu, the one who shattered the pact in bad faith and committed a fundamental breach wasn't Nagato. It was you!!",
+        "kor": "계약 조항을 속여 서명을 받아 내고, 고객이 계약으로 지키려던 단 하나의 목적물마저 제 손으로 파괴하려 들다니―바쿠, 나가토가 뭘 어기기도 전에 계약의 정신을 짓밟고 근본적인 계약 위반을 저지른 건 바로 너야, 이 악마 자식아!!"
       },
       "expression": "normal"
     },
@@ -907,7 +963,8 @@
       "text": {
         "zhs": "咔嚓——！！",
         "jpn": "バキィィン――！！",
-        "eng": "CRAAACK—!!"
+        "eng": "CRAAACK—!!",
+        "kor": "쩌적―!!"
       },
       "expression": "normal",
       "portrait": true,
@@ -920,7 +977,8 @@
       "text": {
         "zhs": "宛如审判落槌！半空中那卷巨大的紫黑羊皮契约从正中央裂开一道触目惊心的狰狞豁口！捆在长门咽喉与手腕上的漆黑锁链应声崩碎了一大半！",
         "jpn": "まるで断罪の木槌が下されたかのように！宙に浮かぶ巨大な紫黒の羊皮紙がど真ん中から無残に真っ二つへと引き裂かれた！長門の喉元と手首を締め上げていた漆黒の鎖も、音を立てて大半が砕け散る！",
-        "eng": "Like the strike of a judge's gavel! The colossal violet-black scroll split jaggedly straight down its center! More than half of the pitch-black chains constricting Nagato's throat and wrists shattered into dust on impact!"
+        "eng": "Like the strike of a judge's gavel! The colossal violet-black scroll split jaggedly straight down its center! More than half of the pitch-black chains constricting Nagato's throat and wrists shattered into dust on impact!",
+        "kor": "마치 판결을 내리는 의사봉 소리 같았다! 허공에 떠 있던 거대한 검보랏빛 양피지 계약서 한복판이 흉측할 만큼 크게 찢어져 벌어졌다! 그 소리와 함께 나가토의 목과 손목을 휘감고 있던 칠흑의 사슬도 절반 넘게 산산이 부서졌다!"
       },
       "expression": "normal",
       "portrait": true,
@@ -933,7 +991,8 @@
       "text": {
         "zhs": "呃啊……！！不可能……我的律法怎么会被一个无魔力的凡人逐条反杀……！该死的臭小子，你以为这就赢了吗？！",
         "jpn": "ぐああっ……！！あり得ぬ……我が理法が、魔力も持たぬ人間ごときに一つ一つ論破されるだと……！？小癪な小僧め、これで勝ったつもりか！？",
-        "eng": "Gaaah—!! Impossible... My immutable law dismantled piece by piece by a magicless mortal...?! You insolent whelp—do you think this means you've won?!"
+        "eng": "Gaaah—!! Impossible... My immutable law dismantled piece by piece by a magicless mortal...?! You insolent whelp—do you think this means you've won?!",
+        "kor": "크으윽……!! 말도 안 돼…… 마력 한 점 없는 인간이 어떻게 내 율법을 조목조목 거꾸로 나한테 들이댈 수가……! 빌어먹을 애송이 놈, 이걸로 이겼다고 생각하느냐?!"
       },
       "expression": "normal",
       "portrait": false
@@ -945,7 +1004,8 @@
       "text": {
         "zhs": "瓦库彻底撕下了优雅绅士的面具，面目狰狞地双爪猛压虚空，强行燃起最后一道墨黑烈焰灌进那对赤红耳环里！",
         "jpn": "ヴァクーは優雅な紳士の仮面を完全に脱ぎ捨て、醜悪に顔を歪めながら両爪を虚空へ叩きつけ、最後の一縷となる墨黒の烈火をあの真紅の耳飾りへと無理やり注ぎ込んだ！",
-        "eng": "Vakuu tore off the last shred of his gentleman's mask; snarling in hideous rage, he slammed both claws through the air and poured one final surge of ink-black fire into the crimson earrings!"
+        "eng": "Vakuu tore off the last shred of his gentleman's mask; snarling in hideous rage, he slammed both claws through the air and poured one final surge of ink-black fire into the crimson earrings!",
+        "kor": "바쿠는 우아한 신사의 가면을 완전히 벗어던졌다. 흉악하게 일그러진 얼굴로 양손의 발톱을 세워 허공을 힘껏 내리누르더니 마지막 한 줄기 먹빛 불꽃을 억지로 피워 올려 두 개의 새빨간 귀걸이 속으로 쏟아부었다!"
       },
       "expression": "normal",
       "portrait": true,
@@ -961,7 +1021,8 @@
       "text": {
         "zhs": "条款裂了又如何？！只要签字者心里还留着哪怕一丝一毫对这股力量的渴望——只要她还害怕变弱、害怕失去你，这枚「低语耳环」就永远不会从她身上脱落！",
         "jpn": "条文が裂けたところで何になる！？署名者の胸の内にこの力への渇望がわずかでも残っている限り――弱くなることへの恐怖、貴様を失うことへの怯えが消えぬ限り、この「囁きの耳飾り」は決して彼女から外れはしないのだ！",
-        "eng": "What if the parchment tears?! So long as even a spark of craving for my power lingers in the signer's heart—so long as she still fears being weak, still fears losing you—this Whispering Earring will never leave her flesh!"
+        "eng": "What if the parchment tears?! So long as even a spark of craving for my power lingers in the signer's heart—so long as she still fears being weak, still fears losing you—this Whispering Earring will never leave her flesh!",
+        "kor": "조항에 금이 간들 무슨 상관이냐?! 서명한 자의 마음에 이 힘을 바라는 욕망이 털끝만큼이라도 남아 있는 한―힘을 잃는 게, 너를 잃는 게 두려운 한, 이 「속삭이는 귀걸이」는 영원히 저 아이의 몸에서 떨어지지 않아!"
       },
       "expression": "normal",
       "portrait": false
@@ -973,7 +1034,8 @@
       "text": {
         "zhs": "听着吧，长门！丢掉我的黑炎，你立刻就会变回那个连二层铁骸都打不穿的废物！你真的敢松手吗？！",
         "jpn": "聞くがいい、長門！我が黒炎を捨てれば、貴女はたちまち第二層の鉄骸すら貫けぬ無力な役立たずに逆戻りだ！本当にそれを手放す覚悟があるのか！？",
-        "eng": "Listen well, Nagato! Cast aside my black flames, and you sink right back into the helpless weakling who couldn't even pierce an iron construct on the second floor! Do you truly dare let go?!"
+        "eng": "Listen well, Nagato! Cast aside my black flames, and you sink right back into the helpless weakling who couldn't even pierce an iron construct on the second floor! Do you truly dare let go?!",
+        "kor": "잘 듣거라, 나가토! 내 흑염을 버리는 순간 넌 당장 2층의 강철 해골 하나 꿰뚫지 못하던 그 쓸모없는 신세로 되돌아갈 게다! 그래도 정말 이 힘을 놓아 버릴 자신이 있느냐?!"
       },
       "expression": "normal",
       "portrait": false
@@ -985,7 +1047,8 @@
       "text": {
         "zhs": "残存的锁链再度发出刺耳的拉扯声。瓦库孤注一掷的反扑像最后一根毒针，狠狠扎进长门摇摇欲坠的胸口。",
         "jpn": "残った鎖が再び耳障りな音を立てて引き絞られる。ヴァクーの捨て身の反撃は最後の毒針となり、今にも崩れ落ちそうな長門の胸へと深く突き刺さった。",
-        "eng": "The remaining chains groaned tight once more. Vakuu's desperate last lunge struck like a poisoned needle straight into Nagato's faltering heart."
+        "eng": "The remaining chains groaned tight once more. Vakuu's desperate last lunge struck like a poisoned needle straight into Nagato's faltering heart.",
+        "kor": "남은 사슬이 다시 팽팽히 당겨지며 귀를 긁는 소리를 냈다. 모든 걸 건 바쿠의 반격이 마지막 독침처럼 금방이라도 무너져 내릴 나가토의 가슴을 깊숙이 찔렀다."
       },
       "expression": "normal",
       "portrait": true
@@ -997,7 +1060,8 @@
       "text": {
         "zhs": "整个暴雨夜空，仿佛都在这一秒安静下来，等待着那个单膝跪在积水里的少女做出最终的「抉择」。",
         "jpn": "豪雨に煙る夜空全体が、まるでこの一瞬だけ息を潜め、水溜まりに片膝をつく少女が下す最後の「決断」を待ち望んでいるかのようだった。",
-        "eng": "The entire storm-swept night seemed to fall dead silent for a single second, waiting on the final choice of the girl kneeling in the dark water."
+        "eng": "The entire storm-swept night seemed to fall dead silent for a single second, waiting on the final choice of the girl kneeling in the dark water.",
+        "kor": "폭우가 쏟아지던 밤하늘 전체가 이 한순간 고요해진 듯했다. 고인 물에 한쪽 무릎을 꿇은 소녀의 마지막 「선택」을 기다리며."
       },
       "expression": "normal",
       "portrait": true
@@ -1009,19 +1073,22 @@
       "text": {
         "zhs": "我不再看暴跳如雷的恶魔，而是转身蹲下身，在燃烧的墨火边缘伸出双手，坚定地迎上长门剧烈动摇的目光。",
         "jpn": "俺は逆上する悪魔など一顧だにせず、燃え盛る墨火の縁に身を屈めると、激しく揺れる長門の瞳を真っ直ぐに見据えて両手を差し出した。",
-        "eng": "Paying no further heed to the raving fiend, I crouched at the edge of the ink-black embers, reached out both hands, and met Nagato's wavering golden eyes head-on."
+        "eng": "Paying no further heed to the raving fiend, I crouched at the edge of the ink-black embers, reached out both hands, and met Nagato's wavering golden eyes head-on.",
+        "kor": "나는 길길이 날뛰는 악마에게서 시선을 거두고 돌아서서 나가토 앞에 쪼그려 앉았다. 먹빛 불길이 타오르는 바로 곁에서 두 손을 내밀고, 걷잡을 수 없이 흔들리는 나가토의 눈을 한 치의 흔들림도 없이 마주 보았다."
       },
       "expression": "normal",
       "choices": [
         {
           "zhs": "「长门，看着我！把恶魔的垃圾力量全部扔掉！我需要的从来不是借来的黑炎怪物，而是原本的你！」",
           "jpn": "「長門、俺を見ろ！悪魔の紛い物の力なんか全部捨てろ！俺が必要としているのは借り物の黒炎の怪物じゃない、ありのままのお前だ！」",
-          "eng": "\"Nagato, look at me! Throw all of that demon's worthless power away! I never needed some borrowed black-flamed monster—I need you, just as you are!\""
+          "eng": "\"Nagato, look at me! Throw all of that demon's worthless power away! I never needed some borrowed black-flamed monster—I need you, just as you are!\"",
+          "kor": "「나가토, 날 봐! 악마가 준 그따위 힘은 다 버려! 내가 줄곧 필요로 했던 건 빌려 온 흑염에 휩싸인 괴물이 아니라, 있는 그대로의 너야!」"
         },
         {
           "zhs": "「你已经为了护我扯偏了主炮，这一局你早就赢过恶魔了！现在，亲手斩断那枚耳环——归队吧，我的旗舰！」",
           "jpn": "「お前は俺を庇うために主砲を逸らしたんだ、この勝負はお前がとっくに悪魔に勝っている！さあ、その耳飾りを自分の手で斬り裂け――帰還せよ、俺の旗艦！」",
-          "eng": "\"You already wrenched your own guns aside to protect me—you beat that demon fair and square! Now sever that earring with your own hand—return to your post, my Flagship!\""
+          "eng": "\"You already wrenched your own guns aside to protect me—you beat that demon fair and square! Now sever that earring with your own hand—return to your post, my Flagship!\"",
+          "kor": "「넌 날 지키려고 주포를 틀었잖아. 그 순간 이미 이번 판은 네가 악마를 이긴 거야! 자, 네 손으로 그 귀걸이를 베어 버려―돌아와, 나의 기함!」"
         }
       ]
     },
@@ -1032,7 +1099,8 @@
       "text": {
         "zhs": "听见我的声音，长门剧烈颤抖的双肩猛然一顿。",
         "jpn": "俺の声を聞いた瞬間、激しく震えていた長門の両肩がぴたりと止まった。",
-        "eng": "At the sound of my voice, Nagato's violently trembling shoulders stopped dead."
+        "eng": "At the sound of my voice, Nagato's violently trembling shoulders stopped dead.",
+        "kor": "내 목소리에 나가토의 두 어깨를 뒤흔들던 떨림이 뚝 멎었다."
       },
       "expression": "normal",
       "portrait": true,
@@ -1045,7 +1113,8 @@
       "text": {
         "zhs": "她抬起头，穿过漫天冰冷雨水，清清楚楚地看见了我脸上被气浪擦出的血痕、看见了我哪怕伤痕累累却始终护在右胸的那本《联合舰队名册》、看见了我眼中没有一丝畏惧与厌弃、唯有炽热信任的光芒。",
         "jpn": "彼女は顔を上げ、冷たい雨幕の向こうにすべてをはっきりと見た――爆風に掠られた俺の頬の血痕を、傷だらけになりながらも右胸にずっと護り通してきた「連合艦隊名簿」を、そして恐れも厭悪も微塵もなく、ただ熱い信頼だけを宿した俺の眼差しを。",
-        "eng": "She lifted her head and looked straight through the freezing rain—seeing the streak of blood across my cheek, the Combined Fleet Register I had guarded over my chest through every wound, and the fierce, unyielding trust burning in my eyes without a trace of fear or revulsion."
+        "eng": "She lifted her head and looked straight through the freezing rain—seeing the streak of blood across my cheek, the Combined Fleet Register I had guarded over my chest through every wound, and the fierce, unyielding trust burning in my eyes without a trace of fear or revulsion.",
+        "kor": "나가토가 고개를 들었다. 하늘 가득 쏟아지는 차가운 빗줄기 너머로 모든 게 똑똑히 보였다. 열풍이 스쳐 내 뺨에 남은 핏자국이, 온몸이 상처투성이가 되고도 내가 줄곧 오른쪽 가슴에 지켜 온 《연합함대 명부》가, 그리고 두려움도 싫어하는 기색도 한 점 없이 오직 뜨거운 믿음만으로 빛나는 내 눈이."
       },
       "expression": "normal",
       "portrait": true
@@ -1057,7 +1126,8 @@
       "text": {
         "zhs": "最后一缕犹豫，在这一刻如冰雪般彻底融化！",
         "jpn": "最後のわずかな迷いが、この瞬間、陽だまりの雪のように跡形もなく溶け落ちた！",
-        "eng": "The last sliver of hesitation melted away in that instant like snow in warm sunlight!"
+        "eng": "The last sliver of hesitation melted away in that instant like snow in warm sunlight!",
+        "kor": "그 순간 마지막 한 가닥 망설임마저 눈 녹듯 사라졌다!"
       },
       "expression": "normal",
       "portrait": true
@@ -1069,7 +1139,8 @@
       "text": {
         "zhs": "长门眼中残存的最后一丝猩红妖芒轰然退散——那双比星辰还要骄傲澄澈的重樱金瞳，再度璀璨亮起！",
         "jpn": "長門の瞳の奥に燻っていた最後の真紅の妖光が轟然と退散し――星辰よりもなお誇り高く澄み渡る重桜の金瞳が、再び燦然と輝きを取り戻した！",
-        "eng": "The last lingering trace of sinister crimson fled her eyes—and those golden irises, prouder and clearer than the stars themselves, blazed brightly once more!"
+        "eng": "The last lingering trace of sinister crimson fled her eyes—and those golden irises, prouder and clearer than the stars themselves, blazed brightly once more!",
+        "kor": "나가토의 눈에 남아 있던 마지막 핏빛 요기가 단숨에 걷혔다―별보다도 드높은 긍지로 맑게 빛나던 사쿠라 엠파이어의 그 금빛 두 눈이 다시금 찬란하게 빛을 발했다!"
       },
       "expression": "normal",
       "portrait": true,
@@ -1082,7 +1153,8 @@
       "text": {
         "zhs": "……瓦库。你刚才问吾，丢掉你的力量敢不敢松手？",
         "jpn": "……ヴァクー。貴様は今、その力を手放す覚悟があるかと問うたな？",
-        "eng": "...Vakuu. Just now, you asked whether I have the resolve to let go of your power, didn't you?"
+        "eng": "...Vakuu. Just now, you asked whether I have the resolve to let go of your power, didn't you?",
+        "kor": "……바쿠. 방금 짐에게 물었느냐. 네 힘을 버릴 배짱이 있느냐고?"
       },
       "expression": "angry",
       "voice": "ch05_069.ogg",
@@ -1099,7 +1171,8 @@
       "text": {
         "zhs": "听好了，卑劣的恶魔——吾之骄傲，吾之舰队，还有站在吾身旁的这个人，绝不容许你这等邪祟染指半分！！你的黑炎，你的耳环，你的鬼契约——吾全都不屑一顾，通通给吾滚回深渊去吧！！",
         "jpn": "よく聞け、卑劣なる悪魔め――余の誇りも、余の艦隊も、そして隣に立つこの者も、貴様ごとき邪霊に汚させるものか！！黒炎も、耳飾りも、腐った契約も――すべて叩き返してやる、深淵へ失せろっ！！",
-        "eng": "Listen well, you vile fiend—my pride, my fleet, and the one standing beside me shall never be sullied by a wretch like you!! Take your black flames, your earring, and your rotten pact—I hurl them all back in your face! Crawl back to the abyss!!"
+        "eng": "Listen well, you vile fiend—my pride, my fleet, and the one standing beside me shall never be sullied by a wretch like you!! Take your black flames, your earring, and your rotten pact—I hurl them all back in your face! Crawl back to the abyss!!",
+        "kor": "똑똑히 들어라, 비열한 악마야―짐의 긍지와 짐의 함대, 그리고 짐의 곁에 서 있는 이 사람에게 네놈 같은 사귀가 감히 손끝 하나 대는 것조차 용납하지 않겠다!! 네 흑염도, 귀걸이도, 그 같잖은 계약도―짐은 거들떠볼 마음조차 없으니, 모조리 싸 들고 심연으로 썩 꺼져 버려라!!"
       },
       "expression": "angry",
       "voice": "ch05_070.ogg",
@@ -1116,7 +1189,8 @@
       "text": {
         "zhs": "长门缓缓站起身，沾着焦痕与血迹的右手稳稳按上了腰间太刀的刀柄。",
         "jpn": "長門はゆっくりと立ち上がり、焦げ痕と血の滲む右手を腰の太刀の柄へと静かに、しかし揺るぎなく添えた。",
-        "eng": "Nagato rose slowly to her feet and laid her scorched, bloodied right hand steadily upon the hilt of the tachi at her waist."
+        "eng": "Nagato rose slowly to her feet and laid her scorched, bloodied right hand steadily upon the hilt of the tachi at her waist.",
+        "kor": "나가토가 천천히 몸을 일으켰다. 그을음과 핏자국이 묻은 오른손이 허리춤에 찬 태도의 자루를 흔들림 없이 짚었다."
       },
       "expression": "normal",
       "portrait": true,
@@ -1129,7 +1203,8 @@
       "text": {
         "zhs": "她轻轻阖上双眼，长长呼出一口滚烫的白雾。周身狂乱翻腾的漆黑火焰没有再听从恶魔的呼唤，反而被她体内一缕极纯净、极澄澈的樱白神光猛然排开！",
         "jpn": "そっと瞼を閉じ、熱い白い息を長く吐き出す。全身に狂おしく逆巻いていた漆黒の炎はもはや悪魔の呼び声に応えることなく、彼女の体内に目覚めた一筋の極純なる桜白の神光によって真っ向から押し返されていく！",
-        "eng": "She closed her eyes gently and exhaled a long breath of hot white mist. The mad, churning black flames no longer answered the demon's call—pushed back cleanly by a pure, radiant shaft of sakura-white divine light welling up from within her!"
+        "eng": "She closed her eyes gently and exhaled a long breath of hot white mist. The mad, churning black flames no longer answered the demon's call—pushed back cleanly by a pure, radiant shaft of sakura-white divine light welling up from within her!",
+        "kor": "나가토는 가만히 눈을 감고 뜨거운 입김을 하얗게 길게 내뿜었다. 온몸을 미친 듯이 휘감아 치솟던 칠흑의 불길은 더는 악마의 부름을 따르지 못했다. 나가토의 몸속에서 더없이 순수하고 맑은, 흰 벚꽃을 닮은 신성한 빛 한 줄기가 솟구쳐 불길을 단숨에 밀어냈다!"
       },
       "expression": "normal",
       "portrait": true
@@ -1141,7 +1216,8 @@
       "text": {
         "zhs": "重樱神子·长门，以此澄明一刀，斩断一切迷障与妄契——「居合」！！",
         "jpn": "重桜の神子・長門、この澄み渡る一閃にて、すべての迷いと偽りの契りを断つ――「居合」っ！！",
-        "eng": "I, Nagato, Guardian Fox of the Sakura Empire, sever all doubt and every false pact with one pure flash—Iai!!"
+        "eng": "I, Nagato, Guardian Fox of the Sakura Empire, sever all doubt and every false pact with one pure flash—Iai!!",
+        "kor": "사쿠라 엠파이어의 신의 아이 나가토, 이 티 없이 맑은 일검으로 온갖 미혹과 그릇된 계약을 베어 내리라―「거합」!!"
       },
       "expression": "normal",
       "voice": "ch05_073.ogg",
@@ -1160,7 +1236,8 @@
       "text": {
         "zhs": "刹那间，天地失声！",
         "jpn": "刹那、天地から一切の音が消えた！",
-        "eng": "In that heartbeat, the entire world fell dead silent!"
+        "eng": "In that heartbeat, the entire world fell dead silent!",
+        "kor": "찰나, 천지가 숨을 죽였다!"
       },
       "expression": "normal",
       "portrait": true,
@@ -1173,7 +1250,8 @@
       "text": {
         "zhs": "一道清越得宛如破晓樱雪、不掺半分杂质的白金刀光骤然划破漆黑雨幕！长门身形如电，一刀既出——",
         "jpn": "夜明けの桜雪のように清冽で、一片の濁りもない白金の刀閃が漆黒の雨幕を真っ二つに裂いた！疾風のごとく抜き放たれた長門の一太刀が――",
-        "eng": "A platinum arc of blade-light, pure as dawn snow on cherry blossoms without a speck of blemish, cleaved straight through the black curtain of rain! Moving like lightning, Nagato's single draw—"
+        "eng": "A platinum arc of blade-light, pure as dawn snow on cherry blossoms without a speck of blemish, cleaved straight through the black curtain of rain! Moving like lightning, Nagato's single draw—",
+        "kor": "동틀 녘 눈처럼 흩날리는 벚꽃마냥 청아하고 티끌 한 점 섞이지 않은 백금빛 칼날이 칠흑의 장대비를 갈랐다! 나가토의 몸이 번개처럼 움직이고 단 한 번 칼을 뽑아 휘두르자―"
       },
       "expression": "normal",
       "portrait": true,
@@ -1186,7 +1264,8 @@
       "text": {
         "zhs": "第一段锋芒贴着她的耳畔精准掠过，「叮」地一声脆响，将那对紧扣耳垂的赤红「低语耳环」凌空劈成碎玉！！",
         "jpn": "第一の刃筋で彼女の耳元を寸分の狂いもなく掠め、「チィン！」という澄んだ音とともに、耳たぶに食い込んでいた真紅の「囁きの耳飾り」を宙で砕け散る玉屑へと斬り裂いた！！",
-        "eng": "On its first pass skimmed hair-breadth past her ear, shattering the crimson Whispering Earring gripping her lobe into glittering shards with a crisp chime!!"
+        "eng": "On its first pass skimmed hair-breadth past her ear, shattering the crimson Whispering Earring gripping her lobe into glittering shards with a crisp chime!!",
+        "kor": "칼끝에서 터져 나온 첫 번째 섬광이 한 치의 오차도 없이 귓가를 스쳤다. 「쨍」 하는 맑은 소리와 함께 귓불을 꽉 물고 있던 새빨간 「속삭이는 귀걸이」 한 쌍이 허공에서 옥구슬처럼 산산이 부서졌다!!"
       },
       "expression": "normal",
       "portrait": true,
@@ -1201,7 +1280,8 @@
       "text": {
         "zhs": "紧接着第二段刀光直冲云霄，顺着刚才被《舰队名册》撕开的法理裂缝，将半空中那卷庞大的紫黑《墨染契约》一刀两断、斩得粉碎！！",
         "jpn": "続く第二の閃光が天を衝き、先ほど「連合艦隊名簿」が穿った法理の亀裂へと真っ直ぐ斬り込んで、宙に浮かぶ巨大な紫黒の「墨染めの契約」を一刀両断、木っ端微塵に叩き斬った！！",
-        "eng": "And on its second surge shot straight skyward into the legal fissure torn open by the Combined Fleet Register, cleaving the towering Ink-Stained Pact clean in two and shattering it to pieces!!"
+        "eng": "And on its second surge shot straight skyward into the legal fissure torn open by the Combined Fleet Register, cleaving the towering Ink-Stained Pact clean in two and shattering it to pieces!!",
+        "kor": "뒤이어 두 번째 섬광이 구름을 뚫을 기세로 솟구쳤다. 아까 《함대 명부》가 계약의 법리에 낸 틈을 따라 허공에 떠 있던 거대한 검보랏빛 《먹빛 계약》 두루마리를 단칼에 두 동강 내고 그대로 산산조각 냈다!!"
       },
       "expression": "normal",
       "portrait": true,
@@ -1215,7 +1295,8 @@
       "text": {
         "zhs": "不——！！不可能！！我的契约……双契对冲加上缔约者自主剥离……法理反噬竟然全弹回我身上了——呃啊啊啊！！",
         "jpn": "ば、馬鹿な――！！あり得ぬ！！我が契約が……双契の対衝に、締約者自身の自力剥離まで重なって……法理の反噬がすべて私自身に跳ね返ってくるだと――グアアアアッ！！",
-        "eng": "N-no—!! Impossible!! My pact... a colliding prior vow plus the signer's own severing... the legal backlash is rebounding straight onto me—GAAAAH!!"
+        "eng": "N-no—!! Impossible!! My pact... a colliding prior vow plus the signer's own severing... the legal backlash is rebounding straight onto me—GAAAAH!!",
+        "kor": "안 돼―!! 말도 안 된다!! 내 계약이…… 두 계약이 충돌한 데다 계약자 스스로 속박을 벗어던져서…… 율법을 거스른 대가가 고스란히 내게 돌아오다니―크아아악!!"
       },
       "expression": "normal",
       "portrait": false
@@ -1227,7 +1308,8 @@
       "text": {
         "zhs": "漫天碎裂的羊皮火片如暴雨逆流般狠狠反卷回瓦库身上！不可一世的「第一个恶魔」在刺耳凄厉的尖啸里节节崩解，化作一团狼狈不堪的紫黑浓烟，被高塔法则彻底逐回了无尽深渊！",
         "jpn": "無数に砕け散った羊皮紙の火片が逆巻く豪雨のようにヴァクー自身へと容赦なく降り注いだ！傲岸不遜だった「第一の悪魔」は耳を劈く断末魔の悲鳴の中で見る見る崩れ去り、醜態を晒した紫黒の濃煙と化して、塔の理そのものによって果てしない深淵へと強制送還された！",
-        "eng": "Countless burning tatters of shattered parchment whipped backward like an inverted hailstorm into Vakuu's own body! The arrogant First Demon fractured piece by piece amid ear-splitting shrieks, collapsing into a pathetic cloud of violet-black smoke banished straight back to the bottomless abyss by the Spire's own law!"
+        "eng": "Countless burning tatters of shattered parchment whipped backward like an inverted hailstorm into Vakuu's own body! The arrogant First Demon fractured piece by piece amid ear-splitting shrieks, collapsing into a pathetic cloud of violet-black smoke banished straight back to the bottomless abyss by the Spire's own law!",
+        "kor": "불타며 온 하늘에 흩어졌던 양피지 조각들이 거꾸로 쏟아지는 폭우처럼 휘몰아쳐 바쿠를 덮쳤다! 안하무인이던 「최초의 악마」가 귀를 찢는 처절한 비명을 내지르며 마디마디 허물어졌다. 꼴사납게 검보랏빛 연기 한 덩이로 변한 바쿠는 첨탑의 법칙에 따라 끝없는 심연으로 완전히 쫓겨났다!"
       },
       "expression": "normal",
       "portrait": true,
@@ -1240,7 +1322,8 @@
       "text": {
         "zhs": "几乎在同一刹那，长门右腕上那些深烙肌肤的漆黑铭文寸寸崩裂，化作点点微弱的白灰随风消散；缭绕她全身的漆黑火焰、暴涨的恶魔神威、以及那一丝不属于她的疯狂压迫感，如潮水退去般抽离得干干净净，再无半点残留！",
         "jpn": "ほぼ同じ刹那、長門の右腕に深く焼き付いていた漆黒の契約紋も端からぼろぼろと崩れ落ち、微かな白い灰となって風の中に消えた。全身を包んでいた黒炎も、膨れ上がった悪魔の威圧感も、彼女らしからぬ狂おしい気配も、引き潮のようにきれいさっぱり引き抜かれ、跡形さえも残らなかった！",
-        "eng": "At virtually the same instant, the dark runes branded deep into Nagato's right arm crumbled away inch by inch, drifting off on the wind as faint white ash. The black flames coiling around her, the swollen demonic pressure, and that alien trace of madness ebbed away like a receding tide until not a single vestige remained!"
+        "eng": "At virtually the same instant, the dark runes branded deep into Nagato's right arm crumbled away inch by inch, drifting off on the wind as faint white ash. The black flames coiling around her, the swollen demonic pressure, and that alien trace of madness ebbed away like a receding tide until not a single vestige remained!",
+        "kor": "거의 동시에 나가토의 오른쪽 손목 살갗 깊이 낙인처럼 찍혀 있던 새까만 글자들이 조금씩 갈라지더니 희미한 흰 잿가루가 되어 바람에 흩어졌다. 온몸을 휘감던 칠흑의 불길도, 걷잡을 수 없이 치솟던 악마가 내린 신의 위광도, 나가토의 것이 아니던 그 한 줄기 광기 어린 위압감까지도 썰물처럼 말끔히 빠져나가 흔적 하나 남지 않았다!"
       },
       "expression": "normal",
       "portrait": true
@@ -1252,7 +1335,8 @@
       "text": {
         "zhs": "《墨染契约》彻底清除。借来的力量，已彻底归零。",
         "jpn": "「墨染めの契約」は完全に消滅した。借り物の力もまた、完全に零へと還った。",
-        "eng": "The Ink-Stained Pact was utterly erased. Every ounce of borrowed power had returned to zero."
+        "eng": "The Ink-Stained Pact was utterly erased. Every ounce of borrowed power had returned to zero.",
+        "kor": "《먹빛 계약》이 완전히 제거되었다. 빌려 온 힘은 이제 한 점도 남지 않았다."
       },
       "expression": "normal",
       "portrait": true
@@ -1264,7 +1348,8 @@
       "text": {
         "zhs": "惊雷渐远，只剩下仍未停歇的冰冷大雨淅淅沥沥地砸在水面上。",
         "jpn": "遠雷が遠ざかり、後に残ったのは、なお止むことなく水面を叩き続ける冷たい雨音だけだった。",
-        "eng": "The thunder rolled off into the distance, leaving only the cold rain pattering endlessly across the water."
+        "eng": "The thunder rolled off into the distance, leaving only the cold rain pattering endlessly across the water.",
+        "kor": "천둥소리는 차츰 멀어지고, 미처 그치지 않은 차가운 빗줄기가 수면을 두드리는 소리만이 주룩주룩 이어졌다."
       },
       "expression": "worried",
       "portrait": true
@@ -1276,7 +1361,8 @@
       "text": {
         "zhs": "骤然失去所有透支与借来的庞大力量，再加上刚才徒手死抓黑炎炮管的剧痛反噬，长门手里的太刀「当啷」一声滑落进水里。她眼前一黑，双膝一软，重重跪倒在冰凉的浅水之中。",
         "jpn": "無理に借り受け前借りしていた膨大な力を一気に失い、さらに先ほど素手で黒炎の砲身を掴んだ激痛の反動も重なって、長門の手から太刀が「カラン」と水中に滑り落ちた。目の前が暗転し、膝から力が抜けた彼女は、冷たい浅瀬へと力なく崩れ落ちた。",
-        "eng": "Stripped all at once of the vast power she had burned through and borrowed—and hit by the delayed agony of gripping that black-flamed barrel bare-handed—her tachi clattered from her fingers into the water. Darkness swam across her vision, her knees buckled, and she sank heavily into the icy shallows."
+        "eng": "Stripped all at once of the vast power she had burned through and borrowed—and hit by the delayed agony of gripping that black-flamed barrel bare-handed—her tachi clattered from her fingers into the water. Darkness swam across her vision, her knees buckled, and she sank heavily into the icy shallows.",
+        "kor": "없는 힘까지 짜내고 남에게서 빌려 와 부리던 그 막대한 힘이 한순간에 빠져나갔다. 거기에 맨손으로 흑염에 휩싸인 포신을 움켜쥐었던 고통까지 뒤늦게 몰려왔다. 나가토의 손에서 태도가 미끄러져 쨍그랑 소리를 내며 물속에 떨어졌다. 눈앞이 캄캄해지고 두 무릎에서 힘이 풀리더니 나가토는 얼음장처럼 차가운 얕은 물에 털썩 무릎을 꿇고 말았다."
       },
       "expression": "normal",
       "portrait": true
@@ -1288,7 +1374,8 @@
       "text": {
         "zhs": "长门！！",
         "jpn": "長門！！",
-        "eng": "Nagato!!"
+        "eng": "Nagato!!",
+        "kor": "나가토!!"
       },
       "expression": "normal"
     },
@@ -1299,7 +1386,8 @@
       "text": {
         "zhs": "我立刻冲过去单膝跪进泥水里，一把扶住她摇摇欲坠的肩膀，心疼得几乎喘不过气来——她左掌心里是一片触目惊心的焦红烫伤，浑身湿透冷得直打哆嗦。",
         "jpn": "俺はすぐさま泥水の中へ駆け寄って片膝をつき、崩れ落ちそうなその両肩をしっかりと抱き止めた。胸が張り裂けそうなほど痛んだ――彼女の左の掌は見るも痛ましいほど真っ赤に焼け爛れ、全身ずぶ濡れになって小刻みに震えている。",
-        "eng": "I bolted across the muddied water, dropped to one knee, and caught her collapsing shoulders before she could fall. My chest ached so hard I could scarcely breathe—her left palm was blistered a raw, agonizing crimson, and she was soaked to the bone and shivering violently."
+        "eng": "I bolted across the muddied water, dropped to one knee, and caught her collapsing shoulders before she could fall. My chest ached so hard I could scarcely breathe—her left palm was blistered a raw, agonizing crimson, and she was soaked to the bone and shivering violently.",
+        "kor": "나는 곧장 달려가 흙탕물에 한쪽 무릎을 꿇고 금방이라도 쓰러질 듯 휘청이는 나가토의 어깨를 붙들었다. 가슴이 미어져 숨조차 쉬기 힘들었다―왼쪽 손바닥은 보기만 해도 끔찍할 만큼 온통 벌겋게 타들어 가 있었고, 흠뻑 젖은 몸은 추위에 덜덜 떨고 있었다."
       },
       "expression": "normal",
       "portrait": true
@@ -1311,7 +1399,8 @@
       "text": {
         "zhs": "可还没等我从口袋里摸出剩下的纱布替她裹手，一直低着头的长门肩膀却忽然剧烈颤抖起来——紧接着，她猛地抬起头，通红的双眼里滚落出大颗大颗滚烫的泪珠，双手抓起我的湿衣领，歇斯底里地朝我大吼了出来！",
         "jpn": "だが俺がポケットから残りの包帯を取り出して手を巻いてやる間もなく、ずっと俯いていた長門の肩が突如として激しく波打ち始めた――次の瞬間、彼女はがばっと顔を上げ、真っ赤に充血した両目から大粒の熱い涙を溢れさせると、俺の濡れた襟元を両手で掴み締め、取り乱したように声を振り絞って叫んだ！",
-        "eng": "Yet before I could even pull the last roll of bandage from my pocket, Nagato's bowed shoulders began to shudder violently—and the next second, she jerked her head up, hot fat tears spilling from her reddened eyes as she seized my drenched collar with both hands and screamed at me with everything she had!"
+        "eng": "Yet before I could even pull the last roll of bandage from my pocket, Nagato's bowed shoulders began to shudder violently—and the next second, she jerked her head up, hot fat tears spilling from her reddened eyes as she seized my drenched collar with both hands and screamed at me with everything she had!",
+        "kor": "남아 있던 거즈를 꺼내 손을 감싸 주려고 주머니를 더듬는데, 줄곧 고개를 숙이고 있던 나가토의 어깨가 돌연 심하게 떨리기 시작했다―그러더니 나가토가 홱 고개를 쳐들었다. 새빨갛게 충혈된 두 눈에서 굵고 뜨거운 눈물이 뚝뚝 떨어졌다. 나가토는 두 손으로 내 젖은 옷깃을 움켜잡고 악을 쓰듯 소리를 질렀다!"
       },
       "expression": "normal",
       "portrait": true
@@ -1323,7 +1412,8 @@
       "text": {
         "zhs": "你这个大笨蛋！！大疯子！！你刚才为什么不躲开？！你凭什么撤掉防御直接往我的炮口上冲啊——！！",
         "jpn": "この大馬鹿者っ！！気が狂ったのか！！さっき、なぜ避けなかった！？どうして守りも捨てて、私の砲口へ飛び込んで来たんだ――！！",
-        "eng": "You utter idiot!! Have you lost your mind?! Why didn't you dodge just now?! Why did you throw away your guard and charge straight into my guns—?!"
+        "eng": "You utter idiot!! Have you lost your mind?! Why didn't you dodge just now?! Why did you throw away your guard and charge straight into my guns—?!",
+        "kor": "이 바보야!! 정신 나간 바보야!! 아까 왜 안 피했어?! 네가 뭔데 방어까지 다 풀고 내 포구 앞으로 뛰어들어―!!"
       },
       "expression": "sobbing",
       "effect": "shake",
@@ -1341,7 +1431,8 @@
       "text": {
         "zhs": "万一……万一我刚才没扯偏炮管怎么办？！万一那一炮真的打在你身上了怎么办？！你要我亲手把你轰成灰烬，然后一个人留在世上怎么活下去啊——！！",
         "jpn": "もし……もしさっき、砲身を逸らせなかったらどうするつもりだった！？あの一撃がお前に当たっていたら……私に自分の手でお前を殺させて、独りでどうやって生きていけと言うんだっ――！！",
-        "eng": "What if... what if I hadn't managed to wrench the barrel aside?! If that shot had hit you... did you expect me to kill you with my own hands and somehow go on living all alone—?!"
+        "eng": "What if... what if I hadn't managed to wrench the barrel aside?! If that shot had hit you... did you expect me to kill you with my own hands and somehow go on living all alone—?!",
+        "kor": "만에 하나…… 만에 하나 내가 포신을 돌리지 못했으면 어쩌려고?! 그 한 발이 정말 널 맞혔으면 어쩌려고?! 내 손으로 널 쏴서 잿더미로 만들고 나면 나 혼자 이 세상에 남아서 어떻게 살아가라고―!!"
       },
       "expression": "sobbing",
       "voice": "ch05_088.ogg",
@@ -1358,7 +1449,8 @@
       "text": {
         "zhs": "她的拳头砸在我湿透的胸口上，一点力气都没有。吼完最后一句，那张一直强撑着威严、逞强、自傲的防线终于彻彻底底地崩塌决堤！",
         "jpn": "湿った俺の胸を叩くその拳には、もう何の力もこもっていなかった。最後の一言を叫び終えた途端、彼女がこれまで必死に張り続けてきた威厳と強がりとプライドの堤防が、ついに根元から決壊した！",
-        "eng": "There was no strength left at all in the small fists beating against my soaked coat. The moment that last cry tore from her throat, the dam of dignity, bravado, and stubborn pride she had strained so desperately to hold together finally collapsed!"
+        "eng": "There was no strength left at all in the small fists beating against my soaked coat. The moment that last cry tore from her throat, the dam of dignity, bravado, and stubborn pride she had strained so desperately to hold together finally collapsed!",
+        "kor": "나가토의 주먹이 흠뻑 젖은 내 가슴을 두드렸다. 힘은 조금도 실려 있지 않았다. 마지막 한마디를 내지르고 나자 위엄을 지키고 자존심을 세우려 억지로 강한 척 버텨 온 마지막 둑마저 송두리째 무너져 내렸다!"
       },
       "expression": "normal",
       "portrait": true
@@ -1370,7 +1462,8 @@
       "text": {
         "zhs": "长门整个人扑进冰凉雨雾里，捂着脸发出了撕心裂肺、压抑了太久太久的放声痛哭！",
         "jpn": "長門は冷たい雨霧の中にそのまま突っ伏し、両手で顔を覆うと、ずっとずっと押し殺し続けてきた胸の底の慟哭を堰を切ったように吐き出して泣きじゃくった！",
-        "eng": "Nagato collapsed forward into the freezing mist, buried her face in her hands, and broke down into ragged, heart-wrenching sobs she had bottled up for far too long!"
+        "eng": "Nagato collapsed forward into the freezing mist, buried her face in her hands, and broke down into ragged, heart-wrenching sobs she had bottled up for far too long!",
+        "kor": "나가토가 차가운 비안개 속에 고꾸라지듯 몸을 숙이고 두 손으로 얼굴을 가렸다. 그러곤 너무나도 오랫동안 꾹꾹 눌러 왔던 설움을 터뜨리며 가슴이 찢어지도록 소리 내어 울었다!"
       },
       "expression": "normal",
       "portrait": true
@@ -1382,7 +1475,8 @@
       "text": {
         "zhs": "呜……呜啊啊啊……对不起……我好没用……我真的好没用啊，指挥官……！",
         "jpn": "うっ……うわぁぁん……ごめんなさい……私、本当に情けなくて……ダメな奴なんだ、指揮官……！",
-        "eng": "Uhh... waaah... I'm sorry... I'm so pathetic... I'm completely useless, Commander...!"
+        "eng": "Uhh... waaah... I'm sorry... I'm so pathetic... I'm completely useless, Commander...!",
+        "kor": "흐윽…… 으아아앙…… 미안해…… 난 아무짝에도 쓸모가 없어…… 난 정말 아무것도 못 해, 지휘관……!"
       },
       "expression": "sobbing",
       "voice": "ch05_091.ogg",
@@ -1399,7 +1493,8 @@
       "text": {
         "zhs": "我现在什么力量都没有了……连借来的东西也没了，还差点伤到你……我本来就不是什么无敌的大七旗舰……当年把旗舰交给大和的时候，我嘴上装得云淡风轻，其实夜里一个人躺在神木里难过得睡不着觉……",
         "jpn": "もう強い力なんて何もない……借り物の力も消えて、あなたを傷つけそうになって……私なんて本当は無敵のビッグセブンじゃない……大和に旗艦を譲った時も、平気なふりをして、本当は毎晩寂しくて眠れなかったんだ……！",
-        "eng": "I don't have any great strength left... even that borrowed power is gone, and I nearly hurt you... I was never an invincible Big Seven... Even when I handed flagship duty over to Yamato, I acted like I didn't care, when really I lay awake under the Sacred Sakura every night so lonely I couldn't sleep...!"
+        "eng": "I don't have any great strength left... even that borrowed power is gone, and I nearly hurt you... I was never an invincible Big Seven... Even when I handed flagship duty over to Yamato, I acted like I didn't care, when really I lay awake under the Sacred Sakura every night so lonely I couldn't sleep...!",
+        "kor": "이제 나한텐 아무 힘도 없어…… 빌려 온 힘마저 다 잃고 너까지 다치게 할 뻔했어…… 나 같은 게 무슨 무적의 빅 세븐 기함이야…… 그때 야마토에게 기함 자리를 넘겨줄 때도 말로는 아무렇지도 않은 척했지만, 사실 밤마다 신목 안에 혼자 누워 있으면 서러워서 잠이 안 왔어……"
       },
       "expression": "sobbing",
       "voice": "ch05_092.ogg",
@@ -1416,7 +1511,8 @@
       "text": {
         "zhs": "我好害怕……呜……我看着你替我流血、看着你夜里护着那个白盒子温柔地笑，我就怕得浑身发抖……我以为只要我不够强，你就不会再要我了，回到港区以后又会只把我当成高高在上的神子远远敬着……",
         "jpn": "怖かったんだよ……うぅ……あなたが私のために血を流して、夜中にあの白い箱を大事そうに見て笑っているのを見て、怖くて震えが止まらなくて……私が弱かったら、もう必要ないって置いていかれると思って……！",
-        "eng": "I was scared... hic... Watching you bleed for me, then seeing you smile so gently at that white box in the dead of night, I was so terrified I couldn't stop shaking... I thought if I stayed weak, you wouldn't need me anymore, and back at port you'd only keep me at arm's length as some lofty shrine maiden again...!"
+        "eng": "I was scared... hic... Watching you bleed for me, then seeing you smile so gently at that white box in the dead of night, I was so terrified I couldn't stop shaking... I thought if I stayed weak, you wouldn't need me anymore, and back at port you'd only keep me at arm's length as some lofty shrine maiden again...!",
+        "kor": "너무 무서워…… 흐윽…… 네가 나 때문에 피 흘리는 걸 볼 때도, 한밤중에 그 하얀 상자를 품에 감싸고 다정하게 웃는 걸 볼 때도 무서워서 온몸이 떨렸어…… 내가 조금이라도 약하면 넌 더는 날 원하지 않을 것 같았어. 모항에 돌아가고 나면 또 저 높은 곳에 있는 신의 아이로만 여기고 멀리서 깍듯이 대하기만 할까 봐……"
       },
       "expression": "sobbing",
       "voice": "ch05_093.ogg",
@@ -1433,7 +1529,8 @@
       "text": {
         "zhs": "我真的好讨厌自己这么弱小、这么爱逞强、还这么蠢……呜呜呜……指挥官……我好怕失去你啊……！",
         "jpn": "こんなに弱くて、意地っ張りで、馬鹿な自分が大嫌いだ……うぅっ……指揮官……あなたを失うのが、何より怖かったんだよ……！",
-        "eng": "I hate myself for being so weak, so stubborn, and so stupid... ughh... Commander... losing you was what scared me most of all...!"
+        "eng": "I hate myself for being so weak, so stubborn, and so stupid... ughh... Commander... losing you was what scared me most of all...!",
+        "kor": "이렇게 나약하면서 강한 척만 하고, 이렇게나 바보 같은 내가 정말 싫어…… 흐으윽…… 지휘관…… 난 널 잃을까 봐 너무 무서워……!"
       },
       "expression": "sobbing",
       "voice": "ch05_094.ogg",
@@ -1450,7 +1547,8 @@
       "text": {
         "zhs": "再也没有古雅僵硬的「吾」，再也没有端着架子的「汝」。",
         "jpn": "そこにはもう、古風で堅苦しい「余」もなければ、威厳を取り繕う「お主」もなかった。",
-        "eng": "Gone were the stiff, archaic royal pronouns. Gone was the haughty distance."
+        "eng": "Gone were the stiff, archaic royal pronouns. Gone was the haughty distance.",
+        "kor": "고풍스러우면서도 딱딱한 「짐」이라는 말도, 한껏 위엄을 차린 「그대」라는 말도 더는 들리지 않았다."
       },
       "expression": "normal",
       "portrait": true
@@ -1462,7 +1560,8 @@
       "text": {
         "zhs": "此刻跪在暴雨里泣不成声的，不是高高在上的重樱神子，只是一个背负了太多孤独与重担、笨拙得让人心碎、爱得比谁都拼命的小小女孩。",
         "jpn": "今この豪雨の中で声を上げて泣き崩れているのは、雲の上の重桜の神子などではない。あまりにも多くの孤独と重荷を背負い込み、胸が張り裂けるほど不器用で、誰よりも必死に愛そうとする、ただ一人の小さな女の子だった。",
-        "eng": "Kneeling in the storm and weeping her heart out was no untouchable Guardian Fox on a pedestal—just a small girl who had shouldered too much loneliness and too heavy a burden, heartbreakingly clumsy, yet loving with everything she had."
+        "eng": "Kneeling in the storm and weeping her heart out was no untouchable Guardian Fox on a pedestal—just a small girl who had shouldered too much loneliness and too heavy a burden, heartbreakingly clumsy, yet loving with everything she had.",
+        "kor": "폭우 속에 무릎을 꿇고 말도 잇지 못한 채 흐느끼는 나가토에게서 감히 우러러보기도 힘들던 사쿠라 엠파이어의 신의 아이는 찾아볼 수 없었다. 너무나 많은 짐과 외로움을 짊어진 작은 소녀 하나가 거기 있었다. 가슴이 아리도록 서툴고, 누구보다 필사적으로 사랑하는 아이가."
       },
       "expression": "normal",
       "portrait": true
@@ -1474,7 +1573,8 @@
       "text": {
         "zhs": "听着她一句句碎成哭腔的真心话，我眼眶也彻底酸热发红——可这一刻，我并没有只是柔声轻哄，而是猛地伸手紧紧握住她颤抖的双肩，红着眼眶、同样扯开嗓子对着大雨狠狠吼了回去！",
         "jpn": "涙声に途切れながら紡がれる彼女の本音を聞いて、俺の目頭も熱く滲んだ――だがこの瞬間、俺はただ優しく頭を撫でて宥めるのではなく、その震える両肩をぐっと強く掴み直し、目を真っ赤にしたまま、降りしきる大雨へ向かって同じように声を張り上げて怒鳴り返した！",
-        "eng": "Listening to those raw confessions break into sobs made my own eyes burn hot—yet in that moment, I didn't merely pat her head and soothe her. I gripped her trembling shoulders tight, eyes stinging red, and roared straight back into the pouring rain!"
+        "eng": "Listening to those raw confessions break into sobs made my own eyes burn hot—yet in that moment, I didn't merely pat her head and soothe her. I gripped her trembling shoulders tight, eyes stinging red, and roared straight back into the pouring rain!",
+        "kor": "울음에 마디마디 부서져 나오는 진심을 듣고 있자니 나도 눈시울이 시큰하게 달아올라 새빨개졌다―그렇다고 이번만큼은 다정한 말로 달래고만 있을 수 없었다. 나는 불쑥 두 손을 뻗어 떨리는 나가토의 어깨를 꽉 움켜잡았다. 눈시울이 붉어진 채 나도 쏟아지는 비를 향해 목청껏 소리쳐 대꾸했다!"
       },
       "expression": "normal",
       "portrait": true
@@ -1486,7 +1586,8 @@
       "text": {
         "zhs": "长门！！你给我抬起头听清楚了——该生气的明明是我才对！！",
         "jpn": "長門！！顔を上げてよく聞け――怒りたいのはこっちの方だ！！",
-        "eng": "Nagato!! Lift your head and listen to me—if anyone has a right to be furious here, it's me!!"
+        "eng": "Nagato!! Lift your head and listen to me—if anyone has a right to be furious here, it's me!!",
+        "kor": "나가토!! 고개 들고 똑똑히 들어―정작 화를 내야 할 사람은 나잖아!!"
       },
       "expression": "normal"
     },
@@ -1497,7 +1598,8 @@
       "text": {
         "zhs": "被我罕见地大声一吼，泣不成声的长门猛地一震，顶着满脸泪痕与湿漉漉的发丝呆呆抬起了头。",
         "jpn": "めったに見せない俺の剣幕に、泣きじゃくっていた長門はびくりと身を震わせ、涙と濡れた髪にまみれた顔のまま呆然と上目遣いに俺を見上げた。",
-        "eng": "Startled by the rare roar in my voice, Nagato flinched hard and blinked up at me through tear-streaked cheeks and rain-plastered strands of hair."
+        "eng": "Startled by the rare roar in my voice, Nagato flinched hard and blinked up at me through tear-streaked cheeks and rain-plastered strands of hair.",
+        "kor": "좀처럼 언성을 높이는 법이 없는 내가 버럭 소리를 지르자, 목이 메도록 울던 나가토가 흠칫 몸을 떨었다. 멍하니 고개를 든 나가토의 눈물범벅인 얼굴에 젖은 머리칼이 달라붙어 있었다."
       },
       "expression": "normal",
       "portrait": true
@@ -1509,7 +1611,8 @@
       "text": {
         "zhs": "你刚才问我为什么敢拿命冲到你炮口前面？因为我比你自己更相信你！！我百分之百确信，哪怕天塌下来，长门也绝不会朝我开火！！",
         "jpn": "さっき、俺がなぜ命を張ってお前の砲口の前に飛び込めたかって？お前自身よりも俺の方がお前を信じているからだ！！たとえ天が落ちてきても、長門が俺に向かって引き金を引くはずがないって、百パーセント確信していたからだ！！",
-        "eng": "You asked how I dared stake my life jumping in front of your guns?! Because I believe in you more than you believe in yourself!! Because I knew—one hundred percent—that even if the sky fell down, Nagato would never fire on me!!"
+        "eng": "You asked how I dared stake my life jumping in front of your guns?! Because I believe in you more than you believe in yourself!! Because I knew—one hundred percent—that even if the sky fell down, Nagato would never fire on me!!",
+        "kor": "아까 내가 무슨 배짱으로 목숨을 걸고 네 포구 앞에 뛰어들었냐고 했지? 너 자신보다도 내가 널 더 믿으니까!! 하늘이 무너져도 나가토는 절대로 날 향해 포를 쏘지 않을 거라고 백 퍼센트 확신했으니까!!"
       },
       "expression": "normal"
     },
@@ -1520,7 +1623,8 @@
       "text": {
         "zhs": "倒是你啊——你凭什么一个人躲在半夜偷偷跟恶魔签卖身契？！你知不知道今天看见你手腕上全是黑印、看见你眼睛变成猩红的那一秒，我心里有多怕？！我差点以为我真的要永远失去你了！！",
         "jpn": "それよりお前の方こそどうなんだよ――勝手に夜中に悪魔と身売り契約なんかしやがって！！今日、お前の手首に黒い紋章がびっしり浮かんで、瞳が真紅に染まったのを見た瞬間、俺がどれだけ怖かったと思ってるんだ！？今度こそ本当に、永遠にお前を失うんじゃないかと気が気じゃなかったんだぞ！！",
-        "eng": "What about you?! Sneaking off in the middle of the night to sign your life away to a demon all by yourself?! Do you have any idea how terrified I was today when I saw black runes crawling up your wrist and your eyes turn blood-red?! I thought I was going to lose you forever!!"
+        "eng": "What about you?! Sneaking off in the middle of the night to sign your life away to a demon all by yourself?! Do you have any idea how terrified I was today when I saw black runes crawling up your wrist and your eyes turn blood-red?! I thought I was going to lose you forever!!",
+        "kor": "그러는 넌―무슨 권리로 한밤중에 혼자 숨어서 악마한테 네 몸을 팔겠다는 계약서에 서명한 거야?! 오늘 네 손목이 온통 검은 자국으로 뒤덮인 걸 봤을 때, 네 눈이 핏빛으로 변하는 걸 본 그 순간 내가 얼마나 무서웠는지 알아?! 정말 널 영영 잃는 줄 알았단 말이야!!"
       },
       "expression": "normal"
     },
@@ -1531,7 +1635,8 @@
       "text": {
         "zhs": "什么「把我活着送出高塔」，什么「哪怕自己变成怪物」——你问过我同不同意吗？！要是没有你一起回去，我一个人走出这座破塔，回到港区还有屁的意义啊！！",
         "jpn": "何が「お前を生きて塔から出す」だ、何が「自分が怪物になっても構わない」だ――俺がそんなもの望むかどうかも聞かずに勝手なことを抜かすな！！お前と一緒に帰れないなら、俺一人でこのクソッタレな塔を出て母港に帰ったって、何の意味があるんだよ！！",
-        "eng": "\"Get you out of the Spire alive\"—\"even if I turn into a monster\"—did you ever once ask if I'd agree to that?! If you aren't coming back with me, what damn point is there in me walking out of this cursed Spire to Home Port all by myself?!"
+        "eng": "\"Get you out of the Spire alive\"—\"even if I turn into a monster\"—did you ever once ask if I'd agree to that?! If you aren't coming back with me, what damn point is there in me walking out of this cursed Spire to Home Port all by myself?!",
+        "kor": "뭐가 「나만은 살아서 첨탑 밖으로 내보내겠다」야, 뭐가 「네가 괴물이 되는 한이 있어도」야―내가 그러길 바라는지 묻기나 했어?! 너랑 같이 돌아가지 못하면 나 혼자 이 빌어먹을 탑을 빠져나가서 모항으로 돌아간들 그게 다 무슨 소용이야!!"
       },
       "expression": "normal"
     },
@@ -1542,7 +1647,8 @@
       "text": {
         "zhs": "我吼得声音都在发颤，胸口的伤口因为情绪剧烈起伏扯得生疼，却把藏在心里整整一天的惊惶、后怕与怒气，连同最深沉的在乎，毫无保留地全部倾倒在了她面前！",
         "jpn": "声が震えるほど俺は怒鳴り続けた。感情の昂りで胸の古傷が引き攣れて痛んだが、丸一日胸の奥に押し込めていた恐怖も、背筋が凍るような後悔も、怒りも、そして何よりも深い想いも――すべてを包み隠さず彼女の前へ叩きつけた！",
-        "eng": "I shouted until my voice cracked, the wound across my chest flaring with every heave of breath—yet I poured every ounce of the terror, cold dread, anger, and sheer, desperate devotion I'd held inside all day straight out before her!"
+        "eng": "I shouted until my voice cracked, the wound across my chest flaring with every heave of breath—yet I poured every ounce of the terror, cold dread, anger, and sheer, desperate devotion I'd held inside all day straight out before her!",
+        "kor": "소리를 지르는 내 목소리까지 떨렸다. 감정이 북받칠 때마다 가슴의 상처가 당겨 죽을 듯이 아팠다. 그래도 꼬박 하루를 가슴속에 숨겨 온 불안과 뒤늦게 밀려드는 공포, 치밀어 오르는 화에다 그 밑바닥에 깔린 나가토를 향한 사무치도록 애틋한 마음까지, 어느 하나 남기지 않고 전부 그 앞에 쏟아 놓았다!"
       },
       "expression": "normal",
       "portrait": true
@@ -1554,7 +1660,8 @@
       "text": {
         "zhs": "长门彻底呆住了。她大颗的泪珠还挂在发红的眼睫上，嘴唇微微颤动着，仿佛第一次亲眼看见那个总是沉着冷静的指挥官，竟然会为了她急红了眼、失了分寸、怕到声音发抖。",
         "jpn": "長門は完全に呆気にとられて固まっていた。赤く腫れた睫毛に大粒の涙を溜めたまま、唇をかすかに震わせ、いつも冷静沈着なはずの指揮官が自分のためにここまで取り乱し、声を震わせるほど怖がっていたことを、初めて目の当たりにしたかのように見つめていた。",
-        "eng": "Nagato froze, completely stunned. Huge tears still clinging to her reddened lashes, her lips parted in a tiny tremble as she stared—as though seeing for the very first time that the ever-composed Commander could lose all restraint, grow frantic, and shake with fear for her sake."
+        "eng": "Nagato froze, completely stunned. Huge tears still clinging to her reddened lashes, her lips parted in a tiny tremble as she stared—as though seeing for the very first time that the ever-composed Commander could lose all restraint, grow frantic, and shake with fear for her sake.",
+        "kor": "나가토는 완전히 넋을 잃었다. 붉어진 눈가의 속눈썹에 아직도 굵은 눈물방울이 매달려 있고 입술이 가늘게 떨렸다. 언제나 침착하고 냉정하던 지휘관이 저 때문에 애가 타 눈시울을 붉히고, 어쩔 줄 몰라 하며 무서워서 목소리까지 떠는 모습을 처음 본 듯했다."
       },
       "expression": "normal",
       "portrait": true
@@ -1566,7 +1673,8 @@
       "text": {
         "zhs": "指……指挥官……你……你刚刚是在为了我……害怕得发抖吗……？",
         "jpn": "し……指揮官……あなた、今……私のために、怖くて震えていたのか……？",
-        "eng": "C... Commander... were you really... shaking with fear just now... because of me...?"
+        "eng": "C... Commander... were you really... shaking with fear just now... because of me...?",
+        "kor": "지…… 지휘관…… 너…… 너 방금 나 때문에…… 무서워서 떨고 있었어……?"
       },
       "expression": "sobbing",
       "voice": "ch05_105.ogg",
@@ -1583,7 +1691,8 @@
       "text": {
         "zhs": "废话！！你差点被恶魔连魂都吞了，我能不怕吗？！……傻瓜。",
         "jpn": "当たり前だ！！お前が悪魔に魂ごと呑み込まれそうになったんだぞ、怖くないわけがあるか！！……馬鹿野郎。",
-        "eng": "Of course I was!! You were a hair's breadth from having your very soul swallowed by a demon—how could I not be terrified?! ...You fool."
+        "eng": "Of course I was!! You were a hair's breadth from having your very soul swallowed by a demon—how could I not be terrified?! ...You fool.",
+        "kor": "그걸 말이라고 해!! 네가 악마한테 영혼까지 먹힐 뻔했는데 어떻게 안 무서워?! ……바보야."
       },
       "expression": "normal"
     },
@@ -1594,7 +1703,8 @@
       "text": {
         "zhs": "吼完所有的话，我再也忍不住，张开双臂把满身雨水、仍在轻轻抽噎的她死死拉进怀里，紧紧按在自己跳动得剧烈无比的胸口上！",
         "jpn": "言いたいことをすべて吐き出した後、俺はもう我慢できずに両腕を広げ、雨に濡れてまだ小さくしゃくり上げる彼女を力いっぱい胸元へ引き寄せ、激しく脈打つ心臓の上へとぎゅっと抱き締めた！",
-        "eng": "Having shouted everything out, I couldn't hold back a second longer—I threw my arms around her rain-soaked frame, still hiccuping softly, and pulled her tight against my pounding chest!"
+        "eng": "Having shouted everything out, I couldn't hold back a second longer—I threw my arms around her rain-soaked frame, still hiccuping softly, and pulled her tight against my pounding chest!",
+        "kor": "할 말을 모두 쏟아 내고 나니 더는 참을 수가 없었다. 나는 두 팔을 벌려 비에 흠뻑 젖은 채 아직도 조금씩 흐느끼는 나가토를 힘껏 끌어안았다. 미친 듯이 심장이 뛰는 내 가슴에 꼭 눌러 안았다!"
       },
       "expression": "normal",
       "portrait": true
@@ -1606,7 +1716,8 @@
       "text": {
         "zhs": "以后不准再瞒着我逞强，不准再拿自己和任何人比，更不准再随便把命往恶魔手里交。听见没有？",
         "jpn": "これから先、二度と俺に隠れて無茶をするな。二度と自分を他の誰かと比べるな。ましてや自分の命を勝手に悪魔に差し出したりするな。分かったな？",
-        "eng": "From now on, never push yourself in secret behind my back again. Never compare yourself to anyone else. And never, ever hand your life over to a demon again. Do you hear me?"
+        "eng": "From now on, never push yourself in secret behind my back again. Never compare yourself to anyone else. And never, ever hand your life over to a demon again. Do you hear me?",
+        "kor": "앞으로는 나 몰래 강한 척하지 마. 너 자신을 누구하고도 비교하지 말고. 무엇보다 네 목숨을 함부로 악마 손에 넘겨줄 생각은 두 번 다시 하지 마. 알아들었어?"
       },
       "expression": "normal"
     },
@@ -1617,7 +1728,8 @@
       "text": {
         "zhs": "温热的怀抱将冰冷的雨水尽数隔绝。长门僵了不到一秒，随后彻底卸下全身力气，用没有受伤的右手紧紧环住我的后背，把哭得通红的脸深埋进我颈窝里，泣不成声地点了点头。",
         "jpn": "温かな腕の中が、冷たい雨をすべて遮ってくれた。長門は一秒も経たないうちに全身の力を完全に抜き、怪我をしていない右手で俺の背中を強く抱き返すと、泣き腫らした顔を俺の首筋に深く埋め、声にならない声を漏らしながら何度も頷いた。",
-        "eng": "The warmth of my embrace shut out every drop of freezing rain. Nagato went rigid for barely a second before letting all the tension melt out of her body, wrapping her uninjured right arm tight around my back and burying her tear-flushed face deep into the crook of my neck as she nodded through broken sobs."
+        "eng": "The warmth of my embrace shut out every drop of freezing rain. Nagato went rigid for barely a second before letting all the tension melt out of her body, wrapping her uninjured right arm tight around my back and burying her tear-flushed face deep into the crook of my neck as she nodded through broken sobs.",
+        "kor": "따뜻한 품이 차가운 비를 남김없이 막아 주었다. 나가토는 채 1초도 되지 않아 뻣뻣하게 굳었던 몸에서 힘을 쭉 뺐다. 다치지 않은 오른팔로 내 등을 꼭 끌어안고, 울어서 빨개진 얼굴을 내 목덜미에 깊숙이 파묻은 채 울음에 목이 메어 고개를 끄덕였다."
       },
       "expression": "normal",
       "portrait": true
@@ -1629,7 +1741,8 @@
       "text": {
         "zhs": "嗯……嗯……！我听见了……再也不敢了……对不起，指挥官……呜……对不起……",
         "jpn": "うん……うんっ……！わかった……もう二度としない……ごめんなさい、指揮官……うぅっ……ごめんなさい……。",
-        "eng": "Mhm... mhm...! I promise... I won't ever do it again... I'm sorry, Commander... ughh... I'm so sorry..."
+        "eng": "Mhm... mhm...! I promise... I won't ever do it again... I'm sorry, Commander... ughh... I'm so sorry...",
+        "kor": "응…… 응……! 알아들었어…… 다시는 안 그럴게…… 미안해, 지휘관…… 흐윽…… 미안해……"
       },
       "expression": "sobbing",
       "voice": "ch05_110.ogg",
@@ -1646,7 +1759,8 @@
       "text": {
         "zhs": "这一抱仿佛耗尽了所有的力气，却又填满了过去无数个孤独日夜里空荡荡的缺口。",
         "jpn": "その抱擁は、ありったけの体力を奪い去るほど強かったが、同時にこれまで幾千もの孤独な夜にぽっかりと空いていた心の隙間を余すところなく満たしてくれた。",
-        "eng": "That embrace seemed to drain every last drop of strength from us both—yet at the same time, it filled the hollow ache left behind by countless lonely nights."
+        "eng": "That embrace seemed to drain every last drop of strength from us both—yet at the same time, it filled the hollow ache left behind by countless lonely nights.",
+        "kor": "이렇게 한 번 끌어안는 데 남은 힘을 다 써 버린 듯했다. 그러면서도 헤아릴 수 없이 많은 외로운 밤낮 동안 텅 비어 있던 마음 한구석이 비로소 가득 채워졌다."
       },
       "expression": "normal",
       "portrait": true
@@ -1658,7 +1772,8 @@
       "text": {
         "zhs": "耳边狂虐的雷声彻底停歇了。冰冷的瓢泼大雨渐渐收小，化作淅淅沥沥的细雨轻吻着平静下来的水面。",
         "jpn": "耳元で荒れ狂っていた雷鳴は完全に鳴り止んだ。凍えるような土砂降りの雨もいつしか弱まり、静まり返った水面を優しく口づけるような細い慈雨へと変わっていた。",
-        "eng": "The raging thunder overhead had fallen completely silent. Even the biting downpour gradually softened into a gentle drizzle kissing the calm surface of the water."
+        "eng": "The raging thunder overhead had fallen completely silent. Even the biting downpour gradually softened into a gentle drizzle kissing the calm surface of the water.",
+        "kor": "귓전을 사납게 때리던 천둥소리가 완전히 잦아들었다. 양동이로 들이붓듯 쏟아지던 찬비도 차츰 가늘어져, 이윽고 보슬비가 되어 고요를 되찾은 수면에 살며시 입을 맞췄다."
       },
       "expression": "normal",
       "portrait": true
@@ -1670,7 +1785,8 @@
       "text": {
         "zhs": "铅灰色的厚重阴云从天穹正中缓缓裂开一道缝隙。一束柔和温暖的破晓金光穿透薄雾，轻轻洒在焦黑神木与倒映着天光的静谧水潭上。",
         "jpn": "鉛色の厚い雲が天の真ん中からゆっくりと裂け始める。柔らかな温もりを帯びた夜明けの金光が薄霧を貫き、黒焦げの神木と天の光を映す静謐な水潭へとそっと降り注いだ。",
-        "eng": "Thick leaden clouds parted slowly down the center of the sky. A warm shaft of golden dawn pierced the mist, falling gently over the scarred Sacred Sakura and the tranquil pool mirroring the morning light."
+        "eng": "Thick leaden clouds parted slowly down the center of the sky. A warm shaft of golden dawn pierced the mist, falling gently over the scarred Sacred Sakura and the tranquil pool mirroring the morning light.",
+        "kor": "하늘 한가운데 짙은 잿빛 먹구름이 서서히 갈라지며 틈이 벌어졌다. 부드럽고 따스한 금빛 새벽 햇살 한 줄기가 엷은 안개를 뚫고 내려와 새까맣게 탄 신목과 하늘빛을 담은 고요한 못 위에 사뿐히 내려앉았다."
       },
       "expression": "normal",
       "portrait": true
@@ -1682,7 +1798,8 @@
       "text": {
         "zhs": "我先小心翼翼撕开干净的急救纱布，替长门把被黑炎烫伤的左手掌轻轻上药包扎好。她红着眼圈一动不动地任我牵着，偶尔还止不住轻轻抽搭一下鼻子，哪还有半点半小时前毁天灭地的黑炎气势。",
         "jpn": "俺はまず清潔な救急包帯を丁寧に裂き、黒炎で火傷した長門の左の掌に薬を塗って優しく巻き直してやった。彼女は目元を赤くしたまま大人しく俺に手を預け、時折まだ小さく鼻を啜るだけで、つい三十分前まで天を焼くかのごとく黒炎を纏っていた面影はどこにもなかった。",
-        "eng": "First, I carefully tore open clean bandages, applied salve to Nagato's burned left palm, and wrapped it gently. Red-eyed and docile, she let me tend her hand without moving, only giving a tiny sniffle now and then—nothing left of the girl who had wielded world-scourging black flames half an hour ago."
+        "eng": "First, I carefully tore open clean bandages, applied salve to Nagato's burned left palm, and wrapped it gently. Red-eyed and docile, she let me tend her hand without moving, only giving a tiny sniffle now and then—nothing left of the girl who had wielded world-scourging black flames half an hour ago.",
+        "kor": "나는 먼저 깨끗한 응급 처치용 거즈의 포장을 조심조심 뜯었다. 흑염에 덴 나가토의 왼쪽 손바닥에 살살 약을 바르고 거즈로 감싸 주었다. 눈가가 빨개진 나가토는 내게 손을 맡긴 채 꼼짝도 하지 않았다. 이따금 참지 못하고 작게 코를 훌쩍이는 모습 어디에도 불과 30분 전 천지를 뒤엎을 듯하던 흑염의 기세는 남아 있지 않았다."
       },
       "expression": "normal",
       "portrait": true
@@ -1694,7 +1811,8 @@
       "text": {
         "zhs": "好了，等回到港区我再让明石和女灶神帮你彻底消掉疤痕。不过在走出这座塔之前——还有一件天大的误会，我现在就得给你解开。",
         "jpn": "よし、母港へ帰ったら明石とヴェスタルに頼んで傷痕も綺麗に治してもらおう。だがこの塔を出る前に――どうしても今ここで解いておかねばならない、途方もない誤解が一つある。",
-        "eng": "There. Once we're back at Home Port, I'll have Akashi and Vestal heal it completely without leaving a scar. Before we step out of this Spire, though—there's one massive misunderstanding I have to clear up right here and now."
+        "eng": "There. Once we're back at Home Port, I'll have Akashi and Vestal heal it completely without leaving a scar. Before we step out of this Spire, though—there's one massive misunderstanding I have to clear up right here and now.",
+        "kor": "됐다. 모항으로 돌아가면 아카시랑 베스탈한테 흉터도 말끔히 없애 달라고 할게. 그런데 이 탑을 나가기 전에―지금 당장 풀어 줘야 할 엄청난 오해가 하나 더 있어."
       },
       "expression": "normal"
     },
@@ -1705,7 +1823,8 @@
       "text": {
         "zhs": "误、误会……？指的莫非是……方才我胡言乱语说的那个……",
         "jpn": "ご、誤解……？まさか、さっき私が口走った、あの……。",
-        "eng": "M-misunderstanding...? You can't mean... what I blurted out just now, that..."
+        "eng": "M-misunderstanding...? You can't mean... what I blurted out just now, that...",
+        "kor": "오, 오해……? 설마…… 아까 내가 말도 안 되는 소리를 했던 그……"
       },
       "expression": "shy",
       "voice": "ch05_116.ogg",
@@ -1722,7 +1841,8 @@
       "text": {
         "zhs": "她一想起刚才在暴雨里大吼出「你怀里白盒子装着别人」的丢人场面，哭红的脸颊瞬间又涨起一阵羞窘的绯红，两只湿漉漉的狐耳恨不得当场叠起来藏进头发里。",
         "jpn": "豪雨の中で「胸の白い箱に別の誰かのものを入れている」などと思い切り叫んでしまった恥ずかしい場面を思い出したのだろう。泣き腫らしたばかりの頬がたちまち羞恥の朱に染まり、濡れた狐耳も今すぐ髪の中に折り畳んで隠してしまいたそうにぴくぴくと震えた。",
-        "eng": "The moment she remembered screaming about \"that white box for someone else\" in the middle of the storm, her tear-stained cheeks flushed bright scarlet, and her damp fox ears twitched as if wishing they could fold up and vanish into her hair."
+        "eng": "The moment she remembered screaming about \"that white box for someone else\" in the middle of the storm, her tear-stained cheeks flushed bright scarlet, and her damp fox ears twitched as if wishing they could fold up and vanish into her hair.",
+        "kor": "폭우 속에서 「네가 품에 안고 있는 그 하얀 상자, 다른 사람을 위한 거잖아」라고 소리쳤던 낯뜨거운 장면이 떠올랐는지, 울어서 빨개진 나가토의 두 뺨이 금세 부끄러움으로 한층 더 붉어졌다. 물에 젖은 여우 귀 두 짝은 당장이라도 착 접혀 머리칼 속으로 숨을 기세였다."
       },
       "expression": "normal",
       "portrait": true
@@ -1734,7 +1854,8 @@
       "text": {
         "zhs": "没错，就是你念叨了整整三天的左胸内袋。本来我想忍到回到重樱樱花树下再拿出来的——可再藏下去，某只爱胡思乱想的小狐狸怕是要急得把整座高塔都拆了。",
         "jpn": "その通り、お前が丸三日も気にしていた左胸の内ポケットのことだ。本当は重桜の桜並木の下へ帰ってから渡すつもりで我慢していたんだが――これ以上隠していたら、考えすぎの小さな狐が塔ごとひっくり返しかねないからな。",
-        "eng": "Yes, that exact left breast pocket you've been fretting over for three whole days. I'd meant to hold out until we were back beneath the cherry trees of the Sakura Empire—but if I keep hiding it any longer, a certain overthinking little fox might tear the whole Spire down."
+        "eng": "Yes, that exact left breast pocket you've been fretting over for three whole days. I'd meant to hold out until we were back beneath the cherry trees of the Sakura Empire—but if I keep hiding it any longer, a certain overthinking little fox might tear the whole Spire down.",
+        "kor": "맞아. 네가 꼬박 사흘 동안 입에 달고 살았던 왼쪽 가슴 안주머니. 원래는 사쿠라 엠파이어의 벚나무 아래로 돌아갈 때까지 꾹 참았다가 꺼내려 했는데―더 숨겼다간 혼자서 별생각을 다 하는 어느 꼬마 여우가 애가 타서 첨탑을 통째로 허물어 버릴 것 같아."
       },
       "expression": "normal"
     },
@@ -1745,7 +1866,8 @@
       "text": {
         "zhs": "我解开湿透的军装扣子，从最贴近心脏的左胸内袋里，郑重取出了那个用两层棉布手帕细心包裹着、历经坠塔、血战、黑炎与暴雨依然干爽无损的白色丝绒方盒。",
         "jpn": "俺は濡れた軍服のボタンを外し、心臓に最も近い左胸の内ポケットから、二重の木綿のハンカチで大事に包まれた――塔への落下も、血戦も、黒炎も、豪雨も潜り抜けてなお汚れ一つない――純白のベルベットの小箱を恭しく取り出した。",
-        "eng": "Unbuttoning my damp coat, I reached into the left breast pocket closest to my heart and solemnly drew out a bundle wrapped in two layers of cotton handkerchief—having survived our fall into the Spire, bloody battles, black flames, and torrential rain completely unscathed—revealing an immaculate white velvet box."
+        "eng": "Unbuttoning my damp coat, I reached into the left breast pocket closest to my heart and solemnly drew out a bundle wrapped in two layers of cotton handkerchief—having survived our fall into the Spire, bloody battles, black flames, and torrential rain completely unscathed—revealing an immaculate white velvet box.",
+        "kor": "나는 흠뻑 젖은 군복 단추를 풀고 심장에 가장 가까운 왼쪽 가슴 안주머니에서 하얀 벨벳을 씌운 네모 상자를 정중히 꺼내 들었다. 면 손수건 두 겹으로 정성껏 감싸 둔 상자는 탑으로 추락하고, 피 튀기는 사투와 흑염과 폭우를 거치고도 여전히 보송보송하고 흠집 하나 없었다."
       },
       "expression": "normal",
       "portrait": true,
@@ -1758,7 +1880,8 @@
       "text": {
         "zhs": "长门呼吸一瞬间停住了。她睁大湿润清澈的金色瞳孔，一眨不眨地盯着我掌心里那只精致素雅的白色方盒，喉咙仿佛被什么堵住般发不出声音。",
         "jpn": "長門の呼吸が一瞬で止まった。涙に潤んだ澄んだ金色の瞳をいっぱいに見開き、俺の掌に乗る上品で清らかな白い小箱を瞬きもせず見つめたまま、喉が詰まったように声が出せなくなっている。",
-        "eng": "Nagato's breath caught in an instant. Her clear, tear-washed golden eyes went wide, staring unblinkingly at the delicate white box resting in my palm as though the words had lodged in her throat."
+        "eng": "Nagato's breath caught in an instant. Her clear, tear-washed golden eyes went wide, staring unblinkingly at the delicate white box resting in my palm as though the words had lodged in her throat.",
+        "kor": "순간 나가토의 숨이 멎었다. 물기 어린 맑은 금빛 눈을 동그랗게 뜨고 내 손바닥 위에 놓인 정갈하고 섬세한 하얀 네모 상자를 눈 한 번 깜빡이지 않고 바라보았다. 목에 무언가 걸린 듯 아무 소리도 내지 못했다."
       },
       "expression": "normal",
       "portrait": true
@@ -1770,7 +1893,8 @@
       "text": {
         "zhs": "进塔前的那个黄昏，我在港区樱林石阶上就说过——巡查结束后，有一样东西想亲手交给你。",
         "jpn": "塔に落ちる直前のあの夕暮れ、母港の桜林の石段で言っただろう――見回りが終わったら、お前に直接手渡したいものがある、と。",
-        "eng": "That twilight just before we fell into the Spire, on the stone steps of the port's cherry grove, I told you—once patrol ended, there was something I wanted to give you with my own hands."
+        "eng": "That twilight just before we fell into the Spire, on the stone steps of the port's cherry grove, I told you—once patrol ended, there was something I wanted to give you with my own hands.",
+        "kor": "이 탑에 들어오기 전 그날 해 질 녘에, 모항 벚나무 숲 돌계단에서 내가 그랬지―순찰을 마치면 네게 직접 건네주고 싶은 게 하나 있다고."
       },
       "expression": "normal"
     },
@@ -1781,7 +1905,8 @@
       "text": {
         "zhs": "当着她的面，我缓缓揭开手帕，轻轻弹开了白色丝绒盒的搭扣。",
         "jpn": "彼女の前で、俺はゆっくりとハンカチを解き、白いベルベットの小箱の留め金をそっと弾いた。",
-        "eng": "Right before her eyes, I slowly unwrapped the handkerchief and gently clicked open the clasp of the white velvet box."
+        "eng": "Right before her eyes, I slowly unwrapped the handkerchief and gently clicked open the clasp of the white velvet box.",
+        "kor": "나는 나가토가 보는 앞에서 천천히 손수건을 풀고 하얀 벨벳 상자의 걸쇠를 살짝 튕겨 열었다."
       },
       "expression": "normal",
       "portrait": true,
@@ -1795,7 +1920,8 @@
       "text": {
         "zhs": "破晓晨光恰好落在丝绒衬垫正中——一枚雕着极细金樱花纹、澄澈温润得仿佛盛着一捧春光的誓约之戒，正静静躺在盒中，折射出耀眼夺目的微光！",
         "jpn": "夜明けの朝日が、ベルベットの中敷きのちょうど真ん中を照らし出す――繊細な金の桜紋が刻まれ、一掬いの春光を閉じ込めたように澄み渡る「ケッコンの指輪」が箱の中で静かに佇み、眩いばかりの煌めきを放っていた！",
-        "eng": "Dawn sunlight fell squarely across the center of the velvet cushion—where an Oath Ring engraved with delicate golden sakura filigree, luminous as a cupped handful of spring sunshine, rested in quiet splendor, catching the light in a breathtaking shimmer!"
+        "eng": "Dawn sunlight fell squarely across the center of the velvet cushion—where an Oath Ring engraved with delicate golden sakura filigree, luminous as a cupped handful of spring sunshine, rested in quiet splendor, catching the light in a breathtaking shimmer!",
+        "kor": "막 동이 트는 아침 햇살이 벨벳 받침 한가운데에 꼭 맞게 내려앉았다―금빛 벚꽃무늬가 더없이 섬세하게 새겨진 서약의 반지 하나가 상자 안에 고이 놓여 있었다. 봄볕을 한 움큼 담아 놓은 듯 맑고도 따스한 반지가 햇살을 받아 자그맣고도 눈부신 빛을 흩뿌렸다!"
       },
       "expression": "normal",
       "portrait": true
@@ -1807,7 +1933,8 @@
       "text": {
         "zhs": "……欸……？！这、这是……誓约之戒……？！",
         "jpn": "……えっ……！？こ、これは……ケッコンの指輪……！？",
-        "eng": "...Eh...?! Th-this is... an Oath Ring...?!"
+        "eng": "...Eh...?! Th-this is... an Oath Ring...?!",
+        "kor": "……어……?! 이, 이건…… 서약의 반지……?!"
       },
       "expression": "surprised",
       "voice": "ch05_124.ogg",
@@ -1824,7 +1951,8 @@
       "text": {
         "zhs": "从坠塔那天起……你拼命护在心口、连替我挡刀吐血时都没松手的那个盒子……里面装的、从头到尾都是……给我的……？！",
         "jpn": "塔へ落ちたあの日から……あなたが胸元で必死に守り続けていた小箱の中身は……最初からずっと……私に贈るためのものだったのか……！？",
-        "eng": "From the very day we fell into the Spire... the box you guarded so desperately against your heart... was meant for me... from the very beginning...?!"
+        "eng": "From the very day we fell into the Spire... the box you guarded so desperately against your heart... was meant for me... from the very beginning...?!",
+        "kor": "이 탑에 떨어진 그날부터…… 네가 목숨 걸고 가슴에 품고 지켜 온, 내 대신 칼을 맞고 피를 토할 때조차 놓지 않은 그 상자…… 그 안에 든 게 처음부터 줄곧…… 나한테 줄 거였어……?!"
       },
       "expression": "surprised",
       "voice": "ch05_125.ogg",
@@ -1841,7 +1969,8 @@
       "text": {
         "zhs": "除了你，还能有谁？",
         "jpn": "お前以外に、誰がいるというんだ？",
-        "eng": "Who else in the world could it ever be for?"
+        "eng": "Who else in the world could it ever be for?",
+        "kor": "너 말고 또 누가 있겠어?"
       },
       "expression": "normal"
     },
@@ -1852,7 +1981,8 @@
       "text": {
         "zhs": "长门，你刚才问我，如果你不再是最强的旗舰，如果卸下舰装后只剩下普通的你，我还会不会需要你。现在我把答案原原本本告诉你——",
         "jpn": "長門、お前はさっき俺に聞いたな。もし最強の旗艦ではなくなったら、艤装を下ろしてただの自分に戻ったら、俺はまだお前を必要としてくれるのかと。今、その答えをはっきりと伝えておこう――",
-        "eng": "Nagato, a moment ago you asked me whether I would still need you if you were no longer the strongest flagship—if you set down your rigging and were just yourself. Let me give you the honest answer right here—"
+        "eng": "Nagato, a moment ago you asked me whether I would still need you if you were no longer the strongest flagship—if you set down your rigging and were just yourself. Let me give you the honest answer right here—",
+        "kor": "나가토, 아까 내게 물었지. 더는 네가 최강의 기함이 아니어도, 의장을 벗고 평범한 너만 남아도 내가 여전히 널 필요로 할지. 지금 내 대답을 하나도 빠짐없이 들려줄게―"
       },
       "expression": "normal"
     },
@@ -1863,7 +1993,8 @@
       "text": {
         "zhs": "我爱的从来不是高高在上、让所有人只敢敬畏不敢靠近的「重樱神子雕像」。我喜欢的，是明明自己也紧张得要命、却还是第一时间挡在我前面按一下右鬓金簪的长门；",
         "jpn": "俺が愛しているのは、雲の上で皆に畏れられ、誰も近づけない「重桜の神子の彫像」なんかじゃない。俺が好きなのは、自分だって緊張で胸がいっぱいなはずなのに、真っ先に俺の前に飛び出して右鬢の金簪を確かめる長門だ。",
-        "eng": "I never fell in love with some untouchable statue of the Guardian Fox set high above everyone in fear and awe. The one I love is the Nagato who steps straight in front of me and touches the golden hairpin at her right temple even when she's every bit as nervous herself;"
+        "eng": "I never fell in love with some untouchable statue of the Guardian Fox set high above everyone in fear and awe. The one I love is the Nagato who steps straight in front of me and touches the golden hairpin at her right temple even when she's every bit as nervous herself;",
+        "kor": "모두가 감히 다가갈 엄두도 못 내고 멀리서 우러러보기만 하는 「사쿠라 엠파이어의 신의 아이」 석상을 사랑한 적은 한 번도 없어. 내가 좋아하는 건 자기도 긴장해 죽겠으면서도 누구보다 먼저 내 앞을 막아서며 오른쪽 귀밑머리의 금비녀를 살짝 누르는 나가토야."
       },
       "expression": "normal"
     },
@@ -1874,7 +2005,8 @@
       "text": {
         "zhs": "是营火旁为了替我试毒烫得咬到舌头、红着脸求我别告诉陆奥的长门；是歪歪扭扭替我折纸垂御守、又在《舰队名册》上气急败坏把自己签给我的长门；更是哪怕被恶魔锁住身躯，也宁可烧伤自己双手、绝不让我受半分伤害的你。",
         "jpn": "焚き火の傍らで俺のために毒見をして舌を火傷し、顔を真っ赤にして陸奥には内緒だと頼んでくる長門であり、不器用な指先で紙垂の御守を折り、「連合艦隊名簿」に慌てふためいて自分の身を俺へ預けてしまった長門であり――そして何より、悪魔に身を縛られようと、己の両手を焼き爛らせても俺に傷一つ負わせまいとしてくれた、お前自身なんだ。",
-        "eng": "the Nagato who burned her tongue tasting food for poison by the campfire and begged me blushing not to tell Mutsu; the Nagato who folded a crooked Shide Omamori and flusteredly signed herself over to me in the Combined Fleet Register; and above all, you—who even bound in demonic chains chose to scorch your own hands rather than let me suffer a scratch."
+        "eng": "the Nagato who burned her tongue tasting food for poison by the campfire and begged me blushing not to tell Mutsu; the Nagato who folded a crooked Shide Omamori and flusteredly signed herself over to me in the Combined Fleet Register; and above all, you—who even bound in demonic chains chose to scorch your own hands rather than let me suffer a scratch.",
+        "kor": "모닥불 곁에서 날 위해 독이 들었나 맛보다가 너무 뜨거워서 혀까지 깨물고는 얼굴이 빨개져서 무츠에겐 말하지 말라고 조르던 나가토. 날 위해 삐뚤빼뚤 시데 부적을 접어 주고, 잔뜩 발끈해서 《함대 명부》에 제 몸을 내게 맡긴다고 서명까지 해 버린 나가토. 그리고 무엇보다 악마에게 온몸을 속박당하고도 자기 손을 불태울지언정 나만큼은 조금도 다치게 하지 않으려 했던 너야."
       },
       "expression": "normal"
     },
@@ -1885,19 +2017,22 @@
       "text": {
         "zhs": "晨风轻拂过平静的水面，我托起装着誓约之戒的丝绒盒，无比认真地望着眼眶再度湿润的她。",
         "jpn": "朝の微風が穏やかな水面を撫でていく。俺はケッコンの指輪を収めた白い小箱を両手で捧げ持ち、再び涙で潤み始めた彼女の瞳を真っ直ぐに見つめた。",
-        "eng": "A gentle morning breeze brushed across the calm pool. Lifting the velvet box holding the Oath Ring, I looked earnestly into her eyes, shimmering with fresh tears once more."
+        "eng": "A gentle morning breeze brushed across the calm pool. Lifting the velvet box holding the Oath Ring, I looked earnestly into her eyes, shimmering with fresh tears once more.",
+        "kor": "잔잔한 수면 위로 아침 바람이 살랑였다. 나는 서약의 반지를 담은 벨벳 상자를 받쳐 들고, 다시금 눈가가 촉촉해진 나가토를 더없이 진지하게 바라보았다."
       },
       "expression": "normal",
       "choices": [
         {
           "zhs": "「不用再被所有人畏惧了，长门。从今往后，只做我一个人的珍宝，好不好？」",
           "jpn": "「もう誰からも畏れられる必要なんてないんだ、長門。これからは、俺だけの大切な宝物になってくれないか？」",
-          "eng": "\"You don't ever have to be feared by anyone again, Nagato. From now on, won't you be my one and only treasure?\""
+          "eng": "\"You don't ever have to be feared by anyone again, Nagato. From now on, won't you be my one and only treasure?\"",
+          "kor": "「이제 모두가 널 두려워하게 만들 필요 없어, 나가토. 앞으로는 나 한 사람만의 보물이 되어 줄래?」"
         },
         {
           "zhs": "「我不要你一个人扛起全世界。我想牵着你的手，作为平等的伴侣，一起走完往后余生的每一程。」",
           "jpn": "「お前に一人で世界を背負わせたりしない。対等な伴侶として手を取り合い、これからの人生のすべてを一緒に歩んでいきたいんだ。」",
-          "eng": "\"I don't want you carrying the whole world alone. I want to hold your hand as equals, as partners, and walk every step of the rest of our lives together.\""
+          "eng": "\"I don't want you carrying the whole world alone. I want to hold your hand as equals, as partners, and walk every step of the rest of our lives together.\"",
+          "kor": "「네가 혼자 온 세상을 짊어지는 건 바라지 않아. 네 손을 잡고 서로 대등한 반려자로서 남은 생의 모든 길을 한 걸음 한 걸음 함께 걷고 싶어.」"
         }
       ]
     },
@@ -1908,7 +2043,8 @@
       "text": {
         "zhs": "长门怔怔地望着我，又低下头凝视着丝绒盒里熠熠生辉的指环。",
         "jpn": "長門は呆然と俺を見つめ、それから視線を落として、ベルベットの箱の中で燦然と輝く指輪をじっと見つめた。",
-        "eng": "Nagato stared at me in a daze, then lowered her gaze to the ring gleaming softly inside the velvet box."
+        "eng": "Nagato stared at me in a daze, then lowered her gaze to the ring gleaming softly inside the velvet box.",
+        "kor": "나가토는 멍하니 나를 바라보다가 다시 고개를 숙여 벨벳 상자 안에서 반짝이는 반지를 물끄러미 들여다보았다."
       },
       "expression": "normal",
       "portrait": true
@@ -1920,7 +2056,8 @@
       "text": {
         "zhs": "压在她心底多年的孤独、自交出旗舰之位起的微酸空落、坠入高塔以来的倔强与恐惧——在这一刻，终于被清晨最温暖的光彻底融解成了满满的滚烫酸甜！",
         "jpn": "長い年月の間彼女の胸の奥に積み重なっていた孤独も、旗艦を譲ったあの日からの微かな寂しさも、塔へ落ちてからの強がりと恐怖も――すべてがこの瞬間、夜明けの最も柔らかな光によって溶かされ、胸いっぱいの熱く甘酸っぱい想いへと変わっていった！",
-        "eng": "The years of solitude weighed down in her chest, the bittersweet ache since stepping down as flagship, all the stubbornness and terror since falling into the Spire—everything melted under that tender dawn light into an overwhelming, bittersweet warmth!"
+        "eng": "The years of solitude weighed down in her chest, the bittersweet ache since stepping down as flagship, all the stubbornness and terror since falling into the Spire—everything melted under that tender dawn light into an overwhelming, bittersweet warmth!",
+        "kor": "오랜 세월 마음을 짓누르던 외로움, 기함 자리를 내준 뒤부터 가슴 한구석에 남아 있던 아릿한 허전함, 첨탑에 떨어진 뒤로 줄곧 부려 온 고집과 품어 온 두려움―그 모든 것이 이 순간, 아침의 가장 따스한 빛 속에서 마침내 다 녹아내렸다. 그 빈자리에 가슴이 저릴 만큼 뜨겁고 달콤한 행복이 차올랐다!"
       },
       "expression": "normal",
       "portrait": true
@@ -1932,7 +2069,8 @@
       "text": {
         "zhs": "她的眼泪又落了下来，可这一次，唇角却控制不住地扬起了一抹明媚得令人移不开眼的笑容！",
         "jpn": "彼女の頬を再び涙が伝い落ちた。だが今度は、その口元から、目を奪われるほど晴れやかで眩しい笑顔が抑えきれないように綻んでいた！",
-        "eng": "Tears spilled down her cheeks once again—yet this time, her lips curved uncontrollably into a smile so radiant it stole the breath away!"
+        "eng": "Tears spilled down her cheeks once again—yet this time, her lips curved uncontrollably into a smile so radiant it stole the breath away!",
+        "kor": "나가토의 눈에서 또 눈물이 흘러내렸다. 그런데 이번에는 입꼬리가 절로 올라가더니 눈을 뗄 수 없을 만큼 환한 미소가 입가에 번졌다!"
       },
       "expression": "normal",
       "portrait": true
@@ -1944,7 +2082,8 @@
       "text": {
         "zhs": "……要被一个人视作珍宝……就足够了吗……？",
         "jpn": "……たった一人の大切な宝物になるだけで、いいのだな……？",
-        "eng": "...Is being just one person's cherished treasure... truly enough...?"
+        "eng": "...Is being just one person's cherished treasure... truly enough...?",
+        "kor": "……단 한 사람에게만 보물처럼 소중한 존재가 되어도…… 그걸로 충분한 걸까……?"
       },
       "expression": "sobbing",
       "voice": "ch05_134.ogg",
@@ -1961,7 +2100,8 @@
       "text": {
         "zhs": "呜……是汝硬把吾从孤寂的神木里拉出来的，也是汝把吾从恶魔手里抢回来的，汝可得对吾负起全部责任才行……！",
         "jpn": "うぅ……余を寂しい神木から無理やり引っ張り出したのも、悪魔の手から奪い返したのもお主だ。ちゃんと責任を取ってもらうからな……！",
-        "eng": "Nghh... You're the one who dragged me out from beneath that lonely Sacred Sakura, and the one who tore me back from a demon's grasp. You'd better take full responsibility for me...!"
+        "eng": "Nghh... You're the one who dragged me out from beneath that lonely Sacred Sakura, and the one who tore me back from a demon's grasp. You'd better take full responsibility for me...!",
+        "kor": "흐윽…… 홀로 외롭게 신목에 머물던 짐을 기어이 끌어낸 이도 그대요, 악마의 손아귀에서 짐을 도로 빼앗아 온 이도 그대이니, 그대가 끝까지 짐을 책임져야 하오……!"
       },
       "expression": "shy",
       "voice": "ch05_135.ogg",
@@ -1978,7 +2118,8 @@
       "text": {
         "zhs": "所以……那个，就是说……我、吾命令汝——从今日起，永远将吾视作汝唯一的宝物！！……不、不行吗？",
         "jpn": "だから……その、つまり……わ、余はお主に命じる――今日よりずっと、余をお主の宝物として大切にするのだ！！……だ、だめか？",
-        "eng": "So... well, what I mean is... I—I command you—from this day onward, cherish me forever as your one and only treasure!! ...I-is that alright?"
+        "eng": "So... well, what I mean is... I—I command you—from this day onward, cherish me forever as your one and only treasure!! ...I-is that alright?",
+        "kor": "그러니…… 저기, 그러니까…… 내가, 아니, 짐이 그대에게 명하오―오늘부터 영원히 짐을 그대의 하나뿐인 보물로 여기시오!! ……아, 안 되겠소?"
       },
       "expression": "smile",
       "voice": "ch05_136.ogg",
@@ -1995,7 +2136,8 @@
       "text": {
         "zhs": "遵命，我的旗舰大人。绝无二言。",
         "jpn": "仰せのままに、我が旗艦殿。二言は決してない。",
-        "eng": "Your command is law, my Flagship. Never a second word."
+        "eng": "Your command is law, my Flagship. Never a second word.",
+        "kor": "분부대로 하겠습니다, 기함님. 절대 두말하지 않겠습니다."
       },
       "expression": "normal"
     },
@@ -2006,7 +2148,8 @@
       "text": {
         "zhs": "这里没有重樱本殿的雅乐，也没有陆奥撒下的祝花。但我已经不想再多等哪怕一秒了——长门，你愿意就在这里收下这枚誓约之戒，成为我的伴侣吗？",
         "jpn": "ここには重桜本殿の雅楽もなければ、陸奥が撒く祝いの花もない。それでも、もう一秒たりとも待ちたくはない――長門、今この場でこのケッコンの指輪を受け取り、俺の伴侶になってくれるか？",
-        "eng": "There's no ceremonial music from the main shrine here, and no Mutsu tossing celebratory petals. Even so, I don't want to wait another second—Nagato, will you accept this Oath Ring right here and become my partner?"
+        "eng": "There's no ceremonial music from the main shrine here, and no Mutsu tossing celebratory petals. Even so, I don't want to wait another second—Nagato, will you accept this Oath Ring right here and become my partner?",
+        "kor": "여긴 사쿠라 엠파이어 본전의 아악도, 무츠가 뿌려 주는 축복의 꽃잎도 없어. 그래도 이젠 단 1초도 더 기다리고 싶지 않아―나가토, 지금 여기서 이 서약의 반지를 받아 주겠어? 내 반려자가 되어 줄래?"
       },
       "expression": "normal"
     },
@@ -2017,7 +2160,8 @@
       "text": {
         "zhs": "没有半分犹豫。长门用力擦去脸颊上的泪水，昂起小脸，金色的眼眸里盛满了前所未有的璀璨星河，重重地点了点头！",
         "jpn": "一分の迷いもなかった。長門は頬の涙を力強く拭うと、顔をきりっと上げ、これまでにないほど眩い星の海を宿した金色の瞳で、何度も力強く頷いた！",
-        "eng": "Not a shred of hesitation. Brushing the tears from her cheeks, Nagato lifted her face, golden eyes brimming with a sea of stars brighter than ever before, and nodded firmly!"
+        "eng": "Not a shred of hesitation. Brushing the tears from her cheeks, Nagato lifted her face, golden eyes brimming with a sea of stars brighter than ever before, and nodded firmly!",
+        "kor": "한 치의 망설임도 없었다. 나가토는 힘껏 두 뺨의 눈물을 훔치고 자그마한 얼굴을 치켜들었다. 어디서도 본 적 없는 눈부신 은하수가 금빛 두 눈에 한가득 차올랐다. 나가토가 힘차게 고개를 끄덕였다!"
       },
       "expression": "normal",
       "portrait": true
@@ -2029,7 +2173,8 @@
       "text": {
         "zhs": "嗯！！我愿意——吾无比欢喜地接受汝的誓约，指挥官！！",
         "jpn": "うむっ！！喜んで――余は喜んで、お主の誓いを受け入れよう、指揮官っ！！",
-        "eng": "Mhm!! Gladly—I gladly accept your vow, Commander!!"
+        "eng": "Mhm!! Gladly—I gladly accept your vow, Commander!!",
+        "kor": "응!! 그럴게―짐은 한없이 기쁜 마음으로 그대의 서약을 받아들이겠소, 지휘관!!"
       },
       "expression": "smile",
       "voice": "ch05_140.ogg",
@@ -2047,7 +2192,8 @@
       "text": {
         "zhs": "就在她笑着应诺的刹那，奇迹降临在这座无海的高塔之中！",
         "jpn": "彼女が微笑みながら応じたその瞬間、海のないこの塔の中に、真なる奇跡が舞い降りた！",
-        "eng": "The instant she smiled and gave her answer, a miracle descended upon this sea-less Spire!"
+        "eng": "The instant she smiled and gave her answer, a miracle descended upon this sea-less Spire!",
+        "kor": "나가토가 미소 지으며 그러겠노라 대답한 그 순간, 바다 없는 이 첨탑에 기적이 내렸다!"
       },
       "expression": "normal",
       "portrait": false,
@@ -2061,7 +2207,8 @@
       "text": {
         "zhs": "一圈温暖圣洁的纯白神光自丝绒盒与两人交叠的掌心同时荡漾开来！",
         "jpn": "温かく聖なる純白の神光が、ベルベットの小箱と重なり合った二人の掌から同時に波紋となって広がっていく！",
-        "eng": "Rings of warm, hallowed white light rippled outward all at once from the velvet box and our joined palms!"
+        "eng": "Rings of warm, hallowed white light rippled outward all at once from the velvet box and our joined palms!",
+        "kor": "벨벳 상자와 포개진 두 사람의 손바닥에서 동시에 따스하고 성스러운 순백의 빛이 둥근 파문을 그리며 퍼져 나갔다!"
       },
       "expression": "normal",
       "portrait": false
@@ -2073,7 +2220,8 @@
       "text": {
         "zhs": "身后那棵曾被雷火焚得焦黑开裂的巨型枯木，竟在清澈晨风中发出一阵轻柔嗡鸣——干枯焦裂的树皮纷纷剥落化作金尘，无数饱满莹白的花苞沿着参天巨枝瞬息绽放！！",
         "jpn": "背後に聳えていた、雷火に焼かれ黒く裂けていた巨大な枯木が、清らかな朝風の中で柔らかな鳴動を響かせた――乾き焦げた樹皮が金色の塵となって剥がれ落ちると同時に、無数の艶やかな白い蕾が天を衝く巨枝の隅々まで瞬く間に咲き誇ったのだ！！",
-        "eng": "Behind us, the towering dead tree charred and split by lightning hummed softly in the crisp morning breeze—burnt bark flaking away into golden dust as countless luminous white buds burst into bloom along every bough in the blink of an eye!!"
+        "eng": "Behind us, the towering dead tree charred and split by lightning hummed softly in the crisp morning breeze—burnt bark flaking away into golden dust as countless luminous white buds burst into bloom along every bough in the blink of an eye!!",
+        "kor": "등 뒤에서 벼락이 일으킨 불길에 새까맣게 타 갈라져 있던 거대한 고목이 맑은 아침 바람 속에 나직한 울림을 냈다―바싹 말라 타들어 간 나무껍질이 우수수 벗겨지며 금빛 가루가 되었다. 하늘을 찌를 듯 뻗은 굵은 가지마다 희고 영롱한 꽃망울이 무수히 부풀더니 일제히 활짝 터졌다!!"
       },
       "expression": "normal",
       "portrait": false,
@@ -2086,7 +2234,8 @@
       "text": {
         "zhs": "不过眨眼之间，原本阴森压抑的雷雨战场化作了盛大无双的纯白樱海！成千上万片皎洁如雪的樱花瓣乘着温暖朝霞漫天飘落，在水镜般清澈的潭面上荡开一圈圈淡金涟漪。",
         "jpn": "瞬く間に、陰鬱で重苦しかった雷雨の戦場は、世にも壮麗な純白の桜海へと姿を変えた！雪のように清らかな何万もの桜の花びらが温かい朝焼けに乗って空いっぱいに舞い降り、水鏡のように澄んだ水面に淡い金色の波紋を幾重にも描き出す。",
-        "eng": "In a single breath, that grim, storm-scarred battlefield transformed into a breathtaking sea of pure white sakura! Tens of thousands of snow-white petals drifted across the warm sunrise, painting delicate golden ripples across the mirror-still water."
+        "eng": "In a single breath, that grim, storm-scarred battlefield transformed into a breathtaking sea of pure white sakura! Tens of thousands of snow-white petals drifted across the warm sunrise, painting delicate golden ripples across the mirror-still water.",
+        "kor": "눈 한 번 깜빡할 사이에 음산한 뇌우가 숨통을 죄던 전장은 세상 어디에도 없을 장대한 순백의 벚꽃 바다로 변했다! 눈처럼 새하얀 수천수만 장의 벚꽃잎이 따스한 아침놀을 타고 하늘 가득 흩날리며 내려앉았다. 거울처럼 맑은 못 위에 옅은 금빛 파문이 겹겹이 번졌다."
       },
       "expression": "normal",
       "portrait": false,
@@ -2099,7 +2248,8 @@
       "text": {
         "zhs": "清脆澄澈的神乐铃声与悠远庄严的晨钟跨越层层云海隐隐传来，仿佛连遥远港区的重樱神木，都在此刻隔着万千时空为这场誓约降下了最温柔的祝福。",
         "jpn": "澄み渡る神楽鈴の響きと悠遠で厳かな明けの鐘の音が幾重もの雲海を越えて仄かに響き渡り、まるで遥か母港の重桜の神木までもが、千万の時空を隔ててこの誓いに最も優しい祝福を授けているかのようだった。",
-        "eng": "The crisp chime of kagura bells and the distant, solemn toll of morning temple bells echoed faintly through banks of cloud—as though even the Sacred Sakura far away at Home Port were sending its gentlest blessing across time and space for this oath."
+        "eng": "The crisp chime of kagura bells and the distant, solemn toll of morning temple bells echoed faintly through banks of cloud—as though even the Sacred Sakura far away at Home Port were sending its gentlest blessing across time and space for this oath.",
+        "kor": "맑고 청아한 카구라 방울 소리와 길고 장엄한 새벽 종소리가 겹겹이 쌓인 구름바다를 넘어 어렴풋이 들려왔다. 저 멀리 모항에 있는 사쿠라 엠파이어의 신목마저 이 순간 무수한 시공을 넘어 이 서약에 더없이 다정한 축복을 내려 주는 듯했다."
       },
       "expression": "normal",
       "portrait": false
@@ -2111,7 +2261,8 @@
       "text": {
         "zhs": "圣洁的樱光轻柔包裹住眼前的少女。浸湿受损的红白战装在流光中悄然褪去，取而代之的，是一袭如初雪般纯洁华美、缀着雅致金纹与绯红绳结的重樱白无垢花嫁礼装——「御狐的白装束」！",
         "jpn": "聖なる桜の光が目の前の少女をそっと包み込む。濡れて傷んでいた紅白の巫女戦装束が光の粒となって解け落ち、代わりに現れたのは、初雪のように清純で華麗な、雅やかな金紋と緋色の組み紐をあしらった重桜の白無垢の花嫁衣装――「御狐の白装束」だった！",
-        "eng": "Sacred sakura light wrapped softly around the girl before me. Her drenched, tattered crimson-and-white battle vestments dissolved into motes of light, giving way to snow-pure Sakura Empire white shiromuku bridal attire adorned with refined gold embroidery and vermilion cords—the Great Fox's White Gown!"
+        "eng": "Sacred sakura light wrapped softly around the girl before me. Her drenched, tattered crimson-and-white battle vestments dissolved into motes of light, giving way to snow-pure Sakura Empire white shiromuku bridal attire adorned with refined gold embroidery and vermilion cords—the Great Fox's White Gown!",
+        "kor": "성스러운 벚꽃의 빛이 눈앞의 소녀를 부드럽게 감쌌다. 흠뻑 젖고 찢긴 붉고 흰 전투복이 흐르는 빛 속에 소리 없이 사라졌다. 그 자리를 대신한 것은 첫눈처럼 순결하고도 화사한 흰 혼례복이었다. 우아한 금빛 무늬와 진홍빛 매듭으로 장식한 사쿠라 엠파이어의 신부 예복 시로무쿠―「백여우의 백무구」!"
       },
       "expression": "normal",
       "portrait": true,
@@ -2124,7 +2275,8 @@
       "text": {
         "zhs": "她立在纷飞的白樱雪中，漆黑长发垂落白衣肩头，标志性的金色花饰在朝霞下熠熠生辉，连两只黑狐耳都在柔和圣光里轻轻一颤，美得令人屏住呼吸。",
         "jpn": "舞い散る白桜の吹雪の中に佇む彼女は、艶やかな黒髪を白無垢の肩に垂らし、お馴染みの黄金の花飾りを朝日に煌めかせ、二本の黒い狐耳さえも柔らかな聖光の中で愛らしくぴくりと震わせており――息を呑むほど美しい姿だった。",
-        "eng": "Standing amidst the flurry of white sakura petals, dark hair cascading over ivory shoulders, her signature golden floral hairpins gleaming in the morning sun and even her twin black fox ears quivering faintly in the hallowed glow—she was so stunning it took my breath away."
+        "eng": "Standing amidst the flurry of white sakura petals, dark hair cascading over ivory shoulders, her signature golden floral hairpins gleaming in the morning sun and even her twin black fox ears quivering faintly in the hallowed glow—she was so stunning it took my breath away.",
+        "kor": "눈처럼 흩날리는 흰 벚꽃 속에 나가토가 서 있었다. 새하얀 옷의 어깨 위로 칠흑 같은 긴 머리칼이 흘러내리고, 나가토를 상징하는 금빛 꽃장식이 아침놀 아래 반짝였다. 두 검은 여우 귀마저 부드럽고 성스러운 빛 속에서 살짝 떨렸다. 숨을 멎게 할 만큼 아름다웠다."
       },
       "expression": "normal",
       "portrait": true
@@ -2136,7 +2288,8 @@
       "text": {
         "zhs": "啊……神木重新绽放了……连这身白无垢也……指挥官，这就是……只属于你我二人的奇迹吗？",
         "jpn": "あっ……神木が再び咲き誇って……この白無垢まで……指揮官、これが……余とお主だけの奇跡なのだな？",
-        "eng": "Ah... the Sacred Sakura has bloomed anew... and even this white shiromuku... Commander, is this... a miracle meant only for you and me?"
+        "eng": "Ah... the Sacred Sakura has bloomed anew... and even this white shiromuku... Commander, is this... a miracle meant only for you and me?",
+        "kor": "아…… 신목에 다시 꽃이 피었구려…… 이 시로무쿠까지…… 지휘관, 이것이 정녕…… 그대와 짐, 오직 우리 두 사람만의 기적이란 말이오?"
       },
       "expression": "surprised",
       "voice": "ch05_148.ogg",
@@ -2153,7 +2306,8 @@
       "text": {
         "zhs": "真美啊，长门。比我在港区樱林里想象过的还要耀眼十倍。",
         "jpn": "本当に綺麗だ、長門。母港の桜林で俺が思い描いていたよりも、十倍は眩しい。",
-        "eng": "You're breathtaking, Nagato. Ten times more radiant than I ever imagined back in the cherry grove at Home Port."
+        "eng": "You're breathtaking, Nagato. Ten times more radiant than I ever imagined back in the cherry grove at Home Port.",
+        "kor": "정말 예뻐, 나가토. 모항 벚나무 숲에서 상상했던 것보다 열 배는 더 눈부셔."
       },
       "expression": "normal"
     },
@@ -2164,7 +2318,8 @@
       "text": {
         "zhs": "唔……明明方才还那么凶地吼过吾，现在又说这种让人害羞的话……真是拿汝没办法。",
         "jpn": "むぅ……さっきあんなに強く叱ったくせに、今度はそんな照れくさいことを……本当に敵わぬな、お主には。",
-        "eng": "Mmph... After scolding me so fiercely a moment ago, now you say something so embarrassing... I truly am no match for you."
+        "eng": "Mmph... After scolding me so fiercely a moment ago, now you say something so embarrassing... I truly am no match for you.",
+        "kor": "으음…… 조금 전까지만 해도 그토록 무섭게 짐에게 소리를 지르더니, 이제 와서 또 이리 부끄러운 소리를 하다니…… 정말 그대는 못 말리겠구려."
       },
       "expression": "shy",
       "voice": "ch05_150.ogg",
@@ -2181,7 +2336,8 @@
       "text": {
         "zhs": "一卷由纯白光纹与重樱徽记织成的《誓约之书》在两人之间静静舒展。这一次，纸上没有恶魔冷酷的交易条款，也没有任何索取与束缚——只有两行等待彼此亲笔写下未来的空白名栏。",
         "jpn": "純白の光紋と重桜の紋章が織りなす一巻の「誓約の書」が二人の間に静かに広がる。今度の紙面には悪魔の冷酷な取引条項も、いかなる搾取も束縛もない――あるのはただ、互いに自らの筆で未来を記すための二つの空白の署名欄だけだった。",
-        "eng": "An Oath Certificate woven of pure white light and Sakura Empire crests unfurled quietly between us. This time, the parchment held no cold demonic clauses, no extortion, and no chains—only two blank lines waiting for our own hands to write the future together."
+        "eng": "An Oath Certificate woven of pure white light and Sakura Empire crests unfurled quietly between us. This time, the parchment held no cold demonic clauses, no extortion, and no chains—only two blank lines waiting for our own hands to write the future together.",
+        "kor": "순백의 빛무늬와 사쿠라 엠파이어의 문장으로 짜인 《서약서》 한 두루마리가 둘 사이에서 고요히 펼쳐졌다. 이번에 그 종이 위에는 악마의 냉혹한 거래 조건도, 무언가를 요구하거나 옭아매는 조항도 없었다―오직 우리 두 사람이 제 손으로 함께할 미래를 써넣기를 기다리는 빈 서명란 두 줄뿐이었다."
       },
       "expression": "normal",
       "portrait": true
@@ -2193,7 +2349,8 @@
       "text": {
         "zhs": "把左手借给我吧，长门。这次，我绝对不会弄疼你的伤处。",
         "jpn": "左手を貸してくれるか、長門。今度は絶対に傷を痛めたりはしない。",
-        "eng": "Will you give me your left hand, Nagato? I promise I won't hurt your bandage this time."
+        "eng": "Will you give me your left hand, Nagato? I promise I won't hurt your bandage this time.",
+        "kor": "왼손 좀 내밀어 줄래, 나가토? 이번엔 다친 데가 절대로 아프지 않게 할게."
       },
       "expression": "normal"
     },
@@ -2204,7 +2361,8 @@
       "text": {
         "zhs": "长门轻轻呼出一口气，将缠着洁白纱布的左手郑重抬起，缓缓放进我的掌心。",
         "jpn": "長門は小さく息を吐き、真っ白な包帯を巻いた左手を恭しく差し出して、ゆっくりと俺の掌へと預けた。",
-        "eng": "Nagato let out a soft breath and solemnly lifted her neatly bandaged left hand, placing it gently into my palm."
+        "eng": "Nagato let out a soft breath and solemnly lifted her neatly bandaged left hand, placing it gently into my palm.",
+        "kor": "나가토는 살며시 숨을 내쉬고 새하얀 거즈를 감은 왼손을 정중히 들어 올려 천천히 내 손바닥 위에 얹었다."
       },
       "expression": "normal",
       "portrait": true
@@ -2216,7 +2374,8 @@
       "text": {
         "zhs": "她的指尖还有一点点紧张的微凉，却再没有半分退缩与迷茫。",
         "jpn": "その指先はまだ緊張からかほんの少し冷たかったが、もはや微塵の後退も迷いもなかった。",
-        "eng": "Her fingertips were still a touch cool from nerves, yet there was no longer an ounce of hesitation or doubt."
+        "eng": "Her fingertips were still a touch cool from nerves, yet there was no longer an ounce of hesitation or doubt.",
+        "kor": "긴장한 탓에 손끝이 아직 조금은 서늘했다. 하지만 더는 움츠러들지도, 갈피를 잡지 못하고 헤매지도 않았다."
       },
       "expression": "normal",
       "portrait": true
@@ -2228,7 +2387,8 @@
       "text": {
         "zhs": "……好奇怪。面对千军万马时吾都不曾手抖，可此刻把手交给汝，心却跳得快要从胸口跃出来了……",
         "jpn": "……不思議なものだな。万の敵を前にしても震えなかったというのに、今お主に手を預けただけで、胸の鼓動が止まらぬ……。",
-        "eng": "...How strange. I never trembled before ten thousand foes, yet merely placing my hand in yours now has my heart racing without end..."
+        "eng": "...How strange. I never trembled before ten thousand foes, yet merely placing my hand in yours now has my heart racing without end...",
+        "kor": "……참 이상하구려. 천군만마를 앞에 두고도 짐의 손이 떨린 적은 없건만, 지금 그대에게 손을 맡기고 있자니 심장이 가슴 밖으로 튀어나올 것만 같소……"
       },
       "expression": "shy",
       "voice": "ch05_155.ogg",
@@ -2245,7 +2405,8 @@
       "text": {
         "zhs": "正好，我也是。那我们就一起深呼吸——准备好了吗？",
         "jpn": "奇遇だな、俺も同じだよ。それじゃ一緒に深呼吸しようか――準備はいいか？",
-        "eng": "Funny—mine's doing the exact same thing. Let's take a deep breath together, then—ready?"
+        "eng": "Funny—mine's doing the exact same thing. Let's take a deep breath together, then—ready?",
+        "kor": "마침 나도 그래. 그럼 같이 심호흡 한 번 하고―준비됐어?"
       },
       "expression": "normal"
     },
@@ -2256,7 +2417,8 @@
       "text": {
         "zhs": "嗯……请为吾戴上吧，指挥官。",
         "jpn": "うむ……頼むぞ、指揮官。",
-        "eng": "Mhm... I'm ready, Commander."
+        "eng": "Mhm... I'm ready, Commander.",
+        "kor": "음…… 짐의 손에 끼워 주시오, 지휘관."
       },
       "expression": "smile",
       "voice": "ch05_157.ogg",
@@ -2273,7 +2435,8 @@
       "text": {
         "zhs": "我从丝绒盒中小心翼翼拈起那枚折射着破晓樱光的誓约之戒。满天飘落的纯白花瓣仿佛都在此刻放慢了流速，天地之间唯余彼此清澈的交汇视线。",
         "jpn": "俺はベルベットの小箱から、夜明けの桜光を映して輝くケッコンの指輪をそっと摘み上げた。空を舞い落ちる純白の花びらさえもこの瞬間に流速を緩めたかのようで、天地の中にはただ清らかに交わる二人の視線だけが残された。",
-        "eng": "I delicately lifted the Oath Ring gleaming with dawn sakura light from the velvet box. Even the snow-white petals drifting through the air seemed to slow in that moment, leaving nothing in heaven or earth save our clear gazes meeting."
+        "eng": "I delicately lifted the Oath Ring gleaming with dawn sakura light from the velvet box. Even the snow-white petals drifting through the air seemed to slow in that moment, leaving nothing in heaven or earth save our clear gazes meeting.",
+        "kor": "나는 새벽 햇살과 벚꽃의 빛을 받아 반짝이는 서약의 반지를 벨벳 상자에서 조심조심 집어 올렸다. 온 하늘에서 흩날려 내리던 새하얀 꽃잎마저 이 순간 천천히 떨어지는 듯했다. 하늘과 땅 사이에 오직 맑게 마주친 우리 둘의 눈빛만 남았다."
       },
       "expression": "normal",
       "portrait": true
@@ -2285,19 +2448,22 @@
       "text": {
         "zhs": "在漫天白樱、破晓晨辉与悠扬的神乐铃声之中，我轻轻托起长门纤细的左手无名指。",
         "jpn": "舞い散る白桜と夜明けの朝陽、そして悠揚たる神楽鈴の音色の中で、俺は長門の華奢な左手の薬指をそっと掬い上げた。",
-        "eng": "Amidst swirling white blossoms, golden dawn, and the lingering resonance of kagura bells, I gently cradled the slender ring finger of Nagato's left hand."
+        "eng": "Amidst swirling white blossoms, golden dawn, and the lingering resonance of kagura bells, I gently cradled the slender ring finger of Nagato's left hand.",
+        "kor": "하늘 가득 흰 벚꽃이 흩날리고 새벽 햇살 속에 카구라 방울 소리가 은은히 울려 퍼지는 가운데, 나는 나가토의 가느다란 왼손 약지를 살며시 받쳐 들었다."
       },
       "expression": "normal",
       "choices": [
         {
           "zhs": "缓缓将誓约之戒推入她的无名指指根，与她在《誓约之书》上共同落款。",
           "jpn": "ケッコンの指輪を彼女の薬指の根元へとゆっくり押し込み、ともに「誓約の書」へ名を記す。",
-          "eng": "Gently slide the Oath Ring down to the base of her ring finger and sign the Oath Certificate together."
+          "eng": "Gently slide the Oath Ring down to the base of her ring finger and sign the Oath Certificate together.",
+          "kor": "서약의 반지를 나가토의 약지에 천천히 끝까지 밀어 넣고, 함께 《서약서》에 이름을 적는다."
         },
         {
           "zhs": "低头轻吻过她缠着纱布的手背，再将誓约之戒稳稳戴在她的无名指上。",
           "jpn": "包帯を巻かれた彼女の手の甲にそっと口づけを落としてから、薬指へしっかりとケッコンの指輪を嵌める。",
-          "eng": "Bow to press a tender kiss to the back of her bandaged hand, then slip the Oath Ring steadily onto her ring finger."
+          "eng": "Bow to press a tender kiss to the back of her bandaged hand, then slip the Oath Ring steadily onto her ring finger.",
+          "kor": "고개를 숙여 거즈를 감은 손등에 가볍게 입 맞추고, 서약의 반지를 나가토의 약지에 단단히 끼워 준다."
         }
       ]
     },
@@ -2308,7 +2474,8 @@
       "text": {
         "zhs": "温润闪耀的戒圈沿着无名指缓缓滑落，严丝合缝地稳稳停在了指根。",
         "jpn": "温かく煌めく指輪が薬指を滑らかに滑り落ち、ぴたりと指の根元に収まった。",
-        "eng": "The warm, gleaming band slid smoothly down her ring finger and settled into a perfect fit at its base."
+        "eng": "The warm, gleaming band slid smoothly down her ring finger and settled into a perfect fit at its base.",
+        "kor": "따스하고 은은한 광택을 머금은 반지가 약지를 따라 천천히 미끄러져 내려가더니 손가락 밑동에 빈틈 하나 없이 꼭 맞게 자리를 잡았다."
       },
       "expression": "normal",
       "portrait": false,
@@ -2322,7 +2489,8 @@
       "text": {
         "zhs": "戒圈落定的刹那，清越宏亮的神社大钟轰然鸣响！无穷无尽的纯白樱花与金色光尘自两人交握的指尖向四面八方轰然盛放，虚空中的《誓约之书》随之一笔一划刻下金辉璀璨的两个名字，与我胸口那本《联合舰队名册》遥相呼应，永不磨灭！",
         "jpn": "指輪が嵌まったその刹那、澄み渡る神社の大鐘が荘厳に鳴り響いた！果てしない純白の桜と金色の光塵が重なり合った二人の指先から四方八方へと一斉に咲き放たれ、宙の「誓約の書」には黄金に輝く二つの名が一筆一筆刻み込まれ、俺の胸元の「連合艦隊名簿」と遥かに呼応し合い、永遠に朽ちぬ絆を結んだ！",
-        "eng": "The instant the ring settled into place, the clear, majestic bell of the shrine tolled across the sky! Endless cascades of white sakura and golden motes bloomed outward from our joined fingertips, while two luminous golden names inscribed themselves stroke by stroke onto the floating Oath Certificate—echoing the Combined Fleet Register over my heart in an unbreakable bond!"
+        "eng": "The instant the ring settled into place, the clear, majestic bell of the shrine tolled across the sky! Endless cascades of white sakura and golden motes bloomed outward from our joined fingertips, while two luminous golden names inscribed themselves stroke by stroke onto the floating Oath Certificate—echoing the Combined Fleet Register over my heart in an unbreakable bond!",
+        "kor": "반지가 자리를 잡는 순간, 신사의 큰 종이 맑고 우렁찬 소리로 천지를 울렸다! 맞잡은 두 손끝에서 순백의 벚꽃과 금빛 가루가 끝도 없이 사방으로 터져 나왔다. 허공에 떠 있던 《서약서》에도 획을 따라 찬란한 금빛으로 두 이름이 새겨졌다. 내 가슴에 품은 《연합함대 명부》와 멀리서 서로 화답하듯, 영원히 지워지지 않을 두 이름이!"
       },
       "expression": "oath_joy",
       "portrait": true,
@@ -2335,7 +2503,8 @@
       "text": {
         "zhs": "微风裹着浓淡相宜的樱花清香拂过面颊，将过去三日所有的阴冷、血腥与黑炎残留彻底洗净。",
         "jpn": "程よく甘やかな桜の清香を運ぶ微風が頬を撫で、この三日間に染み付いていた陰鬱な冷気も、血の匂いも、黒炎の残り香も残らず洗い流していく。",
-        "eng": "A gentle breeze laden with the crisp sweetness of cherry blossoms brushed our cheeks, washing away every lingering trace of the past three days' chill, blood, and black-flame ash."
+        "eng": "A gentle breeze laden with the crisp sweetness of cherry blossoms brushed our cheeks, washing away every lingering trace of the past three days' chill, blood, and black-flame ash.",
+        "kor": "짙지도 옅지도 않은 맑은 벚꽃 향기를 실은 산들바람이 뺨을 스쳤다. 지난 사흘간의 음산한 한기와 피비린내, 미처 가시지 않은 흑염의 흔적까지 말끔히 씻어 내는 바람이었다."
       },
       "expression": "normal",
       "portrait": true
@@ -2347,7 +2516,8 @@
       "text": {
         "zhs": "长门微微抬起左手，迎着金色朝霞凝望无名指上那枚闪烁微光的指环。一滴幸福得发烫的泪珠悄悄滑出眼角，却很快化作了她唇边前所未有明媚动人的笑颜。",
         "jpn": "長門は左手をそっと掲げ、金色の朝焼けに透かして薬指に光る指輪をじっと見つめた。幸福に溢れた熱い一滴の涙が目尻からそっと零れ落ちたが、それはたちまち、かつて見たこともないほど晴れやかで愛おしい微笑みへと変わった。",
-        "eng": "Nagato raised her left hand slightly, gazing through the golden sunrise at the ring shining on her finger. A single warm tear of pure happiness slipped from the corner of her eye, melting swiftly into the brightest, loveliest smile I had ever seen."
+        "eng": "Nagato raised her left hand slightly, gazing through the golden sunrise at the ring shining on her finger. A single warm tear of pure happiness slipped from the corner of her eye, melting swiftly into the brightest, loveliest smile I had ever seen.",
+        "kor": "나가토는 왼손을 살짝 들어 금빛 아침놀에 비춰 보고는 약지에서 은은히 빛나는 반지를 물끄러미 바라보았다. 행복에 겨워 뜨거워진 눈물 한 방울이 눈가를 소리 없이 타고 내렸다. 그러더니 이내 입가에 이제껏 본 적 없이 환하고 고운 미소가 피어났다."
       },
       "expression": "normal",
       "portrait": true
@@ -2359,7 +2529,8 @@
       "text": {
         "zhs": "……真的戴上去了呢。贴在指根上，暖洋洋的……比任何神木的加护都要令人安心。",
         "jpn": "……本当に、はめてくれたのだな。指に触れる温もりが……どんな神木の加護よりも心を満たしてくれる。",
-        "eng": "...You really put it on me. The warmth against my finger... fills my heart more than any blessing of the Sacred Sakura ever could."
+        "eng": "...You really put it on me. The warmth against my finger... fills my heart more than any blessing of the Sacred Sakura ever could.",
+        "kor": "……정말로 끼워졌구려. 손가락에 꼭 맞아 따스하니…… 그 어떤 신목의 가호보다도 마음이 놓이오."
       },
       "expression": "oath_joy",
       "voice": "ch05_164.ogg",
@@ -2376,7 +2547,8 @@
       "text": {
         "zhs": "她缓缓抬眸，金色的瞳孔亮如朝阳，向我展露出最庄重、也最毫无保留的深情微笑。",
         "jpn": "彼女はゆっくりと顔を上げ、朝日のように輝く金色の瞳を俺へ向け、最も厳かで、同時に何一つ隠すことのない深い愛情を込めた微笑みを返してくれた。",
-        "eng": "She lifted her eyes slowly, golden pupils shining like the morning sun, and offered me a smile at once solemn and brimming with unreserved, heartfelt devotion."
+        "eng": "She lifted her eyes slowly, golden pupils shining like the morning sun, and offered me a smile at once solemn and brimming with unreserved, heartfelt devotion.",
+        "kor": "나가토가 천천히 눈을 들었다. 금빛 눈동자가 아침 해처럼 빛났다. 더없이 진지하면서도 깊은 사랑을 조금도 숨기지 않은 미소가 나를 향했다."
       },
       "expression": "normal",
       "portrait": true
@@ -2388,7 +2560,8 @@
       "text": {
         "zhs": "若战争的彼端，不是毁灭，而是与汝一同迎来的未来的话……这一次，吾便能毫无迷茫地挥舞这双手了吧。",
         "jpn": "もし、戦の果てにあるのが破滅ではなく、お主と共に迎える未来であるならば……今度こそ、余は迷うことなくこの手を振るえるだろう。",
-        "eng": "If what lies beyond the end of battle is not ruin, but a future greeted beside you... then this time, I can swing this sword without a trace of doubt."
+        "eng": "If what lies beyond the end of battle is not ruin, but a future greeted beside you... then this time, I can swing this sword without a trace of doubt.",
+        "kor": "전쟁의 끝에서 기다리는 것이 파멸이 아니라 그대와 함께 맞이할 미래라면…… 이번에야말로 짐은 아무런 망설임 없이 이 두 손을 휘두를 수 있겠지요."
       },
       "expression": "oath_joy",
       "voice": "ch05_166.ogg",
@@ -2405,7 +2578,8 @@
       "text": {
         "zhs": "从今以后，吾的命运，便与汝紧紧相连了——请多多指教了，吾唯一的伴侣，指挥官！",
         "jpn": "これより先、余の運命は、お主と固く結ばれた――末永くよろしく頼むぞ、余のただ一人の伴侶、指揮官っ！",
-        "eng": "From this day forth, my fate is bound fast to yours—stay by my side forevermore, my one and only partner, Commander!"
+        "eng": "From this day forth, my fate is bound fast to yours—stay by my side forevermore, my one and only partner, Commander!",
+        "kor": "이제부터 짐의 운명은 그대와 단단히 이어졌소―앞으로도 잘 부탁하오, 짐의 하나뿐인 반려자, 지휘관!"
       },
       "expression": "oath_joy",
       "voice": "ch05_167.ogg",
@@ -2422,7 +2596,8 @@
       "text": {
         "zhs": "话音落下，她微微踮起脚尖，主动凑近到我耳畔。白无垢洁白的袖口轻拂过我脸颊，带着一阵淡淡的樱花暖香。",
         "jpn": "言い終えるなり、彼女は少し背伸びをして俺の耳元へと顔を寄せた。白無垢の清らかな袖口が俺の頬をかすめ、柔らかな桜の温かな香りがふわりと漂った。",
-        "eng": "As her words faded, she rose lightly on tiptoe and leaned close to my ear. The crisp ivory sleeve of her shiromuku brushed my cheek, carrying the faint, warm fragrance of sakura."
+        "eng": "As her words faded, she rose lightly on tiptoe and leaned close to my ear. The crisp ivory sleeve of her shiromuku brushed my cheek, carrying the faint, warm fragrance of sakura.",
+        "kor": "말을 마친 나가토가 살짝 까치발을 들고 먼저 내 귓가로 다가왔다. 시로무쿠의 새하얀 소맷자락이 내 뺨을 살며시 스치며 은은하고 따스한 벚꽃 향기를 남겼다."
       },
       "expression": "normal",
       "portrait": true
@@ -2434,7 +2609,8 @@
       "text": {
         "zhs": "……还有一件事，只悄悄告诉汝一个人。以后无论是回港区也好，还是在这座塔里也好……若是吾又不小心逞强了，汝就像今天这样，用力把吾拉回怀里吧。",
         "jpn": "……もう一つだけ、お主にだけこっそり教えておこう。これから母港へ帰っても、この塔の中でも……もし余がまた意地を張ってしまったら、今日みたいに、ぎゅっと抱き寄せて止めてくれ。",
-        "eng": "...Just one more thing, a secret for your ears alone. Even after we return to Home Port, or anywhere inside this Spire... if I ever start being stubborn again, pull me tight into your arms and stop me, just like today."
+        "eng": "...Just one more thing, a secret for your ears alone. Even after we return to Home Port, or anywhere inside this Spire... if I ever start being stubborn again, pull me tight into your arms and stop me, just like today.",
+        "kor": "……한 가지 더, 그대에게만 살짝 일러 줄 말이 있소. 앞으로 모항으로 돌아가서든, 이 탑 안에서든…… 혹여 짐이 또 저도 모르게 강한 척하거든 오늘처럼 힘껏 그대의 품으로 끌어당겨 주시오."
       },
       "expression": "shy",
       "voice": "ch05_169.ogg",
@@ -2451,7 +2627,8 @@
       "text": {
         "zhs": "一言为定。不过可不许再喊我「无礼之徒」了。",
         "jpn": "約束だ。ただし、もう俺のことを「無礼者」呼ばわりするのは禁止だからな。",
-        "eng": "It's a deal. Though you're not allowed to call me \"insolent\" anymore."
+        "eng": "It's a deal. Though you're not allowed to call me \"insolent\" anymore.",
+        "kor": "약속할게. 대신 또 나한테 「무엄한 자 같으니」라고 하긴 없기다."
       },
       "expression": "normal"
     },
@@ -2462,7 +2639,8 @@
       "text": {
         "zhs": "哼哼……那便要看指挥官有没有乘机乱摸吾的耳朵了！……不过，若是汝的话，偶尔摸一下……也不是不可以啦。",
         "jpn": "ふふ……それは指揮官が隙を見て余の耳に触れぬかどうか次第よ！……まあ、お主になら、たまにならば……許してやらぬこともないがな。",
-        "eng": "Hehe... That depends on whether the Commander tries sneaking a touch at my ears! ...Well, if it's you, then once in a while... I suppose I might allow it."
+        "eng": "Hehe... That depends on whether the Commander tries sneaking a touch at my ears! ...Well, if it's you, then once in a while... I suppose I might allow it.",
+        "kor": "흐흥…… 그야 지휘관이 그 틈을 타 짐의 귀를 함부로 만지는지 봐야 알 일이오! ……뭐, 그대라면 가끔 한 번쯤 만지게 해 주지 못할 것도…… 없지만 말이오."
       },
       "expression": "smile",
       "voice": "ch05_171.ogg",
@@ -2479,7 +2657,8 @@
       "text": {
         "zhs": "我忍不住笑出声，伸手极轻极柔地顺着她的黑发揉了揉发顶。这次她没有炸毛躲开，只是眯起弯弯的金色眼眸，像一只终于找到归宿的小狐狸般，轻轻往我掌心里蹭了蹭。",
         "jpn": "俺は思わず吹き出し、そっと伸ばした手で彼女の黒髪の頭頂部を極めて優しく撫でた。今度は毛を逆立てて飛び退くこともなく、彼女は金色の目を三日月のように細め、ついに安住の地を見つけた子狐のように、俺の掌へと軽く頭を擦り寄せてきた。",
-        "eng": "I couldn't help laughing aloud as I reached out and stroked the crown of her dark hair with the gentlest touch. This time she didn't bristle or shy away—instead, she narrowed her golden eyes into happy crescents and leaned softly into my palm like a little fox who had finally found her home."
+        "eng": "I couldn't help laughing aloud as I reached out and stroked the crown of her dark hair with the gentlest touch. This time she didn't bristle or shy away—instead, she narrowed her golden eyes into happy crescents and leaned softly into my palm like a little fox who had finally found her home.",
+        "kor": "나는 그만 웃음을 터뜨리고 손을 뻗어 나가토의 검은 머릿결을 따라 정수리를 아주 가볍고 부드럽게 쓰다듬었다. 이번에는 털을 곤두세우며 피하지 않았다. 금빛 두 눈을 초승달처럼 곱게 접고, 마침내 제 보금자리를 찾은 꼬마 여우처럼 내 손바닥에 살포시 머리를 비벼 왔다."
       },
       "expression": "normal",
       "portrait": true
@@ -2491,7 +2670,8 @@
       "text": {
         "zhs": "不知何时，盛放的神木树干中央缓缓浮现出一扇通往高塔最终尽头的光洁石门。柔和的晨曦正顺着门缝流淌而出，空气里甚至隐隐飘来了一丝久违的海风咸香。",
         "jpn": "いつの間にか、満開に咲き誇る神木の幹の中央に、塔の最果てへと続く滑らかな光の石扉が浮かび上がっていた。柔らかな朝日が扉の隙間から溢れ出し、空気の中にさえ、どこか懐かしい潮風の塩気がほのかに混じり始めていた。",
-        "eng": "Before we knew it, a smooth, luminous stone doorway leading toward the Spire's final summit had surfaced in the heart of the blossoming Sacred Sakura's trunk. Gentle morning sunlight spilled through the parting threshold, and even the air carried a faint, long-missed hint of salty sea breeze."
+        "eng": "Before we knew it, a smooth, luminous stone doorway leading toward the Spire's final summit had surfaced in the heart of the blossoming Sacred Sakura's trunk. Gentle morning sunlight spilled through the parting threshold, and even the air carried a faint, long-missed hint of salty sea breeze.",
+        "kor": "언제부터인가 꽃이 만발한 신목의 줄기 한가운데에서 첨탑의 맨 끝으로 통하는 매끈한 돌문 하나가 서서히 모습을 드러내고 있었다. 문틈으로 부드러운 아침 햇살이 흘러나왔고, 공기에는 오랜만에 맡아 보는 짭조름한 바닷바람 내음까지 어렴풋이 실려 왔다."
       },
       "expression": "normal",
       "portrait": false,
@@ -2504,7 +2684,8 @@
       "text": {
         "zhs": "纯白的花嫁微光轻柔沉淀，化作一圈淡淡的樱色星辉缠绕在长门无名指的誓约之戒上。重樱战列舰装再次于她身后从容展开——",
         "jpn": "純白の花嫁衣装の淡い光が静かに収まり、長門の薬指に嵌まるケッコンの指輪を包む淡い桜色の星輝へと姿を変える。重桜戦艦の艤装が、再び彼女の背後で悠然と展開された――",
-        "eng": "The soft bridal radiance settled gently, condensing into a pale sakura-colored starlight circling the Oath Ring on Nagato's finger. Behind her, the rigging of a Sakura Empire battleship unfurled once more with serene majesty—"
+        "eng": "The soft bridal radiance settled gently, condensing into a pale sakura-colored starlight circling the Oath Ring on Nagato's finger. Behind her, the rigging of a Sakura Empire battleship unfurled once more with serene majesty—",
+        "kor": "순백의 혼례복에서 감돌던 은은한 빛이 살며시 가라앉았다. 빛은 옅은 벚꽃 빛깔의 별무리로 변해 나가토의 약지에 끼워진 서약의 반지 둘레를 한 바퀴 감쌌다. 사쿠라 엠파이어의 전함 의장이 다시금 나가토의 등 뒤로 여유롭게 펼쳐졌다―"
       },
       "expression": "normal",
       "portrait": true
@@ -2516,7 +2697,8 @@
       "text": {
         "zhs": "这一次，炮塔上没有半分黑炎，没有半分恶魔的阴霾。纯净澄澈的樱色神火在炮口静静流转，其威严与光明，竟比借来恶魔之力时还要堂皇、还要浩瀚十倍！",
         "jpn": "今度こそ、その砲塔に黒炎は微塵もなく、悪魔の暗い影も一切ない。清浄で澄み渡った桜色の神火が砲口で静かに揺らめき、その威厳と神々しさは、悪魔の力を借りていた時よりもなお堂々として、十倍も広大だった！",
-        "eng": "This time, not a wisp of black flame touched her turrets, nor any shadow of a demon's blight. Pure, translucent sakura-tinted sacred fire shimmered calmly along the muzzles—its dignity and brilliance ten times grander and more awe-inspiring than anything borrowed from the fiend!"
+        "eng": "This time, not a wisp of black flame touched her turrets, nor any shadow of a demon's blight. Pure, translucent sakura-tinted sacred fire shimmered calmly along the muzzles—its dignity and brilliance ten times grander and more awe-inspiring than anything borrowed from the fiend!",
+        "kor": "이번에는 포탑 어디에도 흑염 한 점, 악마의 그림자 한 자락 남아 있지 않았다. 맑디맑은 벚꽃 빛깔의 신성한 불꽃이 소리 없이 포구를 휘돌았다. 그 위엄과 광채는 악마의 힘을 빌렸을 때보다도 열 배는 더 장엄하고 드넓었다!"
       },
       "expression": "normal",
       "portrait": true
@@ -2528,7 +2710,8 @@
       "text": {
         "zhs": "真是不可思议……恶魔的契约与力量分明已经彻底清零了，可吾握紧双拳的时候，却觉得此刻的自己比以往任何时候都要强大、都要轻快。",
         "jpn": "不思議なことだな……悪魔の契約も力も跡形なく消えたはずなのに、今こうして拳を握ると、これまでのどの時よりも強く、軽やかに感じる。",
-        "eng": "It truly is strange... Even though the demon's pact and power have vanished without a trace, clenching my fists right now makes me feel stronger and lighter than I ever have before."
+        "eng": "It truly is strange... Even though the demon's pact and power have vanished without a trace, clenching my fists right now makes me feel stronger and lighter than I ever have before.",
+        "kor": "참으로 신기하구려…… 악마의 계약도 힘도 분명 남김없이 사라졌건만, 두 주먹을 힘껏 쥐어 보니 지금의 짐은 여느 때보다도 강하고 몸은 한결 가볍게 느껴지오."
       },
       "expression": "normal",
       "voice": "ch05_176.ogg",
@@ -2545,7 +2728,8 @@
       "text": {
         "zhs": "因为以前你挥炮的时候，心里装的是害怕和孤单；而现在，你心里装的是想要一起回去的未来。",
         "jpn": "以前は砲を振るうたび、心の中は恐怖と孤独でいっぱいだったからさ。だが今のその胸にあるのは、二人で一緒に帰りたい未来だからな。",
-        "eng": "Because before, whenever you swung your guns, your heart was filled with fear and loneliness. Now, what fills your heart is the future we want to go home to together."
+        "eng": "Because before, whenever you swung your guns, your heart was filled with fear and loneliness. Now, what fills your heart is the future we want to go home to together.",
+        "kor": "전에는 네가 포를 겨눌 때마다 마음이 두려움과 외로움으로 가득했잖아. 지금 네 마음을 가득 채운 건 우리 둘이 함께 돌아가 맞이하고 싶은 미래니까."
       },
       "expression": "normal"
     },
@@ -2556,7 +2740,8 @@
       "text": {
         "zhs": "嗯！回去以后，先把陆奥那丫头偷偷藏的点心匣清点一遍，再带汝去神木下喝一壶不会烫到舌头的真正好茶！",
         "jpn": "うむ！帰ったらまず、陸奥が隠し持っている菓子箱を検めて――それから神木の下で、舌を火傷せぬ極上の茶を二人で楽しもう！",
-        "eng": "Mhm! Once we get back, first I'll inspect that candy box Mutsu keeps hidden away—and then beneath the Sacred Sakura, let's enjoy the finest tea together, without burning our tongues!"
+        "eng": "Mhm! Once we get back, first I'll inspect that candy box Mutsu keeps hidden away—and then beneath the Sacred Sakura, let's enjoy the finest tea together, without burning our tongues!",
+        "kor": "그렇소! 돌아가거든 우선 무츠 녀석이 몰래 감춰 둔 과자 상자부터 샅샅이 점검하고, 그대를 신목 아래로 데려가 혀를 데일 염려 없는 진짜 좋은 차를 한 주전자 대접하겠소!"
       },
       "expression": "smile",
       "voice": "ch05_178.ogg",
@@ -2573,7 +2758,8 @@
       "text": {
         "zhs": "那我们可得先打通前面这扇门才行。牌组整理好了吗，长门？",
         "jpn": "そのためにも、まずは目の前のこの扉を突破しないとな。デッキの準備はできているか、長門？",
-        "eng": "To do that, we'll have to break through the door ahead of us first. Is your deck all set, Nagato?"
+        "eng": "To do that, we'll have to break through the door ahead of us first. Is your deck all set, Nagato?",
+        "kor": "그러려면 우선 눈앞의 저 문부터 뚫어야겠네. 덱은 다 정리했어, 나가토?"
       },
       "expression": "normal"
     },
@@ -2584,7 +2770,8 @@
       "text": {
         "zhs": "早已整备完毕！而且从今往后，装填的顺序、攻守的抉择——吾不再独断专行，也不再把汝远远推在身后。",
         "jpn": "とっくに整っておる！それにこれからは、装填の順も、攻守の選択も――もう余一人で抱え込みはせぬし、お主を後ろへ押しやりもしない。",
-        "eng": "Ready and waiting! And from here on out, whether it's loading order or choosing between offense and defense—I won't shoulder it all alone anymore, nor push you behind me."
+        "eng": "Ready and waiting! And from here on out, whether it's loading order or choosing between offense and defense—I won't shoulder it all alone anymore, nor push you behind me.",
+        "kor": "진작에 정비를 마쳤소! 그리고 이제부터는 장전 순서든, 공격과 방어의 선택이든―짐 혼자서 멋대로 정하지도, 그대를 저 멀리 짐의 등 뒤로 밀어내지도 않겠소."
       },
       "expression": "normal",
       "voice": "ch05_180.ogg",
@@ -2601,7 +2788,8 @@
       "text": {
         "zhs": "她转过身，自然而然地向我伸出戴着誓约之戒的左手。",
         "jpn": "彼女は振り返り、ケッコンの指輪が輝く左手をごく自然に俺へと差し出した。",
-        "eng": "She turned toward me and naturally held out her left hand, the Oath Ring catching the light."
+        "eng": "She turned toward me and naturally held out her left hand, the Oath Ring catching the light.",
+        "kor": "나가토가 돌아서더니 서약의 반지를 낀 왼손을 지극히 자연스럽게 내게 내밀었다."
       },
       "expression": "normal",
       "portrait": true,
@@ -2614,7 +2802,8 @@
       "text": {
         "zhs": "牵紧吾的手吧，指挥官。高塔的尽头就在门后——这一次，让我们以联合舰队旗舰与指挥官、以彼此誓约伴侣的身份，一起堂堂正正地打回大海去！",
         "jpn": "余の手をしっかり握れ、指揮官。塔の果てはその扉の先だ――今度こそ、連合艦隊旗艦と指揮官として、そして誓いを結んだ伴侶として、二人で堂々と海へ帰ろうっ！",
-        "eng": "Hold my hand tight, Commander. The Spire's summit lies right beyond that door—this time, as Flagship of the Combined Fleet and Commander, and as partners bound by oath, let's fight our way proudly back to the sea together!"
+        "eng": "Hold my hand tight, Commander. The Spire's summit lies right beyond that door—this time, as Flagship of the Combined Fleet and Commander, and as partners bound by oath, let's fight our way proudly back to the sea together!",
+        "kor": "짐의 손을 꼭 잡으시오, 지휘관. 첨탑의 끝이 바로 저 문 너머에 있소―이번에는 연합함대의 기함과 지휘관으로서, 또 서로에게 서약한 반려자로서 함께 당당히 길을 뚫고 바다로 돌아갑시다!"
       },
       "expression": "smile",
       "voice": "ch05_182.ogg",
@@ -2631,7 +2820,8 @@
       "text": {
         "zhs": "我笑着握紧那只温热而不再颤抖的手，手指穿过她纤细的指缝，稳稳十指相扣。",
         "jpn": "俺は微笑んでその温かく震えのない手を握り締め、彼女の華奢な指の隙間へ自分の指を絡めて、しっかりと恋人繋ぎで握り返した。",
-        "eng": "Smiling, I took that warm, steady hand, laced my fingers through her slender ones, and held fast."
+        "eng": "Smiling, I took that warm, steady hand, laced my fingers through her slender ones, and held fast.",
+        "kor": "나는 웃으며 더는 떨리지 않는 그 따스한 손을 꼭 쥐었다. 가느다란 손가락 사이로 내 손가락을 넣어 단단히 깍지를 꼈다."
       },
       "expression": "normal",
       "portrait": true
@@ -2643,7 +2833,8 @@
       "text": {
         "zhs": "右胸内袋里，双署的《联合舰队名册》与歪歪扭扭的纸垂御守安然贴着心跳；两人交握的指间，誓约之戒在朝霞下泛起温柔澄明的光泽。",
         "jpn": "右胸の内ポケットでは、共署を交わした「連合艦隊名簿」と不格好な「紙垂の御守」が心臓の鼓動に寄り添い、繋ぎ合った二人の指の間では、ケッコンの指輪が朝焼けを受けて優しく澄んだ光を放っていた。",
-        "eng": "Inside my right breast pocket, the jointly signed Combined Fleet Register and crooked Shide Omamori rested peacefully over my heartbeat; between our interlocked fingers, the Oath Ring glowed with a soft, clear luster in the morning light."
+        "eng": "Inside my right breast pocket, the jointly signed Combined Fleet Register and crooked Shide Omamori rested peacefully over my heartbeat; between our interlocked fingers, the Oath Ring glowed with a soft, clear luster in the morning light.",
+        "kor": "오른쪽 가슴 안주머니 속에서 우리가 함께 서명한 《연합함대 명부》와 삐뚤빼뚤한 시데 부적이 두근거리는 내 가슴에 얌전히 맞닿아 있었다. 맞잡은 손가락 사이로 아침놀을 받은 서약의 반지가 부드럽고 맑은 빛을 발했다."
       },
       "expression": "normal",
       "portrait": true
@@ -2655,7 +2846,8 @@
       "text": {
         "zhs": "身后，复苏的重樱神木花开如雪，昔日的雷雨与黑炎已彻底成为过眼云烟。",
         "jpn": "背後では蘇った重桜の神木が雪のごとく花を咲かせ、かつての雷雨も黒炎も、もはや過ぎ去った夢の跡となっていた。",
-        "eng": "Behind us, the reborn Sacred Sakura bloomed like drifting snow, the storms and black flames of yesteryear faded into distant echoes."
+        "eng": "Behind us, the reborn Sacred Sakura bloomed like drifting snow, the storms and black flames of yesteryear faded into distant echoes.",
+        "kor": "등 뒤에서는 되살아난 사쿠라 엠파이어의 신목에 눈처럼 꽃이 피었다. 지난날의 뇌우와 흑염은 이미 한 줄기 연기처럼 자취도 없이 사라졌다."
       },
       "expression": "normal",
       "portrait": true
@@ -2667,7 +2859,8 @@
       "text": {
         "zhs": "而前方敞开的光门之中，风声渐起，浪潮仿佛已在云海尽头呼唤着归航的船影。",
         "jpn": "そして前方に開かれた光の扉の奥からは風の音が立ち昇り、雲海の彼方で潮騒がすでに帰還の艦影を呼び寄せているかのようだった。",
-        "eng": "And beyond the open doorway of light ahead, a rising wind stirred—as if the ocean waves beyond the sea of clouds were already calling our returning silhouettes home."
+        "eng": "And beyond the open doorway of light ahead, a rising wind stirred—as if the ocean waves beyond the sea of clouds were already calling our returning silhouettes home.",
+        "kor": "앞으로 활짝 열린 빛의 문 너머에서는 바람 소리가 차츰 높아졌다. 저 구름바다 끝에서 밀려오는 파도가 귀항길에 오른 배를 부르는 듯했다."
       },
       "expression": "normal",
       "portrait": true
@@ -2679,7 +2872,8 @@
       "text": {
         "zhs": "走吧，长门——我们回家。",
         "jpn": "行こう、長門――俺たちの家へ帰ろう。",
-        "eng": "Let's go, Nagato—let's go home."
+        "eng": "Let's go, Nagato—let's go home.",
+        "kor": "가자, 나가토―우리 집에 가자."
       },
       "expression": "normal"
     },
@@ -2690,7 +2884,8 @@
       "text": {
         "zhs": "嗯——吾之所向，即汝之所在。出航吧，指挥官！",
         "jpn": "うむ――余の進む先こそ、お主の在る場所。出航だ、指揮官っ！",
-        "eng": "Mhm—wherever I set course, there you shall be. Weigh anchor, Commander!"
+        "eng": "Mhm—wherever I set course, there you shall be. Weigh anchor, Commander!",
+        "kor": "음―짐의 뱃머리가 향하는 곳이 곧 그대가 있는 곳이오. 출항합시다, 지휘관!"
       },
       "expression": "smile",
       "voice": "ch05_188.ogg",
@@ -2707,7 +2902,8 @@
       "text": {
         "zhs": "两道并肩而行的身影沐浴在破晓的纯白樱雪之中，毫无迷茫地迈入了通往高塔终局与蔚蓝大海的光芒深处。",
         "jpn": "肩を並べて歩み出す二つの影は、夜明けの純白の桜雪を全身に浴びながら、何の迷いもなく塔の終局と蒼き大海へ続く光の奥へと踏み出した。",
-        "eng": "Bathed in pure white dawn sakura snow, our two silhouettes stepped forward side by side without a shred of hesitation into the radiance leading toward the Spire's end and the boundless blue sea."
+        "eng": "Bathed in pure white dawn sakura snow, our two silhouettes stepped forward side by side without a shred of hesitation into the radiance leading toward the Spire's end and the boundless blue sea.",
+        "kor": "어깨를 나란히 한 두 사람의 그림자가 동틀 녘 눈처럼 쏟아지는 순백의 벚꽃을 온몸으로 맞으며, 첨탑의 마지막과 푸른 바다로 이어지는 빛 속 깊숙이 아무런 망설임 없이 발을 내디뎠다."
       },
       "expression": "normal",
       "portrait": true
@@ -2719,7 +2915,8 @@
       "text": {
         "zhs": "（第五章 · 完）\n（长门时间线五章单元剧 · 终）",
         "jpn": "（第五章・完）\n（長門編五章連作ストーリー・終）",
-        "eng": "(End of Chapter 5)\n(Nagato Five-Chapter Storyline — Fin)"
+        "eng": "(End of Chapter 5)\n(Nagato Five-Chapter Storyline — Fin)",
+        "kor": "(제5장 · 끝)\n(나가토 연대표 5부작 · 완결)"
       },
       "expression": "normal",
       "portrait": false,

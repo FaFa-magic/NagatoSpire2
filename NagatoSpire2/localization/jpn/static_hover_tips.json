@@ -6,6 +6,8 @@
   "NAGATO_SPIRE2_CARDPILE_LOADING_PILE.title": "装填エリア",
   "NAGATO_SPIRE2_CARDPILE_LOADING_PILE.description": "カードは装填順に並ぶ。\nターン終了時に砲弾へまとめ、砲弾をプレイすると中のカードを順にプレイする。",
   "NAGATO_SPIRE2_CARDPILE_LOADING_PILE.empty": "装填エリアは空。",
+  "NAGATO_SPIRE2_MUTSU_SUPPORT.title": "陸奥の支援砲撃",
+  "NAGATO_SPIRE2_MUTSU_SUPPORT.description": "陸奥が参戦するまで、敵の[blue]3[/blue]ターンごとに右側から全プレイヤーを砲撃し、[gold]筋力[/gold]を[blue]1[/blue]得る。\n次の砲撃は敵の[blue]{Turns}[/blue]ターン後。基本ダメージは[blue]{Damage}[/blue]×[blue]{Hits}[/blue]。",
   "NAGATO_SPIRE2_TEMPORARY_POWER.title": "一時的な効果",
   "NAGATO_SPIRE2_TEMPORARY_POWER.description": "ターン終了時に消える一時的なバフとデバフ。"
 }

@@ -2,7 +2,7 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://de47r3q6bt4pa"
+uid="uid://bkkcofsie3ud0"
 path="res://.godot/imported/TreasureTide.png-91abbb1dda8a5e5ecc6bd2db5b927b41.ctex"
 metadata={
 "vram_texture": false
@@ -36,5 +36,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=500
+process/size_limit=0
 detect_3d/compress_to=1

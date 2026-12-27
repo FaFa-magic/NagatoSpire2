@@ -1,0 +1,9 @@
+{
+  "NAGATO_SPIRE2_AFFLICTION_BLOODTIDE.description": "이 카드를 사용하면 모든 적이 체력을 [blue]{Amount}[/blue] 회복합니다.",
+  "NAGATO_SPIRE2_AFFLICTION_BLOODTIDE.extraCardText": "모든 적이 체력을 {Amount} 회복합니다.",
+  "NAGATO_SPIRE2_AFFLICTION_BLOODTIDE.title": "핏물결",
+  "NAGATO_SPIRE2_AFFLICTION_SEALED.cardText": "[purple]봉인[/purple]",
+  "NAGATO_SPIRE2_AFFLICTION_SEALED.description": "직접 사용할 수 없습니다.\n이 카드를 뽑으면 자동으로 사용한 뒤 [gold]소멸[/gold]시킵니다.",
+  "NAGATO_SPIRE2_AFFLICTION_SEALED.extraCardText": "봉인",
+  "NAGATO_SPIRE2_AFFLICTION_SEALED.title": "봉인"
+}

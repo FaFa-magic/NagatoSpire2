@@ -1,4 +1,7 @@
 {
+  "NAGATO_SPIRE2_KAWAKAZE_DUST.description": "将[blue]{CardCount}[/blue]张[gold]凡庸[/gold]放入你的手牌。",
+  "NAGATO_SPIRE2_KAWAKAZE_SEAL.description": "为你[gold]抽牌堆[/gold]中随机[blue]{CardCount}[/blue]张牌施加[gold]封印[/gold]，优先选择没有侵蚀的牌。",
+  "NAGATO_SPIRE2_KAWAKAZE_SHEATHE.description": "获得[blue]{Vigor}[/blue]点[gold]活力[/gold]和[blue]1[/blue]层[gold]烟幕[/gold]。",
   "NAGATO_SPIRE2_PILLAR.title": "倾塌",
   "NAGATO_SPIRE2_PILLAR.description": "被摧毁时，使同侧的守卫[gold]晕眩[/gold]1回合。"
 }

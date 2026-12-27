@@ -48,6 +48,13 @@ internal sealed class ShrineArchitecture
         return pillar;
     }
 
+    public MeshInstance3D BuildPillarBase(Shader shader, bool left)
+    {
+        _mesh.Begin(Mesh.PrimitiveType.Triangles);
+        PillarBase(new Vector3(left ? -PillarX : PillarX, -2.4f, Depth));
+        return Finish(shader);
+    }
+
     private MeshInstance3D Finish(Shader shader)
     {
         var mesh = _mesh.Commit();
@@ -242,18 +249,28 @@ internal sealed class ShrineArchitecture
         Fissure(.021f, new(.46f, 3.12f), new(.74f, 2.95f), new(.92f, 2.59f));
     }
 
+    private void PillarBase(Vector3 p)
+    {
+        Block(p, .96f, .35f, 1.04f, Stone, .87f);
+        Block(p + Vector3.Up * .34f, .76f, .78f, .76f, Black);
+        Collar(p + Vector3.Up * 1.12f);
+    }
+
+    private void Collar(Vector3 p)
+    {
+        Block(p, .78f, .115f, .78f, Black);
+        Block(p + Vector3.Up * .11f, .78f, .03f, .78f, Gold);
+    }
+
     private void Portal(float x, float span, bool breakable)
     {
         var p = new Vector3(x, -2.4f, Depth);
         if (!breakable)
-            Shaft(p + Vector3.Up * 1.24f);
-        Block(p, .96f, .35f, 1.04f, Stone, .87f);
-        Block(p + Vector3.Up * .34f, .76f, .78f, .76f, Black);
-        foreach (float y in new[] { 1.12f, 5.26f })
         {
-            Block(p + Vector3.Up * y, .78f, .115f, .78f, Black);
-            Block(p + Vector3.Up * (y + .11f), .78f, .03f, .78f, Gold);
+            Shaft(p + Vector3.Up * 1.24f);
+            PillarBase(p);
         }
+        Collar(p + Vector3.Up * 5.26f);
         Block(p + Vector3.Up * 5.4f, 1.06f, .26f, .98f, Ink, 1.4f);
         var beam = p + Vector3.Right * (span * .5f);
         Block(beam + Vector3.Up * 5.65f, span, .32f, .83f, Red);

@@ -80,7 +80,7 @@
   "NAGATO_SPIRE2_CARD_FLEET_REGISTER.title": "Fleet Register",
   "NAGATO_SPIRE2_CARD_FLEET_REGISTER.description": "The first time you play each card name this combat, draw 1 card.",
   "NAGATO_SPIRE2_CARD_FLEET_REGROUP.title": "Fleet Regroup",
-  "NAGATO_SPIRE2_CARD_FLEET_REGROUP.description": "At the end of your turn, you may put up to {FleetRegroupPower:diff()} {FleetRegroupPower:plural:card|cards} from your [gold]discard pile[/gold] on top of your [gold]draw pile[/gold] in the order you choose. Then draw {FleetRegroupPower:diff()} {FleetRegroupPower:plural:card|cards}.",
+  "NAGATO_SPIRE2_CARD_FLEET_REGROUP.description": "At the end of your turn, you may put up to {FleetRegroupPower:diff()} {FleetRegroupPower:plural:card|cards} from your [gold]discard pile[/gold] on top of your [gold]draw pile[/gold] in the order you choose. Then draw that many cards.",
   "NAGATO_SPIRE2_CARD_MARTIAL_BEARING.title": "Martial Bearing",
   "NAGATO_SPIRE2_CARD_MARTIAL_BEARING.description": "Whenever your [gold]Plating[/gold] triggers, gain {MartialBearingPower:diff()} [gold]Windup[/gold].",
   "NAGATO_SPIRE2_CARD_OFUDA.title": "Ofuda",

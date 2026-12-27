@@ -1,0 +1,9 @@
+{
+  "NAGATO_SPIRE2_POTION_ARSENAL_FLASK.title": "탄약 정비약",
+  "NAGATO_SPIRE2_POTION_ARSENAL_FLASK.description": "[gold]탄두[/gold], [gold]탄체[/gold], [gold]탄미[/gold]를 각각 1장씩 손으로 가져옵니다.",
+  "NAGATO_SPIRE2_POTION_ORACLE_DRAUGHT.title": "신탁의 이슬",
+  "NAGATO_SPIRE2_POTION_ORACLE_DRAUGHT.description": "뽑을 카드 더미에서 카드 1장을 골라 사용합니다.",
+  "NAGATO_SPIRE2_POTION_ORACLE_DRAUGHT.selectionScreenPrompt": "사용할 카드를 1장 선택하세요.",
+  "NAGATO_SPIRE2_POTION_TWIN_TIDE_TONIC.title": "두 물결의 이슬",
+  "NAGATO_SPIRE2_POTION_TWIN_TIDE_TONIC.description": "[gold]선택[/gold]에 따라 [gold]판금[/gold]을 [blue]{PlatingPower}[/blue] 얻거나 [gold]기세 축적[/gold]을 [blue]{WindupPower}[/blue] 얻습니다."
+}

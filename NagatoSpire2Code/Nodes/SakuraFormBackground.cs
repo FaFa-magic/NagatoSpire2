@@ -3,6 +3,7 @@ using MegaCrit.Sts2.Core.Assets;
 using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
 using MegaCrit.Sts2.Core.TestSupport;
+using NagatoSpire2.NagatoSpire2Code.Nodes.Backgrounds;
 
 namespace NagatoSpire2.NagatoSpire2Code.Nodes;
 
@@ -43,6 +44,8 @@ public partial class SakuraFormBackground : Node2D
 				?? background.GetChildCount();
 			background.AddChild(layer);
 			background.MoveChild(layer, index);
+			if (background is NShrineApproach shrine)
+				shrine.ShowPillarsAbove(layer);
 		}
 		layer._active = active;
 	}

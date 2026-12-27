@@ -1,0 +1,7 @@
+{
+  "NAGATO_SPIRE2_KEYWORD_CHOICE.title": "선택",
+  "NAGATO_SPIRE2_KEYWORD_CHOICE.selectionScreenPrompt": "선택지를 1개 고르세요.",
+  "NAGATO_SPIRE2_KEYWORD_CHOICE.description": "제시된 선택지 중 [blue]1[/blue]개를 골라 그 효과를 발동합니다.",
+  "NAGATO_SPIRE2_KEYWORD_READINESS.title": "전투 준비",
+  "NAGATO_SPIRE2_KEYWORD_READINESS.description": "이 카드를 [gold]장전[/gold]할 때, 카드를 1장 뽑습니다."
+}

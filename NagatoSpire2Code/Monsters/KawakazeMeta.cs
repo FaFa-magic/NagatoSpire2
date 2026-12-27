@@ -42,7 +42,7 @@ public sealed class KawakazeMeta : ModMonsterTemplate
     {
         await base.AfterAddedToRoom();
         var context = new ThrowingPlayerChoiceContext();
-        await PowerCmd.Apply<BloodtidePower>(context, Creature, 3m, Creature, null);
+        await PowerCmd.Apply<BloodtidePower>(context, Creature, 2m, Creature, null);
         await PowerCmd.Apply<IntelligenceGatheringPower>(context, Creature, 1m, Creature, null);
         await PowerCmd.Apply<EscapeArtistPower>(context, Creature, 6m, Creature, null);
     }

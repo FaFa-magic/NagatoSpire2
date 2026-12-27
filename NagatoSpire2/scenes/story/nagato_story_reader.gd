@@ -17,8 +17,8 @@ const OATH_HAND_RECT = Rect2(852, -40, 460, 692)
 const OATH_RING_SIZE = Vector2(116, 68)
 const OATH_RING_START_CENTER = Vector2(960, 622)
 const OATH_RING_TARGET_CENTER = Vector2(960, 358)
-const LANGUAGES = ["zhs", "jpn", "eng"]
-const LANGUAGE_NAMES = ["简体中文", "日本語", "English"]
+const LANGUAGES = ["zhs", "jpn", "eng", "kor"]
+const LANGUAGE_NAMES = ["简体中文", "日本語", "English", "한국어"]
 const LANGUAGE_FONTS = {
 	"zhs": {
 		"body": ["res://fonts/zhs/SourceHanSerifSC-Medium.otf"],
@@ -27,6 +27,10 @@ const LANGUAGE_FONTS = {
 	"jpn": {
 		"body": ["res://fonts/jpn/NotoSansCJKjp-Medium.otf"],
 		"speaker": ["res://fonts/jpn/NotoSansCJKjp-Bold.otf", "res://fonts/jpn/NotoSansCJKjp-Medium.otf"]
+	},
+	"kor": {
+		"body": ["res://fonts/kor/GyeonggiCheonnyeonBatangBold.ttf"],
+		"speaker": ["res://fonts/kor/GyeonggiCheonnyeonBatangBold.ttf"]
 	},
 	"eng": {
 		"body": ["res://fonts/kreon_regular.ttf", "res://NagatoSpire2/fonts/kreon_bold.ttf"],
@@ -51,6 +55,15 @@ const COPY = {
 		"cancel": "読み続ける", "return": "章の詳細へ", "choice": "返事を選んでください",
 		"wear_ring": "指輪を押したまま上にドラッグして、長門の薬指にはめてください（または Space）",
 		"wear_ring_short": "指輪を上にドラッグ"
+	},
+	"kor": {
+		"hide": "숨기기", "auto": "자동", "history": "기록", "mute": "음소거", "exit": "나가기", "skip": "빨리 감기",
+		"next": "클릭 또는 스페이스바로 계속", "narrator": "", "nagato": "나가토", "commander": "지휘관", "vakuu": "바쿠",
+		"back": "스토리로 돌아가기", "replay": "다시 듣기", "history_title": "대화 기록",
+		"exit_title": "스토리를 종료하시겠습니까?", "exit_hint": "연대표에서 언제든지 이 장을 다시 읽을 수 있습니다.",
+		"cancel": "계속 읽기", "return": "챕터로 돌아가기", "choice": "대답을 선택하세요.",
+		"wear_ring": "서약의 반지를 위로 끌어 나가토의 약지에 끼우거나 스페이스바를 누르세요.",
+		"wear_ring_short": "위로 끌어 서약의 반지 끼우기"
 	},
 	"eng": {
 		"hide": "Hide", "auto": "Auto", "history": "History", "mute": "Mute", "exit": "Exit", "skip": "Skip",
@@ -252,7 +265,7 @@ func _build_multilingual_font(primary: Font) -> Font:
 	var variation = FontVariation.new()
 	variation.base_font = primary
 	var fallbacks: Array[Font] = []
-	for lang in ["zhs", "jpn"]:
+	for lang in ["zhs", "jpn", "kor"]:
 		var candidate = _load_first_font(LANGUAGE_FONTS[lang]["body"])
 		if candidate != null and candidate != primary and not fallbacks.has(candidate):
 			fallbacks.append(candidate)
@@ -266,8 +279,8 @@ func _refresh_fonts() -> void:
 	var speaker_base = _load_first_font(spec["speaker"])
 	if body_base == null: body_base = _load_first_font(LANGUAGE_FONTS["zhs"]["body"])
 	if speaker_base == null: speaker_base = body_base
-	_font = _build_multilingual_font(body_base) if _language == "eng" else body_base
-	_speaker_font = _build_multilingual_font(speaker_base) if _language == "eng" else speaker_base
+	_font = _build_multilingual_font(body_base) if _language in ["eng", "kor"] else body_base
+	_speaker_font = _build_multilingual_font(speaker_base) if _language in ["eng", "kor"] else speaker_base
 	if _font != null: _apply_font(self)
 	if _speaker_font != null:
 		_name.add_theme_font_override("font", _speaker_font)
@@ -1139,6 +1152,8 @@ func _format_story_bbcode(raw: String) -> String:
 			return safe.replace("瓦库", "[color=" + VAKUU_CRIMSON_HEX + "]瓦库[/color]")
 		"jpn":
 			return safe.replace("ヴァクー", "[color=" + VAKUU_CRIMSON_HEX + "]ヴァクー[/color]")
+		"kor":
+			return safe.replace("바쿠", "[color=" + VAKUU_CRIMSON_HEX + "]바쿠[/color]")
 		_:
 			return safe.replace("Vakuu", "[color=" + VAKUU_CRIMSON_HEX + "]Vakuu[/color]")
 

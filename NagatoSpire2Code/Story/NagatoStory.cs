@@ -661,6 +661,7 @@ internal static class NagatoStoryView
 		readLabel.Text = language switch
 		{
 			"jpn" => "物語を読む",
+			"kor" => "스토리 읽기",
 			"eng" => "Read Story",
 			_ => "阅读剧情"
 		};

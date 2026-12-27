@@ -15,33 +15,17 @@ namespace NagatoSpire2.NagatoSpire2Code.Events;
 [RegisterActEvent(typeof(InkStainedSteelSakura))]
 public sealed class AkashiWorkshop : ModEventTemplate
 {
-    private string? _repairedMirrors;
-
     public override EventAssetProfile AssetProfile => new(
         InitialPortraitPath: "res://NagatoSpire2/images/events/akashi_workshop.png");
 
     public override bool IsAllowed(IRunState runState) => runState.Act is InkStainedSteelSakura;
 
-    public override LocString InitialDescription
+    public override LocString InitialDescription =>
+        Owner != null && RepairableMirrors().Any() ? PageDescription("REPAIR") : base.InitialDescription;
+
+    private IEnumerable<(RelicModel Broken, RelicModel Perfect)> RepairableMirrors()
     {
-        get
-        {
-            if (_repairedMirrors == null)
-                return base.InitialDescription;
-
-            var description = PageDescription("REPAIRED");
-            description.Add("Mirrors", _repairedMirrors);
-            return description;
-        }
-    }
-
-    protected override async Task BeforeEventStarted(bool isPreFinished)
-    {
-        if (isPreFinished || Owner == null || Owner.Creature.IsDead)
-            return;
-
-        List<string> repaired = [];
-        foreach (var mirror in Owner.Relics.OfType<CelestialMirror>().Where(r => !r.IsMelted).ToArray())
+        foreach (var mirror in Owner!.Relics.OfType<CelestialMirror>().Where(r => !r.IsMelted))
         {
             RelicModel? replacement = mirror switch
             {
@@ -50,17 +34,33 @@ public sealed class AkashiWorkshop : ModEventTemplate
                 BrokenStellarMirror => ModelDb.Relic<PerfectStellarMirror>(),
                 _ => null
             };
-            if (replacement == null)
-                continue;
-
-            await RelicCmd.Replace(mirror, replacement.ToMutable());
-            repaired.Add(replacement.Title.GetFormattedText());
+            if (replacement != null)
+                yield return (mirror, replacement);
         }
-        if (repaired.Count > 0)
-            _repairedMirrors = string.Join(" / ", repaired);
     }
 
     protected override IReadOnlyList<EventOption> GenerateInitialOptions()
+    {
+        var mirrors = RepairableMirrors().ToArray();
+        if (mirrors.Length == 0)
+            return WorkshopOptions();
+
+        var perfect = string.Join(" / ", mirrors.Select(m => m.Perfect.Title.GetFormattedText()));
+        var repair = new EventOption(this, async () =>
+        {
+            foreach (var (broken, replacement) in mirrors)
+                await RelicCmd.Replace(broken, replacement.ToMutable());
+
+            var description = PageDescription("REPAIRED");
+            description.Add("Mirrors", perfect);
+            SetEventState(description, WorkshopOptions());
+        }, ModOptionKey("REPAIR", "RESTORE"), mirrors.SelectMany(m => HoverTipFactory.FromRelic(m.Perfect)));
+        repair.Description.Add("Broken", string.Join(" / ", mirrors.Select(m => m.Broken.Title.GetFormattedText())));
+        repair.Description.Add("Perfect", perfect);
+        return [repair];
+    }
+
+    private IReadOnlyList<EventOption> WorkshopOptions()
     {
         var research = new EventOption(this, Research, InitialOptionKey("RESEARCH"));
         if (Owner!.Character.StartingRelics.FirstOrDefault() is not { } starter)

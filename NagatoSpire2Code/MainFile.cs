@@ -1,6 +1,7 @@
 using System.Reflection;
 using NagatoSpire2.NagatoSpire2Code.Acts;
 using NagatoSpire2.NagatoSpire2Code.Audio;
+using NagatoSpire2.NagatoSpire2Code.Badges;
 using NagatoSpire2.NagatoSpire2Code.Configs;
 using NagatoSpire2.NagatoSpire2Code.Combat;
 using NagatoSpire2.NagatoSpire2Code.Currency;
@@ -51,6 +52,9 @@ public static class MainFile
 		CardSealReward.Register();
 		OffertoryReward.Register();
 		MaxHpReward.Register();
+		var content = RitsuLibFramework.GetContentRegistry(ModId);
+		content.RegisterBadge<MirrorSeaVictoryBadge>();
+		content.RegisterBadge<NagatoKamuiVictoryBadge>();
 
 		var actPatcher = RitsuLibFramework.CreatePatcher(ModId, "nagato_fourth_act_patches");
 		actPatcher.RegisterPatch<InkStainedSteelSakuraRunPatch>();
@@ -110,6 +114,9 @@ public static class MainFile
 		actPatcher.RegisterPatch<MirrorSeaRemovalDescriptionPatch>();
 		actPatcher.RegisterPatch<InvertedPrayerHealPatch>();
 		actPatcher.RegisterPatch<VanishingTideTargetPatch>();
+		actPatcher.RegisterPatch<ShrineTwinFacingPatch>();
+		actPatcher.RegisterPatch<NagatoBadgeOrderPatch>();
+		actPatcher.RegisterPatch<NagatoBadgeFramePatch>();
 		if (!actPatcher.PatchAll())
 			throw new InvalidOperationException("Critical Nagato act patches failed.");
 

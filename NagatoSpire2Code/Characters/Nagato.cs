@@ -103,6 +103,7 @@ public class NagatoCharacter : ModCharacterTemplate<NagatoCardPool, NagatoRelicP
 		ModelDb.CardPool<NagatoCardPool>().TextEnergyIconPath,
 		ModelDb.CardPool<NagatoCardPool>().BigEnergyIconPath,
 		.. NNagatoLoadingButton.AssetPaths,
+		FleetRegisterGlint.ShaderPath,
 		.. NSakuraBarrageVfx.AssetPaths,
 		NLoadingShellArt.AtlasPath,
 		NLoadingShellArt.GroundPath,

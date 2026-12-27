@@ -1,0 +1,13 @@
+{
+  "NAGATO_SPIRE2_DIAMOND.title": "다이아",
+  "NAGATO_SPIRE2_DIAMOND.description": "나가토 전용 화폐입니다.\n보스 전투에서 승리할 때마다 1개를 얻습니다.\n같은 프로필에서는 다음 도전에도 유지되며, 싱글플레이와 멀티플레이에서 함께 사용합니다.",
+  "NAGATO_SPIRE2_LOADING.title": "장전",
+  "NAGATO_SPIRE2_LOADING.description": "손에 있는 카드 위로 고개를 내민 나가토 인형을 클릭하면 장전합니다. 비용이 0인 카드부터 시작해, 직전 카드를 장전했을 때보다 비용이 정확히 1 높은 카드를 장전할 수 있습니다.\n턴 종료 시, 장전한 카드를 [gold]포탄[/gold] 1장으로 묶어 뽑을 카드 더미 맨 아래에 놓습니다.",
+  "NAGATO_SPIRE2_CARDPILE_LOADING_PILE.title": "장전 구역",
+  "NAGATO_SPIRE2_CARDPILE_LOADING_PILE.description": "카드는 장전한 순서대로 정렬됩니다.\n턴 종료 시 포탄 1장으로 묶입니다. 포탄을 사용하면 안에 든 카드를 순서대로 사용합니다.",
+  "NAGATO_SPIRE2_CARDPILE_LOADING_PILE.empty": "장전 구역이 비어 있습니다.",
+  "NAGATO_SPIRE2_MUTSU_SUPPORT.title": "무츠의 지원 포격",
+  "NAGATO_SPIRE2_MUTSU_SUPPORT.description": "무츠가 참전하기 전까지 적 턴 [blue]3[/blue]회마다 오른쪽에서 모든 플레이어를 포격한 뒤 [gold]힘[/gold]을 [blue]1[/blue] 얻습니다.\n다음 포격까지 적 턴 [blue]{Turns}[/blue]회 남았습니다. 기본 피해는 [blue]{Damage}[/blue]씩 [blue]{Hits}[/blue]번입니다.",
+  "NAGATO_SPIRE2_TEMPORARY_POWER.title": "임시 능력",
+  "NAGATO_SPIRE2_TEMPORARY_POWER.description": "턴 종료 시 사라지는 일시적인 강화 효과와 약화 효과입니다."
+}

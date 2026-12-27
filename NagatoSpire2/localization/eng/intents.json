@@ -1,4 +1,7 @@
 {
+  "NAGATO_SPIRE2_KAWAKAZE_DUST.description": "Add [blue]{CardCount}[/blue] copies of [gold]Normality[/gold] to your hand.",
+  "NAGATO_SPIRE2_KAWAKAZE_SEAL.description": "Afflict [blue]{CardCount}[/blue] random cards in your [gold]Draw Pile[/gold] with [gold]Sealed[/gold], prioritizing cards without Afflictions.",
+  "NAGATO_SPIRE2_KAWAKAZE_SHEATHE.description": "Gain [blue]{Vigor}[/blue] [gold]Vigor[/gold] and [blue]1[/blue] [gold]Smokescreen[/gold].",
   "NAGATO_SPIRE2_PILLAR.title": "Collapse",
   "NAGATO_SPIRE2_PILLAR.description": "When destroyed, [gold]Stun[/gold] the guard on this side for 1 turn."
 }

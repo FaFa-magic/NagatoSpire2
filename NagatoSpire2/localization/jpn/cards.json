@@ -80,7 +80,7 @@
   "NAGATO_SPIRE2_CARD_FLEET_REGISTER.title": "艦隊名簿",
   "NAGATO_SPIRE2_CARD_FLEET_REGISTER.description": "この戦闘中、同じ名前のカードを初めてプレイするたび、カードを1枚引く。",
   "NAGATO_SPIRE2_CARD_FLEET_REGROUP.title": "再集結",
-  "NAGATO_SPIRE2_CARD_FLEET_REGROUP.description": "ターン終了時、[gold]捨て札[/gold]からカードを最大{FleetRegroupPower:diff()}枚選び、選んだ順に[gold]山札[/gold]の一番上に戻せる。その後、カードを{FleetRegroupPower:diff()}枚引く。",
+  "NAGATO_SPIRE2_CARD_FLEET_REGROUP.description": "ターン終了時、[gold]捨て札[/gold]からカードを最大{FleetRegroupPower:diff()}枚選び、選んだ順に[gold]山札[/gold]の一番上に戻せる。その後、同じ枚数のカードを引く。",
   "NAGATO_SPIRE2_CARD_MARTIAL_BEARING.title": "武者の構え",
   "NAGATO_SPIRE2_CARD_MARTIAL_BEARING.description": "自分の[gold]プレート[/gold]が発動するたび、[gold]溜め[/gold]を{MartialBearingPower:diff()}得る。",
   "NAGATO_SPIRE2_CARD_OFUDA.title": "御札",
