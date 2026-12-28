@@ -59,7 +59,7 @@ public partial class NIaiSakuraVfx : Node2D
 	private static readonly SlashStageSpec[] SlashStages =
 	[
 		// Stage 1: Sweeping initial sakura draw cleave
-		new(Slash1Time, 0.26f, new Vector2(0.36f, 0.51f), 0.35f, 0.94f, new Vector2(1.34f, 0.56f), -0.42f,
+		new(Slash1Time, 0.26f, new Vector2(0.36f, 0.63f), 0.35f, 0.94f, new Vector2(1.34f, 0.56f), -0.42f,
 			0.70f, 0.17f, 3.25f, 1.95f, 0.52f,
 			new Color(1.0f, 0.98f, 0.95f), new Color(1.0f, 0.34f, 0.60f), -0.44f, 1.1f),
 

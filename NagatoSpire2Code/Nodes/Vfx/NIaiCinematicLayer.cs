@@ -32,24 +32,32 @@ public partial class NIaiCinematicLayer : Node2D
 	private static readonly Color Gold = new(1f, 0.80f, 0.38f);
 	private static readonly Vector2[] QuadUvs = [new(0f, 0f), new(1f, 0f), new(1f, 1f), new(0f, 1f)];
 
-	// Measured normalized blade anchor coordinates on the registered 1280x1024 poses.
+	private readonly Vector2[] _bladeStroke = new Vector2[13];
 	private static readonly Vector2[] GuardKeys =
 	[
-		new(0.417f, 0.640f),
-		new(0.333f, 0.575f),
-		new(0.325f, 0.418f),
-		new(0.265f, 0.415f),
-		new(0.270f, 0.785f)
+		new(0.419f, 0.636f),
+		new(0.348f, 0.572f),
+		new(0.325f, 0.434f),
+		new(0.252f, 0.431f),
+		new(0.230f, 0.781f)
 	];
 
 	private static readonly Vector2[] BladeTipKeys =
 	[
-		new(0.472f, 0.660f),
-		new(0.472f, 0.665f),
-		new(0.541f, 0.590f),
-		new(0.609f, 0.750f),
-		new(0.060f, 0.990f)
+		new(0.470f, 0.657f),
+		new(0.470f, 0.664f),
+		new(0.530f, 0.612f),
+		new(0.647f, 0.794f),
+		new(0.068f, 0.999f)
 	];
+
+	private static Vector2 BladePoint(Rect2 portrait, int pose, float t)
+	{
+		Vector2 uv = pose == 3
+			? GuardKeys[pose].BezierInterpolate(new(0.384f, 0.603f), new(0.515f, 0.770f), BladeTipKeys[pose], t)
+			: GuardKeys[pose].Lerp(BladeTipKeys[pose], t);
+		return portrait.Position + uv * portrait.Size;
+	}
 
 	private readonly record struct AfterimageSpec(int PoseIndex, float SpawnTime, float Duration, Vector2 ExtraOffset, Color Tint);
 
@@ -363,12 +371,12 @@ public partial class NIaiCinematicLayer : Node2D
 				if (sampleAge < Pose1Time || sampleAge > ZanshinTime + 0.14f)
 					continue;
 				int idx = ActivePoseIndexAt(sampleAge);
-				Vector2 a = portrait.Position + GuardKeys[idx] * portrait.Size;
-				Vector2 b = portrait.Position + BladeTipKeys[idx] * portrait.Size;
+				for (int j = 0; j < _bladeStroke.Length; j++)
+					_bladeStroke[j] = BladePoint(portrait, idx, (float)j / (_bladeStroke.Length - 1));
 				float fade = env * (1f - echo / 5f);
-				canvas.DrawLine(a, b, new Color(Crimson, fade * 0.22f), 14f * unit, true);
-				canvas.DrawLine(a, b, new Color(Sakura, fade * 0.45f), 5.5f * unit, true);
-				canvas.DrawLine(a, b, new Color(Ivory, fade * 0.92f), 1.8f * unit, true);
+				canvas.DrawPolyline(_bladeStroke, new Color(Crimson, fade * 0.22f), 14f * unit, true);
+				canvas.DrawPolyline(_bladeStroke, new Color(Sakura, fade * 0.45f), 5.5f * unit, true);
+				canvas.DrawPolyline(_bladeStroke, new Color(Ivory, fade * 0.92f), 1.8f * unit, true);
 			}
 
 			for (int i = 0; i < 42; i++)
@@ -380,9 +388,7 @@ public partial class NIaiCinematicLayer : Node2D
 					continue;
 
 				int idx = ActivePoseIndexAt(birth);
-				Vector2 a = portrait.Position + GuardKeys[idx] * portrait.Size;
-				Vector2 b = portrait.Position + BladeTipKeys[idx] * portrait.Size;
-				Vector2 p = a.Lerp(b, Noise(i + 70));
+				Vector2 p = BladePoint(portrait, idx, Noise(i + 70));
 				Vector2 vel = new Vector2(-190f - Noise(i + 95) * 260f, -65f + (Noise(i + 120) - 0.4f) * 180f) * unit;
 				Vector2 pos = p + vel * t + new Vector2(0f, 110f * t * t * unit);
 				float fade = Mathf.Sin(t * Mathf.Pi) * (1f - t) * 0.88f;

@@ -71,7 +71,7 @@ void fragment() {
 
 	// Dynamic crescent profile: thick near the leading edge, razor-tapered at both tips
 	float local_pos = clamp((t - tail_progress) / max(head_progress - tail_progress, 0.001), 0.0, 1.0);
-	float tip_taper = sin(clamp(local_pos, 0.0, 1.0) * 3.14159265);
+	float tip_taper = max(0.0, sin(local_pos * PI));
 	float lead_weight = pow(local_pos, 0.55) * pow(tip_taper, 0.65);
 	float width = arc_thickness * (0.14 + 0.86 * lead_weight);
 
@@ -92,7 +92,7 @@ void fragment() {
 
 	// Progressive cel-shaded erosion (trailing dissolve into crisp sakura embers)
 	float erode_threshold = erosion * 1.15 - (local_pos * 0.25);
-	float eroded = smoothstep(erode_threshold - 0.08, erode_threshold + 0.08, body_shape * (0.52 + brush_field * 0.78));
+	float eroded = body_shape * smoothstep(erode_threshold - 0.08, erode_threshold + 0.08, body_shape * (0.52 + brush_field * 0.78));
 
 	// Razor-sharp incandescent outer cutting edge (survives slightly longer during erosion)
 	float razor_edge = outer_cut * (1.0 - smoothstep(0.004, width * 0.26 + 0.012, radial_in)) * span_mask;

@@ -9,13 +9,16 @@ uniform float elapsed = 0.0;
 uniform float reveal : hint_range(0.0, 1.0) = 0.0;
 uniform float face_light : hint_range(0.0, 1.2) = 0.0;
 uniform float eye_boost : hint_range(0.0, 2.5) = 1.0;
+uniform vec2 left_eye;
+uniform vec2 right_eye;
 uniform float slash_out : hint_range(0.0, 1.0) = 0.0;
 uniform float zoom : hint_range(0.95, 1.18) = 1.02;
 
 float hash21(vec2 p) {
-    p = fract(p * vec2(127.1, 311.7));
-    p += dot(p, p + 34.1);
-    return fract(p.x * p.y);
+    uvec2 cell = uvec2(ivec2(p));
+    uint h = cell.x * 1597334677u ^ cell.y * 3812015801u;
+    h = (h ^ (h >> 16u)) * 2246822519u;
+    return float(h ^ (h >> 13u)) / 4294967296.0;
 }
 
 float vnoise(vec2 p) {
@@ -49,23 +52,26 @@ void fragment() {
         * smoothstep(0.02, 0.12, reveal) * (1.0 - slash_out);
 
     // Detect luminous crimson eyes in the cut-in artwork (high R relative to G & B)
-    float redness = clamp((tex.r - max(tex.g, tex.b)) * 2.4, 0.0, 1.0) * smoothstep(0.22, 0.58, tex.r);
+    vec2 eye = cuv.x < 0.5 ? left_eye : right_eye;
+    vec2 offset = (cuv - eye) / vec2(0.018, 0.026);
+    float iris = 1.0 - smoothstep(0.60, 1.15, dot(offset, offset));
+    float redness = iris * smoothstep(0.12, 0.56, tex.r - max(tex.g, tex.b)) * smoothstep(0.22, 0.58, tex.r);
 
     // In early awakening, the face stays plunged in near-total shadow while crimson eyes burn intensely!
     vec3 shadowed_face = tex.rgb * mix(0.05, 1.05, face_light);
     vec3 glowing_eyes = vec3(1.0, 0.14, 0.28) * redness * eye_boost * 1.15
         + vec3(1.0, 0.78, 0.80) * pow(redness, 3.0) * eye_boost * 0.85;
-    vec3 base_rgb = shadowed_face + glowing_eyes;
+    vec3 base_rgb = shadowed_face + glowing_eyes * (1.0 - 0.88 * face_light);
 
     // Subtle animated rain streaks slashing across the cut-in
-    vec2 rflow = vec2((UV.x * 1920.0 - UV.y * 1080.0 * 0.26) / 42.0, (UV.y * 1080.0 - elapsed * 1750.0) / 220.0);
+    vec2 rflow = vec2((UV.x * 1920.0 + UV.y * 1080.0 * 0.36) / 42.0, (UV.y * 1080.0 - elapsed * 1750.0) / 220.0);
     vec2 rcell = floor(rflow);
     vec2 rloc = fract(rflow);
     float rr = hash21(rcell + 5.7);
     float rdx = abs(rloc.x - (0.2 + rr * 0.6)) * 42.0;
     float rdy = (rloc.y - 0.5) * 220.0;
     float rstreak = (1.0 - smoothstep(0.3, 1.6, rdx)) * smoothstep(-65.0, -10.0, rdy) * (1.0 - smoothstep(-2.0, 4.0, rdy));
-    base_rgb += vec3(0.70, 0.82, 1.0) * rstreak * 0.34 * face_light;
+    base_rgb += vec3(0.70, 0.82, 1.0) * rstreak * mix(0.08, 0.34, smoothstep(0.08, 0.22, abs(cuv.x - 0.5))) * face_light;
 
     // Combine crimson slash edge glow
     vec3 edge_col = mix(vec3(0.95, 0.12, 0.28), vec3(1.0, 0.74, 0.78), smoothstep(0.35, 0.85, brush_n * 24.0));

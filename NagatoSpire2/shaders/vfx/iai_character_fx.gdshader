@@ -22,13 +22,15 @@ void vertex() {
 
 void fragment() {
 	vec4 base_col;
-	float blur_len = length(motion_blur_vec);
+	float sweep = smoothstep(0.30, 0.55, UV.y);
+	vec2 blur = motion_blur_vec * mix(0.10, 0.68, sweep);
+	float blur_len = length(blur);
 	if (blur_len > 0.0002) {
 		vec4 acc = vec4(0.0);
 		float weights[7] = { 0.06, 0.11, 0.18, 0.30, 0.18, 0.11, 0.06 };
 		for (int i = 0; i < 7; i++) {
 			float f = (float(i) - 3.0) / 3.0;
-			vec2 suv = clamp(UV + motion_blur_vec * f, vec2(0.0), vec2(1.0));
+			vec2 suv = clamp(UV + blur * f, vec2(0.0), vec2(1.0));
 			vec4 s = texture(TEXTURE, suv);
 			acc.rgb += s.rgb * s.a * weights[i];
 			acc.a += s.a * weights[i];
@@ -59,8 +61,9 @@ void fragment() {
 	// Diagonal sakura-gold specular flash sweep on unsheathing
 	if (flash_intensity > 0.001) {
 		float diag = UV.x * 0.75 + UV.y * 0.55;
-		float band = exp(-pow((diag - flash_sweep) * 9.5, 2.0));
-		rgb += vec3(1.0, 0.90, 0.94) * band * flash_intensity * 1.15;
+		float delta = (diag - flash_sweep) * 9.5;
+		float band = exp(-delta * delta) * mix(0.08, 0.78, sweep);
+		rgb += vec3(1.0, 0.90, 0.94) * band * flash_intensity;
 	}
 
 	// Spectral afterimage mode (for speed echoes)

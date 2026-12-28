@@ -35,9 +35,7 @@ public partial class NNagatoKamuiTransitionVfx : Control
     private const string DemonFlameSfx = "event:/sfx/enemy/enemy_attacks/knowledge_demon/knowledge_demon_flame";
     private const string LightningClapSfx = "event:/sfx/characters/defect/defect_lightning_evoke";
 
-    // Measured crimson eye UV centers inside nagato_kamui_cutin.png (1920x1080)
-    private static readonly Vector2 CutInLeftEyeUv = new(0.4513f, 0.5070f);
-    private static readonly Vector2 CutInRightEyeUv = new(0.5583f, 0.5049f);
+    private static readonly Vector2[] CutInEyes = [new(0.451f, 0.507f), new(0.553f, 0.507f)];
 
     private const float CutInStart = 0.52f;
     private const float EyeFlareTime = 0.62f;
@@ -135,6 +133,8 @@ public partial class NNagatoKamuiTransitionVfx : Control
         if (ResourceLoader.Exists(CutInTexturePath) && ResourceLoader.Exists(CutInShaderPath))
         {
             _cutInMaterial = new ShaderMaterial { Shader = ResourceLoader.Load<Shader>(CutInShaderPath) };
+            _cutInMaterial.SetShaderParameter("left_eye", CutInEyes[0]);
+            _cutInMaterial.SetShaderParameter("right_eye", CutInEyes[1]);
             _cutInRect = new TextureRect
             {
                 Name = "KamuiCutIn",
@@ -350,8 +350,8 @@ public partial class NNagatoKamuiTransitionVfx : Control
         {
             float qIn = Mathf.SmoothStep(0f, 1f, Mathf.Clamp((_age - 0.76f) / 0.24f, 0f, 1f));
             float qOut = 1f - Mathf.SmoothStep(0f, 1f, Mathf.Clamp((_age - 1.62f) / 0.22f, 0f, 1f));
-            _quoteLabel.Position = new Vector2(size.X * 0.10f, size.Y * 0.80f + (1f - qIn) * 10f);
-            _quoteLabel.Size = new Vector2(size.X * 0.80f, 62f);
+            _quoteLabel.Position = new Vector2(size.X * 0.10f, size.Y - barH + (1f - qIn) * 10f);
+            _quoteLabel.Size = new Vector2(size.X * 0.80f, barH);
             _quoteLabel.Modulate = new Color(1f, 1f, 1f, qIn * qOut);
         }
 
@@ -387,16 +387,15 @@ public partial class NNagatoKamuiTransitionVfx : Control
 
     private void DrawCutInEyeFlares()
     {
-        if (_eyeFlareAlpha <= 0.01f || _eyeFlareLayer == null)
+        if (_eyeFlareAlpha <= 0.01f || _eyeFlareLayer == null || _cutInRect?.Texture is not { } texture)
             return;
 
-        Vector2 size = Size.X > 1f ? Size : new Vector2(1920f, 1080f);
-        // Match KeepAspectCovered (1920x1080) + shader push-in zoom so flares stay pixel-locked on 16:9, 21:9, and 16:10
-        float coverScale = Math.Max(size.X / 1920f, size.Y / 1080f);
-        Vector2 drawnSize = new Vector2(1920f, 1080f) * coverScale;
+        Vector2 size = _cutInRect.Size;
+        Vector2 textureSize = texture.GetSize();
+        Vector2 drawnSize = textureSize * Math.Max(size.X / textureSize.X, size.Y / textureSize.Y);
         Vector2 drawnOrigin = (size - drawnSize) * 0.5f;
 
-        foreach (Vector2 uv in new[] { CutInLeftEyeUv, CutInRightEyeUv })
+        foreach (Vector2 uv in CutInEyes)
         {
             Vector2 zoomedUv = (uv - new Vector2(0.5f, 0.5f)) * _cutInZoom + new Vector2(0.5f, 0.5f);
             Vector2 pos = drawnOrigin + new Vector2(zoomedUv.X * drawnSize.X, zoomedUv.Y * drawnSize.Y);
