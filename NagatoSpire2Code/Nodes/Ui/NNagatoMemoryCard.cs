@@ -14,11 +14,14 @@ public partial class NNagatoMemoryCard : NClickableControl
 
     private static readonly Color Ivory = new("fff6e2");
     private static readonly Color Outline = new("39241e");
+    private static readonly Color Cost = new("ff9a91");
+    private static readonly Color Detail = new("f6cc77");
     private const TextServer.LineBreakFlag Wrap = TextServer.LineBreakFlag.Mandatory | TextServer.LineBreakFlag.WordBound |
         TextServer.LineBreakFlag.Adaptive | TextServer.LineBreakFlag.TrimStartEdgeSpaces | TextServer.LineBreakFlag.TrimEndEdgeSpaces;
     private Font _font = null!;
     private Texture2D _frame = null!, _banner = null!, _plaque = null!;
     private string _name = "", _description = "", _type = "";
+    private Color _lastLine;
     private StyleBoxFlat _shadow = null!;
     private StyleBoxFlat _paper = null!;
     private Tween? _hover;
@@ -41,6 +44,12 @@ public partial class NNagatoMemoryCard : NClickableControl
             _font = font,
             _name = title,
             _description = text,
+            _lastLine = (chapter, index) switch
+            {
+                (1, _) or (2, 2) or (3, 1) => Cost,
+                (2, 0) or (3, 0) or (3, 2) => Detail,
+                _ => Ivory
+            },
             _type = new LocString("card_keywords", "NAGATO_SPIRE2_KEYWORD_CHOICE.title").GetFormattedText(),
             Size = new Vector2(306, 440),
             PivotOffset = new Vector2(153, 220),
@@ -174,8 +183,13 @@ public partial class NNagatoMemoryCard : NClickableControl
             size--;
         }
         var pos = new Vector2(31.5f, 325 - bounds.Y * .5f + _font.GetAscent(size));
-        face.DrawMultilineStringOutline(_font, pos, _description, HorizontalAlignment.Center, 243, size, -1, 4,
-            new Color("070811cf"), Wrap);
-        face.DrawMultilineString(_font, pos, _description, HorizontalAlignment.Center, 243, size, modulate: Ivory, brkFlags: Wrap);
+        for (int i = 0; i < lines.Length; i++)
+        {
+            var color = i == lines.Length - 1 ? _lastLine : Ivory;
+            face.DrawMultilineStringOutline(_font, pos, lines[i], HorizontalAlignment.Center, 243, size, -1, 4,
+                new Color("070811cf"), Wrap);
+            face.DrawMultilineString(_font, pos, lines[i], HorizontalAlignment.Center, 243, size, modulate: color, brkFlags: Wrap);
+            pos.Y += _font.GetMultilineStringSize(lines[i], HorizontalAlignment.Center, 243, size, -1, Wrap).Y;
+        }
     }
 }

@@ -12,14 +12,10 @@ using STS2RitsuLib.Scaffolding.Content;
 namespace NagatoSpire2.NagatoSpire2Code.Events;
 
 [RegisterActEvent(typeof(MirrorSea))]
-public sealed class ShrineFortune : ModEventTemplate
+public sealed class ShrineFortune : MirrorSeaEvent
 {
     public override EventAssetProfile AssetProfile => new(
         InitialPortraitPath: "res://NagatoSpire2/images/events/shrine_fortune.png");
-
-    public override bool IsAllowed(IRunState runState) =>
-        runState.Act is MirrorSea && !(runState is RunState state &&
-            InkStainedSteelSakuraRun.Data.TryGet(state, out var settings) && !settings.NagatoEvents);
 
     protected override IReadOnlyList<EventOption> GenerateInitialOptions() =>
     [

@@ -1,9 +1,12 @@
 using MegaCrit.Sts2.Core.Animation;
 using MegaCrit.Sts2.Core.Bindings.MegaSpine;
+using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Entities.Ascension;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Cards;
@@ -15,6 +18,7 @@ using MegaCrit.Sts2.Core.Nodes.Vfx;
 using MegaCrit.Sts2.Core.ValueProps;
 using NagatoSpire2.NagatoSpire2Code.Audio;
 using NagatoSpire2.NagatoSpire2Code.Commands;
+using NagatoSpire2.NagatoSpire2Code.Nodes.Ui;
 using NagatoSpire2.NagatoSpire2Code.Nodes.Vfx;
 using NagatoSpire2.NagatoSpire2Code.Powers;
 using STS2RitsuLib.Interop.AutoRegistration;
@@ -26,18 +30,20 @@ namespace NagatoSpire2.NagatoSpire2Code.Monsters;
 [RegisterMonster]
 public sealed class NagatoBoss : ModMonsterTemplate
 {
-    private const int BombardmentDamage = 31;
-    private const int BarrageDamage = 3;
+    private static bool Deadly => AscensionHelper.HasAscension(AscensionLevel.DeadlyEnemies);
+    private static int BombardmentDamage => Deadly ? 38 : 34;
+    private static int BarrageDamage => Deadly ? 5 : 4;
     private const int BarrageHits = 8;
-    private const int KamuiDamage = 20;
+    private const int Burns = 2;
+    private const string Awakening = "KAMUI_MOVE";
+    private const string Shatter = "KAMUI_SHATTER_MOVE";
     public const string VisualsScenePath = "res://NagatoSpire2/scenes/monsters/nagato_boss.tscn";
     private const string AuraName = "KamuiAura";
-    private MoveState _kamuiState = null!;
     private bool _isReviving;
     private bool _playedIntro;
 
     public bool IsKamui { get; private set; }
-    public override int MinInitialHp => 900;
+    public override int MinInitialHp => AscensionHelper.GetValueIfAscension(AscensionLevel.ToughEnemies, 990, 900);
     public override int MaxInitialHp => MinInitialHp;
     public override MonsterAssetProfile AssetProfile => new(VisualsScenePath);
     public override IEnumerable<string> AssetPaths => base.AssetPaths.Concat(
@@ -49,6 +55,7 @@ public sealed class NagatoBoss : ModMonsterTemplate
         NNagatoBossIntroVfx.SealRingTexturePath,
         NNagatoKamuiTransitionVfx.CutInTexturePath,
         NNagatoKamuiTransitionVfx.CutInShaderPath,
+        .. NagatoDecreeVfx.AssetPaths,
         "res://NagatoSpire2/images/vfx/sakura.png"
     ]);
     public override LocString Title => IsKamui ? L10NMonsterLookup(Id.Entry + ".kamui.name") : base.Title;
@@ -109,37 +116,125 @@ public sealed class NagatoBoss : ModMonsterTemplate
 
     protected override MonsterMoveStateMachine GenerateMoveStateMachine()
     {
-        var opening = MemoryMove("VOW_MOVE", 0, Vow, new VowIntent(), new DebuffIntent(strong: true));
-        var strike = MemoryMove("BOMBARDMENT_MOVE", 1, _ => Fire(BombardmentDamage), new SingleAttackIntent(BombardmentDamage));
-        var barrage = MemoryMove("BARRAGE_MOVE", 2, _ => Fire(BarrageDamage, BarrageHits), new MultiAttackIntent(BarrageDamage, BarrageHits));
-        var guard = MemoryMove("BASTION_MOVE", 3, Bastion, new DefendIntent(), new BuffIntent());
-        var repeatStrike = new MoveState("BOMBARDMENT_MOVE_2", _ => Fire(BombardmentDamage), new SingleAttackIntent(BombardmentDamage));
-        var repeatBarrage = new MoveState("BARRAGE_MOVE_2", _ => Fire(BarrageDamage, BarrageHits), new MultiAttackIntent(BarrageDamage, BarrageHits));
-        var repeatGuard = new MoveState("BASTION_MOVE_2", Bastion, new DefendIntent(), new BuffIntent());
-        opening.FollowUpState = strike;
-        strike.FollowUpState = barrage;
-        barrage.FollowUpState = guard;
-        guard.FollowUpState = repeatStrike;
-        repeatStrike.FollowUpState = repeatBarrage;
-        repeatBarrage.FollowUpState = repeatGuard;
-        repeatGuard.FollowUpState = repeatStrike;
+        MoveState Strike(int? chapter) => MemoryMove("BOMBARDMENT_MOVE", chapter, Bombardment,
+            new SingleAttackIntent(BombardmentDamage), new DefendIntent());
+        MoveState Salvo(int? chapter) => MemoryMove("BARRAGE_MOVE", chapter, Barrage,
+            new MultiAttackIntent(BarrageDamage, BarrageHits), new BurnIntent());
+        MoveState Guard(int? chapter) => MemoryMove("BASTION_MOVE", chapter, Bastion, new DefendIntent(), new BuffIntent());
+        MoveState[] memories =
+        [
+            MemoryMove("VOW_MOVE", 0, Vow, new VowIntent(), new DebuffIntent(strong: true)),
+            Strike(1), Salvo(2), Guard(3), Strike(null), Salvo(null), Guard(null)
+        ];
+        for (int i = 0; i + 1 < memories.Length; i++)
+            memories[i].FollowUpState = memories[i + 1];
+        memories[^1].FollowUpState = memories[4];
 
-        var kamuiAttack = new MoveState("KAMUI_BOMBARDMENT_MOVE", _ => Fire(KamuiDamage), new SingleAttackIntent(KamuiDamage));
-        _kamuiState = new MoveState("KAMUI_MOVE", KamuiMove, new HealIntent())
+        var guns = new KamuiCrossfire();
+        CrossfireMove Volley(string id, KamuiOrder order) => new(id, this, guns, order,
+            _ => Fire(guns.SalvoDamage(Deadly, order), guns.Hits), new VolleyIntent(guns, order));
+        var first = Volley("KAMUI_ATTACK_MOVE", KamuiOrder.Attack);
+        var second = Volley("KAMUI_SKILL_MOVE", KamuiOrder.Skill);
+        var eclipse = new CrossfireMove("KAMUI_ECLIPSE_MOVE", this, guns, KamuiOrder.Eclipse,
+            _ => Fire(guns.EclipseDamage(Deadly), climax: true), new EclipseIntent(guns));
+        var broken = new CrossfireMove(Shatter, this, guns, KamuiOrder.Eclipse, ShatterMove, new StunIntent())
+        {
+            MustPerformOnceBeforeTransitioning = true
+        };
+        var judgment = new ConditionalBranchState("KAMUI_JUDGMENT");
+        judgment.AddState(broken, () => guns.Broken);
+        judgment.AddState(eclipse, () => true);
+        var awaken = new MoveState(Awakening, KamuiMove, new HealIntent(), new BuffIntent())
         {
             MustPerformOnceBeforeTransitioning = true,
-            FollowUpState = kamuiAttack
+            FollowUpState = first
         };
-        kamuiAttack.FollowUpState = kamuiAttack;
-        return new MonsterMoveStateMachine([opening, strike, barrage, guard, repeatStrike, repeatBarrage, repeatGuard, _kamuiState, kamuiAttack], opening);
+        first.FollowUpState = second;
+        second.FollowUpState = judgment;
+        eclipse.FollowUpState = broken.FollowUpState = first;
+        return new MonsterMoveStateMachine([.. memories, awaken, first, second, judgment, eclipse, broken], memories[0]);
     }
 
-    private MoveState MemoryMove(string id, int index, Func<IReadOnlyList<Creature>, Task> action, params AbstractIntent[] intents) =>
-        new(id, async targets =>
+    private MoveState MemoryMove(string id, int? chapter, Func<IReadOnlyList<Creature>, Task> action, params AbstractIntent[] intents) =>
+        chapter is not int index ? new MoveState(id + "_2", action, intents) : new MoveState(id, async targets =>
         {
             await action(targets);
             await NagatoMemoryCmd.Choose(this, index);
         }, [.. intents, new MemoryIntent()]);
+
+    private sealed class CrossfireMove(string id, NagatoBoss boss, KamuiCrossfire guns, KamuiOrder order,
+        Func<IReadOnlyList<Creature>, Task> action, AbstractIntent intent) : MoveState(id, action, intent)
+    {
+        internal KamuiCrossfire Guns => guns;
+
+        public override void OnEnterState()
+        {
+            if (boss.MoveStateMachine != null)
+                guns.Begin(order, boss.CombatState.PlayerCreatures.Count(player => player.IsAlive));
+        }
+
+        public override void OnExitState()
+        {
+            base.OnExitState();
+            if (boss.Creature.IsStunned)
+                NKamuiCrossfire.Refresh(boss.CombatState, null);
+        }
+    }
+
+    private sealed class VolleyIntent : MultiAttackIntent
+    {
+        private readonly KamuiOrder _order;
+
+        internal VolleyIntent(KamuiCrossfire guns, KamuiOrder order) : base(0, () => guns.Hits)
+        {
+            _order = order;
+            DamageCalc = () => guns.SalvoDamage(Deadly, order);
+        }
+
+        protected override LocString GetIntentDescription(IEnumerable<Creature> targets, Creature owner) =>
+            CrossfireDescription(_order, GetSingleDamage(targets, owner), Repeats);
+    }
+
+    private sealed class EclipseIntent(KamuiCrossfire guns) : SingleAttackIntent(() => guns.EclipseDamage(Deadly))
+    {
+        protected override LocString GetIntentDescription(IEnumerable<Creature> targets, Creature owner) =>
+            CrossfireDescription(KamuiOrder.Eclipse, GetSingleDamage(targets, owner), 1);
+    }
+
+    private static LocString CrossfireDescription(KamuiOrder order, int damage, int hits)
+    {
+        var text = new LocString("intents", $"NAGATO_SPIRE2_KAMUI_{order.ToString().ToUpperInvariant()}.description");
+        text.Add("Damage", damage);
+        text.Add("Hits", hits);
+        text.Add("Reduction", Deadly ? 11 : 10);
+        return text;
+    }
+
+    public override Task AfterSideTurnStart(CombatSide side, IReadOnlyList<Creature> participants, ICombatState combatState)
+    {
+        if (IsKamui && side == CombatSide.Player && Creature.IsAlive)
+            NKamuiCrossfire.Refresh(combatState, (NextMove as CrossfireMove)?.Guns);
+        return Task.CompletedTask;
+    }
+
+    public override Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    {
+        if (!IsKamui || Creature.IsDead || CombatState.CurrentSide != CombatSide.Player ||
+            NextMove is not CrossfireMove move || cardPlay.Player.Creature.CombatState != CombatState)
+            return Task.CompletedTask;
+
+        var guns = move.Guns;
+        int before = guns.Total;
+        if (!guns.Record(cardPlay.Card.Type))
+            return Task.CompletedTask;
+
+        if (guns.Broken && guns.Order == KamuiOrder.Eclipse)
+            SetMoveImmediate((MoveState)MoveStateMachine!.States[Shatter], forceTransition: true);
+        if (guns.Total > before)
+            NagatoDecreeVfx.Intercept(this);
+        NKamuiCrossfire.Refresh(CombatState, guns);
+        return Task.CompletedTask;
+    }
 
     private sealed class MemoryIntent : UnknownIntent
     {
@@ -153,6 +248,16 @@ public sealed class NagatoBoss : ModMonsterTemplate
             new("intents", "NAGATO_SPIRE2_VOW.description");
     }
 
+    private sealed class BurnIntent() : StatusIntent(Burns)
+    {
+        protected override LocString GetIntentDescription(IEnumerable<Creature> targets, Creature owner)
+        {
+            var text = new LocString("intents", "NAGATO_SPIRE2_KAMUI_BURN.description");
+            text.Add("CardCount", CardCount);
+            return text;
+        }
+    }
+
     public override bool ShouldStopCombatFromEnding() => !IsKamui || _isReviving;
     public override bool ShouldCreatureBeRemovedFromCombatAfterDeath(Creature creature) => creature != Creature || IsKamui;
     public override bool ShouldAllowHitting(Creature creature) => creature != Creature || !_isReviving;
@@ -164,6 +269,7 @@ public sealed class NagatoBoss : ModMonsterTemplate
 
         if (IsKamui)
         {
+            NKamuiCrossfire.Refresh(CombatState, null);
             GetKamuiAura()?.Extinguish();
             return Task.CompletedTask;
         }
@@ -173,12 +279,13 @@ public sealed class NagatoBoss : ModMonsterTemplate
 
         AssertMutable();
         _isReviving = true;
-        SetMoveImmediate(_kamuiState, forceTransition: true);
+        SetMoveImmediate((MoveState)MoveStateMachine!.States[Awakening], forceTransition: true);
         return Task.CompletedTask;
     }
 
     private async Task Vow(IReadOnlyList<Creature> targets)
     {
+        NagatoDecreeVfx.Cast(this);
         await CreatureCmd.TriggerAnim(Creature, "Cast", 0.4f);
         await CardPileCmd.AddToCombatAndPreview<Enthralled>(targets, PileType.Hand, 1, null);
         var context = new ThrowingPlayerChoiceContext();
@@ -187,17 +294,32 @@ public sealed class NagatoBoss : ModMonsterTemplate
         await PowerCmd.Apply<FrailPower>(context, targets, 3m, Creature, null);
     }
 
-    private Task Fire(int damage, int hits = 1) => DamageCmd.Attack(damage)
-        .WithHitCount(hits)
-        .FromMonster(this)
-        .WithAttackerAnim("Attack", 0f)
-        .OnlyPlayAnimOnce()
-        .WithAttackerFx(null, NagatoAudio.AttackEvent)
-        .WithHitFx("vfx/vfx_attack_blunt")
-        .Execute(null);
+    private Task Fire(int damage, int hits = 1, bool climax = false) => NagatoDecreeVfx.Strike(this,
+        DamageCmd.Attack(damage).WithHitCount(hits).FromMonster(this), hits, climax).Execute(null);
+
+    private async Task Bombardment(IReadOnlyList<Creature> targets)
+    {
+        await Fire(BombardmentDamage);
+        if (Creature.IsAlive)
+            await CreatureCmd.GainBlock(Creature, 30m, ValueProp.Move, null);
+    }
+
+    private async Task Barrage(IReadOnlyList<Creature> targets)
+    {
+        await Fire(BarrageDamage, BarrageHits);
+        if (Creature.IsAlive)
+            await CardPileCmd.AddToCombatAndPreview<Burn>(targets.Where(t => t.IsAlive), PileType.Discard, Burns, null);
+    }
+
+    private Task ShatterMove(IReadOnlyList<Creature> targets)
+    {
+        NagatoDecreeVfx.Shatter(this);
+        return CreatureCmd.TriggerAnim(Creature, "Hit", 0.4f);
+    }
 
     private async Task Bastion(IReadOnlyList<Creature> targets)
     {
+        NagatoDecreeVfx.Cast(this);
         await CreatureCmd.TriggerAnim(Creature, "Cast", 0.4f);
         await CreatureCmd.GainBlock(Creature, 60m, ValueProp.Move, null);
         var context = new ThrowingPlayerChoiceContext();
@@ -223,7 +345,8 @@ public sealed class NagatoBoss : ModMonsterTemplate
             IgniteKamuiAura(withBurst: true);
 
         IsKamui = true;
-        decimal hp = Creature.ScaleHpForMultiplayer(MaxInitialHp, CombatState.Encounter, CombatState.Players.Count, CombatState.RunState.CurrentActIndex);
+        int baseHp = AscensionHelper.GetValueIfAscension(AscensionLevel.ToughEnemies, 960, 900);
+        decimal hp = Creature.ScaleHpForMultiplayer(baseHp, CombatState.Encounter, CombatState.Players.Count, CombatState.RunState.CurrentActIndex);
         await CreatureCmd.SetMaxHp(Creature, hp);
         await CreatureCmd.Heal(Creature, hp);
         _isReviving = false;

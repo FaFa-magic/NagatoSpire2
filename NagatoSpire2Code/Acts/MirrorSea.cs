@@ -55,8 +55,11 @@ public sealed class MirrorSea : ModActTemplate
         ModelDb.Event<FieldOfManSizedHoles>(),
         ModelDb.Event<InfestedAutomaton>(),
         ModelDb.Event<LostWisp>(),
+        ModelDb.Event<MirrorShears>(),
         ModelDb.Event<ShrineFortune>(),
         ModelDb.Event<SpiritGrafter>(),
+        ModelDb.Event<SunkenArsenal>(),
+        ModelDb.Event<TideLanterns>(),
         ModelDb.Event<ZenWeaver>()
     ];
 
@@ -121,8 +124,14 @@ public sealed class MirrorSea : ModActTemplate
         {
             events = PoolEvents.ToList();
         }
-        events.UnstableShuffle(rng);
-        act._rooms.events.AddRange(events);
+        Rng eventRng = new(rng.NextUnsignedLong());
+        var exclusive = events.OfType<MirrorSeaEvent>().Where(e => !runState.VisitedEventIds.Contains(e.Id));
+        if (eventRng.NextItem(exclusive) is { } first)
+        {
+            events.Remove(first);
+            act._rooms.events.Add(first);
+        }
+        act._rooms.events.AddRange(events.UnstableShuffle(eventRng));
 
         act.SetBossEncounter(Boss);
         act._rooms.Ancient = MirrorAncient;
