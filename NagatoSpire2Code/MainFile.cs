@@ -23,6 +23,7 @@ namespace NagatoSpire2.NagatoSpire2Code;
 public static class MainFile
 {
 	public const string ModId = "NagatoSpire2";
+	public static readonly bool EnableWorkshopVote = true;
 
 	public static Logger Logger { get; private set; } = null!;
 
@@ -43,6 +44,7 @@ public static class MainFile
 		NagatoBackyardStore.Register();
 		NNagatoDiamondCounter.Register();
 		NNagatoBattleRewards.Register();
+		NNagatoWorkshopVoteButton.Register();
 		NagatoAudio.Register();
 		NagatoCombatStartVoice.Register();
 		NagatoFleetVoteSync.Register();

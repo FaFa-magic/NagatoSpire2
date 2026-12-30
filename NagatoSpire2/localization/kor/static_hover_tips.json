@@ -45,5 +45,6 @@
   "NAGATO_SPIRE2_MUTSU_SUPPORT.title": "무츠의 지원 포격",
   "NAGATO_SPIRE2_MUTSU_SUPPORT.description": "무츠가 참전하기 전까지 적 턴 [blue]3[/blue]회마다 모든 적이 행동한 후 오른쪽에서 모든 플레이어를 포격하고 [gold]힘[/gold]을 [blue]1[/blue] 얻습니다.\n다음 포격까지 적 턴 [blue]{Turns}[/blue]회 남았습니다.",
   "NAGATO_SPIRE2_TEMPORARY_POWER.title": "임시 능력",
-  "NAGATO_SPIRE2_TEMPORARY_POWER.description": "턴 종료 시 사라지는 일시적인 강화 효과와 약화 효과입니다."
+  "NAGATO_SPIRE2_TEMPORARY_POWER.description": "턴 종료 시 사라지는 일시적인 강화 효과와 약화 효과입니다.",
+  "NAGATO_SPIRE2_WORKSHOP_VOTE.title": "[gold]나가토[/gold] 추천"
 }

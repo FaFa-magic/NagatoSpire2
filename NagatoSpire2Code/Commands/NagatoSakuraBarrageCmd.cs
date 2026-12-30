@@ -82,7 +82,7 @@ public static class NagatoSakuraBarrageCmd
 	{
 		var ids = targets.Select(target => target.CombatId!.Value).ToArray();
 		var minions = targets.Where(target => target.HasPower<MinionPower>()).Select(target => target.CombatId!.Value).ToHashSet();
-		List<int> BuildPlan() => SakuraBarragePattern.EncodePlan(CaptureBounds(targets), minions);
+		List<int> BuildPlan() => SakuraBarragePattern.EncodePlan(CaptureBounds(targets, player.Creature), minions);
 		if (TestMode.IsOn && RunManager.Instance.PlayerChoiceSynchronizer == null)
 			return SakuraBarragePattern.DecodePlan(BuildPlan(), ids, minions);
 		var synchronizer = RunManager.Instance.PlayerChoiceSynchronizer;
@@ -91,7 +91,7 @@ public static class NagatoSakuraBarrageCmd
 		return SakuraBarragePattern.DecodePlan(data, ids, minions);
 	}
 
-	private static SakuraBarragePattern.Bounds[] CaptureBounds(Creature[] targets)
+	private static SakuraBarragePattern.Bounds[] CaptureBounds(Creature[] targets, Creature shooter)
 	{
 		var boxes = new List<SakuraBarragePattern.Bounds>(targets.Length);
 		for (int i = 0; i < targets.Length; i++)
@@ -102,7 +102,7 @@ public static class NagatoSakuraBarrageCmd
 			{
 				var viewport = node.GetViewportRect();
 				var hitbox = node.Hitbox;
-				var transform = hitbox.GetGlobalTransformWithCanvas();
+				var transform = NMirrorSeaChase.BarrageHitboxTransform(node, shooter);
 				Vector2[] corners = [transform * Vector2.Zero, transform * new Vector2(hitbox.Size.X, 0f),
 					transform * hitbox.Size, transform * new Vector2(0f, hitbox.Size.Y)];
 				boxes.Add(new(target.CombatId!.Value,

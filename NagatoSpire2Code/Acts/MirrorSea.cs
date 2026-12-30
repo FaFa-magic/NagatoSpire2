@@ -3,7 +3,6 @@ using MegaCrit.Sts2.Core.Extensions;
 using MegaCrit.Sts2.Core.Map;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Acts;
-using MegaCrit.Sts2.Core.Models.Events;
 using MegaCrit.Sts2.Core.Random;
 using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.Core.Unlocks;
@@ -46,21 +45,12 @@ public sealed class MirrorSea : ModActTemplate
         ModelDb.Encounter<KawakazeMetaElite>()
     ];
 
-    public static IEnumerable<EventModel> PoolEvents =>
+    public static IEnumerable<MirrorSeaEvent> PoolEvents =>
     [
-        ModelDb.Event<Amalgamator>(),
-        ModelDb.Event<Bugslayer>(),
-        ModelDb.Event<ColorfulPhilosophers>(),
-        ModelDb.Event<ColossalFlower>(),
-        ModelDb.Event<FieldOfManSizedHoles>(),
-        ModelDb.Event<InfestedAutomaton>(),
-        ModelDb.Event<LostWisp>(),
         ModelDb.Event<MirrorShears>(),
         ModelDb.Event<ShrineFortune>(),
-        ModelDb.Event<SpiritGrafter>(),
         ModelDb.Event<SunkenArsenal>(),
-        ModelDb.Event<TideLanterns>(),
-        ModelDb.Event<ZenWeaver>()
+        ModelDb.Event<TideLanterns>()
     ];
 
     public override int Index => -1;
@@ -114,24 +104,8 @@ public sealed class MirrorSea : ModActTemplate
         elites.UnstableShuffle(rng);
         act._rooms.eliteEncounters.AddRange(elites);
 
-        ModelId riftId = ModelDb.GetId<MirrorSeaRiftEvent>();
-        List<EventModel> events = PoolEvents
-            .Concat(ModelDb.AllSharedEvents)
-            .Where(e => e.Id != riftId && !runState.VisitedEventIds.Contains(e.Id))
-            .DistinctBy(e => e.Id)
-            .ToList();
-        if (events.Count < 4)
-        {
-            events = PoolEvents.ToList();
-        }
         Rng eventRng = new(rng.NextUnsignedLong());
-        var exclusive = events.OfType<MirrorSeaEvent>().Where(e => !runState.VisitedEventIds.Contains(e.Id));
-        if (eventRng.NextItem(exclusive) is { } first)
-        {
-            events.Remove(first);
-            act._rooms.events.Add(first);
-        }
-        act._rooms.events.AddRange(events.UnstableShuffle(eventRng));
+        act._rooms.events.AddRange(PoolEvents.ToList().UnstableShuffle(eventRng));
 
         act.SetBossEncounter(Boss);
         act._rooms.Ancient = MirrorAncient;

@@ -34,6 +34,12 @@ public sealed class MirrorSeaRiftEvent : ModEventTemplate
         return Task.CompletedTask;
     }
 
+    protected override void OnEventFinished()
+    {
+        if (!IsFinished && MirrorSeaRun.HasMirrorSea(Owner?.RunState))
+            SetEventState(InitialDescription, []);
+    }
+
     private async Task OnClaimRelic()
     {
         if (Owner != null)

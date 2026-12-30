@@ -45,5 +45,6 @@
   "NAGATO_SPIRE2_MUTSU_SUPPORT.title": "Mutsu’s Salvo",
   "NAGATO_SPIRE2_MUTSU_SUPPORT.description": "Until Mutsu enters combat, she fires on all players from the right after all enemies act every [blue]3[/blue] enemy turns, then gains [blue]1[/blue] [gold]Strength[/gold].\nEnemy turns until the next salvo: [blue]{Turns}[/blue].",
   "NAGATO_SPIRE2_TEMPORARY_POWER.title": "Temporary Powers",
-  "NAGATO_SPIRE2_TEMPORARY_POWER.description": "Temporary buffs and debuffs that expire at the end of a turn."
+  "NAGATO_SPIRE2_TEMPORARY_POWER.description": "Temporary buffs and debuffs that expire at the end of a turn.",
+  "NAGATO_SPIRE2_WORKSHOP_VOTE.title": "Like [gold]Nagato[/gold]"
 }

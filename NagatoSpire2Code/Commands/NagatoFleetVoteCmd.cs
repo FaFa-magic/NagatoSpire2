@@ -18,6 +18,16 @@ namespace NagatoSpire2.NagatoSpire2Code.Commands;
 
 public static class NagatoFleetVoteCmd
 {
+	internal static Task ResolveForPlayer(PlayerChoiceContext context, CardModel source, Player player,
+		Func<PlayerChoiceContext, Task> resolve)
+	{
+		if (context.OwnerId == null || context.OwnerId == player.NetId || LocalContext.NetId is not { } localId)
+			return resolve(context);
+
+		var branch = new BranchingPlayerChoiceContext(source, localId, context);
+		return branch.AssignTaskAndWaitForPauseOrCompletion(resolve(branch));
+	}
+
 	public static async Task Choose(PlayerChoiceContext choiceContext, CardModel source, IReadOnlyList<NagatoFleetChoiceOption> options)
 	{
 		var combat = source.CombatState;
@@ -27,7 +37,8 @@ public static class NagatoFleetVoteCmd
 			return;
 		foreach (var player in players)
 			if (player.Creature.CombatState == combat)
-				await NagatoChoiceCmd.Resolve(choiceContext, player, () => options[winner].ApplyTo(choiceContext, player, source));
+				await ResolveForPlayer(choiceContext, source, player, context =>
+					NagatoChoiceCmd.Resolve(context, player, () => options[winner].ApplyTo(context, player, source)));
 	}
 
 	public static async Task ElectFlagship(PlayerChoiceContext choiceContext, CardModel source)
@@ -45,11 +56,12 @@ public static class NagatoFleetVoteCmd
 		if (winner < 0)
 			return;
 		foreach (var voter in players)
-			await NagatoChoiceCmd.Resolve(choiceContext, voter, async () =>
-			{
-				if (voter == players[winner] && voter.Creature.CombatState == combat)
-					await PowerCmd.Apply<FlagshipPower>(choiceContext, voter.Creature, 1m, source.Owner.Creature, source);
-			});
+			await ResolveForPlayer(choiceContext, source, voter, context =>
+				NagatoChoiceCmd.Resolve(context, voter, async () =>
+				{
+					if (voter == players[winner] && voter.Creature.CombatState == combat)
+						await PowerCmd.Apply<FlagshipPower>(context, voter.Creature, 1m, source.Owner.Creature, source);
+				}));
 	}
 
 	private static Player[] GetPlayers(CardModel source) => source.Owner.RunState.Players

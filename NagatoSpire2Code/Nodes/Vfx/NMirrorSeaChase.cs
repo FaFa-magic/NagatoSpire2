@@ -89,6 +89,26 @@ public partial class NMirrorSeaChase : Node2D
         return chase.Travel(mover, local);
     }
 
+    private static Vector2 BossPosition(Vector2 origin, int distance)
+    {
+        int step = Math.Min(distance, VanishingTidePower.OffscreenDistance - 1) - VanishingTidePower.InitialDistance;
+        return origin + Vector2.Right * (step * 196f);
+    }
+
+    internal static Transform2D BarrageHitboxTransform(NCreature target, Creature shooter)
+    {
+        var transform = target.Hitbox.GetGlobalTransformWithCanvas();
+        if (VanishingTidePower.For(target.Entity, shooter) is { } tide &&
+            NCombatRoom.Instance?.BackCombatVfxContainer.GetNodeOrNull<NMirrorSeaChase>(LayerName) is { } chase &&
+            target == chase._boss && chase._origins.TryGetValue(target, out var origin) &&
+            target.GetParent() is CanvasItem parent)
+        {
+            var offset = BossPosition(origin, tide.Distance) - target.Position;
+            transform.Origin += parent.GetGlobalTransformWithCanvas().BasisXform(offset);
+        }
+        return transform;
+    }
+
     private async Task Travel(Creature mover, VanishingTidePower local)
     {
         bool retreat = mover == _boss.Entity;
@@ -109,8 +129,7 @@ public partial class NMirrorSeaChase : Node2D
             var origin = _origins[actor];
             if (actor == _boss)
             {
-                int step = Math.Min(local.Distance, VanishingTidePower.OffscreenDistance - 1) - VanishingTidePower.InitialDistance;
-                motions.Add((actor, actor.Position, origin + Vector2.Right * (step * 196f), false));
+                motions.Add((actor, actor.Position, BossPosition(origin, local.Distance), false));
                 continue;
             }
 

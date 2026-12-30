@@ -40,10 +40,13 @@ public static class MirrorSeaSave
             rooms.EliteEncounterIds = rooms.EliteEncounterIds.Where(elites.Contains).Union(elites).ToList();
         }
 
-        if (rooms.EventIds.Count == 0
-            && (save.SavedMap == null || save.SavedMap.Points.Any(p => p.PointType == MapPointType.Unknown)))
+        var allowed = MirrorSea.PoolEvents.Select(e => e.Id).ToArray();
+        var order = rooms.EventIds.Where(allowed.Contains).Union(allowed).ToList();
+        if (!rooms.EventIds.SequenceEqual(order))
         {
-            rooms.EventIds.AddRange(MirrorSea.PoolEvents.Select(e => e.Id));
+            int cursor = rooms.EventIds.Count == 0 ? 0 : rooms.EventsVisited % rooms.EventIds.Count;
+            rooms.EventsVisited = rooms.EventIds.Take(cursor).Intersect(allowed).Count() % order.Count;
+            rooms.EventIds = order;
         }
     }
 }

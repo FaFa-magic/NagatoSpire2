@@ -7,9 +7,7 @@ namespace NagatoSpire2.NagatoSpire2Code.Events;
 
 public abstract class MirrorSeaEvent : ModEventTemplate
 {
-    public override bool IsAllowed(IRunState runState) =>
-        runState.Act is MirrorSea && !(runState is RunState state &&
-            InkStainedSteelSakuraRun.Data.TryGet(state, out var settings) && !settings.NagatoEvents);
+    public override bool IsAllowed(IRunState runState) => runState.Act is MirrorSea;
 
     protected ShaderMaterial? SetMirrorPortrait()
     {

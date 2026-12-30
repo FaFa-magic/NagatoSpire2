@@ -6,6 +6,7 @@ using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.ValueProps;
 using NagatoSpire2.NagatoSpire2Code.Combat;
+using NagatoSpire2.NagatoSpire2Code.Commands;
 using NagatoSpire2.NagatoSpire2Code.HoverTips;
 
 namespace NagatoSpire2.NagatoSpire2Code.Cards.Multiplay;
@@ -41,7 +42,8 @@ public sealed class PassingFlame() : NagatoCardModel(0, CardType.Attack, CardRar
 			if (player.Creature.IsAlive
 				&& player.Creature.CombatState == combat
 				&& player.PlayerCombatState != null)
-				await NagatoLoadingPile.Load(choiceContext, CreateCloneForPlayer(player), generated: true);
+				await NagatoFleetVoteCmd.ResolveForPlayer(choiceContext, this, player, context =>
+					NagatoLoadingPile.Load(context, CreateCloneForPlayer(player), generated: true));
 		}
 	}
 

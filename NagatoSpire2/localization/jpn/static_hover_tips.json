@@ -45,5 +45,6 @@
   "NAGATO_SPIRE2_MUTSU_SUPPORT.title": "陸奥の支援砲撃",
   "NAGATO_SPIRE2_MUTSU_SUPPORT.description": "陸奥が参戦するまで、敵の[blue]3[/blue]ターンごとに、敵全員の行動後に右から全プレイヤーを砲撃し、[gold]筋力[/gold]を[blue]1[/blue]得る。\n次の砲撃まで敵のターンがあと[blue]{Turns}[/blue]回。",
   "NAGATO_SPIRE2_TEMPORARY_POWER.title": "一時的な効果",
-  "NAGATO_SPIRE2_TEMPORARY_POWER.description": "ターン終了時に消える一時的なバフとデバフ。"
+  "NAGATO_SPIRE2_TEMPORARY_POWER.description": "ターン終了時に消える一時的なバフとデバフ。",
+  "NAGATO_SPIRE2_WORKSHOP_VOTE.title": "[gold]長門[/gold]を高評価"
 }

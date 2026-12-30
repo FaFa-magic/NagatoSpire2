@@ -250,9 +250,16 @@ public sealed class MirrorSeaNextEventPatch : IPatchMethod
         [new(typeof(Hook), nameof(Hook.ModifyNextEvent), [typeof(IRunState), typeof(EventModel)])];
 
     [HarmonyPostfix]
-    public static void Postfix(IRunState runState, ref EventModel __result)
+    public static void Postfix(IRunState runState, EventModel __1, ref EventModel __result)
     {
-        if (runState.Act is InkStainedSteelSakura)
+        if (runState.Act is MirrorSea)
+        {
+            var pool = MirrorSea.PoolEvents.ToArray();
+            __result = pool.FirstOrDefault(e => e.Id == __1.Id)
+                ?? pool.FirstOrDefault(e => runState is not RunState state || !state.VisitedEventIds.Contains(e.Id))
+                ?? pool[0];
+        }
+        else if (runState.Act is InkStainedSteelSakura)
             __result = InkStainedSteelSakura.OpeningEvent;
         else if (MirrorSeaRun.ShouldTriggerRiftEvent(runState))
             __result = ModelDb.Event<MirrorSeaRiftEvent>();
