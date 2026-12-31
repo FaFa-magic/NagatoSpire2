@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dp2jmlpo03u86"
-path="res://.godot/imported/InvertedPrayerPower.png-95b78fbd2450c5995649d017ebf4e2ae.ctex"
+uid="uid://bo6e06ala70ed"
+path="res://.godot/imported/Torii.png-08cc45027530ec407562ca5e55d5f620.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://NagatoSpire2/images/powers/big/InvertedPrayerPower.png"
-dest_files=["res://.godot/imported/InvertedPrayerPower.png-95b78fbd2450c5995649d017ebf4e2ae.ctex"]
+source_file="res://NagatoSpire2/images/relics/packed/Torii.png"
+dest_files=["res://.godot/imported/Torii.png-08cc45027530ec407562ca5e55d5f620.ctex"]
 
 [params]
 

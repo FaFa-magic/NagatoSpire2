@@ -103,12 +103,14 @@ public static class NagatoLoadingPile
 		return new(count, last, slot);
 	}
 
+	internal static bool CanLoad(CardModel card) => card is not ReverseTide;
+
 	public static bool CanLoadManually(CardModel card) => TryGetManualCost(card, out _);
 
 	private static bool TryGetManualCost(CardModel card, out int cost)
 	{
 		cost = 0;
-		if (card.Owner is not { PlayerCombatState: { Phase: PlayerTurnPhase.Play } state } player ||
+		if (!CanLoad(card) || card.Owner is not { PlayerCombatState: { Phase: PlayerTurnPhase.Play } state } player ||
 			!HasLoadingPile(player) || !CanResolve(player, state) || !player.IsActiveForHooks || !state.Hand.Cards.Contains(card))
 			return false;
 
@@ -160,7 +162,7 @@ public static class NagatoLoadingPile
 	{
 		var player = card.Owner;
 		int cost = 0;
-		if (player.PlayerCombatState is not { } state || !CanResolve(player, state) || card.HasBeenRemovedFromState ||
+		if (!CanLoad(card) || player.PlayerCombatState is not { } state || !CanResolve(player, state) || card.HasBeenRemovedFromState ||
 			manual && !TryGetManualCost(card, out cost))
 			return;
 		var loading = GetState(player);

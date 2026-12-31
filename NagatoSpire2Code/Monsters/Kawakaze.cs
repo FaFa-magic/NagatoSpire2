@@ -26,7 +26,7 @@ public sealed class Kawakaze() : ShrineGuard("kawakaze")
 {
     private const int NormalityCount = 2;
     private const int SealCount = 3;
-    private const int IaiDamage = 18;
+    private static int IaiDamage => Deadly ? 18 : 14;
     private int _slashDamage = 17;
     private int _vigor = 20;
 

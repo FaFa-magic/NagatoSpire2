@@ -2,7 +2,6 @@ using Godot;
 using MegaCrit.Sts2.Core.Assets;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Multiplayer;
-using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Localization.Fonts;
 using MegaCrit.Sts2.Core.Nodes.Combat;
@@ -34,7 +33,6 @@ public partial class NNagatoMemoryScreen : Control, IOverlayScreen
 
     private readonly TaskCompletionSource<int> _result = new();
     private readonly NNagatoMemoryCard[] _cards = new NNagatoMemoryCard[3];
-    private Player _player = null!;
     private int _chapter;
     private Control _stage = null!;
     private ShaderMaterial _sky = null!, _wake = null!, _blossoms = null!;
@@ -49,13 +47,13 @@ public partial class NNagatoMemoryScreen : Control, IOverlayScreen
     public bool UseSharedBackstop => false;
     public Control? DefaultFocusedControl => _cards[1];
 
-    internal static Task<int> ChooseAsync(Player player, int chapter)
+    internal static Task<int> ChooseAsync(int chapter)
     {
         if (NOverlayStack.Instance is not { } stack)
             return Task.FromResult(0);
 
         NPlayerHand.Instance?.CancelAllCardPlay();
-        var screen = new NNagatoMemoryScreen { _player = player, _chapter = chapter };
+        var screen = new NNagatoMemoryScreen { _chapter = chapter };
         stack.Push(screen);
         return screen._result.Task;
     }
@@ -101,7 +99,7 @@ public partial class NNagatoMemoryScreen : Control, IOverlayScreen
         {
             int option = i;
             var card = NNagatoMemoryCard.Create(_font, atlas, _chapter, i, NagatoMemoryEffects.Name(_chapter, i),
-                NagatoMemoryEffects.Description(_player, _chapter, i));
+                NagatoMemoryEffects.Description(_chapter, i));
             card.Connect(NClickableControl.SignalName.Released, Callable.From<NClickableControl>(_ => Select(option)));
             _cards[i] = card;
             _stage.AddChild(card);
@@ -232,7 +230,7 @@ public partial class NNagatoMemoryScreen : Control, IOverlayScreen
                 tint = 1 - .45f * Ease(0, .30f, _time);
                 if (sweep <= center.X + 120)
                 {
-                    NagatoMemoryShards.Burst(_stage, card.Face, center, new Vector2(328, 440) * size, _rate);
+                    NagatoMemoryShards.Burst(_stage, card.Face, center, card.Size * size, _rate);
                     card.Hide();
                     SfxCmd.Play("event:/sfx/block_break", .52f);
                     continue;

@@ -1,9 +1,11 @@
 using Godot;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Entities.Ascension;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Hooks;
 using MegaCrit.Sts2.Core.Modding;
 using MegaCrit.Sts2.Core.Models;
@@ -29,7 +31,7 @@ public sealed class ShrineGuardElite : ModEncounterTemplate
     private ICombatState? _enemyTurn;
     internal int SupportCountdown { get; private set; } = SupportInterval;
     internal int SupportStrength { get; private set; }
-    internal int SupportDamage => 3 + SupportStrength;
+    internal int SupportDamage => AscensionHelper.GetValueIfAscension(AscensionLevel.DeadlyEnemies, 3, 2) + SupportStrength;
 
     public static void Register() => ModHelper.SubscribeForCombatStateHooks(MainFile.ModId + ".shrine_guard",
         combat => combat.Encounter is ShrineGuardElite encounter ? [encounter] : []);

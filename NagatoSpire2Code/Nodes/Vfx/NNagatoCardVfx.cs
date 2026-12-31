@@ -19,9 +19,14 @@ namespace NagatoSpire2.NagatoSpire2Code.Nodes.Vfx;
 public partial class NNagatoCardVfx : MeshInstance2D
 {
     internal const string ShaderPath = "res://NagatoSpire2/shaders/vfx/nagato_card_flourish.gdshader";
+    internal const string InkShaderPath = "res://NagatoSpire2/shaders/vfx/nagato_ink.gdshader";
     private enum Motif { Slash, Salvo, Guard, Plating, Windup, Prayer, Blessing, Thunder, Kagura, BloodDance, Embers }
     private static ArrayMesh? _sheet;
+    private static readonly NagatoInk Ink = new();
+    private static ShaderMaterial? _inkMaterial;
     private static int _active;
+    private Action<NagatoInk>? _drawInk;
+    private int _hit;
     private ShaderMaterial _material = null!;
     private float _speed, _progress;
 
@@ -40,8 +45,9 @@ public partial class NNagatoCardVfx : MeshInstance2D
             UndyingEmbers => Motif.Embers,
             _ => attack.HitVfx == VfxCmd.slashPath ? Motif.Slash : Motif.Salvo
         };
+        var draw = NagatoInk.For(attack.ModelSource);
         attack.WithHitFx(null, attack.HitSfx, attack.TmpHitSfx)
-            .WithHitVfxNode(target => Create(target, motif, attack.Results.Count(), attack.IsMultiTargeted));
+            .WithHitVfxNode(target => Create(target, motif, draw, attack.Attacker, attack.Results.Count(), attack.IsMultiTargeted));
     }
 
     internal static void Cast(CardModel card)
@@ -50,24 +56,35 @@ public partial class NNagatoCardVfx : MeshInstance2D
             card is LastWhiteLight or SakuraForm or BattleDisposition || Skip)
             return;
         var motif = card.GainsBlock ? Motif.Guard : card.Type == CardType.Power ? Motif.Blessing : Motif.Prayer;
-        NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(Create(card.Owner.Creature, motif));
+        NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(Create(card.Owner.Creature, motif, NagatoInk.For(card)));
     }
 
-    internal static void Empower(PowerModel power)
+    internal static void Empower(PowerModel power, CardModel source)
     {
-        if (power is not (PlatingPower or WindupPower) || Skip)
+        if (power is not (PlatingPower or WindupPower) || Skip || NagatoInk.For(source) != null)
             return;
         NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(Create(power.Owner,
             power is PlatingPower ? Motif.Plating : Motif.Windup));
     }
 
-    private static NNagatoCardVfx? Create(Creature target, Motif motif, int hit = 0, bool crowd = false)
+    private static NNagatoCardVfx? Create(Creature target, Motif motif, Action<NagatoInk>? draw = null,
+        Creature? attacker = null, int hit = 0, bool crowd = false)
     {
-        if (_active >= 16 || NCombatRoom.Instance?.GetCreatureNode(target) is not { } actor ||
+        if (_active >= 16 || NCombatRoom.Instance is not { } room || room.GetCreatureNode(target) is not { } actor ||
             !actor.IsVisibleInTree() || actor.IsQueuedForDeletion())
             return null;
-        var container = NCombatRoom.Instance.CombatVfxContainer;
-        var at = container.GetGlobalTransform().AffineInverse() * actor.VfxSpawnPosition;
+        var toLocal = room.CombatVfxContainer.GetGlobalTransform().AffineInverse();
+        var at = toLocal * actor.VfxSpawnPosition;
+        bool fast = SaveManager.Instance.PrefsSave.FastMode == FastModeType.Fast;
+        if (draw != null)
+        {
+            bool mirror = attacker != null && room.GetCreatureNode(attacker) is { } origin &&
+                          origin.VfxSpawnPosition.X > actor.VfxSpawnPosition.X;
+            float size = Mathf.Clamp((toLocal * actor.Visuals.GetGlobalTransform()).Y.Length(), .65f, 1.1f);
+            var scale = new Vector2(mirror ? -1 : 1, 1) * (crowd ? size * .8f : size);
+            return CreateInk(at, draw, hit, scale, fast, attacker != null);
+        }
+
         var material = new ShaderMaterial { Shader = ResourceLoader.Load<Shader>(ShaderPath) };
         material.SetShaderParameter("motif", (int)motif);
         material.SetShaderParameter("variation", Mathf.PosMod(at.X * .007f + .382f * hit, 1f));
@@ -78,7 +95,6 @@ public partial class NNagatoCardVfx : MeshInstance2D
             Motif.Kagura => hit * Mathf.Pi / 5,
             _ => 0
         };
-        bool fast = SaveManager.Instance.PrefsSave.FastMode == FastModeType.Fast;
         float duration = motif is Motif.Slash or Motif.Salvo ? .48f : .68f;
         return new NNagatoCardVfx
         {
@@ -93,14 +109,38 @@ public partial class NNagatoCardVfx : MeshInstance2D
         };
     }
 
+    private static NNagatoCardVfx CreateInk(Vector2 at, Action<NagatoInk> draw, int hit, Vector2 scale,
+        bool fast, bool attack) => new()
+    {
+        Position = at,
+        Scale = scale,
+        Material = _inkMaterial ??= new ShaderMaterial { Shader = ResourceLoader.Load<Shader>(InkShaderPath) },
+        Modulate = new Color(1f, 1f, 1f, hit == 0 ? 1f : .85f),
+        _drawInk = draw,
+        _hit = hit,
+        _speed = (fast ? 1.6f : 1f) / (attack ? .70f : .98f)
+    };
+
     public override void _EnterTree() => _active++;
     public override void _ExitTree() => _active--;
+
+    public override void _Draw()
+    {
+        if (_drawInk != null)
+            Ink.Paint(GetCanvasItem(), _drawInk, _progress, _hit);
+    }
 
     public override void _Process(double delta)
     {
         _progress += (float)delta * _speed;
         if (_progress >= 1)
             QueueFree();
+        else if (_drawInk != null)
+        {
+            if (_progress > .91f)
+                SelfModulate = new Color(1, 1, 1, (1 - _progress) / .09f);
+            QueueRedraw();
+        }
         else
             _material.SetShaderParameter("progress", _progress);
     }

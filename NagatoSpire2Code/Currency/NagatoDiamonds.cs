@@ -14,6 +14,13 @@ using STS2RitsuLib.Utils.Persistence;
 
 namespace NagatoSpire2.NagatoSpire2Code.Currency;
 
+internal enum NagatoDiamondSpendStatus
+{
+	Unavailable,
+	Affordable,
+	Paid
+}
+
 public static class NagatoDiamonds
 {
 	private sealed class Session(RunState run, INetGameService netService, int profileId)
@@ -74,16 +81,33 @@ public static class NagatoDiamonds
 		return session.Replica.Players.TryGetValue(player.NetId, out var snapshot) ? snapshot.Balance : null;
 	}
 
+	internal static NagatoDiamondSpendStatus GetLocalSpendStatus(Player player, int amount, string transactionId)
+	{
+		if (_session is not { } session || !TryGetSpend(session, player, amount, transactionId, out var key, out var wallet))
+			return NagatoDiamondSpendStatus.Unavailable;
+		if (wallet.Transactions.TryGetValue(key, out int paid))
+			return paid == -amount ? NagatoDiamondSpendStatus.Paid : NagatoDiamondSpendStatus.Unavailable;
+		return wallet.Balance >= amount ? NagatoDiamondSpendStatus.Affordable : NagatoDiamondSpendStatus.Unavailable;
+	}
+
+	private static bool TryGetSpend(Session session, Player player, int amount, string transactionId,
+		out string key, out NagatoDiamondWalletData wallet)
+	{
+		key = "";
+		wallet = null!;
+		if (amount <= 0 || transactionId is not { Length: > 0 and <= 96 } || !session.WalletReady || !IsCurrent(session)
+			|| player.Character is not NagatoCharacter || player.NetId != session.NetService.NetId
+			|| !ReferenceEquals(player.RunState, session.Run) || !NagatoDiamondWallet.TryRead(session.ProfileId, out wallet)
+			|| session.LocalSnapshot?.WalletId != wallet.WalletId)
+			return false;
+		key = "spend:" + Hash($"{RunData.Get(session.Run).RunId}:{transactionId}");
+		return true;
+	}
+
 	public static bool TrySpendLocal(Player player, int amount, string transactionId)
 	{
-		if (amount <= 0 || transactionId is not { Length: > 0 and <= 96 }
-			|| _session is not { WalletReady: true } session || !IsCurrent(session)
-			|| player.Character is not NagatoCharacter || player.NetId != session.NetService.NetId
-			|| !ReferenceEquals(player.RunState, session.Run)
-			|| !TryLocalSnapshot(session, out _))
-			return false;
-		string key = "spend:" + Hash($"{RunData.Get(session.Run).RunId}:{transactionId}");
-		if (!NagatoDiamondWallet.TryApply(session.ProfileId, key, -amount, out _))
+		if (_session is not { } session || !TryGetSpend(session, player, amount, transactionId, out var key, out _)
+			|| !NagatoDiamondWallet.TryApply(session.ProfileId, key, -amount, out _))
 			return false;
 		RequestSync();
 		PublishLocal(session);

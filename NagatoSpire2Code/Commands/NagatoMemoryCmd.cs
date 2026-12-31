@@ -25,7 +25,7 @@ internal static class NagatoMemoryCmd
         var choices = await Task.WhenAll(players.Select(player => Select(player, chapter)));
         for (int i = 0; i < players.Length; i++)
         {
-            if (boss.Creature.CombatState != combat || CombatManager.Instance.IsOverOrEnding)
+            if (boss.Creature.CombatState != combat || boss.Creature.IsDead || boss.IsKamui || CombatManager.Instance.IsOverOrEnding)
                 break;
             var player = players[i];
             if (player.Creature.CombatState != combat || player.Creature.IsDead)
@@ -33,7 +33,7 @@ internal static class NagatoMemoryCmd
 
             var context = new BlockingPlayerChoiceContext();
             int option = choices[i];
-            await NagatoChoiceCmd.Resolve(context, player, () => NagatoMemoryEffects.Apply(context, player, chapter, option));
+            await NagatoChoiceCmd.Resolve(context, player, () => NagatoMemoryEffects.Apply(context, boss.Creature, player, chapter, option));
         }
     }
 
@@ -54,7 +54,7 @@ internal static class NagatoMemoryCmd
 
         int option = NonInteractiveMode.IsActive || run.CardSelectorStack.LocalSelector != null
             ? 0
-            : Normalize(await NNagatoMemoryScreen.ChooseAsync(player, chapter));
+            : Normalize(await NNagatoMemoryScreen.ChooseAsync(chapter));
         if (run.PlayerChoiceSynchronizer == sync && player.Creature.CombatState != null)
             sync.SyncLocalChoice(player, id, PlayerChoiceResult.FromIndex(option));
         return option;

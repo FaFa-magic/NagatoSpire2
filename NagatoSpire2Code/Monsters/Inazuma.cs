@@ -13,7 +13,7 @@ namespace NagatoSpire2.NagatoSpire2Code.Monsters;
 public sealed class Inazuma() : ShrineTwin("inazuma")
 {
     private const int StrikeDamage = 8;
-    private const int FlurryDamage = 6;
+    private static int FlurryDamage => Deadly ? 6 : 5;
     private const int FlurryHits = 4;
     private const int RallyDamage = 12;
 

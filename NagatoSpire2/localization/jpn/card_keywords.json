@@ -3,5 +3,5 @@
   "NAGATO_SPIRE2_KEYWORD_CHOICE.selectionScreenPrompt": "選択肢を1つ選ぶ",
   "NAGATO_SPIRE2_KEYWORD_CHOICE.description": "表示された選択肢から[blue]1[/blue]つを選び、その効果を実行する。",
   "NAGATO_SPIRE2_KEYWORD_READINESS.title": "戦備",
-  "NAGATO_SPIRE2_KEYWORD_READINESS.description": "このカードを[gold]装填[/gold]した時、カードを1枚引く。"
+  "NAGATO_SPIRE2_KEYWORD_READINESS.description": "このカードを[color=#72E6C4]装填[/color]した時、カードを1枚引く。"
 }

@@ -5,5 +5,5 @@
   "NAGATO_SPIRE2_POTION_ORACLE_DRAUGHT.description": "山札からカードを1枚選んでプレイする。",
   "NAGATO_SPIRE2_POTION_ORACLE_DRAUGHT.selectionScreenPrompt": "プレイするカードを1枚選択",
   "NAGATO_SPIRE2_POTION_TWIN_TIDE_TONIC.title": "双潮の露",
-  "NAGATO_SPIRE2_POTION_TWIN_TIDE_TONIC.description": "[gold]選択[/gold]：[gold]プレート[/gold][blue]{PlatingPower}[/blue]か[gold]溜め[/gold][blue]{WindupPower}[/blue]を得る。"
+  "NAGATO_SPIRE2_POTION_TWIN_TIDE_TONIC.description": "[left][color=#FFA6CB]選択[/color]\n[color=#9BCBFF]プレート[/color][blue]{PlatingPower}[/blue]を得る\n[color=#FFAB70]溜め[/color][blue]{WindupPower}[/blue]を得る[/left]"
 }

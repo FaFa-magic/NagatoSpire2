@@ -159,7 +159,7 @@ vec4 crest(vec2 p, float t) {
     float flower = radius * (.73 + .16 * cos(a * 5.0) - .065 * cos(a * 10.0));
     float wave = gleam(r - radius, 2.75);
     float line = gleam(r - flower, 2.1);
-    vec3 accent = charge ? RED : SAKURA;
+    vec3 accent = charge ? vec3(1., .43, .12) : (motif == 3 ? FROST : SAKURA);
     vec3 shine = accent * (.27 * gleam(r - radius, 16.0) + line * .85);
     shine += mix(GOLD, IVORY, .5 + .5 * sin(a * 3.0)) * (wave + .46 * gleam(r - radius + 8.0, 1.5));
     if (motif == 3) {
@@ -170,9 +170,9 @@ vec4 crest(vec2 p, float t) {
         float d = max((u - .89) * 21.0, abs(line_y) - 39.0 + 11.0 * u);
         float mask = (1.0 - smoothstep(.93, 1.0, abs(n))) * smoothstep(.0, .18, t - .17 * abs(n));
         float solid = (1.0 - smoothstep(-2.0, 0.0, d)) * mask;
-        vec3 mail = mix(INDIGO, vec3(.45, .065, .18), .94 - .85 * u);
+        vec3 mail = mix(INDIGO, vec3(.135, .37, .67), .94 - .85 * u);
         float detail = gleam(abs(line_y) + u * 20.0 - 11.0, 1.3);
-        shine += mail * solid * .8 + GOLD * detail * solid + IVORY * gleam(d, 1.4) * mask;
+        shine += mail * solid * .8 + FROST * detail * solid + IVORY * gleam(d, 1.4) * mask;
         return vec4(shine, solid * .67) * appear;
     }
     if (!prayer) {
@@ -182,7 +182,7 @@ vec4 crest(vec2 p, float t) {
         float x = abs(p.x);
         float h = p.y + 112.0 * t;
         float flares = gleam(x - 108.0 - h * .12, 3.4) + .5 * gleam(x - 132.0, 1.7);
-        shine += (charge ? SAKURA : GOLD) * flares * gleam(h, 68.0);
+        shine += (charge ? accent : GOLD) * flares * gleam(h, 68.0);
     }
     return vec4(shine, 0.0) * appear * (1.0 - smoothstep(208.0, 274.0, length(p)));
 }

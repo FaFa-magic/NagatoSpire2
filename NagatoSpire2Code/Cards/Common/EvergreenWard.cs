@@ -24,7 +24,7 @@ public sealed class EvergreenWard() : NagatoCardModel(0, CardType.Skill, CardRar
 			choiceContext,
 			Owner,
 			new CardSelectorPrefs(SelectionScreenPrompt, 1),
-			filter: null,
+			filter: NagatoLoadingPile.CanLoad,
 			source: this)).FirstOrDefault();
 
 		if (CombatManager.Instance.IsOverOrEnding || Owner.Creature.IsDead || Owner.PlayerCombatState != state)

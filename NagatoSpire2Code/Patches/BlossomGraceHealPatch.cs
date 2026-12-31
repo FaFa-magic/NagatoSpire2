@@ -10,10 +10,10 @@ using STS2RitsuLib.Patching.Models;
 
 namespace NagatoSpire2.NagatoSpire2Code.Patches;
 
-public sealed class InvertedPrayerHealPatch : IPatchMethod
+public sealed class BlossomGraceHealPatch : IPatchMethod
 {
-    public static string PatchId => "nagato_inverted_prayer_heal";
-    public static string Description => "Convert player healing to blockable damage while Inverted Prayer is active";
+    public static string PatchId => "nagato_blossom_grace_heal";
+    public static string Description => "Convert healing to blockable damage for players affected by Blossom Grace";
     public static bool IsCritical => true;
     public static ModPatchTarget[] GetTargets() => [new(typeof(CreatureCmd), nameof(CreatureCmd.Heal))];
 
@@ -22,7 +22,7 @@ public sealed class InvertedPrayerHealPatch : IPatchMethod
     {
         if (amount <= 0 || !creature.IsPlayer || creature.IsDead || creature.CombatState is not { } combat ||
             CombatManager.Instance.IsOverOrEnding ||
-            !combat.Enemies.Any(enemy => enemy.IsAlive && enemy.HasPower<InvertedPrayerPower>()))
+            !combat.Enemies.Any(enemy => enemy.GetPower<BlossomGracePower>()?.Affects(creature) == true))
             return true;
 
         __result = CreatureCmd.Damage(new BlockingPlayerChoiceContext(), [creature], amount,

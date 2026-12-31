@@ -5,5 +5,5 @@
   "NAGATO_SPIRE2_POTION_ORACLE_DRAUGHT.description": "选择抽牌堆中的1张牌打出。",
   "NAGATO_SPIRE2_POTION_ORACLE_DRAUGHT.selectionScreenPrompt": "选择1张牌打出",
   "NAGATO_SPIRE2_POTION_TWIN_TIDE_TONIC.title": "双潮露",
-  "NAGATO_SPIRE2_POTION_TWIN_TIDE_TONIC.description": "[gold]抉择[/gold]：获得[blue]{PlatingPower}[/blue]层[gold]覆甲[/gold]；或获得[blue]{WindupPower}[/blue]层[gold]蓄势[/gold]。"
+  "NAGATO_SPIRE2_POTION_TWIN_TIDE_TONIC.description": "[left][color=#FFA6CB]抉择[/color]\n获得[blue]{PlatingPower}[/blue]层[color=#9BCBFF]覆甲[/color]\n获得[blue]{WindupPower}[/blue]层[color=#FFAB70]蓄势[/color][/left]"
 }

@@ -1,30 +1,53 @@
-using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
+using NagatoSpire2.NagatoSpire2Code.Cards.Token;
+using NagatoSpire2.NagatoSpire2Code.Commands;
+using NagatoSpire2.NagatoSpire2Code.Keywords;
+using NagatoSpire2.NagatoSpire2Code.Powers;
 
 namespace NagatoSpire2.NagatoSpire2Code.Cards.Uncommon;
 
 public sealed class StandByInFormation() : NagatoCardModel(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
-	public override IEnumerable<CardKeyword> CanonicalKeywords =>
+	internal const decimal TargetAmount = 6m;
+
+	public override IEnumerable<CardKeyword> CanonicalKeywords => [NagatoKeywords.Choice, CardKeyword.Exhaust];
+
+	protected override IEnumerable<DynamicVar> CanonicalVars =>
 	[
-		CardKeyword.Innate,
-		CardKeyword.Exhaust
+		new PowerVar<WindupPower>(TargetAmount),
+		new PowerVar<PlatingPower>(TargetAmount)
 	];
 
-	protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<PlatingPower>(6m)];
+	protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
+	[
+		HoverTipFactory.FromPower<WindupPower>(),
+		HoverTipFactory.FromPower<PlatingPower>()
+	];
 
-	protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.FromPower<PlatingPower>()];
+	protected override IEnumerable<string> ExtraRunAssetPaths =>
+	[
+		.. base.ExtraRunAssetPaths,
+		.. ModelDb.Card<FormationWindup>().RunAssetPaths,
+		.. ModelDb.Card<FormationPlating>().RunAssetPaths
+	];
 
 	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
 	{
-		decimal missing = DynamicVars["PlatingPower"].BaseValue - Owner.Creature.GetPowerAmount<PlatingPower>();
-		if (missing > 0m)
-			await PowerCmd.Apply<PlatingPower>(choiceContext, Owner.Creature, missing, Owner.Creature, this);
+		if (CombatState is not { } combat || Owner.Creature.IsDead || CombatManager.Instance.IsOverOrEnding)
+			return;
+
+		var windup = combat.CreateCard<FormationWindup>(Owner);
+		var plating = combat.CreateCard<FormationPlating>(Owner);
+		windup.Bind(this);
+		plating.Bind(this);
+		await NagatoChoiceCmd.Choose(choiceContext, Owner, [windup, plating]);
 	}
 
-	protected override void OnUpgrade() => DynamicVars["PlatingPower"].UpgradeValueBy(2m);
+	protected override void OnUpgrade() => AddKeyword(CardKeyword.Innate);
 }

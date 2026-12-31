@@ -3,5 +3,5 @@
   "NAGATO_SPIRE2_KEYWORD_CHOICE.selectionScreenPrompt": "选择1个选项",
   "NAGATO_SPIRE2_KEYWORD_CHOICE.description": "从展示的选项中选择[blue]1[/blue]项并执行其效果。",
   "NAGATO_SPIRE2_KEYWORD_READINESS.title": "战备",
-  "NAGATO_SPIRE2_KEYWORD_READINESS.description": "[gold]装填[/gold]此牌时，抽1张牌。"
+  "NAGATO_SPIRE2_KEYWORD_READINESS.description": "[color=#72E6C4]装填[/color]此牌时，抽1张牌。"
 }

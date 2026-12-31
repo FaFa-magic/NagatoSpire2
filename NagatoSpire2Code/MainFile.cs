@@ -91,6 +91,8 @@ public static class MainFile
 		actPatcher.RegisterPatch<MirrorSeaUnknownRoomTypesPatch>();
 		actPatcher.RegisterPatch<MirrorSeaRoomTypeRollPatch>();
 		actPatcher.RegisterPatch<MirrorSeaNextEventPatch>();
+		actPatcher.RegisterPatch<NagatoTrashHeapPatch>();
+		actPatcher.RegisterPatch<NagatoTrashHeapPaymentPatch>();
 		actPatcher.RegisterPatch<MirrorSeaLanternKeyRoomTypesPatch>();
 		actPatcher.RegisterPatch<MirrorSeaLanternKeyNextEventPatch>();
 		actPatcher.RegisterPatch<MirrorSeaSaveNormalizePatch>();
@@ -114,7 +116,7 @@ public static class MainFile
 		actPatcher.RegisterPatch<MirrorSeaMerchantPaymentPatch>();
 		actPatcher.RegisterPatch<MirrorSeaMerchantInventoryPatch>();
 		actPatcher.RegisterPatch<MirrorSeaRemovalDescriptionPatch>();
-		actPatcher.RegisterPatch<InvertedPrayerHealPatch>();
+		actPatcher.RegisterPatch<BlossomGraceHealPatch>();
 		actPatcher.RegisterPatch<VanishingTideTargetPatch>();
 		actPatcher.RegisterPatch<ShrineTwinFacingPatch>();
 		actPatcher.RegisterPatch<NagatoBadgeOrderPatch>();
@@ -131,6 +133,7 @@ public static class MainFile
 
 		var cardVisualPatcher = RitsuLibFramework.CreatePatcher(ModId, "card-visuals");
 		cardVisualPatcher.RegisterPatch<NagatoCardChromePatch>();
+		cardVisualPatcher.RegisterPatch<NagatoChoiceDescriptionPatch>();
 		cardVisualPatcher.RegisterPatch<NagatoChoiceScreenPatch>();
 		cardVisualPatcher.RegisterPatch<NagatoWhiteLightVisualBootstrapPatch>();
 		cardVisualPatcher.RegisterPatch<NagatoBarrageHitTimingPatch>();

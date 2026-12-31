@@ -31,7 +31,7 @@ public abstract class NagatoCardModel : ModCardTemplate
 	internal virtual string? CustomTypePlaquePath => null;
 
 	protected override IEnumerable<string> ExtraRunAssetPaths =>
-		[.. base.ExtraRunAssetPaths, NNagatoCardVfx.ShaderPath];
+		[.. base.ExtraRunAssetPaths, NNagatoCardVfx.ShaderPath, NNagatoCardVfx.InkShaderPath];
 
 	public override Task BeforeAttack(AttackCommand command)
 	{
@@ -51,7 +51,7 @@ public abstract class NagatoCardModel : ModCardTemplate
 		Creature? applier, CardModel? cardSource)
 	{
 		if (cardSource == this && amount > 0)
-			NNagatoCardVfx.Empower(power);
+			NNagatoCardVfx.Empower(power, this);
 		return base.AfterPowerAmountChanged(choiceContext, power, amount, applier, cardSource);
 	}
 

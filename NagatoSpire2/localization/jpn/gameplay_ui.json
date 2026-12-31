@@ -1,7 +1,7 @@
 {
   "NAGATO_BATTLE_REWARDS.result": "戦闘結果  /  BATTLE RESULTS",
   "NAGATO_BATTLE_REWARDS.victory": "戦闘勝利",
-  "NAGATO_CHOICE.multi": "万象の啓示 · 一つ以上の軍令を選び、確定する",
+  "NAGATO_CHOICE.multi": "軍令を1つ以上選んで確定する",
   "NAGATO_CHOICE.single": "軍書を読み、一つの命を下す",
   "NAGATO_CHOICE.title": "軍議 · 決断",
   "NAGATO_FLAGSHIP_VOTE.instruction": "旗艦はターン終了時に選択：次ターン全員がエナジー獲得、または2枚引く",

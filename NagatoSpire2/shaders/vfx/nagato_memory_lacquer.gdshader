@@ -52,7 +52,7 @@ vec3 kintsugi(vec2 p, float run, float strength) {
 }
 
 void fragment() {
-    vec2 p = (UV - .5) * vec2(328., 440.);
+    vec2 p = (UV - .5) * 328. * vec2(1., TEXTURE_PIXEL_SIZE.x / TEXTURE_PIXEL_SIZE.y);
     float time = age - .07 * slot;
     vec3 original = COLOR.rgb;
     if (time < 1.08) {

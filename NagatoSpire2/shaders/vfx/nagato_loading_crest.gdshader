@@ -7,6 +7,7 @@ uniform bool impact;
 
 const vec3 GOLD = vec3(1.0, .63, .17);
 const vec3 SAKURA = vec3(1., .22, .43);
+const vec3 JADE = vec3(.19, .93, .73);
 const vec3 PEARL = vec3(1., .9, .66);
 
 float grain(float k) {
@@ -42,7 +43,7 @@ vec3 halo(vec2 p, float radius, float spin) {
     float edge = abs(length(p) - radius);
     float rib = .52 + .48 * cos(heading);
     float ray = .55 * exp(-edge * .38) + .92 * exp(-edge * 1.8);
-    return mix(SAKURA, PEARL, rib * rib) * ray * rib;
+    return mix(seal ? SAKURA : JADE, PEARL, rib * rib) * ray * rib;
 }
 
 void fragment() {
@@ -62,7 +63,7 @@ void fragment() {
         float edge = exp(-abs(frame) * .74) + .25 * exp(-abs(frame) * .119);
         float hatch = 1. - smoothstep(-1., 1., frame);
         float crest = exp(-abs(y) * .65) + .26 * exp(-abs(y) * .12);
-        light += mix(SAKURA, GOLD, turn) * (hatch * .25 + edge) * smoothstep(-4., 4., y);
+        light += mix(seal ? SAKURA : JADE, GOLD, turn) * (hatch * .25 + edge) * smoothstep(-4., 4., y);
         light += PEARL * crest * hatch;
         if (seal)
             light += SAKURA * exp(-abs(p.x) * .075 - abs(p.y) * .021) * 1.2;

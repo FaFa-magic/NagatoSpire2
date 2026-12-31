@@ -13,7 +13,7 @@ namespace NagatoSpire2.NagatoSpire2Code.Monsters;
 [RegisterMonster]
 public sealed class Ikazuchi() : ShrineTwin("ikazuchi")
 {
-    private const int StrikeDamage = 22;
+    private static int StrikeDamage => Deadly ? 22 : 18;
     private const int BreachDamage = 12;
 
     public override async Task AfterAddedToRoom()

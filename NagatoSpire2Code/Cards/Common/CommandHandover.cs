@@ -37,8 +37,8 @@ public sealed class CommandHandover() : NagatoCardModel(3, CardType.Skill, CardR
 
 	protected override IEnumerable<DynamicVar> CanonicalVars =>
 	[
-		new PowerVar<VigorPower>(9m),
-		new BlockVar(9m, ValueProp.Move)
+		new PowerVar<VigorPower>(7m),
+		new BlockVar(7m, ValueProp.Move)
 	];
 
 	protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.FromPower<VigorPower>()];

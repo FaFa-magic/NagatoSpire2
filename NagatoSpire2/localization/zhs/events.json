@@ -1,4 +1,9 @@
 {
+  "NAGATO_SPIRE2_EVENT_TRASH_HEAP.pages.INITIAL.options.TORII.title": "向旧神供奉",
+  "NAGATO_SPIRE2_EVENT_TRASH_HEAP.pages.INITIAL.options.TORII.description": "花费[red]{Price}[/red]枚[red]红尖尖[/red]，获得[gold]鸟居[/gold]。",
+  "NAGATO_SPIRE2_EVENT_TRASH_HEAP.pages.PAID.options.TORII.description": "已供奉。取回[gold]鸟居[/gold]。",
+  "NAGATO_SPIRE2_EVENT_TRASH_HEAP.pages.FAILED.description": "未能完成供奉。请重试或选择其他选项。",
+  "NAGATO_SPIRE2_EVENT_TRASH_HEAP.pages.TORII.description": "红尖尖落入废铁的缝隙，响起一声清脆的铃音。\n\n你拨开锈蚀的刀刃，一座小小的[gold]鸟居[/gold]立在掌心，朱漆犹新。",
   "NAGATO_SPIRE2_EVENT_TIDE_LANTERNS.title": "潮灯连环",
   "NAGATO_SPIRE2_EVENT_TIDE_LANTERNS.pages.INITIAL.description": "长门乘舟穿过万盏悬灯。唯有标着四方的那几盏，随她的呼吸明灭。",
   "NAGATO_SPIRE2_EVENT_TIDE_LANTERNS.pages.INITIAL.options.LIGHT.title": "挑灯",

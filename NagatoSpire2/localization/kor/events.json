@@ -1,4 +1,9 @@
 {
+  "NAGATO_SPIRE2_EVENT_TRASH_HEAP.pages.INITIAL.options.TORII.title": "옛 신께 공물 바치기",
+  "NAGATO_SPIRE2_EVENT_TRASH_HEAP.pages.INITIAL.options.TORII.description": "[red]다이아 {Price}개[/red]를 바치고 [gold]토리이[/gold]를 얻습니다.",
+  "NAGATO_SPIRE2_EVENT_TRASH_HEAP.pages.PAID.options.TORII.description": "공물을 이미 바쳤습니다. [gold]토리이[/gold]를 받습니다.",
+  "NAGATO_SPIRE2_EVENT_TRASH_HEAP.pages.FAILED.description": "공물을 바치지 못했습니다. 다시 시도하거나 다른 선택지를 고르세요.",
+  "NAGATO_SPIRE2_EVENT_TRASH_HEAP.pages.TORII.description": "다이아가 고철 틈으로 떨어지자 맑은 방울 소리가 한 번 울립니다.\n\n녹슨 칼날을 헤치고 보니 손바닥 위에 작은 [gold]토리이[/gold]가 서 있습니다. 붉은 칠은 방금 한 듯 선명합니다.",
   "NAGATO_SPIRE2_EVENT_TIDE_LANTERNS.title": "밀물의 등불",
   "NAGATO_SPIRE2_EVENT_TIDE_LANTERNS.pages.INITIAL.description": "나가토의 배가 수많은 등불 사이를 지난다. 그중 방위가 새겨진 네 등불만 나가토의 숨결에 따라 깜빡인다.",
   "NAGATO_SPIRE2_EVENT_TIDE_LANTERNS.pages.INITIAL.options.LIGHT.title": "불을 잇는다",

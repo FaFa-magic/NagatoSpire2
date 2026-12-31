@@ -5,5 +5,5 @@
   "NAGATO_SPIRE2_POTION_ORACLE_DRAUGHT.description": "Choose a card in your draw pile and play it.",
   "NAGATO_SPIRE2_POTION_ORACLE_DRAUGHT.selectionScreenPrompt": "Choose a card to play",
   "NAGATO_SPIRE2_POTION_TWIN_TIDE_TONIC.title": "Twin Tide Tonic",
-  "NAGATO_SPIRE2_POTION_TWIN_TIDE_TONIC.description": "[gold]Choose[/gold]: Gain [blue]{PlatingPower}[/blue] [gold]Plating[/gold] or [blue]{WindupPower}[/blue] [gold]Windup[/gold]."
+  "NAGATO_SPIRE2_POTION_TWIN_TIDE_TONIC.description": "[left][color=#FFA6CB]Choose[/color]\nGain [blue]{PlatingPower}[/blue] [color=#9BCBFF]Plating[/color]\nGain [blue]{WindupPower}[/blue] [color=#FFAB70]Windup[/color][/left]"
 }

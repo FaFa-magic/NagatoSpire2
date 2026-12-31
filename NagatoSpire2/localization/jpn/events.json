@@ -1,4 +1,9 @@
 {
+  "NAGATO_SPIRE2_EVENT_TRASH_HEAP.pages.INITIAL.options.TORII.title": "古き神に供える",
+  "NAGATO_SPIRE2_EVENT_TRASH_HEAP.pages.INITIAL.options.TORII.description": "[red]ダイヤ{Price}個[/red]を捧げ、[gold]鳥居[/gold]を獲得する。",
+  "NAGATO_SPIRE2_EVENT_TRASH_HEAP.pages.PAID.options.TORII.description": "奉納済み。[gold]鳥居[/gold]を受け取る。",
+  "NAGATO_SPIRE2_EVENT_TRASH_HEAP.pages.FAILED.description": "奉納できなかった。もう一度試すか、別の選択肢を選ぼう。",
+  "NAGATO_SPIRE2_EVENT_TRASH_HEAP.pages.TORII.description": "ダイヤが鉄くずの隙間に落ちると、鈴がひとつ、澄んだ音を立てた。\n\n錆びた刃をかき分けると、手のひらに小さな[gold]鳥居[/gold]が立っていた。朱色の漆は塗りたてのようだ。",
   "NAGATO_SPIRE2_EVENT_TIDE_LANTERNS.title": "潮灯の輪",
   "NAGATO_SPIRE2_EVENT_TIDE_LANTERNS.pages.INITIAL.description": "幾千もの吊り灯籠の下を長門の舟が進む。方角を記した四つの灯だけが、彼女の呼吸に合わせて明滅する。",
   "NAGATO_SPIRE2_EVENT_TIDE_LANTERNS.pages.INITIAL.options.LIGHT.title": "灯を継ぐ",

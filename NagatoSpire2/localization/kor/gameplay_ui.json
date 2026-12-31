@@ -1,7 +1,7 @@
 {
   "NAGATO_BATTLE_REWARDS.result": "전투 결과  /  BATTLE RESULTS",
   "NAGATO_BATTLE_REWARDS.victory": "전투 승리",
-  "NAGATO_CHOICE.multi": "만상의 신탁 · 명령을 하나 이상 선택한 뒤 확정하세요.",
+  "NAGATO_CHOICE.multi": "명령을 하나 이상 선택한 후 확정하세요.",
   "NAGATO_CHOICE.single": "군서를 검토하고 명령을 하나 내리세요.",
   "NAGATO_CHOICE.title": "작전 회의 · 선택",
   "NAGATO_FLAGSHIP_VOTE.instruction": "턴 종료 시 기함이 다음 턴에 모두가 에너지를 얻을지, 카드를 2장 뽑을지 선택합니다.",

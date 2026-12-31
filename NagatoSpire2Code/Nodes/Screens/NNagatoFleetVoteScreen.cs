@@ -104,8 +104,7 @@ public partial class NNagatoFleetVoteScreen : Control, IOverlayScreen
 		else
 			_table.Configure(_options.Count,
 				new LocString("gameplay_ui", "NAGATO_FLEET_VOTE.title").GetFormattedText(),
-				new LocString("gameplay_ui", "NAGATO_FLEET_VOTE.instruction").GetFormattedText(),
-				showOrdinals: false);
+				new LocString("gameplay_ui", "NAGATO_FLEET_VOTE.instruction").GetFormattedText());
 		for (int i = 0; i < _options.Count; i++)
 		{
 			int index = i;

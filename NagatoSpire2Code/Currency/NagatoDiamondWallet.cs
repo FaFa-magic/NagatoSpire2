@@ -87,9 +87,9 @@ internal static class NagatoDiamondWallet
 			return false;
 		var previous = Store.Get<NagatoDiamondWalletData>(DataKey).Copy();
 		Store.Modify<NagatoDiamondWalletData>(DataKey, data => Assign(data, next));
-		Store.Save(DataKey);
 		try
 		{
+			Store.Save(DataKey);
 			string path = ProfileManager.GetFilePath(FileName, SaveScope.Profile, profileId, MainFile.ModId);
 			var result = FileOperations.ReadText(path, DataKey);
 			var saved = result.Success ? JsonSerializer.Deserialize<NagatoDiamondWalletData>(result.Content!, JsonOptions) : null;
@@ -99,7 +99,7 @@ internal static class NagatoDiamondWallet
 				&& next.Transactions.All(pair => saved.Transactions.TryGetValue(pair.Key, out int value) && value == pair.Value))
 				return true;
 		}
-		catch (JsonException exception)
+		catch (Exception exception) when (exception is JsonException or IOException or UnauthorizedAccessException)
 		{
 			MainFile.Logger.ErrorNoTrace($"Diamond wallet verification failed: {exception.Message}");
 		}

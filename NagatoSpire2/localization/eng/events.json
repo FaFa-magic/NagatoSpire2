@@ -1,4 +1,9 @@
 {
+  "NAGATO_SPIRE2_EVENT_TRASH_HEAP.pages.INITIAL.options.TORII.title": "Make an Offering",
+  "NAGATO_SPIRE2_EVENT_TRASH_HEAP.pages.INITIAL.options.TORII.description": "Spend [red]{Price} Diamond[/red] to obtain [gold]Torii[/gold].",
+  "NAGATO_SPIRE2_EVENT_TRASH_HEAP.pages.PAID.options.TORII.description": "Offering made. Claim [gold]Torii[/gold].",
+  "NAGATO_SPIRE2_EVENT_TRASH_HEAP.pages.FAILED.description": "The offering failed. Try again or choose another option.",
+  "NAGATO_SPIRE2_EVENT_TRASH_HEAP.pages.TORII.description": "The diamond slips between two scraps of iron. A bell rings once.\n\nYou brush aside a rusty blade and find a tiny [gold]Torii[/gold] standing in your palm, its vermilion lacquer still fresh.",
   "NAGATO_SPIRE2_EVENT_TIDE_LANTERNS.title": "Lanterns of the Tide",
   "NAGATO_SPIRE2_EVENT_TIDE_LANTERNS.pages.INITIAL.description": "Nagato glides beneath ten thousand lanterns. Only the four marked with compass points flicker in time with her breath.",
   "NAGATO_SPIRE2_EVENT_TIDE_LANTERNS.pages.INITIAL.options.LIGHT.title": "Tend the flames",

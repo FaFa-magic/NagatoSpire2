@@ -1,4 +1,5 @@
 using Godot;
+using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Nodes.GodotExtensions;
 
@@ -6,24 +7,29 @@ namespace NagatoSpire2.NagatoSpire2Code.Nodes.Ui;
 
 public partial class NNagatoMemoryCard : NClickableControl
 {
-    private const string FramePath = "res://NagatoSpire2/images/card_frames/nagato_ancient.png";
-    private const string BannerPath = "res://NagatoSpire2/images/card_frames/nagato_ancient_Banner.png";
-    private const string PlaquePath = "res://NagatoSpire2/images/card_frames/nagato_type_plaque_ancient.png";
+    private const string AncientAtlas = "res://images/atlases/compressed_atlas.sprites/ancient_";
+    private const string FramePath = AncientAtlas + "card_border.tres";
+    private const string TextPath = AncientAtlas + "text_bg_skill.tres";
+    private const string MaskPath = "res://scenes/cards/card_canvas_group_mask_material.tres";
+    private const string BannerPath = "res://images/atlases/ui_atlas.sprites/card/ancient_banner.tres";
+    private const string PlaquePath = "res://images/ui/cards/card_portrait_border_plaque2.png";
+    private const string PlaqueMaterialPath = "res://materials/cards/banners/card_banner_ancient_mat.tres";
     private const string LacquerPath = "res://NagatoSpire2/shaders/vfx/nagato_memory_lacquer.gdshader";
-    internal static IEnumerable<string> AssetPaths => [FramePath, BannerPath, PlaquePath, LacquerPath];
+    private static readonly string[] Flames = Enumerable.Range(0, 10).Select(i => $"{AncientAtlas}card_flame_{i}.tres").ToArray();
+    internal static IEnumerable<string> AssetPaths =>
+        [FramePath, TextPath, MaskPath, BannerPath, PlaquePath, PlaqueMaterialPath, LacquerPath, .. Flames];
 
-    private static readonly Color Ivory = new("fff6e2");
-    private static readonly Color Outline = new("39241e");
+    private static readonly Vector2I Resolution = new(606, 852);
+    private static readonly Vector2 DisplaySize = (Vector2)Resolution * (328f / Resolution.X);
+    private static readonly Vector2 FrameOffset = new(11, 14);
     private static readonly Color Cost = new("ff9a91");
     private static readonly Color Detail = new("f6cc77");
     private const TextServer.LineBreakFlag Wrap = TextServer.LineBreakFlag.Mandatory | TextServer.LineBreakFlag.WordBound |
         TextServer.LineBreakFlag.Adaptive | TextServer.LineBreakFlag.TrimStartEdgeSpaces | TextServer.LineBreakFlag.TrimEndEdgeSpaces;
     private Font _font = null!;
-    private Texture2D _frame = null!, _banner = null!, _plaque = null!;
     private string _name = "", _description = "", _type = "";
     private Color _lastLine;
     private StyleBoxFlat _shadow = null!;
-    private StyleBoxFlat _paper = null!;
     private Tween? _hover;
     private bool _preserved;
     private ShaderMaterial _lacquer = null!;
@@ -44,15 +50,15 @@ public partial class NNagatoMemoryCard : NClickableControl
             _font = font,
             _name = title,
             _description = text,
-            _lastLine = (chapter, index) switch
+            _lastLine = chapter switch
             {
-                (1, _) or (2, 2) or (3, 1) => Cost,
-                (2, 0) or (3, 0) or (3, 2) => Detail,
-                _ => Ivory
+                2 => Detail,
+                3 => Cost,
+                _ => StsColors.cream
             },
             _type = new LocString("card_keywords", "NAGATO_SPIRE2_KEYWORD_CHOICE.title").GetFormattedText(),
-            Size = new Vector2(306, 440),
-            PivotOffset = new Vector2(153, 220),
+            Size = DisplaySize,
+            PivotOffset = DisplaySize * .5f,
             FocusMode = FocusModeEnum.All,
             MouseFilter = MouseFilterEnum.Stop,
             MouseDefaultCursorShape = CursorShape.PointingHand
@@ -61,23 +67,19 @@ public partial class NNagatoMemoryCard : NClickableControl
 
     public override void _Ready()
     {
-        _frame = ResourceLoader.Load<Texture2D>(FramePath);
-        _banner = ResourceLoader.Load<Texture2D>(BannerPath);
-        _plaque = ResourceLoader.Load<Texture2D>(PlaquePath);
-        _shadow = new StyleBoxFlat { BgColor = new Color("15121d") };
+        _shadow = new StyleBoxFlat { DrawCenter = false };
         _shadow.SetCornerRadiusAll(14);
-        _paper = new StyleBoxFlat { BgColor = new Color("15121d") };
-        _paper.SetCornerRadiusAll(14);
         var capture = new SubViewport
         {
-            Size = new Vector2I(656, 880),
+            Size = Resolution,
             TransparentBg = true,
             Disable3D = true,
             GuiDisableInput = true,
             RenderTargetUpdateMode = SubViewport.UpdateMode.Once
         };
-        var surface = new Control { Position = new Vector2(22, 0), Scale = Vector2.One * 2, Size = Size };
-        surface.Draw += () => DrawFace(surface);
+        float scale = Resolution.X / Size.X;
+        var surface = new Control { Position = FrameOffset * scale, Scale = Vector2.One * scale, Size = new Vector2(306, 440) };
+        BuildFace(surface, capture);
         capture.AddChild(surface);
         AddChild(capture);
         Face = capture.GetTexture();
@@ -86,7 +88,7 @@ public partial class NNagatoMemoryCard : NClickableControl
         AddChild(new TextureRect
         {
             Texture = Face, Material = _lacquer, MouseFilter = MouseFilterEnum.Ignore,
-            ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, Size = new Vector2(328, 440), Position = new Vector2(-11, 0)
+            ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, Size = Size
         });
         ConnectSignals();
     }
@@ -123,46 +125,71 @@ public partial class NNagatoMemoryCard : NClickableControl
     {
         bool lit = _preserved || IsFocused;
         _shadow.ShadowSize = lit ? 40 : 24;
-        _shadow.ShadowOffset = lit ? Vector2.Zero : new Vector2(5, 10);
+        _shadow.ShadowOffset = lit ? Vector2.Zero : new Vector2(3, 6);
         _shadow.ShadowColor = lit ? new Color("ffcc79cc") : new Color("04020bcc");
-        DrawStyleBox(_shadow, new Rect2(3, 8, 300, 422));
+        DrawStyleBox(_shadow, new Rect2(FrameOffset + new Vector2(6, 11), new Vector2(294, 416)));
     }
 
-    private void DrawFace(Control face)
+    private void BuildFace(Control surface, SubViewport capture)
     {
-        face.DrawStyleBox(_paper, new Rect2(3, 8, 300, 422));
-        DrawPortrait(face);
-        face.DrawTextureRect(_frame, new Rect2(Vector2.Zero, Size), false);
-        face.DrawTextureRect(_banner, new Rect2(-10, 13, 327, 83), false);
+        var glass = new CanvasGroup { FitMargin = 1, ClearMargin = 1, Material = ResourceLoader.Load<Material>(MaskPath) };
+        var portrait = new Control { Position = new Vector2(3, 9), Size = new Vector2(300, 422) };
+        portrait.Draw += () => DrawPortrait(portrait);
+        glass.AddChild(portrait);
+        surface.AddChild(glass);
+        surface.AddChild(new TextureRect
+        {
+            Texture = ResourceLoader.Load<Texture2D>(FramePath),
+            Material = new CanvasItemMaterial { BlendMode = CanvasItemMaterial.BlendModeEnum.Add },
+            Modulate = new Color(1, .978f, .906f, .502f),
+            ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
+            StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
+            Size = surface.Size
+        });
+        float width = Mathf.Max(61, _font.GetStringSize(_type, fontSize: 16).X + 17);
+        surface.AddChild(new NinePatchRect
+        {
+            Texture = ResourceLoader.Load<Texture2D>(PlaquePath),
+            Material = ResourceLoader.Load<Material>(PlaqueMaterialPath),
+            PatchMarginLeft = 13, PatchMarginRight = 12,
+            Position = new Vector2(153 - width * .5f, 221), Size = new Vector2(width, 37)
+        });
+        var labels = new Control { Size = surface.Size };
+        labels.Draw += () => DrawLabels(labels);
+        surface.AddChild(labels);
+        var frames = new SpriteFrames();
+        frames.SetAnimationSpeed("default", 10);
+        foreach (string path in Flames)
+            frames.AddFrame("default", ResourceLoader.Load<Texture2D>(path));
+        var flame = new AnimatedSprite2D { SpriteFrames = frames, Position = new Vector2(155, 8), Scale = Vector2.One * .6f };
+        surface.AddChild(flame);
+        flame.FrameChanged += () =>
+        {
+            if (IsVisibleInTree())
+                capture.RenderTargetUpdateMode = SubViewport.UpdateMode.Once;
+        };
+        flame.Play();
+    }
+
+    private void DrawLabels(Control face)
+    {
+        face.DrawTextureRect(ResourceLoader.Load<Texture2D>(BannerPath), new Rect2(-8, 10, 322, 87), false);
         int titleSize = 26;
         while (titleSize > 16 && _font.GetStringSize(_name, fontSize: titleSize).X > 192)
             titleSize--;
-        var title = new Vector2(48, 45 + Baseline(titleSize));
-        face.DrawStringOutline(_font, title, _name, HorizontalAlignment.Center, 210, titleSize, 3, Ivory);
-        face.DrawString(_font, title, _name, HorizontalAlignment.Center, 210, titleSize, Outline);
-
-        float width = Mathf.Max(61, _font.GetStringSize(_type, fontSize: 16).X + 20);
-        face.DrawTextureRect(_plaque, new Rect2(153 - width * .5f, 221, width, 37), false);
-        face.DrawString(_font, new Vector2(0, 239 + Baseline(16)), _type, HorizontalAlignment.Center, Size.X, 16, new Color("302623"));
+        var title = new Vector2(48, 43 + Baseline(titleSize));
+        face.DrawStringOutline(_font, title, _name, HorizontalAlignment.Center, 210, titleSize, 7, StsColors.cardTitleOutlineCommon);
+        face.DrawString(_font, title, _name, HorizontalAlignment.Center, 210, titleSize, StsColors.cream);
+        face.DrawString(_font, new Vector2(0, 239 + Baseline(16)), _type, HorizontalAlignment.Center, face.Size.X, 16, new Color("000000c0"));
         DrawDescription(face);
     }
 
     private void DrawPortrait(Control face)
     {
-        var start = _region.Position / _atlas.GetSize();
-        var span = _region.Size / _atlas.GetSize();
-        float crop = Mathf.Min(1, 298f / 235 * _region.Size.Y / _region.Size.X);
-        float left = start.X + span.X * (1 - crop) * .5f;
-        float right = left + span.X * crop;
-        float bottom = start.Y + span.Y;
-        var clear = new Color(1, 1, 1, .18f);
-        face.DrawTextureRectRegion(_atlas, new Rect2(4, 9, 298, 235),
-            new Rect2(_region.GetCenter().X - crop * _region.Size.X * .5f, _region.Position.Y, _region.Size.X * crop, _region.Size.Y));
-        face.DrawPolygon([new(4, 244), new(302, 244), new(302, 429), new(4, 429)],
-            [clear, clear, Colors.Transparent, Colors.Transparent],
-            [new(left, bottom), new(right, bottom), new(right, start.Y), new(left, start.Y)], _atlas);
-        face.DrawPolygon([new(4, 178), new(302, 178), new(302, 244), new(4, 244)],
-            [Colors.Transparent, Colors.Transparent, new Color("15121dd1"), new Color("15121dd1")]);
+        face.DrawTextureRectRegion(_atlas, new Rect2(Vector2.Zero, face.Size), new Rect2(5, 5, 116, 163));
+        float height = face.Size.X * _region.Size.Y / _region.Size.X;
+        face.DrawTextureRectRegion(_atlas, new Rect2(0, 134 - height * .5f, face.Size.X, height), _region);
+        face.DrawTextureRect(ResourceLoader.Load<Texture2D>(TextPath), new Rect2(17, 189, 264, 203), false, new Color(0, 0, 0, .66f));
     }
 
     private float Baseline(int size) => (_font.GetAscent(size) - _font.GetDescent(size)) * .5f;
@@ -171,9 +198,13 @@ public partial class NNagatoMemoryCard : NClickableControl
     {
         int size = 24;
         var lines = _description.Split('\n');
-        if (lines.All(line => _font.GetStringSize(line, fontSize: 18).X <= 240))
-            while (size > 18 && lines.Any(line => _font.GetStringSize(line, fontSize: size).X > 240))
+        foreach (var line in lines)
+        {
+            if (_font.GetStringSize(line, fontSize: 18).X > 243)
+                continue;
+            while (size > 18 && _font.GetStringSize(line, fontSize: size).X > 243)
                 size--;
+        }
         Vector2 bounds;
         while (true)
         {
@@ -182,14 +213,21 @@ public partial class NNagatoMemoryCard : NClickableControl
                 break;
             size--;
         }
-        var pos = new Vector2(31.5f, 325 - bounds.Y * .5f + _font.GetAscent(size));
+        float y = 325 - bounds.Y * .5f + _font.GetAscent(size);
         for (int i = 0; i < lines.Length; i++)
         {
-            var color = i == lines.Length - 1 ? _lastLine : Ivory;
-            face.DrawMultilineStringOutline(_font, pos, lines[i], HorizontalAlignment.Center, 243, size, -1, 4,
+            string line = lines[i];
+            float height = _font.GetMultilineStringSize(line, HorizontalAlignment.Center, 243, size, -1, Wrap).Y;
+            int width = 243;
+            if (_font.GetStringSize(line, fontSize: size).X > width)
+                while (width > 165 && _font.GetMultilineStringSize(line, HorizontalAlignment.Center, width - 8, size, -1, Wrap).Y <= height)
+                    width -= 8;
+            var pos = new Vector2((face.Size.X - width) * .5f, y);
+            var color = i == lines.Length - 1 ? _lastLine : StsColors.cream;
+            face.DrawMultilineStringOutline(_font, pos, line, HorizontalAlignment.Center, width, size, -1, 4,
                 new Color("070811cf"), Wrap);
-            face.DrawMultilineString(_font, pos, lines[i], HorizontalAlignment.Center, 243, size, modulate: color, brkFlags: Wrap);
-            pos.Y += _font.GetMultilineStringSize(lines[i], HorizontalAlignment.Center, 243, size, -1, Wrap).Y;
+            face.DrawMultilineString(_font, pos, line, HorizontalAlignment.Center, width, size, modulate: color, brkFlags: Wrap);
+            y += height;
         }
     }
 }

@@ -3,5 +3,5 @@
   "NAGATO_SPIRE2_KEYWORD_CHOICE.selectionScreenPrompt": "Choose an option",
   "NAGATO_SPIRE2_KEYWORD_CHOICE.description": "Choose [blue]1[/blue] of the displayed options and perform its effect.",
   "NAGATO_SPIRE2_KEYWORD_READINESS.title": "Readiness",
-  "NAGATO_SPIRE2_KEYWORD_READINESS.description": "When you [gold]Load[/gold] this card, draw 1 card."
+  "NAGATO_SPIRE2_KEYWORD_READINESS.description": "When you [color=#72E6C4]Load[/color] this card, draw 1 card."
 }

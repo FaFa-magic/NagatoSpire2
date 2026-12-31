@@ -5,7 +5,6 @@ using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Models;
-using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.ValueProps;
 
 namespace NagatoSpire2.NagatoSpire2Code.Powers;
@@ -18,7 +17,7 @@ public sealed class SustainedFirePower : NagatoPowerModel
 
 	protected override bool UsesPackedIcon => true;
 
-	protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.FromPower<PlatingPower>()];
+	protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.FromPower<WindupPower>()];
 
 	public override async Task AfterDamageReceived(
 		PlayerChoiceContext choiceContext,
@@ -40,6 +39,6 @@ public sealed class SustainedFirePower : NagatoPowerModel
 			return;
 
 		Flash();
-		await PowerCmd.Apply<PlatingPower>(choiceContext, recipient, Amount, Owner, null);
+		await PowerCmd.Apply<WindupPower>(choiceContext, recipient, Amount, Owner, null);
 	}
 }

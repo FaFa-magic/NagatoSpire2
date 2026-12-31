@@ -1,6 +1,8 @@
 using MegaCrit.Sts2.Core.Animation;
 using MegaCrit.Sts2.Core.Bindings.MegaSpine;
 using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Entities.Ascension;
+using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Nodes.Combat;
 using NagatoSpire2.NagatoSpire2Code.Audio;
 using STS2RitsuLib.Scaffolding.Content;
@@ -10,6 +12,7 @@ namespace NagatoSpire2.NagatoSpire2Code.Monsters;
 
 public abstract class ShrineGuard(string scene) : ModMonsterTemplate
 {
+    protected static bool Deadly => AscensionHelper.HasAscension(AscensionLevel.DeadlyEnemies);
     private bool HasStunAnimation => this is Ikazuchi or Inazuma;
     internal bool IsDizzy => HasStunAnimation && NextMove.Id == stunnedMoveId;
     private string VisualsScenePath => $"res://NagatoSpire2/scenes/monsters/{scene}.tscn";

@@ -27,8 +27,7 @@ public sealed class Kamui() : NagatoCardModel(0, CardType.Skill, CardRarity.Basi
 	public override IEnumerable<CardKeyword> CanonicalKeywords =>
 	[
 		NagatoKeywords.Choice,
-		CardKeyword.Retain,
-		NagatoKeywords.Readiness
+		CardKeyword.Retain
 	];
 
 	protected override IEnumerable<DynamicVar> CanonicalVars =>

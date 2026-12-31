@@ -1,24 +1,14 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://NagatoSpire2Code/Nodes/Ui/NagatoChoiceTable.cs" id="1"]
 [ext_resource type="Texture2D" path="res://NagatoSpire2/images/ui/choice/nagato_choice_table.png" id="2"]
+[ext_resource type="Shader" path="res://NagatoSpire2/shaders/vfx/nagato_choice_ink.gdshader" id="3"]
 
 [sub_resource type="SystemFont" id="Font"]
 font_names = PackedStringArray("Noto Serif CJK SC", "Microsoft YaHei", "Yu Gothic", "Arial")
 
-[sub_resource type="StyleBoxFlat" id="FocusStyle"]
-bg_color = Color(1, 0.86, 0.56, 0.07)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.73, 0.49, 0.19, 0.8)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_left = 8
-corner_radius_bottom_right = 8
-shadow_color = Color(0.72, 0.38, 0.14, 0.15)
-shadow_size = 16
+[sub_resource type="ShaderMaterial" id="FocusStyle"]
+shader = ExtResource("3")
 
 [sub_resource type="Theme" id="Theme"]
 default_font = SubResource("Font")
@@ -77,13 +67,14 @@ offset_bottom = 193.0
 mouse_filter = 2
 color = Color(0.83, 0.63, 0.33, 0.7)
 
-[node name="Focus" type="Panel" parent="Design"]
+[node name="Focus" type="ColorRect" parent="Design"]
 modulate = Color(1, 1, 1, 0)
+material = SubResource("FocusStyle")
 layout_mode = 0
-offset_right = 328.0
-offset_bottom = 446.0
+offset_right = 390.0
+offset_bottom = 506.0
+pivot_offset = Vector2(195, 253)
 mouse_filter = 2
-theme_override_styles/panel = SubResource("FocusStyle")
 
 [node name="Instruction" type="Label" parent="Design"]
 layout_mode = 0
