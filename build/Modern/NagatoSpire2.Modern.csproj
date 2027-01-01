@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <TargetFramework>net9.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+        <RitsuLibAutoCopy>false</RitsuLibAutoCopy>
+        <NoWarn>$(NoWarn);MSB3270</NoWarn>
+        <SourceRootDir>../../NagatoSpire2Code</SourceRootDir>
+    </PropertyGroup>
+    <ItemGroup>
+        <Reference Include="NagatoSpire2" HintPath="$(MainDll)" Private="false" />
+        <Reference Include="sts2" HintPath="$(Sts2DataDir)/sts2.dll" Private="false" />
+        <Reference Include="0Harmony" HintPath="$(Sts2DataDir)/0Harmony.dll" Private="false" />
+        <PackageReference Include="STS2.RitsuLib" Version="0.6.18" PrivateAssets="All" />
+    </ItemGroup>
+    <ItemGroup>
+        <Compile Include="$(SourceRootDir)/Dread/*.cs" />
+        <Compile Include="$(SourceRootDir)/Compatibility/VersionPatches.cs" />
+        <Compile Include="$(SourceRootDir)/Patches/InkStainedSteelSakuraMapVisualPatches.cs" />
+        <Compile Include="$(SourceRootDir)/Patches/MirrorSeaMapVisualPatches.cs" />
+        <Compile Include="$(SourceRootDir)/Patches/MirrorSeaMerchantPatches.cs" />
+        <Compile Include="$(SourceRootDir)/Patches/NagatoSkinSelectPatches.cs" />
+        <Compile Include="$(SourceRootDir)/Patches/NagatoDailySkinPatches.cs" />
+        <Compile Include="$(SourceRootDir)/Patches/NagatoMultiplayerSavePatch.cs" />
+    </ItemGroup>
+</Project>

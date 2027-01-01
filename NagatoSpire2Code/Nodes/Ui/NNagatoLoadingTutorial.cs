@@ -64,15 +64,7 @@ public partial class NNagatoLoadingTutorial : Control, IScreenContext
 			t.CloseIfOpen();
 	}
 
-	private void CloseIfOpen()
-	{
-#if STS2_111
-		if (NModalContainer.Instance?.OpenModal == this)
-			NModalContainer.Instance.Clear();
-#else
-		NModalContainer.Instance?.ClearIfOpen(this);
-#endif
-	}
+	private void CloseIfOpen() => GameApi.Current.CloseModal(this);
 
 	public override void _Ready()
 	{

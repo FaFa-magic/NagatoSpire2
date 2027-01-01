@@ -1,7 +1,6 @@
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
-using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.MonsterMoves.Intents;
 using MegaCrit.Sts2.Core.MonsterMoves.MonsterMoveStateMachine;
@@ -59,11 +58,10 @@ public sealed class ShrinePillar : ModMonsterTemplate
             await PowerCmd.Apply<BackAttackRightPower>(context, Creature, 1m, Creature, null);
     }
 
-    public override async Task AfterDeath(PlayerChoiceContext choiceContext, Creature creature,
-#if !STS2_111
-        CardModel? source,
-#endif
-        bool wasRemovalPrevented, float deathAnimLength)
+    public override Task AfterDeath(PlayerChoiceContext choiceContext, Creature creature,
+        bool wasRemovalPrevented, float deathAnimLength) => ResolveDeath(creature, wasRemovalPrevented);
+
+    internal async Task ResolveDeath(Creature creature, bool wasRemovalPrevented)
     {
         if (creature != Creature || wasRemovalPrevented)
             return;

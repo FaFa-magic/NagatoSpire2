@@ -27,10 +27,7 @@ public sealed class OffertoryReward(Player player, bool upgraded) : SpecialCardR
 	{
 		var card = player.RunState.CreateCard<Offertory>(player);
 		if (upgraded)
-		{
-			card.UpgradeInternal();
-			card.FinalizeUpgradeInternal();
-		}
+			GameApi.Current.UpgradeGeneratedCard(card);
 		return card;
 	}
 }

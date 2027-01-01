@@ -4,7 +4,7 @@ $id = 'NagatoSpire2'
 $manifestPath = Join-Path $root 'mod_manifest.json'
 $manifest = Get-Content -LiteralPath $manifestPath -Raw -Encoding UTF8 | ConvertFrom-Json
 if ($manifest.id -cne $id -or $manifest.min_game_version -ne '0.111.0' -or !$manifest.has_dll -or !$manifest.has_pck -or
-    ($manifest.extra_dlls -join ',') -cne "$id.Impl.dll" -or ($manifest.extra_pcks -join ',') -cne "$id.115.pck") {
+    ($manifest.extra_dlls -join ',') -cne "$id.Modern.dll" -or ($manifest.extra_pcks -join ',') -cne "$id.115.pck") {
     throw "Invalid dual-version manifest at $manifestPath."
 }
 
@@ -38,13 +38,15 @@ function Copy-Assembly([string]$Source, [string]$AssemblyName, [string]$FileName
 
 New-Item -ItemType Directory -Force -Path $content | Out-Null
 New-Item -ItemType File -Force -Path (Join-Path $root 'temp/.gdignore') | Out-Null
-Build-Assembly $project $config @('-p:NagatoStableBuild=true', "-p:StableSts2DataDir=$stable", "-p:Sts2DataDir=$stable")
-Build-Assembly (Join-Path $PSScriptRoot "Launcher/$id.Launcher.csproj") $config @("-p:Sts2DataDir=$stable", "-p:Version=$version")
-Build-Assembly $project Debug @('-p:NagatoEditorBuild=true', "-p:Sts2DataDir=$current")
-Copy-Assembly (Join-Path $PSScriptRoot "Launcher/bin/$config/net9.0/$id.dll") $id "$id.dll"
-Copy-Assembly (Join-Path $root "temp/stable/bin/$config/$id.Impl.dll") "$id.Impl" "$id.111.dll"
-Copy-Assembly $env:NAGATO_CURRENT_DLL "$id.Impl" "$id.Impl.dll"
+Build-Assembly (Join-Path $PSScriptRoot "Modern/$id.Modern.csproj") $config @("-p:Sts2DataDir=$current", "-p:MainDll=$env:NAGATO_MAIN_DLL", "-p:Version=$version")
+if ($config -ne 'Debug') {
+    Build-Assembly $project Debug @("-p:StableSts2DataDir=$stable")
+}
+Copy-Assembly $env:NAGATO_MAIN_DLL $id "$id.dll"
+Copy-Assembly (Join-Path $PSScriptRoot "Modern/bin/$config/net9.0/$id.Modern.dll") "$id.Modern" "$id.Modern.dll"
 Copy-Item -LiteralPath $manifestPath -Destination $content
+& dotnet run --project (Join-Path $PSScriptRoot 'VerifyWorkshop/VerifyWorkshop.csproj') -c Release -p:NuGetAudit=false -p:UseSharedCompilation=false -- (Join-Path $content "$id.dll") (Join-Path $content "$id.Modern.dll")
+if ($LASTEXITCODE) { throw 'Workshop assembly verification failed.' }
 
 $basePack = Join-Path $content "$id.pck"
 $patchPack = Join-Path $content "$id.115.pck"

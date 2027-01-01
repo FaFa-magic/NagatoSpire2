@@ -94,7 +94,7 @@ internal static class ShrineAdvance
         Frame(0);
         var tween = stage.CreateTween();
         tween.TweenMethod(Callable.From<float>(Frame), 0f, 1f, speed == FastModeType.Fast ? .55 : 1.18);
-        await tween.AwaitFinished(stage);
+        await GameApi.Current.AwaitTween(tween, stage);
         foreach (var runner in runners)
             if (GodotObject.IsInstanceValid(runner) && runner.Entity.IsAlive)
                 runner.SetAnimationTrigger("Idle");

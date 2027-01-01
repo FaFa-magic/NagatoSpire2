@@ -1,4 +1,3 @@
-#if !STS2_111
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Runs;
@@ -6,7 +5,7 @@ using MegaCrit.Sts2.Core.Saves;
 using NagatoSpire2.NagatoSpire2Code.Characters;
 using STS2RitsuLib.Patching.Models;
 
-namespace NagatoSpire2.NagatoSpire2Code.Patches;
+namespace NagatoSpire2.NagatoSpire2Code.ModernPatches;
 
 public sealed class NagatoMultiplayerSavePatch : IPatchMethod
 {
@@ -23,4 +22,3 @@ public sealed class NagatoMultiplayerSavePatch : IPatchMethod
 			__result.IsCustomGame = true;
 	}
 }
-#endif

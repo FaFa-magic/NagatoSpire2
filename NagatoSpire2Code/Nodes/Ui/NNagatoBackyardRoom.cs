@@ -6,11 +6,15 @@ internal partial class NNagatoBackyardRoom : Node2D
 {
 	private const string ArtPath = "res://NagatoSpire2/images/ui/backyard/";
 	private readonly Dictionary<string, Texture2D> _textures = [];
+	private readonly Dictionary<(string Id, bool Icon), AtlasTexture> _furnitureTextures = [];
+	private ShaderMaterial? _iconMaterial;
 	private readonly Node2D _floor = new() { YSortEnabled = true, Name = "Floor" };
 	private readonly Dictionary<BackyardPlacement, Sprite2D> _placed = [];
 	private readonly Sprite2D _preview = new() { ZIndex = 1 };
 	private Texture2D _background = null!;
+	private Texture2D _coals = null!;
 	private Texture2D? _hearth;
+	private BackyardHearth _style = null!;
 	private Control? _lighting;
 	private BackyardPlacement? _candidate;
 	private bool _valid;
@@ -71,20 +75,47 @@ internal partial class NNagatoBackyardRoom : Node2D
 
 	private static AtlasTexture Crop(Texture2D atlas, Rect2 region) => new() { Atlas = atlas, Region = region, FilterClip = true };
 
-	public AtlasTexture FurnitureIcon(BackyardFurniture item) =>
-		Crop(Texture(item.Collection == "living" ? "furniture" : $"furniture_{item.Collection}"), item.Region);
+	public ShaderMaterial IconMaterial => _iconMaterial ??= new ShaderMaterial
+	{
+		Shader = ResourceLoader.Load<Shader>("res://NagatoSpire2/shaders/backyard_furniture_icon.gdshader")
+	};
+
+	public AtlasTexture FurnitureTexture(BackyardFurniture item, bool icon = false)
+	{
+		var key = (item.Id, icon);
+		if (!_furnitureTextures.TryGetValue(key, out var texture))
+		{
+			var atlas = Texture(item.Collection == "living" ? "furniture" : $"furniture_{item.Collection}");
+			// Keep the feet tight to the floor. Only thumbnails need room for the shadow.
+			_furnitureTextures[key] = texture = Crop(atlas, icon ? item.Region.Grow(12) : item.Region);
+		}
+		return texture;
+	}
 
 	private Texture2D Background(string season) => Texture(season == "spring" ? "nagato_backyard_day" : $"nagato_backyard_{season}");
 
 	public AtlasTexture SeasonIcon(string season) => Crop(Background(season), new(740, 193, 570, 326));
 
-	public AtlasTexture HearthIcon(string hearth) =>
-		Crop(hearth == "embers" ? _background : Texture("hearths"), BackyardScenery.Hearths[hearth]);
+	private AtlasTexture HearthTexture(BackyardHearth hearth, bool icon) =>
+		Crop(Texture(hearth.Id == "embers" ? "hearth_embers" : "hearths"),
+			icon ? hearth.Region.Grow(12) : hearth.Region);
+
+	public AtlasTexture HearthIcon(BackyardHearth hearth)
+	{
+		if (hearth.Id != "embers")
+			return HearthTexture(hearth, icon: true);
+		// The long strip in the room would be too thin to read as a button.
+		var icon = Texture("hearth_embers_icon");
+		float scale = icon.GetWidth() / 1536f;
+		return Crop(icon, new(312 * scale, 120 * scale, 924 * scale, 800 * scale));
+	}
 
 	public void SetScenery(BackyardScenery scenery)
 	{
 		_background = Background(scenery.Season);
-		_hearth = scenery.Hearth == "embers" ? null : HearthIcon(scenery.Hearth);
+		_coals ??= HearthTexture(BackyardHearth.Embers, icon: false);
+		_style = BackyardHearth.Get(scenery.Hearth);
+		_hearth = scenery.Hearth == "embers" ? null : HearthTexture(_style, icon: false);
 		Scenery = scenery;
 		QueueRedraw();
 	}
@@ -122,7 +153,7 @@ internal partial class NNagatoBackyardRoom : Node2D
 	{
 		var area = NagatoBackyardLayout.Floor(placement.Cells);
 		var item = placement.Item;
-		sprite.Texture = FurnitureIcon(item);
+		sprite.Texture = FurnitureTexture(item);
 		sprite.Position = new(area.GetCenter().X, area.End.Y - 6);
 		sprite.Scale = Vector2.One * (item.Size / item.Region.Size.X) *
 			MathF.Min(1, NagatoBackyardLayout.Perspective(sprite.Position.Y));
@@ -147,14 +178,16 @@ internal partial class NNagatoBackyardRoom : Node2D
 			_preview.Texture = null;
 			return null;
 		}
-		if (mouse.Y < 640)
+		if (mouse.Y < 640 || mouse.X < 0 || mouse.X > 1920 || mouse.Y > 1050)
 		{
 			_candidate = null;
-			_preview.Texture ??= FurnitureIcon(item);
+			var icon = FurnitureTexture(item, icon: true);
+			_preview.Material = IconMaterial;
+			_preview.Texture = icon;
 			_preview.Position = mouse;
-			_preview.Offset = new Vector2(0, -item.Region.Size.Y * 0.4f);
-			_preview.Scale = Vector2.One * (item.Size * 0.82f / item.Region.Size.X);
-			_preview.Modulate = new Color(1, 1, 1, 0.8f);
+			_preview.Offset = new(0, -icon.GetHeight() * 0.36f);
+			_preview.Scale = Vector2.One * Mathf.Min(178f / icon.GetWidth(), 132f / icon.GetHeight());
+			_preview.Modulate = new Color(1, 1, 1, 0.93f);
 			_preview.Visible = true;
 			return null;
 		}
@@ -165,6 +198,7 @@ internal partial class NNagatoBackyardRoom : Node2D
 		{
 			_candidate = next;
 			_valid = CanPlace(next);
+			_preview.Material = null;
 			PositionItem(_preview, next);
 			_preview.Visible = true;
 			_preview.Modulate = _valid ? new Color(1, 1, 1, 0.83f) : new Color(1, 0.4f, 0.4f, 0.65f);
@@ -194,11 +228,8 @@ internal partial class NNagatoBackyardRoom : Node2D
 		DrawGarden();
 		if (_lighting is not { Visible: false })
 			DrawHearth();
-		foreach (var pair in _placed)
-		{
-			DrawSetTransform(pair.Value.Position - new Vector2(0, 10), 0, new(1, 0.18f));
-			DrawCircle(Vector2.Zero, pair.Key.Item.Size * 0.48f, new Color(0.19f, 0.09f, 0.06f, 0.19f), antialiased: true);
-		}
+		foreach (var (placement, sprite) in _placed)
+			DrawContactShadow(placement.Id, sprite);
 		DrawSetTransform(Vector2.Zero);
 		if (!_editing)
 			return;
@@ -209,16 +240,37 @@ internal partial class NNagatoBackyardRoom : Node2D
 			if (!NagatoBackyardLayout.OnFloor(cell))
 				continue;
 			Rect2 area = NagatoBackyardLayout.Floor(cell).Grow(-1);
-			DrawRect(area, new Color(1, 0.94f, 0.74f, 0.16f));
-			DrawRect(area, new Color(1, 0.94f, 0.78f, 0.55f), false, 1.4f);
+			DrawRect(area, new Color(1, 0.94f, 0.74f, 0.10f));
+			DrawRect(area, new Color(1, 0.94f, 0.78f, 0.45f), false, 1.3f);
 		}
 		if (_candidate != null)
 		{
 			Rect2 area = NagatoBackyardLayout.Floor(_candidate.Cells);
-			Color tint = _valid ? new("61ebad") : new("ff4942");
-			DrawRect(area, new Color(tint, 0.4f));
-			DrawRect(area, tint, false, 4);
+			Color tint = _valid ? new("55f2ae") : new("ff604c");
+			DrawRect(area, new Color(tint, 0.44f));
+			DrawRect(area, _valid ? new Color("19624a") : new Color("8a302b"), false, 6);
+			DrawRect(area, tint, false, 3);
 		}
+	}
+
+	private void DrawContactShadow(string id, Sprite2D sprite)
+	{
+		// Contact patch in fractions of the displayed width. The bottom of a
+		// cushion is a tassel, whereas a bonsai rests on a small, shallow pot.
+		var (lift, rx, ry) = id switch
+		{
+			"cushion" => (0.27f, 0.44f, 0.24f),
+			"desk" or "table" or "goban" => (0.19f, 0.49f, 0.21f),
+			"lamp" or "stoneLamp" => (0.15f, 0.42f, 0.18f),
+			"bonsai" or "maple" or "goldfish" => (0.07f, 0.33f, 0.10f),
+			"hydrangea" or "lotus" => (0.07f, 0.40f, 0.10f),
+			_ => (0.09f, 0.48f, 0.13f)
+		};
+		float width = sprite.Texture.GetWidth() * sprite.Scale.X;
+		DrawSetTransform(sprite.Position + new Vector2(0.02f, -lift) * width, 0, new Vector2(rx, ry) * width);
+		DrawCircle(Vector2.Zero, 1.09f, new Color("3a151416"), antialiased: true);
+		DrawCircle(Vector2.Zero, 0.94f, new Color("3a15141f"), antialiased: true);
+		DrawCircle(Vector2.Zero, 0.79f, new Color("3a151421"), antialiased: true);
 	}
 
 	private void DrawGarden()
@@ -247,33 +299,57 @@ internal partial class NNagatoBackyardRoom : Node2D
 
 	private void DrawHearth()
 	{
-		bool fire = Scenery.Hearth == "bonfire";
-		bool steam = Scenery.Hearth is "kettle" or "hotpot";
+		bool fire = _style.Id == "bonfire";
 		float flicker = MathF.Sin(_time * 7) * 0.02f + MathF.Sin(_time * 11) * 0.015f;
 		DrawSetTransform(new(960, 754), 0, new(1, 0.34f));
 		for (int i = 1; i <= 12; i++)
 			DrawCircle(Vector2.Zero, (fire ? 20 : 15) * i + 8 * MathF.Sin(_time * 3), new Color(1, 0.34f, 0.04f, 0.055f));
 		DrawSetTransform(Vector2.Zero);
+
+		// Two offset rows sit inside the existing recessed irori in all four backgrounds.
+		float bedWidth = BackyardHearth.Embers.Size;
+		DrawTextureRect(_coals, new(820, 722, 265, 34), false, new Color("cda7a0"));
+		DrawTextureRect(_coals, new(960 - bedWidth / 2, 735, bedWidth, 33), false, Colors.White * (1 + flicker));
+		float height = _style.Size * _style.Region.Size.Y / _style.Region.Size.X;
 		if (_hearth != null)
 		{
-			float height = 345 * _hearth.GetHeight() / _hearth.GetWidth();
 			if (fire)
 				height *= 1 + flicker;
-			DrawTextureRect(_hearth, new(787.5f, 771 - height, 345, height), false);
+			DrawTextureRect(_hearth, new(960 - _style.Size / 2, 765 - height, _style.Size, height), false);
 		}
-		for (int i = 0; i < 13; i++)
+
+		if (_style.Id is "embers" or "bonfire")
 		{
-			float t = _time * 0.7f + i * 1.618f;
-			float phase = t - MathF.Floor(t);
-			if (steam)
+			for (int i = 0; i < 13; i++)
 			{
-				float origin = Scenery.Hearth == "kettle" ? 891 : 960 + 61 * MathF.Sin(i * 4.1f);
-				Vector2 mist = new(origin + MathF.Sin(t * 5) * 7, 698 - 90 * phase);
-				DrawCircle(mist, 3 + 9 * phase, new Color(1, 0.95f, 0.87f, 0.085f * (1 - phase)), antialiased: true);
-				continue;
+				float t = _time * 0.7f + i * 1.618f;
+				float phase = t - MathF.Floor(t);
+				Vector2 ember = new(960 + 89 * MathF.Sin(i * 4.1f) + MathF.Sin(t * 5) * 8, 758 - (fire ? 188 : 76) * phase);
+				DrawCircle(ember, 2.6f - 1.8f * phase, new Color(1, 0.74f, 0.34f, 1 - phase), antialiased: true);
 			}
-			Vector2 ember = new(960 + 89 * MathF.Sin(i * 4.1f) + MathF.Sin(t * 5) * 8, 758 - (fire ? 180 : 97) * phase);
-			DrawCircle(ember, 2.8f - 1.9f * phase, new Color(1, 0.74f, 0.34f, 1 - phase), antialiased: true);
+			return;
+		}
+
+		// Emission points follow the spout, lid or grill in the painted sprite.
+		var (x, y, spread) = _style.Id switch
+		{
+			"kettle" => (-70f, 0.42f, 2f),
+			"hotpot" => (0f, 0.29f, 54f),
+			"grilledFish" => (0f, 0.32f, 45f),
+			"mochi" => (0f, 0.18f, 39f),
+			_ => (26f, 0.07f, 0f)
+		};
+		bool incense = _style.Id == "foxIncense";
+		int count = incense ? 26 : 16;
+		for (int i = 0; i < count; i++)
+		{
+			float phase = (_time * (incense ? 0.35f : 0.58f) + (float)i / count) % 1;
+			float drift = MathF.Sin(phase * 8 - _time * 2) * (3 + phase * 10);
+			Vector2 mist = new(960 + x + spread * MathF.Sin(i * 4.1f) + drift,
+				765 - height * (1 - y) - (incense ? 94 : 71) * phase);
+			float alpha = MathF.Sin(Mathf.Pi * phase);
+			DrawCircle(mist, incense ? 2 + phase * 3 : 4 + phase * 9,
+				incense ? new Color(0.9f, 0.88f, 1, 0.19f * alpha) : new Color(1, 0.95f, 0.87f, 0.12f * alpha), antialiased: true);
 		}
 	}
 }

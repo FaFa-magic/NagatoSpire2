@@ -81,7 +81,7 @@ public static class NagatoChoiceCmd
 		if (run.NetService?.Type.IsMultiplayer() != true || NagatoCardSelectors.For(player) != null)
 			selected = await SelectFromScreen(choiceContext);
 		else if (LocalContext.IsMe(player) && NagatoCardSelectors.Local == null)
-			selected = await SelectFromScreen(new NetworkChoiceContext(choiceContext));
+			selected = await SelectFromScreen(GameApi.Current.NetworkChoice(choiceContext));
 		else
 		{
 			NagatoCardSelectors.UndoEndTurnIfNecessary(player);
@@ -122,17 +122,6 @@ public static class NagatoChoiceCmd
 
 			await Resolve(choiceContext, player, () => onChosen(choice));
 		}
-	}
-
-	private sealed class NetworkChoiceContext(PlayerChoiceContext original) : PlayerChoiceContext
-	{
-		public override ulong? OwnerId => original.OwnerId;
-#if !STS2_111
-		public override GameActionType? GameActionType => original.GameActionType;
-#endif
-		public override Task SignalPlayerChoiceBegun(Player chooser, PlayerChoiceOptions options) =>
-			NagatoHostChoiceSync.Begin(original, chooser);
-		public override Task SignalPlayerChoiceEnded() => NagatoHostChoiceSync.Resume(original);
 	}
 
 	public static async Task Resolve(PlayerChoiceContext choiceContext, Player player, Func<Task> apply)

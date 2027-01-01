@@ -22,7 +22,21 @@
 | 雅趣 | 招财猫（1）、花见棋盘（3）、鹤影书案（5）、红叶琵琶（4）、莳绘茶架（6）、弦月兜（8） |
 | 庭趣 | 绣球花篮（2）、琉璃鱼钵（4）、苔石灯笼（3）、红枫盆景（5）、青花莲钵（2）、稻荷小社（7） |
 
-「景致」中点选春樱、夏荫、秋枫或冬雪，再选择炭火、明焰、煮茶或暖锅。四季与地炉可自由搭配，点选即可预览，保存后生效。切换景致不消耗红尖尖，不改变家具位置。旧档默认使用春樱与炭火。
+「景致」中可以预览春樱、夏荫、秋枫或冬雪，并为中央地炉选择已解锁的样式。切换季节和已拥有的地炉不扣红尖尖，保存后生效。普通家具按件出售，地炉按档案永久解锁，每款只需购买一次。
+
+| 地炉 | 红尖尖 |
+| --- | --- |
+| 炭火 | 默认拥有 |
+| 明焰 | 2 |
+| 煮茶 | 3 |
+| 暖锅 | 4 |
+| 盐烤香鱼 | 4 |
+| 烤年糕 | 5 |
+| 御狐香炉 | 7 |
+
+从首页进入「商店 → 地炉」即可在房间中预览。只有确认购买时扣款，购买后点击「使用」保存到当前房间。直接关闭商店会还原预览，已解锁的地炉仍然保留。从「景致」点击带价格的地炉会打开对应的商店预览。此时关闭商店可以恢复未保存的选择，点击「使用」会带着新款返回「景致」，再点「保存」即可提交整套搭配。
+
+旧布局中已经装备的明焰、煮茶或暖锅会继承到当前档案。首次保存时，`backyard.json` 的 `LegacyHearth` 记录继承款式，没有继承款时写入 `embers`。新购买记录采用 `diamonds.json` 中的固定交易编号 `backyard:hearth:{id}`。未知款式或未解锁的地炉在加载时回退到炭火。
 
 行走和家具共用 24 × 10 的地面网格。地炉和墙边不可占用。开启「使用后宅替换原版火堆」时，原版火堆显示当前档案保存的四季、地炉和家具，保留本局玩家与休息选项。联机时每位玩家使用自己的设置。
 
@@ -31,18 +45,26 @@
 | 用途 | 路径 |
 | --- | --- |
 | 四季背景 | `NagatoSpire2/images/ui/backyard/nagato_backyard_{day,summer,autumn,winter}.png` |
-| 地炉图集 | `NagatoSpire2/images/ui/backyard/hearths.png` |
+| 地炉图集、炭火与缩略图 | `NagatoSpire2/images/ui/backyard/hearths.png`、`hearth_embers.png`、`hearth_embers_icon.png` |
 | 后宅入口图标 | `NagatoSpire2/images/ui/backyard/nagato_backyard_icon.png` |
 | 房间场景 | `NagatoSpire2/scenes/ui/nagato_backyard.tscn` |
 | 入口场景 | `NagatoSpire2/scenes/ui/nagato_backyard_entrance.tscn` |
 | 家具图集 | `NagatoSpire2/images/ui/backyard/furniture.png`、`furniture_study.png`、`furniture_garden.png` |
+| 后宅菜单与分类图标、和纸底图 | `NagatoSpire2/images/ui/backyard/backyard_navigation.png`、`backyard_washi.png` |
+| 商店、家具栏与拖动缩略图的柔影 | `NagatoSpire2/shaders/backyard_furniture_icon.gdshader` |
 | 界面、房间与角色 | `NagatoSpire2Code/Nodes/Ui/NNagatoBackyard*.cs` |
 | 地面与寻路 | `NagatoSpire2Code/Nodes/Ui/NagatoBackyardLayout.cs` |
 | 购买与布局存档 | `NagatoSpire2Code/Nodes/Ui/NagatoBackyardStore.cs` |
 | 大厅与生命周期 | `NagatoSpire2Code/Patches/NagatoBackyardPatches.cs` |
-| 中英日文 | `NagatoSpire2/localization/{zhs,eng,jpn}/main_menu_ui.json` 中的 `NAGATO_BACKYARD.*` |
+| 中英日韩文本 | `NagatoSpire2/localization/{zhs,eng,jpn,kor}/main_menu_ui.json` 中的 `NAGATO_BACKYARD.*` |
 
 原 `ink_stained_steel_sakura_rest_site.png` 和正式休息点场景未修改。入口图标保留透明原图，Godot 导入尺寸上限 256，避免按大原图占用运行显存。背景保留原始生成尺寸并等比铺满。
+
+## 家具与缩略图
+
+起居、雅趣、庭趣各有一张 1536 × 1024 透明图集。家具参考本地碧蓝航线 `furnitrues` 的和风家具重绘，图标参考 `furnitureicon` 的小尺寸展示方式。商店显示单价，家具栏显示当前可摆放的件数。选中的家具带勾印，库存为零时图标变淡。
+
+房间、商店和拖动预览共用同一套家具画稿。`BackyardFurniture.Catalog` 中的 `Region` 按物件轮廓取样，图标在四周各多取 12 像素供柔影使用。更换图集后需核对扩展区域，尤其注意书案左侧和琵琶顶端。拖入地面后，预览切回房间素材并按所在位置的透视缩放。家具的 `Id` 与存档对应，`Width` 和 `Depth` 决定占地格数，`Size` 控制显示宽度。
 
 ## 旧版验证记录（2026-11-01）
 

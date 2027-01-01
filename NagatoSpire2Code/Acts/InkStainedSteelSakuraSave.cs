@@ -40,11 +40,7 @@ public static class InkStainedSteelSakuraSave
             || index == save.CurrentActIndex && glory.SavedMap?.SecondBossPoint is { } boss && save.VisitedMapCoords.Contains(boss.Coord))
             return;
 
-#if STS2_111
-        var ascension = new AscensionManager(save.Ascension);
-#else
-        var ascension = new AscensionManager(save.GameMode, AscensionManager.ClampToMode(save.GameMode, save.Ascension));
-#endif
+        var ascension = GameApi.Current.Ascension(save);
         if (ascension.HasLevel(AscensionLevel.DoubleBoss))
             return;
 

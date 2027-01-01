@@ -16,7 +16,11 @@ using NagatoSpire2.NagatoSpire2Code.Encounters;
 using NagatoSpire2.NagatoSpire2Code.Nodes.Ui;
 using STS2RitsuLib.Patching.Models;
 
+#if STS2_111
 namespace NagatoSpire2.NagatoSpire2Code.Patches;
+#else
+namespace NagatoSpire2.NagatoSpire2Code.ModernPatches;
+#endif
 
 public static class InkStainedSteelSakuraBossPresentation
 {

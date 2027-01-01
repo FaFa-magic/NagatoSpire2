@@ -8,7 +8,11 @@ using MegaCrit.Sts2.Core.Nodes.Screens.DailyRun;
 using MegaCrit.Sts2.Core.Runs;
 using STS2RitsuLib.Patching.Models;
 
+#if STS2_111
 namespace NagatoSpire2.NagatoSpire2Code.Patches;
+#else
+namespace NagatoSpire2.NagatoSpire2Code.ModernPatches;
+#endif
 
 public sealed class NagatoDailySkinSetupPatch : IPatchMethod
 {

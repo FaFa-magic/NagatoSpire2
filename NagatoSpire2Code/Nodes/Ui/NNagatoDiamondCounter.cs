@@ -30,11 +30,7 @@ public partial class NNagatoDiamondCounter : NNagatoDiamondDisplay
 		NagatoDiamonds.Update(delta);
 		var run = RunManager.Instance.DebugOnlyGetState();
 		var player = run == null ? null : LocalContext.GetMe(run);
-#if STS2_111
-		Visible = run?.GameMode == GameMode.Standard && player?.Character is NagatoCharacter;
-#else
-		Visible = run is { GameMode: GameMode.Standard, IsCustomGame: false } && player?.Character is NagatoCharacter;
-#endif
+		Visible = run != null && GameApi.Current.ShowDiamonds(run) && player?.Character is NagatoCharacter;
 		if (!Visible || player == null)
 			return;
 		SetBalance(NagatoDiamonds.GetBalance(player));

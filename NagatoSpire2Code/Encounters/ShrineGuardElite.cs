@@ -153,7 +153,7 @@ public sealed class ShrineGuardElite : ModEncounterTemplate
             await Cmd.CustomScaledWait(NMutsuShellVfx.FastFlight, NMutsuShellVfx.Flight);
             if (!combat.IsLiveCombat() || CombatManager.Instance.IsOverOrEnding)
                 return;
-            await CreatureCmd.Damage(context, targets, SupportDamage, ValueProp.Move, null, null, null);
+            await CreatureCmd.Damage(context, targets, SupportDamage, ValueProp.Move, null!);
         }
     }
 }

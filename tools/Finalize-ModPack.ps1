@@ -25,6 +25,7 @@ try {
         $pathLength = $reader.ReadUInt32()
         if ($pathLength -gt 65536) { throw 'Invalid PCK resource path length.' }
         $path = [Text.Encoding]::UTF8.GetString($reader.ReadBytes($pathLength)).TrimEnd([char]0)
+        if ($path -match '\.(dll|pck|exe)$') { throw "Unexpected executable or nested pack: $path" }
         $offset = $reader.ReadUInt64()
         $size = $reader.ReadUInt64()
         $null = $reader.ReadBytes(20)

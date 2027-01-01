@@ -1,6 +1,5 @@
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Events;
-using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Models;
@@ -87,7 +86,7 @@ public sealed class AkashiWorkshop : ModEventTemplate
     private async Task Replicate(RelicModel starter, bool both)
     {
         if (both)
-            await CreatureCmd.LoseMaxHp(new ThrowingPlayerChoiceContext(), Owner!.Creature, Owner.Creature.MaxHp / 2, default);
+            await GameApi.Current.LoseMaxHp(Owner!.Creature, Owner.Creature.MaxHp / 2);
 
         await RelicCmd.Obtain(starter.ToMutable(), Owner!);
         if (both)

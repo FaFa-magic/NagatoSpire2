@@ -194,7 +194,7 @@ public partial class NMirrorSeaChase : Node2D
             runner!.SetAnimationTrigger("Pursue");
         var tween = CreateTween();
         tween.TweenMethod(Callable.From<float>(Frame), 0f, 1f, speed == FastModeType.Fast ? 0.32 : 0.62);
-        await tween.AwaitFinished(this);
+        await GameApi.Current.AwaitTween(tween, this);
         if ((retreat || run) && IsInstanceValid(runner) && mover.IsAlive)
             runner!.SetAnimationTrigger("Idle");
     }

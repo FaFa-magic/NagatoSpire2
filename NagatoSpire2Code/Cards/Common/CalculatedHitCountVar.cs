@@ -1,4 +1,3 @@
-#if STS2_111
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -18,4 +17,3 @@ internal sealed class CalculatedHitCountVar(string name) : CalculatedVar(name)
 			: hits;
 	}
 }
-#endif

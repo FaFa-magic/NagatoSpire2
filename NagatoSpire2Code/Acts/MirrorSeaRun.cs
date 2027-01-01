@@ -162,11 +162,7 @@ public static class MirrorSeaRun
         if (insertIndex + 1 >= acts.Count)
         {
             ActModel glory = ModelDb.Act<Glory>().ToMutable();
-#if STS2_111
-            glory.GenerateRooms(runState.Rng.UpFront, runState.UnlockState, runState.Players.Count > 1);
-#else
-            glory.GenerateRooms(runState);
-#endif
+            GameApi.Current.GenerateRooms(glory, runState);
             acts.Add(glory);
         }
 

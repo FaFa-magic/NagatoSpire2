@@ -1,4 +1,5 @@
 using System.Reflection;
+using MegaCrit.Sts2.Core.Modding;
 using NagatoSpire2.NagatoSpire2Code.Acts;
 using NagatoSpire2.NagatoSpire2Code.Audio;
 using NagatoSpire2.NagatoSpire2Code.Badges;
@@ -18,20 +19,17 @@ using Logger = MegaCrit.Sts2.Core.Logging.Logger;
 
 namespace NagatoSpire2.NagatoSpire2Code;
 
+[ModInitializer(nameof(Initialize))]
 public static class MainFile
 {
 	public const string ModId = "NagatoSpire2";
-#if STS2_111
-	public const int GameMinor = 111;
-#else
-	public const int GameMinor = 115;
-#endif
 	public static readonly bool EnableWorkshopVote = true;
 
 	public static Logger Logger { get; private set; } = null!;
 
 	public static void Initialize()
 	{
+		GameApi.Initialize();
 		var assembly = Assembly.GetExecutingAssembly();
 
 		Logger = RitsuLibFramework.CreateLogger(ModId);
@@ -70,21 +68,13 @@ public static class MainFile
 		actPatcher.RegisterPatch<InkStainedSteelSakuraActLoadPatch>();
 		actPatcher.RegisterPatch<InkStainedSteelSakuraActSerializePatch>();
 		actPatcher.RegisterPatch<InkStainedSteelSakuraBossSavePatch>();
-#if !STS2_111
-		actPatcher.RegisterPatch<NagatoMultiplayerSavePatch>();
-#endif
+		GameApi.Current.RegisterActPatches(actPatcher);
 		actPatcher.RegisterPatch<InkStainedSteelSakuraMultiplayerScalingPatch>();
 		actPatcher.RegisterPatch<InkStainedSteelSakuraTreasureRoomPatch>();
 		actPatcher.RegisterPatch<InkStainedSteelSakuraRestSiteActIndexPatch>();
 		actPatcher.RegisterPatch<InkStainedSteelSakuraRestSiteReadyPatch>();
 		actPatcher.RegisterPatch<InkStainedSteelSakuraRestSiteLayoutPatch>();
 		actPatcher.RegisterPatch<InkStainedSteelSakuraBossRewardsPatch>();
-		actPatcher.RegisterPatch<InkStainedSteelSakuraMapLayoutPatch>();
-		actPatcher.RegisterPatch<InkStainedSteelSakuraMapMarkerPatch>();
-		actPatcher.RegisterPatch<InkStainedSteelSakuraMapTexturePatch>();
-		actPatcher.RegisterPatch<InkStainedSteelSakuraBossIconPatch>();
-		actPatcher.RegisterPatch<InkStainedSteelSakuraTopBarBossPatch>();
-		actPatcher.RegisterPatch<InkStainedSteelSakuraTopBarRoomPatch>();
 		actPatcher.RegisterPatch<MirrorSeaMapPatch>();
 		actPatcher.RegisterPatch<MirrorSeaFloorCountPatch>();
 		actPatcher.RegisterPatch<MirrorSeaMapRestorePatch>();
@@ -104,42 +94,18 @@ public static class MainFile
 		actPatcher.RegisterPatch<MirrorSeaActLoadPatch>();
 		actPatcher.RegisterPatch<MirrorSeaActSerializePatch>();
 		actPatcher.RegisterPatch<MirrorSeaActBannerPatch>();
-		actPatcher.RegisterPatch<MirrorSeaMapLayoutPatch>();
-		actPatcher.RegisterPatch<MirrorSeaMapStateVisualPatch>();
-#if !STS2_111
-		actPatcher.RegisterPatch<MirrorSeaMapRowScrollPatch>();
-#endif
-		actPatcher.RegisterPatch<MirrorSeaMapStartAnimPatch>();
-		actPatcher.RegisterPatch<MirrorSeaMapCanScrollPatch>();
-		actPatcher.RegisterPatch<MirrorSeaMapUpdateScrollPatch>();
-		actPatcher.RegisterPatch<MirrorSeaMapOpenPatch>();
-		actPatcher.RegisterPatch<MirrorSeaBossMapPointPatch>();
-		actPatcher.RegisterPatch<MirrorSeaAncientMapPointPatch>();
-		actPatcher.RegisterPatch<MirrorSeaNormalMapPointPatch>();
-		actPatcher.RegisterPatch<MirrorSeaTopBarBossPatch>();
-		actPatcher.RegisterPatch<MirrorSeaTopBarRoomPatch>();
-		actPatcher.RegisterPatch<MirrorSeaMerchantPricePatch>();
-		actPatcher.RegisterPatch<MirrorSeaMerchantAffordabilityPatch>();
-		actPatcher.RegisterPatch<MirrorSeaMerchantPaymentPatch>();
-#if STS2_111
-		actPatcher.RegisterPatch<MirrorSeaMerchantGoldSyncPatch>();
-		actPatcher.RegisterPatch<MirrorSeaMerchantRemotePaymentPatch>();
-#endif
-		actPatcher.RegisterPatch<MirrorSeaMerchantInventoryPatch>();
-		actPatcher.RegisterPatch<MirrorSeaRemovalDescriptionPatch>();
 		actPatcher.RegisterPatch<BlossomGraceHealPatch>();
-#if STS2_111
-		actPatcher.RegisterPatch<BlossomGraceDamagePatch>();
-#endif
 		actPatcher.RegisterPatch<VanishingTideTargetPatch>();
 		actPatcher.RegisterPatch<ShrineTwinFacingPatch>();
 		actPatcher.RegisterPatch<NagatoBadgeOrderPatch>();
 		actPatcher.RegisterPatch<NagatoBadgeFramePatch>();
+		GameApi.Current.RegisterCombat(actPatcher);
+		GameApi.Current.RegisterActions(actPatcher);
 		if (!actPatcher.PatchAll())
 			throw new InvalidOperationException("Critical Nagato act patches failed.");
 
 		var audioPatcher = RitsuLibFramework.CreatePatcher(ModId, "nagato_audio_patches");
-		audioPatcher.RegisterPatch<NagatoCharacterSelectVoicePatch>();
+		GameApi.Current.RegisterAudioPatches(audioPatcher);
 		audioPatcher.RegisterPatch<NagatoAttackAudioContextPatch>();
 		audioPatcher.RegisterPatch<NagatoAttackAudioPlaybackPatch>();
 		if (!audioPatcher.PatchAll())
@@ -171,24 +137,7 @@ public static class MainFile
 		spinePatcher.RegisterPatch<NagatoSharedProgressionLookupPatch>();
 		spinePatcher.RegisterPatch<NagatoSkinAncientDialogueLookupPatch>();
 		spinePatcher.RegisterPatch<NagatoSharedGameOverProgressionPatch>();
-		spinePatcher.RegisterPatch<NagatoSkinSelectPatch>();
-		spinePatcher.RegisterPatch<NagatoRestorePreferredSkinPatch>();
-		spinePatcher.RegisterPatch<NagatoSavePreferredSkinPatch>();
-		spinePatcher.RegisterPatch<NagatoSkinSelectEmbarkPatch>();
-		spinePatcher.RegisterPatch<NagatoSkinSelectUnreadyPatch>();
-#if !STS2_111
-		spinePatcher.RegisterPatch<NagatoDreadSkinPanelPatch>();
-		spinePatcher.RegisterPatch<NagatoDreadRotationTogglePatch>();
-		spinePatcher.RegisterPatch<NagatoDreadRotationIdPatch>();
-		spinePatcher.RegisterPatch<NagatoDreadSaveRotationPatch>();
-		spinePatcher.RegisterPatch<NagatoDreadPreferredCharacterPatch>();
-#endif
-		spinePatcher.RegisterPatch<NagatoSpecialModeRemoteSelectionPatch>();
-		spinePatcher.RegisterPatch<NagatoDailySkinSetupPatch>();
-		spinePatcher.RegisterPatch<NagatoDailySkinPanelPatch>();
-		spinePatcher.RegisterPatch<NagatoDailySkinAscensionPatch>();
-		spinePatcher.RegisterPatch<NagatoDailySaveSkinPatch>();
-		spinePatcher.RegisterPatch<NagatoSkinModifierCharactersPatch>();
+		GameApi.Current.RegisterSkinPatches(spinePatcher);
 		spinePatcher.RegisterPatch<NagatoBackyardReadyGuardPatch>();
 		spinePatcher.RegisterPatch<NagatoBackyardEmbarkGuardPatch>();
 		spinePatcher.RegisterPatch<NagatoBackyardLifecyclePatch>();

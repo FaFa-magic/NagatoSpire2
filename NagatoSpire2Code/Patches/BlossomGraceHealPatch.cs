@@ -25,17 +25,11 @@ public sealed class BlossomGraceHealPatch : IPatchMethod
             !combat.Enemies.Any(enemy => enemy.GetPower<BlossomGracePower>()?.Affects(creature) == true))
             return true;
 
-#if STS2_111
-        __result = BlossomGraceDamagePatch.Deal(creature, amount);
-#else
-        __result = CreatureCmd.Damage(new BlockingPlayerChoiceContext(), [creature], amount,
-            ValueProp.Unpowered, null, null, null, ModifyDamageHookType.None);
-#endif
+        __result = GameApi.Current.ConvertHealing(creature, amount);
         return false;
     }
 }
 
-#if STS2_111
 public sealed class BlossomGraceDamagePatch : IPatchMethod
 {
     [ThreadStatic]
@@ -71,4 +65,3 @@ public sealed class BlossomGraceDamagePatch : IPatchMethod
         modifyDamageHookType = ModifyDamageHookType.None;
     }
 }
-#endif

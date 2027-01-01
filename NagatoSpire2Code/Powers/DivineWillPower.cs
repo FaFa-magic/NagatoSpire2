@@ -46,10 +46,7 @@ public sealed class DivineWillPower : NagatoPowerModel, INagatoChoiceListener
 				break;
 			var shell = combat.CreateCard<Warhead>(Owner.Player);
 			if (i < upgraded)
-			{
-				shell.UpgradeInternal();
-				shell.FinalizeUpgradeInternal();
-			}
+				GameApi.Current.UpgradeGeneratedCard(shell);
 			await NagatoLoadingPile.Load(choiceContext, shell, generated: true);
 		}
 	}

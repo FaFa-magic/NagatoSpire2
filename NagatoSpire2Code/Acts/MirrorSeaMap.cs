@@ -108,12 +108,7 @@ public sealed class MirrorSeaMap : ActMap
         startMapPoints.Add(l1);
     }
 
-    private static IReadOnlyList<MapCoord> Visited(IRunState runState) =>
-#if STS2_111
-        (runState as RunState)?.VisitedMapCoords ?? [];
-#else
-        runState.VisitedMapCoords;
-#endif
+    private static IReadOnlyList<MapCoord> Visited(IRunState runState) => GameApi.Current.Visited(runState);
 
     public static bool IsBossPhase(IRunState runState) =>
         runState.Act is MirrorSea && Visited(runState).Count >= RingNodeCount + 1;

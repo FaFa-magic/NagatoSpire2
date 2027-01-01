@@ -1,6 +1,6 @@
 # 长门工坊横幅绘制记录
 
-两张底图使用内置 image_gen 生成。成片中的七套装束取自长门模组的 Spine 模型，使用 normal 动作。标题另行排版，以便四种语言的介绍共用相同横幅。
+两张底图使用内置 image_gen 生成。成片中的七套装束取自长门模组的 Spine 模型，使用 normal 动作。四种语言共用英文主标题和分区标题。主横幅副标题为 CHARACTER MOD，分区横幅以金线与菱纹收尾，右侧鸟居使用无字版本。
 
 ## 港湾主视觉
 
@@ -16,6 +16,6 @@ Use case: ads-marketing. Create one single reusable premium blank Japanese game 
 
 | 分区 | 装束资源 | 点缀图标 |
 | --- | --- | --- |
-| 模组内容 | `changmen_3` | `relics/big/BigShipsBigGuns.png` |
+| 模组内容 | `changmen_3` | `relics/big/Torii.png` |
 | 装填机制 | `changmen` | `powers/big/SalvoFirePower.png` |
 | 额外功能 | `changmen_h` | `ui/backyard/nagato_backyard_icon.png` |

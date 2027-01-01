@@ -16,10 +16,16 @@ if (Get-Process -Name SlayTheSpire2,SlayTheSpire2.x86_64 -ErrorAction SilentlyCo
     return
 }
 
-$files = @("$id.111.dll", "$id.Impl.dll", "$id.pck", "$id.115.pck", "$id.dll", 'mod_manifest.json')
+$files = @("$id.Modern.dll", "$id.pck", "$id.115.pck", "$id.dll", 'mod_manifest.json')
+$retiredFiles = @("$id.json", "$id.111.dll", "$id.Impl.dll")
 $mods = [IO.Path]::GetFullPath($ModsPath).TrimEnd([IO.Path]::DirectorySeparatorChar, [IO.Path]::AltDirectorySeparatorChar)
 $destination = Join-Path $mods $id
 $source = (Resolve-Path -LiteralPath $BundlePath).ProviderPath
+$manifest = Get-Content -LiteralPath (Join-Path $source 'mod_manifest.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+if ($manifest.id -cne $id -or ($manifest.extra_dlls -join ',') -cne "$id.Modern.dll" -or
+    ($manifest.extra_pcks -join ',') -cne "$id.115.pck" -or !$manifest.has_dll -or !$manifest.has_pck) {
+    throw "Unexpected mod manifest at $source."
+}
 foreach ($file in $files) {
     if (!(Test-Path -LiteralPath (Join-Path $source $file) -PathType Leaf)) { throw "Missing $file." }
 }
@@ -41,7 +47,7 @@ try {
     [IO.Directory]::CreateDirectory($destination) | Out-Null
     [IO.Directory]::CreateDirectory($backup) | Out-Null
     try {
-        foreach ($file in (@('mod_manifest.json', "$id.json") + $files[0..4])) {
+        foreach ($file in ($files + $retiredFiles)) {
             $path = Join-Path $destination $file
             if (Test-Path -LiteralPath $path -PathType Leaf) {
                 [IO.File]::Move($path, (Join-Path $backup $file))

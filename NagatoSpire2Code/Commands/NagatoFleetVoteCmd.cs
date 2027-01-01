@@ -24,11 +24,7 @@ public static class NagatoFleetVoteCmd
 		if (context.OwnerId == null || context.OwnerId == player.NetId || LocalContext.NetId is not { } localId)
 			return resolve(context);
 
-#if STS2_111
-		var branch = new BranchingPlayerChoiceContext(source, localId, GameActionType.Combat, context);
-#else
-		var branch = new BranchingPlayerChoiceContext(source, localId, context);
-#endif
+		var branch = GameApi.Current.Branch(source, localId, context);
 		return branch.AssignTaskAndWaitForPauseOrCompletion(resolve(branch));
 	}
 

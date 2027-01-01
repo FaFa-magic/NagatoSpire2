@@ -158,11 +158,7 @@ public partial class NagatoSkinSelectPanel : Control
 			return;
 		_currentIndex = (_currentIndex + Skins.Length + offset) % Skins.Length;
 		var skin = Skins[_currentIndex];
-#if STS2_111
-		_lobby.SetLocalCharacter(skin);
-#else
-		_lobby.SetLocalCharacter(skin, player.isRotatingDread);
-#endif
+		GameApi.Current.SelectSkin(_lobby, skin);
 		RenderSkinVisuals(skin);
 	}
 

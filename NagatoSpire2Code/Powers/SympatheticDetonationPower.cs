@@ -29,7 +29,7 @@ public sealed class SympatheticDetonationPower : NagatoPowerModel
 		try
 		{
 			Flash();
-			await CreatureCmd.Damage(choiceContext, targets, result.TotalDamage / 2m, ValueProp.Unpowered, dealer, null, null);
+			await CreatureCmd.Damage(choiceContext, targets, result.TotalDamage / 2m, ValueProp.Unpowered, dealer!);
 		}
 		finally
 		{

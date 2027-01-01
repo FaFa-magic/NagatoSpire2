@@ -5,16 +5,12 @@
         <Nullable>enable</Nullable>
         <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
         <DefaultItemExcludes>$(DefaultItemExcludes);packages/**;build/**;temp/**;.godot/**</DefaultItemExcludes>
-        <AssemblyName>NagatoSpire2.Impl</AssemblyName>
-        <AssemblyName Condition="'$(NagatoEditorBuild)' == 'true'">$(MSBuildProjectName)</AssemblyName>
+        <AssemblyName>NagatoSpire2</AssemblyName>
         <RootNamespace>NagatoSpire2</RootNamespace>
         <Version>$([System.Text.RegularExpressions.Regex]::Match($([System.IO.File]::ReadAllText('$(MSBuildProjectDirectory)/mod_manifest.json')), '&quot;version&quot;\s*:\s*&quot;v?([0-9.]+)&quot;').Groups[1].Value)</Version>
         <RitsuLibAutoCopy>false</RitsuLibAutoCopy>
-        <RitsuLibVersion Condition="'$(NagatoStableBuild)' == 'true'">0.6.10</RitsuLibVersion>
-        <RitsuLibVersion Condition="'$(RitsuLibVersion)' == ''">0.6.18</RitsuLibVersion>
-        <DefineConstants Condition="'$(NagatoStableBuild)' == 'true'">$(DefineConstants);STS2_111</DefineConstants>
-        <OutputPath Condition="'$(NagatoStableBuild)' == 'true'">$(MSBuildProjectDirectory)/temp/stable/bin/$(Configuration)/</OutputPath>
-        <IntermediateOutputPath Condition="'$(NagatoStableBuild)' == 'true' or '$(NagatoEditorBuild)' == 'true'">$(BaseIntermediateOutputPath)$(Configuration)/</IntermediateOutputPath>
+        <RitsuLibVersion Condition="'$(RitsuLibVersion)' == ''">0.6.10</RitsuLibVersion>
+        <DefineConstants>$(DefineConstants);STS2_111</DefineConstants>
         <AppOutputBase>$(MSBuildProjectDirectory)\</AppOutputBase>
         <PathMap>$(AppOutputBase)=.\</PathMap>
     </PropertyGroup>
@@ -63,36 +59,36 @@
         <StableSts2DataDir Condition="'$(StableSts2DataDir)' == '' and Exists('$(ReferenceCache)/g0.111.0/sts2.dll')">$(ReferenceCache)/g0.111.0</StableSts2DataDir>
         <StableSts2DataDir Condition="'$(StableSts2DataDir)' == '' and Exists('../TashkentSpire2/.artifacts/references/g0.111.0/sts2.dll')">$(MSBuildProjectDirectory)/../TashkentSpire2/.artifacts/references/g0.111.0</StableSts2DataDir>
         <StableSts2DataDir Condition="'$(StableSts2DataDir)' == '' and $(InstalledGameVersion.StartsWith('0.111.'))">$(InstalledSts2DataDir)</StableSts2DataDir>
-        <Sts2DataDir Condition="'$(NagatoStableBuild)' == 'true'">$(StableSts2DataDir)</Sts2DataDir>
         <Sts2DataDir Condition="'$(Sts2DataDir)' == '' and $(InstalledGameVersion.StartsWith('0.115.'))">$(InstalledSts2DataDir)</Sts2DataDir>
         <Sts2DataDir Condition="'$(Sts2DataDir)' == '' and Exists('$(ReferenceCache)/g0.115.0/sts2.dll')">$(ReferenceCache)/g0.115.0</Sts2DataDir>
         <Sts2DataDir Condition="'$(Sts2DataDir)' == '' and Exists('../JanusSpire2/temp/references/g0.115.0/sts2.dll')">$(MSBuildProjectDirectory)/../JanusSpire2/temp/references/g0.115.0</Sts2DataDir>
         <NoWarn>$(NoWarn);MSB3270</NoWarn>
     </PropertyGroup>
 
-    <PropertyGroup Condition="'$(DisableSteamworks)' == 'true' or !Exists('$(Sts2DataDir)/Steamworks.NET.dll')">
+    <PropertyGroup Condition="'$(DisableSteamworks)' == 'true' or !Exists('$(StableSts2DataDir)/Steamworks.NET.dll')">
         <DefineConstants>$(DefineConstants);DISABLESTEAMWORKS</DefineConstants>
     </PropertyGroup>
 
-    <ItemGroup Condition="Exists('$(Sts2DataDir)')">
+    <ItemGroup Condition="Exists('$(StableSts2DataDir)')">
         <Reference Include="0Harmony">
-            <HintPath>$(Sts2DataDir)/0Harmony.dll</HintPath>
+            <HintPath>$(StableSts2DataDir)/0Harmony.dll</HintPath>
             <Private>false</Private>
         </Reference>
         <Reference Include="sts2">
-            <HintPath>$(Sts2DataDir)/sts2.dll</HintPath>
+            <HintPath>$(StableSts2DataDir)/sts2.dll</HintPath>
             <Private Condition="'$(Configuration)' == 'Debug'">true</Private>
             <Private Condition="'$(Configuration)' != 'Debug'">false</Private>
         </Reference>
-        <Reference Include="Steamworks.NET" Condition="'$(DisableSteamworks)' != 'true' and Exists('$(Sts2DataDir)/Steamworks.NET.dll')">
-            <HintPath>$(Sts2DataDir)/Steamworks.NET.dll</HintPath>
+        <Reference Include="Steamworks.NET" Condition="'$(DisableSteamworks)' != 'true' and Exists('$(StableSts2DataDir)/Steamworks.NET.dll')">
+            <HintPath>$(StableSts2DataDir)/Steamworks.NET.dll</HintPath>
             <Private>false</Private>
         </Reference>
     </ItemGroup>
 
     <ItemGroup>
         <Compile Remove="Deprecated/**" />
-        <Compile Remove="NagatoSpire2Code/Dread/**" Condition="'$(NagatoStableBuild)' == 'true'" />
+        <Compile Remove="NagatoSpire2Code/Dread/**;NagatoSpire2Code/Patches/NagatoMultiplayerSavePatch.cs" />
+        <InternalsVisibleTo Include="NagatoSpire2.Modern" />
         <PackageReference Include="STS2.RitsuLib" Version="$(RitsuLibVersion)" PrivateAssets="All" GeneratePathProperty="true" />
         <AdditionalFiles Include="NagatoSpire2/localization/**/*.json"/>
     </ItemGroup>
@@ -135,8 +131,8 @@
     </ItemGroup>
 
     <Target Name="CheckDependencyPaths">
-        <Error Text="Missing game references at '$(Sts2DataDir)'. Set Sts2DataDir (0.115) and StableSts2DataDir (0.111)."
-               Condition="!Exists('$(Sts2DataDir)/sts2.dll') or !Exists('$(Sts2DataDir)/0Harmony.dll')" />
+        <Error Text="Set StableSts2DataDir to the 0.111 game assembly directory."
+               Condition="!Exists('$(StableSts2DataDir)/sts2.dll') or !Exists('$(StableSts2DataDir)/0Harmony.dll')" />
     </Target>
 
     <Import Project="build/Build-Bundle.targets" />

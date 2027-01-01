@@ -14,7 +14,6 @@ using MegaCrit.Sts2.Core.MonsterMoves.Intents;
 using MegaCrit.Sts2.Core.MonsterMoves.MonsterMoveStateMachine;
 using MegaCrit.Sts2.Core.Nodes.Combat;
 using MegaCrit.Sts2.Core.Random;
-using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.Core.ValueProps;
 using NagatoSpire2.NagatoSpire2Code.Audio;
 using NagatoSpire2.NagatoSpire2Code.Cards.Token;
@@ -124,11 +123,7 @@ public sealed class NagatoMeta : ModMonsterTemplate
         NagatoAudio.PlayMetaVoice("veil");
         await CreatureCmd.TriggerAnim(Creature, "Cast", 0.45f);
         var context = new ThrowingPlayerChoiceContext();
-        int distance = VanishingTidePower.InitialDistance;
-#if !STS2_111
-        if (CombatState.RunState.GameMode == GameMode.Dread)
-            distance = 2;
-#endif
+        int distance = GameApi.Current.IsDread(CombatState.RunState.GameMode) ? 2 : VanishingTidePower.InitialDistance;
         foreach (var target in targets)
         {
             var tide = (VanishingTidePower)ModelDb.Power<VanishingTidePower>().ToMutable();

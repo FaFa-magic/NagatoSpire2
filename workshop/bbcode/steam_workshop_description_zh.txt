@@ -8,7 +8,11 @@
 
 重樱港的黄昏，指挥官悄悄备好了一只白色小盒。长门还在猜里面装的是哪家茶点，海面上却突然撕开了一道裂隙。待樱雾散尽，眼前只剩一座望不见海的高塔。
 
-带着重樱旗舰 [b]长门[/b] 登塔。敌人只剩 6 点生命。你会现在打出「打击」收尾，还是把它和「樱舞」一起装进炮弹，等下一轮齐射？这回合装牌的顺序，就是开火时出牌的顺序。
+带着重樱旗舰 [b]长门[/b] 登塔。敌人只剩 6 点生命，你会现在打出「打击」收尾，还是把它和「樱舞」一起装进炮弹，等下一轮齐射？这回合装牌的顺序，就是开火时出牌的顺序。
+
+有时，胜负就在回合结束的那一刻。此时抽到 [b]「居合」[/b]，长门就会拔刀斩向所有敌人。
+
+[img]https://raw.githubusercontent.com/FaFa-magic/NagatoSpire2/main/workshop/images/nagato_iai.apng[/img]
 
 [img]https://raw.githubusercontent.com/FaFa-magic/NagatoSpire2/main/workshop/images/nagato_workshop_content.png[/img]
 
@@ -22,11 +26,17 @@
 [*][b]5 章原创剧情《长门 · 墨樱归航录》[/b]，配有日语语音和互动选项。使用长门取得前 5 次胜利，每次在时间线解锁一章。
 [/list]
 
-[h3]TWO NEW ACTS / 两段新航程[/h3]
+[img]https://raw.githubusercontent.com/FaFa-magic/NagatoSpire2/main/workshop/images/nagato_events.jpg[/img]
+
+[h3]TWO NEW ROUTES / 两段新航程[/h3]
 
 [b]镜面海域[/b]　第二幕过了宝箱层，留意首领战前的第一个问号房。在「未知的镜面裂隙」前，你可以打捞一件遗物继续爬塔，也可以踏入漩涡，直面长门·META。进入后无法折返，战胜海域首领后再前往第三幕。
 
+[img]https://raw.githubusercontent.com/FaFa-magic/NagatoSpire2/main/workshop/images/nagato_pursuit.apng[/img]
+
 [b]墨染的钢铁之花[/b]　开启第四幕选项，带长门开始一局新冒险。先去明石的修理铺看看，再沿参道前往神木赴约。雷雨将至，守在那里的身影，你一定认识。
+
+[img]https://raw.githubusercontent.com/FaFa-magic/NagatoSpire2/main/workshop/images/nagato_act4.jpg[/img]
 
 [img]https://raw.githubusercontent.com/FaFa-magic/NagatoSpire2/main/workshop/images/nagato_workshop_mechanics.png[/img]
 
@@ -44,6 +54,8 @@
 
 点长门身后的大炮弹可以检查装填顺序。右下角的樱花显示下一张所需费用，下方数字显示已装入的张数。
 
+[img]https://raw.githubusercontent.com/FaFa-magic/NagatoSpire2/main/workshop/images/nagato_load.apng[/img]
+
 [h3]BIG SEVEN / 大舰巨炮[/h3]
 
 初始遗物 [b]大舰巨炮[/b] 会将卡牌提供的格挡转为本回合的等量 [b]覆甲[/b]，到回合结束时再获得格挡。战斗中每打出 [b]3 枚炮弹[/b]，主炮就会发射一轮 [b]BIG SEVEN-樱[/b] 弹幕。遗物升级后，每 [b]2 枚[/b] 即可触发更强的弹幕。
@@ -53,7 +65,7 @@
 [h2]EXTRA FEATURES / 额外功能[/h2]
 
 [list]
-[*]赢得首领战可获得 [b]1 枚钻石[/b]。从选角界面进入 [b]后宅[/b]，添置家具、切换四季和炉火，还能让布置好的房间成为旅途中的休息点。
+[*]每赢得一场首领战，可获得 [b]1 枚钻石[/b]。从选角界面进入 [b]后宅[/b]，用钻石添置家具和炉火。四季风景、18 款家具和 7 种炉火任你搭配，还能把布置好的房间设为旅途中的休息点。
 [*]自由切换 [b]鸟居、樱月、鹤仪[/b] 三套卡框。可选专属胜利结算界面和多人互动模型。
 [*]随时在模组设置中重开九宫格作战指南。指南提供 [b]17 种语言[/b]，模组主要文本与剧情提供简体中文、英语、日语和韩语。
 [*]镜面裂隙和第四幕可分别开关。路线设置在新开局时生效，多人游戏以房主的设置为准。
@@ -61,10 +73,13 @@
 
 [h2]FEEDBACK / 反馈途径[/h2]
 
-欢迎在创意工坊留言、加入 QQ 群 [b]1102194309[/b]，或在 B 站联系 [b]六匚最密堆积[/b]。遇到问题时，请附上游戏版本、模组列表和触发问题的操作，方便我们复现。
+欢迎在创意工坊留言，或在 B 站联系 [b]六匚最密堆积[/b]。
 
-杀戮尖塔 2 × 碧蓝航线 Mod 开发总群 [b]1062442444[/b] 也欢迎有兴趣一起制作模组的指挥官。
+[list]
+[*][b]模组交流与开发[/b]　欢迎指挥官加入「杀戮尖塔 2 × 碧蓝航线」Mod 开发总群（QQ） [b]1062442444[/b]，一起讨论玩法和模组制作。
+[*][b]问题反馈[/b]　可加入 Bug 反馈 QQ 群 [b]1102194309[/b]。请附上游戏版本、模组列表和触发问题的操作，方便我们复现。
+[/list]
 
 [h1]THANK YOU / 感谢支持[/h1]
 
-如果你喜欢这趟航程，欢迎在创意工坊点个赞。也想听听看，指挥官最得意的那枚炮弹里，装了哪几张牌？
+如果你喜欢这趟航程，欢迎在创意工坊点个赞。感谢所有为我提供技术和方法指导的好朋友，爱你们。

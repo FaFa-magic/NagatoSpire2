@@ -17,6 +17,7 @@ using MegaCrit.Sts2.Core.Nodes.Screens.CustomRun;
 #if !STS2_111
 using MegaCrit.Sts2.Core.Nodes.Screens.Blitz;
 using MegaCrit.Sts2.Core.Nodes.Screens.Dread;
+using NagatoSpire2.NagatoSpire2Code.Patches;
 #endif
 using MegaCrit.Sts2.Core.Nodes.Screens.DailyRun;
 using MegaCrit.Sts2.Core.Saves;
@@ -24,7 +25,11 @@ using MegaCrit.Sts2.Core.TestSupport;
 using STS2RitsuLib.Patching.Models;
 using System.Runtime.CompilerServices;
 
+#if STS2_111
 namespace NagatoSpire2.NagatoSpire2Code.Patches;
+#else
+namespace NagatoSpire2.NagatoSpire2Code.ModernPatches;
+#endif
 
 internal static class NagatoSkinSelectPanelController
 {

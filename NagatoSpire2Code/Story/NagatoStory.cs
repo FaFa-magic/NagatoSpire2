@@ -175,14 +175,7 @@ internal static class NagatoStoryProgress
 		if (progress == null) return 0;
 		var nagatoId = ModelDb.Character<NagatoCharacter>().Id;
 		var stats = progress.GetStatsForCharacter(nagatoId);
-		if (stats == null) return 0;
-#if STS2_111
-		return stats.TotalWins;
-#else
-		return stats.StandardStats.TotalWins + stats.StandardStatsMultiplayer.TotalWins
-		     + stats.BlitzStats.TotalWins + stats.BlitzStatsMultiplayer.TotalWins
-		     + stats.DreadStats.TotalWins + stats.DreadStatsMultiplayer.TotalWins;
-#endif
+		return stats == null ? 0 : GameApi.Current.TotalWins(stats);
 	}
 
 	private static int GetAncientWinsLowerBound(ProgressState progress, ModelId nagatoId)

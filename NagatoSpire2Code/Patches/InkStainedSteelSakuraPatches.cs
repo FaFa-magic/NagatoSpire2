@@ -6,9 +6,7 @@ using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Hooks;
 using MegaCrit.Sts2.Core.Map;
 using MegaCrit.Sts2.Core.Models;
-#if STS2_111
 using MegaCrit.Sts2.Core.Models.Singleton;
-#endif
 using MegaCrit.Sts2.Core.Multiplayer.Serialization;
 using MegaCrit.Sts2.Core.Nodes.RestSite;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
@@ -148,7 +146,7 @@ public sealed class InkStainedSteelSakuraMultiplayerScalingPatch : IPatchMethod
     public static string Description => "Use native third-act multiplayer scaling for Nagato's fourth act";
     public static bool IsCritical => true;
     public static ModPatchTarget[] GetTargets() =>
-        [new(typeof(MultiplayerScalingModel), nameof(MultiplayerScalingModel.GetMultiplayerScaling), [typeof(EncounterModel), typeof(int)])];
+        [new(GameApi.Current.MultiplayerScalingType, nameof(MultiplayerScalingModel.GetMultiplayerScaling), [typeof(EncounterModel), typeof(int)])];
 
     [HarmonyPrefix]
     public static void Prefix(EncounterModel? encounter, ref int actIndex)

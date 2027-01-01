@@ -191,10 +191,9 @@ public sealed partial class NagatoBoss : ModMonsterTemplate
             ? Math.Min(playCount, limit.Remaining) : playCount;
 
     public override Task AfterDeath(PlayerChoiceContext choiceContext, Creature creature,
-#if !STS2_111
-        CardModel? source,
-#endif
-        bool wasRemovalPrevented, float deathAnimLength)
+        bool wasRemovalPrevented, float deathAnimLength) => ResolveDeath(creature, wasRemovalPrevented);
+
+    internal Task ResolveDeath(Creature creature, bool wasRemovalPrevented)
     {
         if (creature != Creature || wasRemovalPrevented)
             return Task.CompletedTask;

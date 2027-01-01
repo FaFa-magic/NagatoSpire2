@@ -16,7 +16,11 @@ using MegaCrit.Sts2.Core.Rooms;
 using NagatoSpire2.NagatoSpire2Code.Acts;
 using STS2RitsuLib.Patching.Models;
 
+#if STS2_111
 namespace NagatoSpire2.NagatoSpire2Code.Patches;
+#else
+namespace NagatoSpire2.NagatoSpire2Code.ModernPatches;
+#endif
 
 internal static class MirrorSeaMerchant
 {

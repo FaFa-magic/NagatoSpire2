@@ -59,12 +59,7 @@ public static class InkStainedSteelSakuraRun
         SetActs(runState, [.. runState.Acts, InkStainedSteelSakura.CreateForRun()]);
     }
 
-    internal static bool IsBlitz(GameMode mode) =>
-#if STS2_111
-        false;
-#else
-        mode == GameMode.Blitz;
-#endif
+    internal static bool IsBlitz(GameMode mode) => GameApi.Current.IsBlitz(mode);
 
     public static bool HasFourthAct(IRunState runState) =>
         runState.Acts.Count > 0 && runState.Acts[^1] is InkStainedSteelSakura;

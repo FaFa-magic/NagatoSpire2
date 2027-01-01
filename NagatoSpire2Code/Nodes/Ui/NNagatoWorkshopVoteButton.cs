@@ -133,7 +133,7 @@ public partial class NNagatoWorkshopVoteButton : NButton
         Scale = Vector2.One * 1.06f;
         _background.SelfModulate = StsColors.gold;
         NHoverTipSet.Remove(this);
-        var hoverTip = new HoverTip(new LocString("static_hover_tips", TitleKey)) { ShouldOverrideTextOverflow = true };
+        var hoverTip = GameApi.Current.WorkshopTip(new LocString("static_hover_tips", TitleKey));
         var hoverTipSet = NHoverTipSet.CreateAndShow(this, hoverTip, HoverTipAlignment.Right);
         if (hoverTipSet == null)
             return;
