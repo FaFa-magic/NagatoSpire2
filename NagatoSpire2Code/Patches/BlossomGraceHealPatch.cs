@@ -25,8 +25,50 @@ public sealed class BlossomGraceHealPatch : IPatchMethod
             !combat.Enemies.Any(enemy => enemy.GetPower<BlossomGracePower>()?.Affects(creature) == true))
             return true;
 
+#if STS2_111
+        __result = BlossomGraceDamagePatch.Deal(creature, amount);
+#else
         __result = CreatureCmd.Damage(new BlockingPlayerChoiceContext(), [creature], amount,
             ValueProp.Unpowered, null, null, null, ModifyDamageHookType.None);
+#endif
         return false;
     }
 }
+
+#if STS2_111
+public sealed class BlossomGraceDamagePatch : IPatchMethod
+{
+    [ThreadStatic]
+    private static Creature? _target;
+
+    public static string PatchId => "nagato_blossom_grace_damage";
+    public static string Description => "Keep damage from converted healing equal to the original heal";
+    public static bool IsCritical => true;
+    public static ModPatchTarget[] GetTargets() => [new(typeof(Hook), nameof(Hook.ModifyDamage))];
+
+    internal static Task Deal(Creature target, decimal amount)
+    {
+        var previous = _target;
+        _target = target;
+        try
+        {
+            return CreatureCmd.Damage(new BlockingPlayerChoiceContext(), [target], amount,
+                ValueProp.Unpowered, null, null, null);
+        }
+        finally
+        {
+            _target = previous;
+        }
+    }
+
+    [HarmonyPrefix]
+    public static void Prefix(Creature? target, ref ModifyDamageHookType modifyDamageHookType)
+    {
+        if (_target == null || !ReferenceEquals(_target, target))
+            return;
+
+        _target = null;
+        modifyDamageHookType = ModifyDamageHookType.None;
+    }
+}
+#endif

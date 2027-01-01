@@ -2,6 +2,9 @@ using Godot;
 using MegaCrit.Sts2.Core.Assets;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Helpers;
+#if STS2_111
+using MegaCrit.Sts2.Core.Nodes.Combat;
+#endif
 using MegaCrit.Sts2.Core.Nodes.GodotExtensions;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
 using MegaCrit.Sts2.Core.Saves;
@@ -60,8 +63,16 @@ public partial class NKawakazeVfx : Node2D
             SaveManager.Instance.PrefsSave.FastMode == FastModeType.Instant)
             return;
 
+#if STS2_111
+        var display = node.GetNode<NCreatureStateDisplay>("%HealthBar");
+        bool visible = display.Visible;
+        node.ToggleIsInteractable(false);
+        display.Visible = visible;
+        display.AnimateOut();
+#else
         node.SetIsInteractable(false, false);
         node.AnimateOutStateDisplay();
+#endif
         node.SetAnimationTrigger("Flee");
         Smoke(source);
         double duration = SaveManager.Instance.PrefsSave.FastMode == FastModeType.Fast ? 0.28 : 0.56;

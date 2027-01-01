@@ -12,7 +12,11 @@ public sealed class Torii : NagatoRelicModel
 	protected override IEnumerable<DynamicVar> CanonicalVars => [new IntVar("DamageThreshold", 5)];
 
 	public override decimal ModifyHpLostBeforeOsty(Creature target, decimal amount, ValueProp props,
+#if STS2_111
+		Creature? dealer, CardModel? cardSource) =>
+#else
 		Creature? dealer, CardModel? cardSource, DamagePreviewTiming timing) =>
+#endif
 		target == Owner.Creature && props.IsPoweredAttack() && amount > 1m && amount <= DynamicVars["DamageThreshold"].BaseValue
 			? 1m
 			: amount;

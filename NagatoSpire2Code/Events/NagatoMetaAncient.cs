@@ -13,7 +13,9 @@ namespace NagatoSpire2.NagatoSpire2Code.Events;
 public sealed class NagatoMetaAncient : ModAncientEventTemplate
 {
     public override bool IsValidForAct(ActModel act) => act is MirrorSea;
+#if !STS2_111
     public override FoolPronounGuess FoolPronounGuess => FoolPronounGuess.Feminine;
+#endif
     public override Color ButtonColor => new(0.11f, 0.05f, 0.16f, 0.78f);
     public override Color DialogueColor => new("261333");
 

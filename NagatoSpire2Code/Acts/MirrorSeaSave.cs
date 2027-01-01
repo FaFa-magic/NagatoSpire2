@@ -10,7 +10,7 @@ public static class MirrorSeaSave
 {
     public static void NormalizeRun(SerializableRun save)
     {
-        if (save.GameMode == GameMode.Blitz)
+        if (InkStainedSteelSakuraRun.IsBlitz(save.GameMode))
         {
             int mirror = save.Acts.FindIndex(act => act.Id == ModelDb.GetId<MirrorSea>());
             if (mirror > save.CurrentActIndex)

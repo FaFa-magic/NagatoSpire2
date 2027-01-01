@@ -190,7 +190,11 @@ public sealed partial class NagatoBoss : ModMonsterTemplate
         card.Type == CardType.Attack && card.Owner?.Creature.GetPower<TwinSalvoPower>() is { } limit
             ? Math.Min(playCount, limit.Remaining) : playCount;
 
-    public override Task AfterDeath(PlayerChoiceContext choiceContext, Creature creature, CardModel? source, bool wasRemovalPrevented, float deathAnimLength)
+    public override Task AfterDeath(PlayerChoiceContext choiceContext, Creature creature,
+#if !STS2_111
+        CardModel? source,
+#endif
+        bool wasRemovalPrevented, float deathAnimLength)
     {
         if (creature != Creature || wasRemovalPrevented)
             return Task.CompletedTask;

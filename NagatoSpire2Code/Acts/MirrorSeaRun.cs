@@ -26,7 +26,7 @@ public static class MirrorSeaRun
 
     private static bool CanEncounterRift(IRunState runState)
     {
-        if (runState.GameMode == GameMode.Blitz
+        if (InkStainedSteelSakuraRun.IsBlitz(runState.GameMode)
             || runState.Act.Index != 1
             || HasMirrorSea(runState))
             return false;
@@ -145,7 +145,7 @@ public static class MirrorSeaRun
     /// </summary>
     public static int InsertMirrorSeaAct(RunState? runState)
     {
-        if (runState == null || runState.GameMode == GameMode.Blitz)
+        if (runState == null || InkStainedSteelSakuraRun.IsBlitz(runState.GameMode))
             return -1;
 
         for (int i = 0; i < runState.Acts.Count; i++)
@@ -162,7 +162,11 @@ public static class MirrorSeaRun
         if (insertIndex + 1 >= acts.Count)
         {
             ActModel glory = ModelDb.Act<Glory>().ToMutable();
+#if STS2_111
+            glory.GenerateRooms(runState.Rng.UpFront, runState.UnlockState, runState.Players.Count > 1);
+#else
             glory.GenerateRooms(runState);
+#endif
             acts.Add(glory);
         }
 

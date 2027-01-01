@@ -1,0 +1,26 @@
+<Project>
+    <PropertyGroup>
+        <BuildBundle Condition="'$(BuildBundle)' == ''">true</BuildBundle>
+        <DeployBundle Condition="'$(DeployBundle)' == ''">true</DeployBundle>
+        <PowerShellPath Condition="'$(PowerShellPath)' == '' and '$(IsWindows)' == 'true'">powershell.exe</PowerShellPath>
+        <PowerShellPath Condition="'$(PowerShellPath)' == ''">pwsh</PowerShellPath>
+        <BundlePolicy Condition="'$(IsWindows)' == 'true'">-ExecutionPolicy RemoteSigned</BundlePolicy>
+    </PropertyGroup>
+    <Target Name="BuildNagatoBundle" AfterTargets="Build"
+            Condition="'$(BuildBundle)' == 'true' and '$(NagatoStableBuild)' != 'true' and '$(NagatoEditorBuild)' != 'true' and '$(IsInnerGodotExport)' != 'true' and '$(DesignTimeBuild)' != 'true'">
+        <Error Condition="!Exists('$(StableSts2DataDir)/sts2.dll')" Text="Set StableSts2DataDir to the 0.111 game assembly directory." />
+        <Error Condition="!Exists('$(GodotPath)')" Text="Set GodotPath to Godot 4.5.1 Mono." />
+        <ItemGroup>
+            <_ReferenceFile Include="sts2.dll;0Harmony.dll;GodotSharp.dll;Steamworks.NET.dll;Sentry.dll;Sentry.Godot.dll;SharpGen.Runtime.dll;SharpGen.Runtime.COM.dll;SmartFormat.dll;SmartFormat.ZString.dll;Vortice.DirectX.dll;Vortice.DXGI.dll;Vortice.Mathematics.dll;System.IO.Hashing.dll;MonoMod.Backports.dll;MonoMod.ILHelpers.dll" />
+            <_StableRefs Include="$(StableSts2DataDir)/%(_ReferenceFile.Identity)" Condition="Exists('$(StableSts2DataDir)/%(_ReferenceFile.Identity)')" />
+            <_CurrentRefs Include="$(Sts2DataDir)/%(_ReferenceFile.Identity)" Condition="Exists('$(Sts2DataDir)/%(_ReferenceFile.Identity)')" />
+        </ItemGroup>
+        <Copy SourceFiles="@(_StableRefs)" DestinationFolder="$(ReferenceCache)/g0.111.0" SkipUnchangedFiles="true"
+              Condition="'$(StableSts2DataDir)' != '$(ReferenceCache)/g0.111.0'" />
+        <Copy SourceFiles="@(_CurrentRefs)" DestinationFolder="$(ReferenceCache)/g0.115.0" SkipUnchangedFiles="true"
+              Condition="'$(Sts2DataDir)' != '$(ReferenceCache)/g0.115.0'" />
+        <Exec Command="&quot;$(PowerShellPath)&quot; -NoProfile -NonInteractive $(BundlePolicy) -File &quot;$(MSBuildProjectDirectory)/build/Build-Bundle.ps1&quot;"
+              EnvironmentVariables="NAGATO_CONFIGURATION=$(Configuration);NAGATO_GODOT=$(GodotPath);NAGATO_STABLE_DATA=$(StableSts2DataDir);NAGATO_CURRENT_DATA=$(Sts2DataDir);NAGATO_CURRENT_DLL=$(TargetPath);NAGATO_DEPLOY=$(DeployBundle);NAGATO_MODS=$(ModsPath);NAGATO_GAME=$(Sts2Path)"
+              WorkingDirectory="$(MSBuildProjectDirectory)" UseUtf8Encoding="Always" />
+    </Target>
+</Project>

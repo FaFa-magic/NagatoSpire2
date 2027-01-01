@@ -17,7 +17,7 @@ public static class InkStainedSteelSakuraSave
         if (fourth > save.CurrentActIndex)
         {
             RestoreGloryBosses(save);
-            if (save.GameMode == GameMode.Blitz)
+            if (InkStainedSteelSakuraRun.IsBlitz(save.GameMode))
                 save.Acts.RemoveAt(fourth);
         }
 
@@ -40,8 +40,12 @@ public static class InkStainedSteelSakuraSave
             || index == save.CurrentActIndex && glory.SavedMap?.SecondBossPoint is { } boss && save.VisitedMapCoords.Contains(boss.Coord))
             return;
 
-        int level = AscensionManager.ClampToMode(save.GameMode, save.Ascension);
-        if (new AscensionManager(save.GameMode, level).HasLevel(AscensionLevel.DoubleBoss))
+#if STS2_111
+        var ascension = new AscensionManager(save.Ascension);
+#else
+        var ascension = new AscensionManager(save.GameMode, AscensionManager.ClampToMode(save.GameMode, save.Ascension));
+#endif
+        if (ascension.HasLevel(AscensionLevel.DoubleBoss))
             return;
 
         rooms.SecondBossId = null;

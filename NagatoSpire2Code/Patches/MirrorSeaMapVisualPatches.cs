@@ -453,6 +453,7 @@ public sealed class MirrorSeaMapStateVisualPatch : IPatchMethod
     }
 }
 
+#if !STS2_111
 public sealed class MirrorSeaMapRowScrollPatch : IPatchMethod
 {
     public static string PatchId => "nagato_mirror_sea_map_row_scroll";
@@ -471,6 +472,7 @@ public sealed class MirrorSeaMapRowScrollPatch : IPatchMethod
     }
 }
 
+#endif
 public sealed class MirrorSeaMapStartAnimPatch : IPatchMethod
 {
     public static string PatchId => "nagato_mirror_sea_map_start_anim";
@@ -557,8 +559,14 @@ public sealed class MirrorSeaMapOpenPatch : IPatchMethod
 
 public sealed class MirrorSeaBossMapPointPatch : IPatchMethod
 {
+#if STS2_111
+    private static readonly AccessTools.FieldRef<NBossMapPoint, ActModel> ActRef =
+        AccessTools.FieldRefAccess<NBossMapPoint, ActModel>("_act");
+    private static EncounterModel? BossEncounterRef(NBossMapPoint node) => ActRef(node)?.BossEncounter;
+#else
     private static readonly AccessTools.FieldRef<NBossMapPoint, EncounterModel> BossEncounterRef =
         AccessTools.FieldRefAccess<NBossMapPoint, EncounterModel>("_bossEncounter");
+#endif
     private static readonly AccessTools.FieldRef<NBossMapPoint, bool> UsesSpineRef =
         AccessTools.FieldRefAccess<NBossMapPoint, bool>("_usesSpine");
     private static readonly AccessTools.FieldRef<NBossMapPoint, Node2D> SpriteContainerRef =
@@ -673,8 +681,14 @@ public sealed class MirrorSeaBossMapPointPatch : IPatchMethod
 
 public sealed class MirrorSeaAncientMapPointPatch : IPatchMethod
 {
+#if STS2_111
+    private static readonly AccessTools.FieldRef<NMapPoint, IRunState> RunStateRef =
+        AccessTools.FieldRefAccess<NMapPoint, IRunState>("_runState");
+    private static AncientEventModel? AncientRef(NAncientMapPoint node) => RunStateRef(node)?.Act.Ancient;
+#else
     private static readonly AccessTools.FieldRef<NAncientMapPoint, AncientEventModel> AncientRef =
         AccessTools.FieldRefAccess<NAncientMapPoint, AncientEventModel>("_ancient");
+#endif
     private static readonly AccessTools.FieldRef<NAncientMapPoint, TextureRect> IconRef =
         AccessTools.FieldRefAccess<NAncientMapPoint, TextureRect>("_icon");
     private static readonly AccessTools.FieldRef<NAncientMapPoint, TextureRect> OutlineRef =
@@ -830,10 +844,15 @@ public sealed class MirrorSeaNormalMapPointPatch : IPatchMethod
                     return true;
 
                 // Mirror Sea '?' rooms are always Event rooms; bypass row-indexed history lookup so counter-clockwise traversal never fails.
+#if STS2_111
+                IconRef(__instance).Texture = ResourceLoader.Load<Texture2D>("res://images/atlases/ui_atlas.sprites/map/icons/map_unknown.tres");
+                OutlineRef(__instance).Texture = ResourceLoader.Load<Texture2D>("res://images/atlases/compressed.sprites/map/map_unknown_outline.tres");
+#else
                 IconRef(__instance).Texture = ResourceLoader.Load<Texture2D>(
                     NNormalMapPoint.UnknownIconPath(RoomType.Event), null, ResourceLoader.CacheMode.Reuse);
                 OutlineRef(__instance).Texture = ResourceLoader.Load<Texture2D>(
                     NNormalMapPoint.UnknownOutlinePath(RoomType.Event), null, ResourceLoader.CacheMode.Reuse);
+#endif
                 return false;
 
             case "AnimHover":

@@ -61,7 +61,17 @@ public partial class NNagatoLoadingTutorial : Control, IScreenContext
 	internal static void CloseFor(NNagatoLoadingPile owner)
 	{
 		if (NModalContainer.Instance?.OpenModal is NNagatoLoadingTutorial t && t._owner == owner)
-			NModalContainer.Instance.ClearIfOpen(t);
+			t.CloseIfOpen();
+	}
+
+	private void CloseIfOpen()
+	{
+#if STS2_111
+		if (NModalContainer.Instance?.OpenModal == this)
+			NModalContainer.Instance.Clear();
+#else
+		NModalContainer.Instance?.ClearIfOpen(this);
+#endif
 	}
 
 	public override void _Ready()
@@ -84,7 +94,7 @@ public partial class NNagatoLoadingTutorial : Control, IScreenContext
 	{
 		// A teammate can end combat while the guide is open. Keep it unread in that case.
 		if (_player.PlayerCombatState != _state || _player.Creature.IsDead || CombatManager.Instance.IsOverOrEnding)
-			NModalContainer.Instance?.ClearIfOpen(this);
+			CloseIfOpen();
 	}
 
 	public override void _Input(InputEvent input)
@@ -112,7 +122,7 @@ public partial class NNagatoLoadingTutorial : Control, IScreenContext
 		if (_guide.ReturnToOverview())
 			return;
 		_back.Disable();
-		NModalContainer.Instance.ClearIfOpen(this);
+		CloseIfOpen();
 		var binding = NagatoConfigPage.LoadingTutorialBinding;
 		binding.Write(false);
 		binding.Save();

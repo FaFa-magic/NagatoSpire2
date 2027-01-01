@@ -23,8 +23,8 @@ public sealed class EchoingPainPower : NagatoPowerModel
             return;
 
         int damage = result.TotalDamage;
-        if (cardSource != null && props.IsPoweredAttack() && target.HasPower<LunarCyclePower>() && target.IsAlive)
-            damage += Math.Min(result.IntendedHpLoss, target.MaxHp - target.CurrentHp);
+        if (cardSource != null && props.IsPoweredAttack() && target.GetPower<LunarCyclePower>() is { } cycle && target.IsAlive)
+            damage += Math.Min(cycle.IntendedHpLoss(result), target.MaxHp - target.CurrentHp);
         if (damage <= 0)
             return;
 

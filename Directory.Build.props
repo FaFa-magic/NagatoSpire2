@@ -1,0 +1,8 @@
+<Project>
+    <PropertyGroup Condition="'$(MSBuildProjectName)' == 'NagatoSpire2' and '$(NagatoStableBuild)' == 'true'">
+        <BaseIntermediateOutputPath>$(MSBuildProjectDirectory)/temp/stable/obj/</BaseIntermediateOutputPath>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(MSBuildProjectName)' == 'NagatoSpire2' and '$(NagatoEditorBuild)' == 'true'">
+        <BaseIntermediateOutputPath>$(MSBuildProjectDirectory)/temp/editor/obj/</BaseIntermediateOutputPath>
+    </PropertyGroup>
+</Project>

@@ -10,7 +10,6 @@ using NagatoSpire2.NagatoSpire2Code.Networking;
 using NagatoSpire2.NagatoSpire2Code.Nodes.Ui;
 using NagatoSpire2.NagatoSpire2Code.Rewards;
 using NagatoSpire2.NagatoSpire2Code.Story;
-using MegaCrit.Sts2.Core.Modding;
 using NagatoSpire2.NagatoSpire2Code.Patches;
 using STS2RitsuLib;
 using STS2RitsuLib.Interop;
@@ -19,10 +18,14 @@ using Logger = MegaCrit.Sts2.Core.Logging.Logger;
 
 namespace NagatoSpire2.NagatoSpire2Code;
 
-[ModInitializer(nameof(Initialize))]
 public static class MainFile
 {
 	public const string ModId = "NagatoSpire2";
+#if STS2_111
+	public const int GameMinor = 111;
+#else
+	public const int GameMinor = 115;
+#endif
 	public static readonly bool EnableWorkshopVote = true;
 
 	public static Logger Logger { get; private set; } = null!;
@@ -67,7 +70,9 @@ public static class MainFile
 		actPatcher.RegisterPatch<InkStainedSteelSakuraActLoadPatch>();
 		actPatcher.RegisterPatch<InkStainedSteelSakuraActSerializePatch>();
 		actPatcher.RegisterPatch<InkStainedSteelSakuraBossSavePatch>();
+#if !STS2_111
 		actPatcher.RegisterPatch<NagatoMultiplayerSavePatch>();
+#endif
 		actPatcher.RegisterPatch<InkStainedSteelSakuraMultiplayerScalingPatch>();
 		actPatcher.RegisterPatch<InkStainedSteelSakuraTreasureRoomPatch>();
 		actPatcher.RegisterPatch<InkStainedSteelSakuraRestSiteActIndexPatch>();
@@ -101,7 +106,9 @@ public static class MainFile
 		actPatcher.RegisterPatch<MirrorSeaActBannerPatch>();
 		actPatcher.RegisterPatch<MirrorSeaMapLayoutPatch>();
 		actPatcher.RegisterPatch<MirrorSeaMapStateVisualPatch>();
+#if !STS2_111
 		actPatcher.RegisterPatch<MirrorSeaMapRowScrollPatch>();
+#endif
 		actPatcher.RegisterPatch<MirrorSeaMapStartAnimPatch>();
 		actPatcher.RegisterPatch<MirrorSeaMapCanScrollPatch>();
 		actPatcher.RegisterPatch<MirrorSeaMapUpdateScrollPatch>();
@@ -114,9 +121,16 @@ public static class MainFile
 		actPatcher.RegisterPatch<MirrorSeaMerchantPricePatch>();
 		actPatcher.RegisterPatch<MirrorSeaMerchantAffordabilityPatch>();
 		actPatcher.RegisterPatch<MirrorSeaMerchantPaymentPatch>();
+#if STS2_111
+		actPatcher.RegisterPatch<MirrorSeaMerchantGoldSyncPatch>();
+		actPatcher.RegisterPatch<MirrorSeaMerchantRemotePaymentPatch>();
+#endif
 		actPatcher.RegisterPatch<MirrorSeaMerchantInventoryPatch>();
 		actPatcher.RegisterPatch<MirrorSeaRemovalDescriptionPatch>();
 		actPatcher.RegisterPatch<BlossomGraceHealPatch>();
+#if STS2_111
+		actPatcher.RegisterPatch<BlossomGraceDamagePatch>();
+#endif
 		actPatcher.RegisterPatch<VanishingTideTargetPatch>();
 		actPatcher.RegisterPatch<ShrineTwinFacingPatch>();
 		actPatcher.RegisterPatch<NagatoBadgeOrderPatch>();
@@ -162,11 +176,13 @@ public static class MainFile
 		spinePatcher.RegisterPatch<NagatoSavePreferredSkinPatch>();
 		spinePatcher.RegisterPatch<NagatoSkinSelectEmbarkPatch>();
 		spinePatcher.RegisterPatch<NagatoSkinSelectUnreadyPatch>();
+#if !STS2_111
 		spinePatcher.RegisterPatch<NagatoDreadSkinPanelPatch>();
 		spinePatcher.RegisterPatch<NagatoDreadRotationTogglePatch>();
 		spinePatcher.RegisterPatch<NagatoDreadRotationIdPatch>();
 		spinePatcher.RegisterPatch<NagatoDreadSaveRotationPatch>();
 		spinePatcher.RegisterPatch<NagatoDreadPreferredCharacterPatch>();
+#endif
 		spinePatcher.RegisterPatch<NagatoSpecialModeRemoteSelectionPatch>();
 		spinePatcher.RegisterPatch<NagatoDailySkinSetupPatch>();
 		spinePatcher.RegisterPatch<NagatoDailySkinPanelPatch>();

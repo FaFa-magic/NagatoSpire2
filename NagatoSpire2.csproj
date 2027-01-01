@@ -4,7 +4,17 @@
         <ImplicitUsings>true</ImplicitUsings>
         <Nullable>enable</Nullable>
         <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-        <DefaultItemExcludes>packages/**</DefaultItemExcludes>
+        <DefaultItemExcludes>$(DefaultItemExcludes);packages/**;build/**;temp/**;.godot/**</DefaultItemExcludes>
+        <AssemblyName>NagatoSpire2.Impl</AssemblyName>
+        <AssemblyName Condition="'$(NagatoEditorBuild)' == 'true'">$(MSBuildProjectName)</AssemblyName>
+        <RootNamespace>NagatoSpire2</RootNamespace>
+        <Version>$([System.Text.RegularExpressions.Regex]::Match($([System.IO.File]::ReadAllText('$(MSBuildProjectDirectory)/mod_manifest.json')), '&quot;version&quot;\s*:\s*&quot;v?([0-9.]+)&quot;').Groups[1].Value)</Version>
+        <RitsuLibAutoCopy>false</RitsuLibAutoCopy>
+        <RitsuLibVersion Condition="'$(NagatoStableBuild)' == 'true'">0.6.10</RitsuLibVersion>
+        <RitsuLibVersion Condition="'$(RitsuLibVersion)' == ''">0.6.18</RitsuLibVersion>
+        <DefineConstants Condition="'$(NagatoStableBuild)' == 'true'">$(DefineConstants);STS2_111</DefineConstants>
+        <OutputPath Condition="'$(NagatoStableBuild)' == 'true'">$(MSBuildProjectDirectory)/temp/stable/bin/$(Configuration)/</OutputPath>
+        <IntermediateOutputPath Condition="'$(NagatoStableBuild)' == 'true' or '$(NagatoEditorBuild)' == 'true'">$(BaseIntermediateOutputPath)$(Configuration)/</IntermediateOutputPath>
         <AppOutputBase>$(MSBuildProjectDirectory)\</AppOutputBase>
         <PathMap>$(AppOutputBase)=.\</PathMap>
     </PropertyGroup>
@@ -19,13 +29,13 @@
     </PropertyGroup>
 
     <PropertyGroup Condition="'$(IsWindows)' == 'true'">
-        <AutoSteamPath>$(registry:HKEY_CURRENT_USER\Software\Valve\Steam@SteamPath)\steamapps</AutoSteamPath>
+        <AutoSteamPath Condition="'$(AutoSteamPath)' == '' and '$(SteamLibraryPath)' == '' and !Exists('D:/STEAM/steamapps/common/Slay the Spire 2')">$(registry:HKEY_CURRENT_USER\Software\Valve\Steam@SteamPath)\steamapps</AutoSteamPath>
         <SteamLibraryPath Condition="Exists('$(AutoSteamPath)/common/Slay the Spire 2')">$(AutoSteamPath)</SteamLibraryPath>
         <SteamLibraryPath Condition="'$(SteamLibraryPath)' == ''">D:/STEAM/steamapps</SteamLibraryPath>
 
         <Sts2Path>$(SteamLibraryPath)/common/Slay the Spire 2</Sts2Path>
         <ModsPath>$(Sts2Path)/mods/</ModsPath>
-        <Sts2DataDir>$(Sts2Path)/data_sts2_windows_x86_64</Sts2DataDir>
+        <InstalledSts2DataDir>$(Sts2Path)/data_sts2_windows_x86_64</InstalledSts2DataDir>
         <GodotPath>D:/Godot/Godot_v4.5.1-stable_mono_win64/Godot_v4.5.1-stable_mono_win64_console.exe</GodotPath>
     </PropertyGroup>
 
@@ -34,7 +44,7 @@
         <GodotPath>$(SteamLibraryPath)/common/Godot Engine/godot.x11.opt.tools.64</GodotPath>
         <Sts2Path>$(SteamLibraryPath)/common/Slay the Spire 2</Sts2Path>
         <ModsPath>$(Sts2Path)/mods/</ModsPath>
-        <Sts2DataDir>$(Sts2Path)/data_sts2_linuxbsd_x86_64</Sts2DataDir>
+        <InstalledSts2DataDir>$(Sts2Path)/data_sts2_linuxbsd_x86_64</InstalledSts2DataDir>
     </PropertyGroup>
 
     <PropertyGroup Condition="'$(IsOSX)' == 'true'">
@@ -42,11 +52,21 @@
         <GodotPath>$(HOME)/Applications/Godot_mono.app/Contents/MacOS/Godot</GodotPath>
         <Sts2Path>$(SteamLibraryPath)/common/Slay the Spire 2</Sts2Path>
         <ModsPath>$(Sts2Path)/SlayTheSpire2.app/Contents/MacOS/mods/</ModsPath>
-        <Sts2DataDir>$(Sts2Path)/SlayTheSpire2.app/Contents/Resources/data_sts2_macos_x86_64</Sts2DataDir>
+        <InstalledSts2DataDir>$(Sts2Path)/SlayTheSpire2.app/Contents/Resources/data_sts2_macos_x86_64</InstalledSts2DataDir>
     </PropertyGroup>
 
     <PropertyGroup>
-        <RitsuLibDeployDir>$(ModsPath)STS2-RitsuLib/</RitsuLibDeployDir>
+        <ReleaseInfoPath>$(Sts2Path)/release_info.json</ReleaseInfoPath>
+        <ReleaseInfoPath Condition="'$(IsOSX)' == 'true' and !Exists('$(ReleaseInfoPath)')">$(Sts2Path)/SlayTheSpire2.app/Contents/Resources/release_info.json</ReleaseInfoPath>
+        <InstalledGameVersion Condition="Exists('$(ReleaseInfoPath)')">$([System.Text.RegularExpressions.Regex]::Match($([System.IO.File]::ReadAllText('$(ReleaseInfoPath)')), '&quot;version&quot;\s*:\s*&quot;v?([0-9.]+)&quot;').Groups[1].Value)</InstalledGameVersion>
+        <ReferenceCache>$(MSBuildProjectDirectory)/temp/references</ReferenceCache>
+        <StableSts2DataDir Condition="'$(StableSts2DataDir)' == '' and Exists('$(ReferenceCache)/g0.111.0/sts2.dll')">$(ReferenceCache)/g0.111.0</StableSts2DataDir>
+        <StableSts2DataDir Condition="'$(StableSts2DataDir)' == '' and Exists('../TashkentSpire2/.artifacts/references/g0.111.0/sts2.dll')">$(MSBuildProjectDirectory)/../TashkentSpire2/.artifacts/references/g0.111.0</StableSts2DataDir>
+        <StableSts2DataDir Condition="'$(StableSts2DataDir)' == '' and $(InstalledGameVersion.StartsWith('0.111.'))">$(InstalledSts2DataDir)</StableSts2DataDir>
+        <Sts2DataDir Condition="'$(NagatoStableBuild)' == 'true'">$(StableSts2DataDir)</Sts2DataDir>
+        <Sts2DataDir Condition="'$(Sts2DataDir)' == '' and $(InstalledGameVersion.StartsWith('0.115.'))">$(InstalledSts2DataDir)</Sts2DataDir>
+        <Sts2DataDir Condition="'$(Sts2DataDir)' == '' and Exists('$(ReferenceCache)/g0.115.0/sts2.dll')">$(ReferenceCache)/g0.115.0</Sts2DataDir>
+        <Sts2DataDir Condition="'$(Sts2DataDir)' == '' and Exists('../JanusSpire2/temp/references/g0.115.0/sts2.dll')">$(MSBuildProjectDirectory)/../JanusSpire2/temp/references/g0.115.0</Sts2DataDir>
         <NoWarn>$(NoWarn);MSB3270</NoWarn>
     </PropertyGroup>
 
@@ -61,7 +81,8 @@
         </Reference>
         <Reference Include="sts2">
             <HintPath>$(Sts2DataDir)/sts2.dll</HintPath>
-            <Private>false</Private>
+            <Private Condition="'$(Configuration)' == 'Debug'">true</Private>
+            <Private Condition="'$(Configuration)' != 'Debug'">false</Private>
         </Reference>
         <Reference Include="Steamworks.NET" Condition="'$(DisableSteamworks)' != 'true' and Exists('$(Sts2DataDir)/Steamworks.NET.dll')">
             <HintPath>$(Sts2DataDir)/Steamworks.NET.dll</HintPath>
@@ -71,7 +92,8 @@
 
     <ItemGroup>
         <Compile Remove="Deprecated/**" />
-        <PackageReference Include="STS2.RitsuLib" Version="0.6.18" PrivateAssets="All" GeneratePathProperty="true" />
+        <Compile Remove="NagatoSpire2Code/Dread/**" Condition="'$(NagatoStableBuild)' == 'true'" />
+        <PackageReference Include="STS2.RitsuLib" Version="$(RitsuLibVersion)" PrivateAssets="All" GeneratePathProperty="true" />
         <AdditionalFiles Include="NagatoSpire2/localization/**/*.json"/>
     </ItemGroup>
 
@@ -93,7 +115,7 @@
 
     <ItemGroup>
         <None Include=".gitignore"/>
-        <None Include="NagatoSpire2.json" />
+        <None Include="mod_manifest.json" />
         <None Include="project.godot"/>
         <None Include="NagatoSpire2/**"/>
     </ItemGroup>
@@ -113,29 +135,9 @@
     </ItemGroup>
 
     <Target Name="CheckDependencyPaths">
-        <Error
-                Text=" Slay the Spire 2 data not found at path '$(Sts2DataDir)'"
-                Condition="'$(Sts2DataDir)' == '' or !Exists('$(Sts2DataDir)')"/>
-        <Error
-                Text=" Godot not found at path '$(GodotPath)'"
-                Condition="'$(GodotPath)' == '' or !Exists('$(GodotPath)')"/>
+        <Error Text="Missing game references at '$(Sts2DataDir)'. Set Sts2DataDir (0.115) and StableSts2DataDir (0.111)."
+               Condition="!Exists('$(Sts2DataDir)/sts2.dll') or !Exists('$(Sts2DataDir)/0Harmony.dll')" />
     </Target>
 
-    <Target Name="CopyToModsFolderOnBuild" AfterTargets="PostBuildEvent" Condition="'$(IsInnerGodotExport)' != 'true'">
-        <Message Text="Copying .dll and manifest to mods folder." Importance="high"/>
-        <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ModsPath)$(MSBuildProjectName)/"/>
-        <Copy SourceFiles="NagatoSpire2.json" DestinationFolder="$(ModsPath)$(MSBuildProjectName)/"/>
-    </Target>
-
-    <Target Name="GodotPublish" AfterTargets="Publish" Condition="'$(GodotPath)' != '' and Exists('$(GodotPath)') and '$(IsInnerGodotExport)' != 'true'">
-        <Message Text="Exporting Godot .pck to mods folder" Importance="high"/>
-        <Exec Command="&quot;$(GodotPath)&quot; --headless --export-pack &quot;Windows Desktop&quot; &quot;$(ModsPath)$(MSBuildProjectName)/$(MSBuildProjectName).pck&quot;"
-              EnvironmentVariables="IsInnerGodotExport=true;MSBUILDDISABLENODEREUSE=1"/>
-        <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)/tools/Finalize-ModPack.ps1&quot; -PackPath &quot;$(ModsPath)$(MSBuildProjectName)/$(MSBuildProjectName).pck&quot;"
-              Condition="'$(IsWindows)' == 'true' and Exists('$(ModsPath)$(MSBuildProjectName)/$(MSBuildProjectName).pck')"/>
-    </Target>
-
-    <Target Name="GodotPublishSkipped" AfterTargets="Publish" Condition="'$(GodotPath)' == '' or !Exists('$(GodotPath)')">
-        <Message Text="Skipping Godot .pck export because GodotPath is not configured." Importance="high"/>
-    </Target>
+    <Import Project="build/Build-Bundle.targets" />
 </Project>

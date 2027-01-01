@@ -65,7 +65,11 @@ public partial class NShrineApproach : NCombatBackground
             if (finished)
                 Follow(2, 0);
             ShrineAdvance.PositionParty(room.CreatureNodes.Where(n => n.Entity.IsPlayer || n.Entity.PetOwner != null).ToList(), !finished);
+#if STS2_111
+            room.Call(NCombatRoom.MethodName.UpdateCreatureNavigation);
+#else
             room.UpdateCreatureNavigation();
+#endif
             AlignStage();
             GetViewport().SizeChanged += AlignStage;
         }

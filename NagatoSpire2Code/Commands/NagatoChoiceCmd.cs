@@ -77,23 +77,21 @@ public static class NagatoChoiceCmd
 				})).ToArray();
 		}
 		var run = RunManager.Instance;
-		var selectors = run.CardSelectorStack;
 		CardModel[] selected;
-		if (run.NetService?.Type.IsMultiplayer() != true || selectors.GetSelector(player) != null)
+		if (run.NetService?.Type.IsMultiplayer() != true || NagatoCardSelectors.For(player) != null)
 			selected = await SelectFromScreen(choiceContext);
-		else if (LocalContext.IsMe(player) && selectors.LocalSelector == null)
+		else if (LocalContext.IsMe(player) && NagatoCardSelectors.Local == null)
 			selected = await SelectFromScreen(new NetworkChoiceContext(choiceContext));
 		else
 		{
-			if (CombatManager.Instance.IsPlayerReadyToEndTurn(player) && player.Creature.CombatState?.CurrentSide == CombatSide.Player)
-				CombatManager.Instance.TryUndoReadyToEndTurn(player);
+			NagatoCardSelectors.UndoEndTurnIfNecessary(player);
 			uint id = run.PlayerChoiceSynchronizer.ReserveChoiceId(player);
 			await NagatoHostChoiceSync.Begin(choiceContext, player);
 			try
 			{
 				if (LocalContext.IsMe(player))
 				{
-					selected = (await selectors.LocalSelector!.GetSelectedCards(options, useGrid ? 1 : 0, maxCount)).ToArray();
+					selected = (await NagatoCardSelectors.Local!.GetSelectedCards(options, useGrid ? 1 : 0, maxCount)).ToArray();
 					var optionList = options.ToList();
 					var indexes = selected.Select(card => optionList.IndexOf(card)).ToList();
 					run.PlayerChoiceSynchronizer.SyncLocalChoice(player, id, PlayerChoiceResult.FromIndexes(indexes));
@@ -129,7 +127,9 @@ public static class NagatoChoiceCmd
 	private sealed class NetworkChoiceContext(PlayerChoiceContext original) : PlayerChoiceContext
 	{
 		public override ulong? OwnerId => original.OwnerId;
+#if !STS2_111
 		public override GameActionType? GameActionType => original.GameActionType;
+#endif
 		public override Task SignalPlayerChoiceBegun(Player chooser, PlayerChoiceOptions options) =>
 			NagatoHostChoiceSync.Begin(original, chooser);
 		public override Task SignalPlayerChoiceEnded() => NagatoHostChoiceSync.Resume(original);

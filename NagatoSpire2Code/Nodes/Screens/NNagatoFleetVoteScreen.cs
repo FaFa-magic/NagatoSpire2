@@ -253,14 +253,22 @@ public partial class NNagatoFleetVoteScreen : Control, IOverlayScreen
 				NDebugAudioManager.Instance?.Play("map_split_tick.mp3", 0.15f, PitchVariance.Small);
 			}), 0f, 1f, 1.2).SetTrans(Tween.TransitionType.Sine).SetEase(Tween.EaseType.Out);
 			tween.TweenInterval(rng.NextFloat(0.05f, 0.3f));
+#if STS2_111
+			if (!await tween.AwaitFinished(this) || Lifetime.IsCancellationRequested)
+#else
 			if (await tween.AwaitFinished(this, Lifetime) != TweenOutcome.Finished)
+#endif
 				return;
 		}
 		Highlight(winner, finalWinner: true);
 		_voteContainers[winner].BouncePlayers();
 		var hold = CreateTween();
 		hold.TweenInterval(0.5);
+#if STS2_111
+		await hold.AwaitFinished(this);
+#else
 		await hold.AwaitFinished(this, Lifetime);
+#endif
 	}
 
 	private void UpdateElectionVisuals(int focusedIndex, bool dimOthers = false, bool winner = false)

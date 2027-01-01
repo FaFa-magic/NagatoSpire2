@@ -124,7 +124,11 @@ public sealed class NagatoMeta : ModMonsterTemplate
         NagatoAudio.PlayMetaVoice("veil");
         await CreatureCmd.TriggerAnim(Creature, "Cast", 0.45f);
         var context = new ThrowingPlayerChoiceContext();
-        int distance = CombatState.RunState.GameMode == GameMode.Dread ? 2 : VanishingTidePower.InitialDistance;
+        int distance = VanishingTidePower.InitialDistance;
+#if !STS2_111
+        if (CombatState.RunState.GameMode == GameMode.Dread)
+            distance = 2;
+#endif
         foreach (var target in targets)
         {
             var tide = (VanishingTidePower)ModelDb.Power<VanishingTidePower>().ToMutable();

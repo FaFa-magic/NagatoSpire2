@@ -23,12 +23,19 @@ public sealed class SisterlyBondPower : NagatoPowerModel
 
     public override Task BeforeApplied(Creature target, decimal amount, Creature? applier, CardModel? cardSource)
     {
+#if STS2_111
+        if (target.CombatState?.MultiplayerScalingModel is { } scaling)
+#else
         if (target.CombatState?.RunModels.OfType<MultiplayerScalingModel>().FirstOrDefault() is { } scaling)
+#endif
             DynamicVars.Block.BaseValue = (int)(DeathBlock * scaling.ModifyBlockMultiplicative(target, DeathBlock, ValueProp.Move, null, null));
         return Task.CompletedTask;
     }
 
-    public override async Task AfterDeath(PlayerChoiceContext choiceContext, Creature creature, CardModel? source,
+    public override async Task AfterDeath(PlayerChoiceContext choiceContext, Creature creature,
+#if !STS2_111
+        CardModel? source,
+#endif
         bool wasRemovalPrevented, float deathAnimLength)
     {
         if (creature != Owner || wasRemovalPrevented)

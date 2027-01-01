@@ -46,7 +46,7 @@ public static class InkStainedSteelSakuraRun
 
     public static void EnsureAct(RunState? runState)
     {
-        if (runState == null || runState.GameMode == GameMode.Blitz
+        if (runState == null || IsBlitz(runState.GameMode)
             || HasFourthAct(runState) || runState.Acts.Count < 3
             || runState.CurrentRoom?.IsVictoryRoom == true
             || !runState.Players.Any(player => player.Character is NagatoCharacter)
@@ -58,6 +58,13 @@ public static class InkStainedSteelSakuraRun
 
         SetActs(runState, [.. runState.Acts, InkStainedSteelSakura.CreateForRun()]);
     }
+
+    internal static bool IsBlitz(GameMode mode) =>
+#if STS2_111
+        false;
+#else
+        mode == GameMode.Blitz;
+#endif
 
     public static bool HasFourthAct(IRunState runState) =>
         runState.Acts.Count > 0 && runState.Acts[^1] is InkStainedSteelSakura;

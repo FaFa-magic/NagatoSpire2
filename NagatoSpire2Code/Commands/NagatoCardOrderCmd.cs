@@ -42,12 +42,10 @@ public static class NagatoCardOrderCmd
 
 	private static async Task<CardModel[]> SelectOrder(PlayerChoiceContext choiceContext, Player player, CardModel[] original, LocString prompt)
 	{
-		var selectors = RunManager.Instance.CardSelectorStack;
-		if (selectors.GetSelector(player) is { } selector)
+		if (NagatoCardSelectors.For(player) is { } selector)
 			return NagatoCardOrder.Complete(original, await selector.GetSelectedCards(original, original.Length, original.Length));
 
-		if (CombatManager.Instance.IsPlayerReadyToEndTurn(player) && player.Creature.CombatState?.CurrentSide == CombatSide.Player)
-			CombatManager.Instance.TryUndoReadyToEndTurn(player);
+		NagatoCardSelectors.UndoEndTurnIfNecessary(player);
 		var synchronizer = RunManager.Instance.PlayerChoiceSynchronizer;
 		uint choiceId = synchronizer.ReserveChoiceId(player);
 		await NagatoHostChoiceSync.Begin(choiceContext, player);
@@ -56,7 +54,7 @@ public static class NagatoCardOrderCmd
 			if (LocalContext.IsMe(player) && RunManager.Instance.NetService.Type != NetGameType.Replay)
 			{
 				CardModel[] ordered;
-				if (selectors.LocalSelector is { } localSelector)
+				if (NagatoCardSelectors.Local is { } localSelector)
 					ordered = NagatoCardOrder.Complete(original, await localSelector.GetSelectedCards(original, original.Length, original.Length));
 				else
 				{

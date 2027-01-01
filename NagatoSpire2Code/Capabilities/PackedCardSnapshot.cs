@@ -52,8 +52,10 @@ internal static class PackedCardSnapshot
 				cost.Cost, cost.ClearsWhenTurnEnds, cost.ClearsWhenCardIsPlayed)).ToArray());
 		if (card.BaseReplayCount != 0)
 			snapshot["replay"] = card.BaseReplayCount;
+#if !STS2_111
 		if (card.ExtraReplayThisTurn != 0)
 			snapshot["turnReplay"] = card.ExtraReplayThisTurn;
+#endif
 		if (card.ExhaustOnNextPlay)
 			snapshot["exhaustOnNextPlay"] = true;
 		if (card.ShouldRetainThisTurn && !card.Keywords.Contains(CardKeyword.Retain))
@@ -105,7 +107,9 @@ internal static class PackedCardSnapshot
 				else card.SetStarCostThisCombat(amount);
 			}
 		card.BaseReplayCount = (int?)snapshot["replay"] ?? 0;
+#if !STS2_111
 		card.ExtraReplayThisTurn = (int?)snapshot["turnReplay"] ?? 0;
+#endif
 		card.ExhaustOnNextPlay = (bool?)snapshot["exhaustOnNextPlay"] ?? false;
 		if ((bool?)snapshot["turnRetain"] == true) card.GiveSingleTurnRetain();
 		if ((bool?)snapshot["turnSly"] == true) card.GiveSingleTurnSly();

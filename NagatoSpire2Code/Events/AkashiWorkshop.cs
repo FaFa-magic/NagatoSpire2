@@ -87,7 +87,7 @@ public sealed class AkashiWorkshop : ModEventTemplate
     private async Task Replicate(RelicModel starter, bool both)
     {
         if (both)
-            await CreatureCmd.LoseMaxHp(new ThrowingPlayerChoiceContext(), Owner!.Creature, Owner.Creature.MaxHp / 2, null);
+            await CreatureCmd.LoseMaxHp(new ThrowingPlayerChoiceContext(), Owner!.Creature, Owner.Creature.MaxHp / 2, default);
 
         await RelicCmd.Obtain(starter.ToMutable(), Owner!);
         if (both)

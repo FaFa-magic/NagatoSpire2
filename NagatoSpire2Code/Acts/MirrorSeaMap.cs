@@ -108,8 +108,15 @@ public sealed class MirrorSeaMap : ActMap
         startMapPoints.Add(l1);
     }
 
+    private static IReadOnlyList<MapCoord> Visited(IRunState runState) =>
+#if STS2_111
+        (runState as RunState)?.VisitedMapCoords ?? [];
+#else
+        runState.VisitedMapCoords;
+#endif
+
     public static bool IsBossPhase(IRunState runState) =>
-        runState.Act is MirrorSea && runState.VisitedMapCoords.Count >= RingNodeCount + 1;
+        runState.Act is MirrorSea && Visited(runState).Count >= RingNodeCount + 1;
 
     public static Vector2 GetHeartPosition(MapCoord coord, Vector2 mapMidCenter) =>
         HeartOffsets.TryGetValue(coord, out Vector2 offset) ? mapMidCenter + offset : mapMidCenter;
@@ -119,7 +126,7 @@ public sealed class MirrorSeaMap : ActMap
         if (currentPoint.coord == BossCoord)
             return [];
 
-        HashSet<MapCoord> visited = runState.VisitedMapCoords.ToHashSet();
+        HashSet<MapCoord> visited = Visited(runState).ToHashSet();
         bool bossUnlocked = IsBossPhase(runState);
 
         List<MapPoint> next = [];

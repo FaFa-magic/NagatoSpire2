@@ -52,7 +52,7 @@ internal static class NagatoMemoryCmd
             return Normalize(result.AsIndex());
         }
 
-        int option = NonInteractiveMode.IsActive || run.CardSelectorStack.LocalSelector != null
+        int option = NonInteractiveMode.IsActive || NagatoCardSelectors.Local != null
             ? 0
             : Normalize(await NNagatoMemoryScreen.ChooseAsync(chapter));
         if (run.PlayerChoiceSynchronizer == sync && player.Creature.CombatState != null)

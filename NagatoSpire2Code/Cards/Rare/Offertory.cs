@@ -15,7 +15,9 @@ namespace NagatoSpire2.NagatoSpire2Code.Cards.Rare;
 public sealed class Offertory() : NagatoCardModel(0, CardType.Power, CardRarity.Rare, TargetType.Self)
 {
 	public override bool CanBeGeneratedInCombat => false;
+#if !STS2_111
 	public override bool IsAllowedInBlitz => false;
+#endif
 
 	protected override IEnumerable<DynamicVar> CanonicalVars => [new GoldVar(20)];
 	protected override IEnumerable<string> ExtraRunAssetPaths => [.. base.ExtraRunAssetPaths, OffertoryReward.ImagePath];

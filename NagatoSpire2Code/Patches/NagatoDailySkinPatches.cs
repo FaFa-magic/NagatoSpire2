@@ -64,7 +64,11 @@ public sealed class NagatoDailySkinAscensionPatch : IPatchMethod
     public static string Description => "Keep the daily challenge's assigned ascension when selecting a Nagato outfit";
     public static bool IsCritical => true;
     public static ModPatchTarget[] GetTargets() =>
+#if STS2_111
+        [new(typeof(StartRunLobby), "SetSingleplayerAscensionAfterCharacterChanged", [typeof(ModelId)])];
+#else
         [new(typeof(StartRunLobby), "SetSingleplayerAscensionAfterCharacterChanged", [typeof(ModelId), typeof(bool)])];
+#endif
 
     [HarmonyPrefix]
     public static bool Prefix(StartRunLobby __instance) =>

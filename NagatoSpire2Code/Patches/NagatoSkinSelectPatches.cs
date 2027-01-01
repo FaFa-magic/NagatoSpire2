@@ -12,10 +12,12 @@ using MegaCrit.Sts2.Core.Models.Characters;
 using MegaCrit.Sts2.Core.Multiplayer.Game;
 using MegaCrit.Sts2.Core.Multiplayer.Game.Lobby;
 using MegaCrit.Sts2.Core.Nodes.Audio;
-using MegaCrit.Sts2.Core.Nodes.Screens.Blitz;
 using MegaCrit.Sts2.Core.Nodes.Screens.CharacterSelect;
 using MegaCrit.Sts2.Core.Nodes.Screens.CustomRun;
+#if !STS2_111
+using MegaCrit.Sts2.Core.Nodes.Screens.Blitz;
 using MegaCrit.Sts2.Core.Nodes.Screens.Dread;
+#endif
 using MegaCrit.Sts2.Core.Nodes.Screens.DailyRun;
 using MegaCrit.Sts2.Core.Saves;
 using MegaCrit.Sts2.Core.TestSupport;
@@ -87,12 +89,15 @@ internal static class NagatoSkinSelectPanelController
 
 			panel = scene.Instantiate<NagatoSkinSelectPanel>(PackedScene.GenEditState.Disabled);
 			parent.AddChildSafely(panel);
+#if !STS2_111
 			if (screen is NDreadScreen)
 			{
 				// Dread has no InfoPanel. Match the standard panel's center relative to the screen.
 				panel.SetScreenLayout(new Vector2(0.5f, 0.5f), centerOffset: new Vector2(613f, 22f));
 			}
-			else if (screen is not (NCustomRunScreen or NDailyRunScreen))
+			else
+#endif
+			if (screen is not (NCustomRunScreen or NDailyRunScreen))
 				panel.Position = new Vector2(400f, 0f);
 		}
 
@@ -123,7 +128,10 @@ internal static class NagatoSkinSelectPanelController
 
 	private static Control? GetPanelParent(Control screen) => screen switch
 	{
-		NDreadScreen or NDailyRunScreen => screen,
+#if !STS2_111
+		NDreadScreen => screen,
+#endif
+		NDailyRunScreen => screen,
 		NCustomRunScreen => screen.GetNodeOrNull<Control>("LeftContainer"),
 		_ => screen.GetNodeOrNull<Control>("InfoPanel")
 	};
@@ -142,10 +150,12 @@ public sealed class NagatoSkinSelectPatch : IPatchMethod
 
 	public static ModPatchTarget[] GetTargets() =>
 	[
-		new(typeof(NCharacterSelectScreen), nameof(NCharacterSelectScreen.SelectCharacter), [typeof(NCharacterSelectButton)]),
+		new(typeof(NCharacterSelectScreen), nameof(NCharacterSelectScreen.SelectCharacter)),
+#if !STS2_111
 		new(typeof(NBlitzScreen), nameof(NBlitzScreen.SelectCharacter), [typeof(NCharacterSelectButton)]),
 		new(typeof(NDreadScreen), nameof(NDreadScreen.SelectCharacter), [typeof(NCharacterSelectButton)]),
-		new(typeof(NCustomRunScreen), nameof(NCustomRunScreen.SelectCharacter), [typeof(NCharacterSelectButton)])
+#endif
+		new(typeof(NCustomRunScreen), nameof(NCustomRunScreen.SelectCharacter))
 	];
 
 	[HarmonyPostfix]
@@ -158,8 +168,10 @@ public sealed class NagatoSkinSelectPatch : IPatchMethod
 			NNagatoCharacterSelectDiamondCounter.Update(standard, isNagato);
 			NagatoBackyardController.Update(standard, isNagato);
 		}
+#if !STS2_111
 		if (__instance is NDreadScreen)
 			return;
+#endif
 
 		if (!charSelectButton.IsRandom && !charSelectButton.IsLocked && charSelectButton.Character is NagatoCharacter)
 			NagatoSkinSelectPanelController.Refresh(__instance);
@@ -185,7 +197,11 @@ public sealed class NagatoRestorePreferredSkinPatch : IPatchMethod
 	public static string Description => "Select the locally saved Nagato outfit through the normal lobby character message";
 	public static bool IsCritical => false;
 	public static ModPatchTarget[] GetTargets() =>
+#if STS2_111
+		[new(typeof(StartRunLobby), nameof(StartRunLobby.SetLocalCharacter), [typeof(CharacterModel)])];
+#else
 		[new(typeof(StartRunLobby), nameof(StartRunLobby.SetLocalCharacter), [typeof(CharacterModel), typeof(bool)])];
+#endif
 
 	[HarmonyPrefix]
 	public static void Prefix(StartRunLobby __instance, ref CharacterModel character)
@@ -214,8 +230,10 @@ public sealed class NagatoSavePreferredSkinPatch : IPatchMethod
 	public static ModPatchTarget[] GetTargets() =>
 	[
 		new(typeof(NCharacterSelectScreen), nameof(NCharacterSelectScreen.BeginRun), BeginRunParameters),
+#if !STS2_111
 		new(typeof(NBlitzScreen), nameof(NBlitzScreen.BeginRun), BeginRunParameters),
 		new(typeof(NDreadScreen), nameof(NDreadScreen.BeginRun), BeginRunParameters),
+#endif
 		new(typeof(NCustomRunScreen), nameof(NCustomRunScreen.BeginRun), BeginRunParameters)
 	];
 
@@ -225,7 +243,11 @@ public sealed class NagatoSavePreferredSkinPatch : IPatchMethod
 
 	internal static void RememberSkin(CharacterModel? selected, CharacterModel? localCharacter)
 	{
+#if STS2_111
+		if (selected is not NagatoCharacter ||
+#else
 		if (selected is not (NagatoCharacter or RotatingCharacter) ||
+#endif
 			localCharacter is not NagatoCharacter nagato ||
 			NagatoConfigPage.LastPlayedSkinBinding.Read() == nagato.CurrentSkin)
 			return;
@@ -271,10 +293,12 @@ public sealed class NagatoSkinSelectEmbarkPatch : IPatchMethod
 	[
 		new(typeof(NCharacterSelectScreen), "OnEmbarkPressed", null),
 		new(typeof(NCharacterSelectScreen), nameof(NCharacterSelectScreen.OnSubmenuClosed), []),
+#if !STS2_111
 		new(typeof(NBlitzScreen), "OnEmbarkPressed", null),
 		new(typeof(NBlitzScreen), nameof(NBlitzScreen.OnSubmenuClosed), []),
 		new(typeof(NDreadScreen), "OnEmbarkPressed", null),
 		new(typeof(NDreadScreen), nameof(NDreadScreen.OnSubmenuClosed), []),
+#endif
 		new(typeof(NCustomRunScreen), "OnEmbarkPressed", null),
 		new(typeof(NCustomRunScreen), nameof(NCustomRunScreen.OnSubmenuClosed), []),
 		new(typeof(NDailyRunScreen), "OnEmbarkPressed", null),
@@ -297,8 +321,10 @@ public sealed class NagatoSkinSelectUnreadyPatch : IPatchMethod
 	public static ModPatchTarget[] GetTargets() =>
 	[
 		new(typeof(NCharacterSelectScreen), "OnUnreadyPressed", null),
+#if !STS2_111
 		new(typeof(NBlitzScreen), "OnUnreadyPressed", null),
 		new(typeof(NDreadScreen), "OnUnreadyPressed", null),
+#endif
 		new(typeof(NCustomRunScreen), "OnUnreadyPressed", null),
 		new(typeof(NDailyRunScreen), "OnUnreadyPressed", null)
 	];
@@ -307,6 +333,7 @@ public sealed class NagatoSkinSelectUnreadyPatch : IPatchMethod
 	public static void Postfix(Control __instance) => NagatoSkinSelectPanelController.SetInteractable(__instance, true);
 }
 
+#if !STS2_111
 public sealed class NagatoDreadSkinPanelPatch : IPatchMethod
 {
 	public static string PatchId => "nagato_dread_skin_panel";
@@ -415,6 +442,7 @@ public sealed class NagatoDreadPreferredCharacterPatch : IPatchMethod
 	}
 }
 
+#endif
 public sealed class NagatoSpecialModeRemoteSelectionPatch : IPatchMethod
 {
 	public static string PatchId => "nagato_special_mode_remote_skin_selection";
@@ -422,12 +450,16 @@ public sealed class NagatoSpecialModeRemoteSelectionPatch : IPatchMethod
 	public static bool IsCritical => false;
 	public static ModPatchTarget[] GetTargets() =>
 	[
+#if !STS2_111
 		new(typeof(NBlitzScreen), "RefreshButtonSelectionForPlayer", [typeof(StartRunLobbyPlayer)]),
 		new(typeof(NBlitzScreen), nameof(NBlitzScreen.RemotePlayerDisconnected), [typeof(StartRunLobbyPlayer)]),
+#endif
 		new(typeof(NCharacterSelectScreen), "RefreshButtonSelectionForPlayer", [typeof(StartRunLobbyPlayer)]),
 		new(typeof(NCharacterSelectScreen), nameof(NCharacterSelectScreen.RemotePlayerDisconnected), [typeof(StartRunLobbyPlayer)]),
+#if !STS2_111
 		new(typeof(NDreadScreen), "RefreshButtonSelectionForPlayer", [typeof(StartRunLobbyPlayer)]),
 		new(typeof(NDreadScreen), nameof(NDreadScreen.RemotePlayerDisconnected), [typeof(StartRunLobbyPlayer)]),
+#endif
 		new(typeof(NCustomRunScreen), "RefreshButtonSelectionForPlayer", [typeof(StartRunLobbyPlayer)]),
 		new(typeof(NCustomRunScreen), nameof(NCustomRunScreen.RemotePlayerDisconnected), [typeof(StartRunLobbyPlayer)])
 	];

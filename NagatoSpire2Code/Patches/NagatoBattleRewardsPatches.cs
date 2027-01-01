@@ -69,11 +69,15 @@ public sealed class NagatoBattleRewardsHoverTipPatch : IPatchMethod
             !IsInNagatoRewards(button))
             return true;
 
+#if STS2_111
+        __instance.SetAlignment(button, HoverTipAlignment.Right);
+#else
         var rect = button.GetGlobalRect();
         float pad = 48f * Mathf.Max(0.5f, button.GetGlobalTransform().Scale.X);
         __instance.SetAlignment(
             new Rect2(rect.Position, new Vector2(rect.Size.X + pad, rect.Size.Y)),
             HoverTipAlignment.Right);
+#endif
         return false;
     }
 

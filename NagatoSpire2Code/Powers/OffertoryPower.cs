@@ -35,8 +35,13 @@ public sealed class OffertoryPower : NagatoPowerModel
 
 	public override Task AfterCombatEnd(CombatRoom room)
 	{
-		if (Owner.Player is { } player && Owner.IsAlive && ModelDb.Card<Offertory>().IsAllowedInRun(player.RunState))
-			room.AddExtraReward(player, new OffertoryReward(player, IsUpgradedReward));
+		if (Owner.Player is not { } player || !Owner.IsAlive)
+			return Task.CompletedTask;
+#if !STS2_111
+		if (!ModelDb.Card<Offertory>().IsAllowedInRun(player.RunState))
+			return Task.CompletedTask;
+#endif
+		room.AddExtraReward(player, new OffertoryReward(player, IsUpgradedReward));
 		return Task.CompletedTask;
 	}
 }

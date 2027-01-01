@@ -24,7 +24,11 @@ public static class NagatoFleetVoteCmd
 		if (context.OwnerId == null || context.OwnerId == player.NetId || LocalContext.NetId is not { } localId)
 			return resolve(context);
 
+#if STS2_111
+		var branch = new BranchingPlayerChoiceContext(source, localId, GameActionType.Combat, context);
+#else
 		var branch = new BranchingPlayerChoiceContext(source, localId, context);
+#endif
 		return branch.AssignTaskAndWaitForPauseOrCompletion(resolve(branch));
 	}
 
@@ -76,8 +80,7 @@ public static class NagatoFleetVoteCmd
 			return -1;
 		int[] votes;
 		int winner;
-		var selectorStack = RunManager.Instance.CardSelectorStack;
-		var selectors = players.Select(selectorStack.GetSelector).ToArray();
+		var selectors = players.Select(NagatoCardSelectors.For).ToArray();
 		if (selectors.All(selector => selector != null))
 		{
 			votes = new int[players.Length];
@@ -131,7 +134,7 @@ public static class NagatoFleetVoteCmd
 				}
 				if (local != null && !replay)
 				{
-					if ((selectors[Array.IndexOf(players, local)] ?? selectorStack.LocalSelector) is { } localSelector)
+					if ((selectors[Array.IndexOf(players, local)] ?? NagatoCardSelectors.Local) is { } localSelector)
 					{
 						var selected = (await localSelector.GetSelectedCards(options, 1, 1)).Single();
 						SubmitVote(options.ToList().IndexOf(selected));

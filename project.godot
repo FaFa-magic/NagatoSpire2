@@ -27,6 +27,7 @@ project/assembly_name="NagatoSpire2"
 [editor]
 
 export/convert_text_resources_to_binary=false
+import/use_multiple_threads=false
 
 [rendering]
 

@@ -59,7 +59,10 @@ public sealed class ShrinePillar : ModMonsterTemplate
             await PowerCmd.Apply<BackAttackRightPower>(context, Creature, 1m, Creature, null);
     }
 
-    public override async Task AfterDeath(PlayerChoiceContext choiceContext, Creature creature, CardModel? source,
+    public override async Task AfterDeath(PlayerChoiceContext choiceContext, Creature creature,
+#if !STS2_111
+        CardModel? source,
+#endif
         bool wasRemovalPrevented, float deathAnimLength)
     {
         if (creature != Creature || wasRemovalPrevented)

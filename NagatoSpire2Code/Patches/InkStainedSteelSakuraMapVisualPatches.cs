@@ -118,10 +118,10 @@ public sealed class InkStainedSteelSakuraMapMarkerPatch : IPatchMethod
     public static string Description => "Position the native marker above transformed boss nodes on the fourth-act route";
     public static bool IsCritical => true;
     public static ModPatchTarget[] GetTargets() =>
-        [new(typeof(NMapMarker), nameof(NMapMarker.SetMapPoint), [typeof(NMapPoint)])];
+        [new(typeof(NMapMarker), nameof(NMapMarker.SetMapPoint))];
 
     [HarmonyPrefix]
-    public static void Prefix(NMapMarker __instance, NMapPoint node, out Vector2? __state)
+    public static void Prefix(NMapMarker __instance, Control node, out Vector2? __state)
     {
         __state = null;
         if (node is not NBossMapPoint || __instance.GetParent() is not CanvasItem parent
@@ -178,12 +178,18 @@ public sealed class InkStainedSteelSakuraBossIconPatch : IPatchMethod
     public static string Description => "Use Nagato's ink portrait only on the custom fourth-act boss node";
     public static bool IsCritical => true;
     public static ModPatchTarget[] GetTargets() =>
-        [new(typeof(NBossMapPoint), nameof(NBossMapPoint.Create),
-            [typeof(MapPoint), typeof(NMapScreen), typeof(EncounterModel), typeof(IRunState)])];
+        [new(typeof(NBossMapPoint), nameof(NBossMapPoint.Create))];
 
     [HarmonyPostfix]
+#if STS2_111
+    public static void Postfix(NBossMapPoint __result, IRunState runState)
+    {
+        var bossEncounter = __result.Point == runState.Map.SecondBossMapPoint
+            ? runState.Act.SecondBossEncounter : runState.Act.BossEncounter;
+#else
     public static void Postfix(NBossMapPoint __result, EncounterModel bossEncounter, IRunState runState)
     {
+#endif
         if (bossEncounter is NagatoBossEncounter && runState.Act is InkStainedSteelSakura act)
             __result.Ready += () => ApplyMaterial(__result, act.MapBgColor);
     }
