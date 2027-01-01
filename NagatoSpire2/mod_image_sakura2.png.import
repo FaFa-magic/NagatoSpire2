@@ -2,16 +2,12 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c86ws8venidvi"
-path="res://.godot/imported/mod_image_sakura2.png-3393752bd5d260c2eafcd45bc4d587cf.ctex"
-metadata={
-"vram_texture": false
-}
+uid="uid://bt77qd528cuvu"
+valid=false
 
 [deps]
 
 source_file="res://NagatoSpire2/mod_image_sakura2.png"
-dest_files=["res://.godot/imported/mod_image_sakura2.png-3393752bd5d260c2eafcd45bc4d587cf.ctex"]
 
 [params]
 
