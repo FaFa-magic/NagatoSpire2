@@ -7,6 +7,8 @@
   "config.battleRewards.description": "この端末の表示にのみ適用されます。無効にすると次回から標準の報酬画面を使用します。",
   "config.events.label": "長門専用イベントの出現",
   "config.events.description": "新しいランで「未知の鏡面裂隙」が出現するようになる。マルチプレイではホストの設定が適用される。",
+  "config.nagatoOnly.label": "長門専用イベントと第四幕を長門に限定",
+  "config.nagatoOnly.description": "有効にすると、新しいランで長門を選んだ場合のみ専用イベントと第四幕が出現します。マルチプレイではホストの設定と使用キャラクターが全員に適用されます。",
   "config.reset.label": "長門の設定",
   "config.reset.button": "初期設定に戻す",
   "config.page.title": "長門設定",
@@ -20,5 +22,5 @@
   "config.cardFrame.second": "カードフレーム2（桜月）",
   "config.cardFrame.third": "カードフレーム3（鶴儀）",
   "config.fourthAct.label": "第四幕「墨染まりし鋼の桜」に進む",
-  "config.fourthAct.description": "長門を含む新しいランに適用。マルチプレイではホストの設定を使用し、保存済みのランは元のルートを維持します。"
+  "config.fourthAct.description": "新しいランにのみ適用されます。マルチプレイではホストの設定を使用し、保存済みのランは元のルートを維持します。"
 }

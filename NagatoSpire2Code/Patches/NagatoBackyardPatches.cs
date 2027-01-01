@@ -126,6 +126,7 @@ internal static class NagatoBackyardController
 			if (screen.Lobby.NetService.Type.IsMultiplayer())
 				Unready.Invoke(screen, [null]);
 			NagatoAudio.StopCharacterSelectVoice();
+			NNagatoWorkshopVoteButton.ForSelection(screen)?.SetInteractable(false);
 			foreach (Node node in screen.FindChildren("*", "", true, false))
 			{
 				if (node is NClickableControl clickable && clickable.IsEnabled)
@@ -176,6 +177,7 @@ internal static class NagatoBackyardController
 			foreach (BaseButton button in state.EnabledGodotButtons)
 				if (GodotObject.IsInstanceValid(button) && !button.IsQueuedForDeletion())
 					button.Disabled = false;
+			NNagatoWorkshopVoteButton.ForSelection(screen)?.SetInteractable(true);
 			if (GodotObject.IsInstanceValid(state.PreviousFocus) && state.PreviousFocus!.IsVisibleInTree())
 				state.PreviousFocus.GrabFocus();
 		}
@@ -227,5 +229,9 @@ public sealed class NagatoBackyardLifecyclePatch : IPatchMethod
 		[new(typeof(NCharacterSelectScreen), nameof(NCharacterSelectScreen.OnSubmenuClosed), []),
 		 new(typeof(NCharacterSelectScreen), nameof(NCharacterSelectScreen.BeginRun), null)];
 	[HarmonyPrefix]
-	public static void Prefix(NCharacterSelectScreen __instance) => NagatoBackyardController.Leaving(__instance);
+	public static void Prefix(NCharacterSelectScreen __instance)
+	{
+		NNagatoWorkshopVoteButton.ForSelection(__instance)?.CloseSelection();
+		NagatoBackyardController.Leaving(__instance);
+	}
 }

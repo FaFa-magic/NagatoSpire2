@@ -29,6 +29,7 @@ public sealed class ShrineGuardElite : ModEncounterTemplate
     internal const int SupportHits = 4;
     private int _wave;
     private ICombatState? _enemyTurn;
+    internal int WavesRemaining => 2 - _wave;
     internal int SupportCountdown { get; private set; } = SupportInterval;
     internal int SupportStrength { get; private set; }
     internal int SupportDamage => AscensionHelper.GetValueIfAscension(AscensionLevel.DeadlyEnemies, 3, 2) + SupportStrength;
@@ -64,7 +65,7 @@ public sealed class ShrineGuardElite : ModEncounterTemplate
             (ModelDb.Monster<ShrinePillar>().ToMutable(), ShrinePillar.RightSlot)
         ];
 
-    public override bool ShouldStopCombatFromEnding() => _wave < 2;
+    public override bool ShouldStopCombatFromEnding() => WavesRemaining > 0;
 
     private static decimal DirectionMultiplier(Creature? target) =>
         target?.GetPower<SurroundedPower>()?.Facing == SurroundedPower.Direction.Left ? 1.5m : 1m;
@@ -90,7 +91,7 @@ public sealed class ShrineGuardElite : ModEncounterTemplate
     public override async Task BeforeSideTurnStart(PlayerChoiceContext choiceContext, CombatSide side,
         IReadOnlyList<Creature> participants, ICombatState combatState)
     {
-        if (_wave >= 2 || !combatState.PlayerCreatures.Any(player => player.IsAlive))
+        if (WavesRemaining <= 0 || !combatState.PlayerCreatures.Any(player => player.IsAlive))
             return;
 
         if (side == CombatSide.Enemy)
@@ -120,6 +121,8 @@ public sealed class ShrineGuardElite : ModEncounterTemplate
         MonsterModel next = _wave == 0 ? ModelDb.Monster<Kawakaze>() : ModelDb.Monster<Mutsu>();
         await CreatureCmd.Add(next.ToMutable(), combatState, CombatSide.Enemy, "Approach");
         _wave++;
+        if (WavesRemaining > 0)
+            NMutsuSupport.Refresh(this, combatState);
     }
 
     public override async Task BeforeSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side,
@@ -129,7 +132,7 @@ public sealed class ShrineGuardElite : ModEncounterTemplate
             return;
 
         _enemyTurn = null;
-        if (_wave >= 2 || !combat.PlayerCreatures.Any(player => player.IsAlive))
+        if (WavesRemaining <= 0 || !combat.PlayerCreatures.Any(player => player.IsAlive))
             return;
 
         if (--SupportCountdown == 0)

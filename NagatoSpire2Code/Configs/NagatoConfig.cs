@@ -28,6 +28,7 @@ public sealed class NagatoConfig
     public bool CustomBattleRewards { get; set; } = true;
     public bool BackyardRestSite { get; set; } = true;
     public bool NagatoEvents { get; set; } = true;
+    public bool NagatoOnly { get; set; }
     public bool ShowLoadingTutorial { get; set; } = true;
     public NagatoSkin LastPlayedSkin { get; set; } = NagatoSkin.Default;
 }
@@ -69,6 +70,11 @@ public static class NagatoConfigPage
         MainFile.ModId, DataKey, SaveScope.Profile,
         static s => s.NagatoEvents,
         static (s, v) => s.NagatoEvents = v);
+
+    internal static readonly ModSettingsValueBinding<NagatoConfig, bool> NagatoOnlyBinding = new(
+        MainFile.ModId, DataKey, SaveScope.Profile,
+        static s => s.NagatoOnly,
+        static (s, v) => s.NagatoOnly = v);
 
     internal static readonly ModSettingsValueBinding<NagatoConfig, bool> LoadingTutorialBinding = new(
         MainFile.ModId, DataKey, SaveScope.Profile,
@@ -116,16 +122,19 @@ public static class NagatoConfigPage
                     presentation: ModSettingsChoicePresentation.Dropdown)
                 .AddToggle("fourth_act", Text("config.fourthAct.label", "Enter the fourth act"),
                     FourthActBinding,
-                    Text("config.fourthAct.description", "Applies to new runs containing Nagato. Multiplayer uses the host's setting. Saved runs retain their original route."))
+                    Text("config.fourthAct.description", "Applies to new runs. Multiplayer uses the host's setting. Saved runs retain their original route."))
+                .AddToggle("nagato_events", Text("config.events.label", "Enable Nagato events"),
+                    NagatoEventsBinding,
+                    Text("config.events.description", "Allow the Mirror Sea rift to appear in new runs. Multiplayer uses the host's setting."))
+                .AddToggle("nagato_only", Text("config.nagatoOnly.label", "Restrict Nagato events and Act IV to Nagato"),
+                    NagatoOnlyBinding,
+                    Text("config.nagatoOnly.description", "When enabled, only runs started as Nagato can access these features. In multiplayer, the host’s setting and character apply to everyone."))
                 .AddToggle("backyard_rest_site", Text("config.backyardRestSite.label", "Rest in the backyard"),
                     BackyardRestSiteBinding,
                     Text("config.backyardRestSite.description", "Show your furnished backyard at standard rest sites on this device."))
                 .AddToggle("custom_battle_rewards", Text("config.battleRewards.label", "Enable Nagato battle results screen"),
                     CustomBattleRewardsBinding,
                     Text("config.battleRewards.description", "Local visual setting. Disable to use the original rewards screen next time."))
-                .AddToggle("nagato_events", Text("config.events.label", "Enable Nagato events"),
-                    NagatoEventsBinding,
-                    Text("config.events.description", "Allow the Mirror Sea rift to appear in new runs. Multiplayer uses the host's setting."))
                 .AddButton("reset_defaults", Text("config.reset.label", "Nagato settings"),
                     Text("config.reset.button", "Reset to defaults"), ResetDefaults)));
     }
@@ -139,6 +148,7 @@ public static class NagatoConfigPage
         Reset(BackyardRestSiteBinding, defaults.BackyardRestSite);
         Reset(CustomBattleRewardsBinding, defaults.CustomBattleRewards);
         Reset(NagatoEventsBinding, defaults.NagatoEvents);
+        Reset(NagatoOnlyBinding, defaults.NagatoOnly);
         Reset(LoadingTutorialBinding, defaults.ShowLoadingTutorial);
         host.RequestRefreshAfterDataModelBatchChange();
 

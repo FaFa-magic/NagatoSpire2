@@ -128,8 +128,12 @@ internal static class NagatoSkinSelectPanelController
 			NagatoCharacterInfoPanelChrome.Update(infoPanel, false);
 	}
 
-	internal static void SetInteractable(Control screen, bool interactable) =>
+	internal static void SetInteractable(Control screen, bool interactable)
+	{
 		GetPanelParent(screen)?.GetNodeOrNull<NagatoSkinSelectPanel>(PanelName)?.SetInteractable(interactable);
+		if (screen is NCharacterSelectScreen standard)
+			NNagatoWorkshopVoteButton.ForSelection(standard)?.SetInteractable(interactable);
+	}
 
 	private static Control? GetPanelParent(Control screen) => screen switch
 	{
@@ -171,6 +175,7 @@ public sealed class NagatoSkinSelectPatch : IPatchMethod
 			bool isNagato = !charSelectButton.IsRandom && !charSelectButton.IsLocked &&
 				charSelectButton.Character is NagatoCharacter;
 			NNagatoCharacterSelectDiamondCounter.Update(standard, isNagato);
+			NNagatoWorkshopVoteButton.ForSelection(standard)?.SetCharacterSelected(isNagato);
 			NagatoBackyardController.Update(standard, isNagato);
 		}
 #if !STS2_111

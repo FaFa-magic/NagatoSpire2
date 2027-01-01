@@ -23,11 +23,14 @@ public partial class NMutsuSupport : Control
     internal const string PortraitPath = "res://NagatoSpire2/images/ui/mutsu_support.png";
     private const string TextKey = "NAGATO_SPIRE2_MUTSU_SUPPORT";
     private static readonly Color Gold = new("ffdc95");
+    private static readonly Rect2 WavePlate = new(0, 104, 374, 44);
     private static readonly Color[] CountdownColors = [new("ff2938"), new("ff8938"), new("ffda71")];
     private Texture2D _portrait = null!;
     private Texture2D _strengthIcon = null!;
     private Font _font = null!;
     private string _title = "";
+    private string _waveNotice = "";
+    private int _wavesRemaining;
     private int _turns = ShrineGuardElite.SupportInterval;
     private int _strength;
     private Panel _glow = null!;
@@ -61,6 +64,14 @@ public partial class NMutsuSupport : Control
         {
             indicator = new NMutsuSupport { Name = nameof(NMutsuSupport) };
             ui.AddChild(indicator);
+        }
+
+        if (indicator._wavesRemaining != encounter.WavesRemaining)
+        {
+            indicator._wavesRemaining = encounter.WavesRemaining;
+            var notice = new LocString("gameplay_ui", "NAGATO_SHRINE_GUARD.wavesRemaining");
+            notice.Add("Waves", encounter.WavesRemaining);
+            indicator._waveNotice = notice.GetFormattedText();
         }
         else if (indicator._turns == encounter.SupportCountdown && indicator._strength == encounter.SupportStrength)
             return;
@@ -139,7 +150,7 @@ public partial class NMutsuSupport : Control
         var text = new LocString("static_hover_tips", TextKey + ".description");
         text.Add("Turns", _turns);
         var tip = new HoverTip(new LocString("static_hover_tips", TextKey + ".title"), text);
-        NHoverTipSet.CreateAndShow(this, tip)?.SetGlobalPosition(GlobalPosition + new Vector2(-40, Size.Y + 8));
+        NHoverTipSet.CreateAndShow(this, tip)?.SetGlobalPosition(GetGlobalTransform() * new Vector2(-40, WavePlate.End.Y + 8));
     }
 
     private void HideTip() => NHoverTipSet.Remove(this);
@@ -175,5 +186,14 @@ public partial class NMutsuSupport : Control
         DrawString(_font, new Vector2(318, 54), _turns.ToString(), HorizontalAlignment.Center, 46, 28, Colors.White);
         for (int i = 0; i < ShrineGuardElite.SupportInterval; i++)
             DrawRect(new Rect2(321 + 14 * i, 76, 11, 5), i < _turns ? accent : new Color("513743"));
+
+        DrawRect(WavePlate, new Color("211b2af8"));
+        DrawRect(WavePlate, new Color("cb9857"), false, 2);
+        const int width = 342;
+        int fontSize = 23;
+        while (fontSize > 14 && _font.GetStringSize(_waveNotice, fontSize: fontSize).X > width)
+            fontSize--;
+        float baseline = WavePlate.GetCenter().Y + (_font.GetAscent(fontSize) - _font.GetDescent(fontSize)) * .5f;
+        DrawString(_font, new Vector2(16, baseline), _waveNotice, HorizontalAlignment.Center, width, fontSize, Gold);
     }
 }

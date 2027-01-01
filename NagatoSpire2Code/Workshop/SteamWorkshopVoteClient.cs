@@ -9,7 +9,7 @@ namespace NagatoSpire2.NagatoSpire2Code.Workshop;
 
 internal sealed class SteamWorkshopVoteClient : IWorkshopVoteClient
 {
-    internal const ulong WorkshopId = 3857209739UL;
+    internal const ulong WorkshopId = 3867718181UL;
 #if !DISABLESTEAMWORKS
     private static readonly TimeSpan RequestTimeout = TimeSpan.FromSeconds(15);
 #endif

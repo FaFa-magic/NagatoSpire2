@@ -7,6 +7,8 @@
   "config.battleRewards.description": "仅影响本机显示。关闭后，下次战斗结算使用原版界面。",
   "config.events.label": "是否出现长门专属事件",
   "config.events.description": "控制新跑局中是否出现「未知的镜面裂隙」。多人游戏以房主设置为准。",
+  "config.nagatoOnly.label": "长门专属事件和第四幕仅限长门",
+  "config.nagatoOnly.description": "开启后，新开局时只有选择长门才能触发专属事件和进入第四幕。多人游戏以房主的设置和角色为准。",
   "config.reset.label": "长门设置",
   "config.reset.button": "重置为默认",
   "config.page.title": "长门设置",
@@ -20,5 +22,5 @@
   "config.cardFrame.second": "卡框二（樱月）",
   "config.cardFrame.third": "卡框三（鹤仪）",
   "config.fourthAct.label": "进入第四幕：墨染的钢铁之花",
-  "config.fourthAct.description": "仅对包含长门的新跑局生效。多人游戏以房主设置为准，已有存档保留原路线。"
+  "config.fourthAct.description": "仅对新开局生效。多人游戏以房主设置为准，已有存档保留原路线。"
 }

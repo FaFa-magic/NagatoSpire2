@@ -12,6 +12,7 @@ public sealed class NagatoFourthActRunData
 {
     public bool Enabled { get; set; }
     public bool NagatoEvents { get; set; } = true;
+    public ulong? RequiredNagatoPlayerId { get; set; }
 }
 
 public static class InkStainedSteelSakuraRun
@@ -29,27 +30,46 @@ public static class InkStainedSteelSakuraRun
         RitsuLibFramework.SubscribeLifecycle<RunSavedDataLobbyStagingEvent>(evt =>
         {
             if (evt.IsHost && evt.Reason == RunSavedDataLobbyStagingReason.Committing)
-                Data.Lobby.Set(evt.Lobby, ReadSettings());
+                Data.Lobby.Set(evt.Lobby, ReadSettings(evt.Lobby.NetService.NetId));
         });
-        RitsuLibFramework.SubscribeLifecycle<RunSavedDataPreparingEvent>(evt =>
-        {
-            if (!evt.IsMultiplayer && !Data.TryGet(evt.RunState, out _))
-                Data.Set(evt.RunState, ReadSettings());
-        });
+        RitsuLibFramework.SubscribeLifecycle<RunSavedDataPreparingEvent>(PrepareRun);
     }
 
-    private static NagatoFourthActRunData ReadSettings() => new()
+    private static NagatoFourthActRunData ReadSettings(ulong hostId) => new()
     {
         Enabled = NagatoConfigPage.FourthActBinding.Read(),
-        NagatoEvents = NagatoConfigPage.NagatoEventsBinding.Read()
+        NagatoEvents = NagatoConfigPage.NagatoEventsBinding.Read(),
+        RequiredNagatoPlayerId = NagatoConfigPage.NagatoOnlyBinding.Read() ? hostId : null
     };
+
+    private static void PrepareRun(RunSavedDataPreparingEvent evt)
+    {
+        var run = evt.RunState;
+        if (!Data.TryGet(run, out var settings))
+        {
+            if (evt.IsMultiplayer)
+                return;
+            settings = ReadSettings(run.Players[0].NetId);
+        }
+
+        // Random characters resolve after lobby commit. Save the resulting route once for all peers.
+        if (settings.RequiredNagatoPlayerId is { } hostId)
+        {
+            if (!run.Players.Any(player => player.NetId == hostId && player.Character is NagatoCharacter))
+            {
+                settings.Enabled = false;
+                settings.NagatoEvents = false;
+            }
+            settings.RequiredNagatoPlayerId = null;
+        }
+        Data.Set(run, settings);
+    }
 
     public static void EnsureAct(RunState? runState)
     {
         if (runState == null || IsBlitz(runState.GameMode)
             || HasFourthAct(runState) || runState.Acts.Count < 3
             || runState.CurrentRoom?.IsVictoryRoom == true
-            || !runState.Players.Any(player => player.Character is NagatoCharacter)
             || !Data.TryGet(runState, out var data) || !data.Enabled)
             return;
 

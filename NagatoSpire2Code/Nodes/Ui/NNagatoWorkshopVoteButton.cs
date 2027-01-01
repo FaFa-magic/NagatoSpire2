@@ -6,6 +6,7 @@ using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Nodes.CommonUi;
 using MegaCrit.Sts2.Core.Nodes.GodotExtensions;
 using MegaCrit.Sts2.Core.Nodes.HoverTips;
+using MegaCrit.Sts2.Core.Nodes.Screens.CharacterSelect;
 using MegaCrit.Sts2.Core.Nodes.Screens.GameOverScreen;
 using MegaCrit.Sts2.Core.Runs;
 using NagatoSpire2.NagatoSpire2Code.Characters;
@@ -22,7 +23,10 @@ public partial class NNagatoWorkshopVoteButton : NButton
     private const string TitleKey = "NAGATO_SPIRE2_WORKSHOP_VOTE.title";
     private readonly IWorkshopVoteClient _client = new SteamWorkshopVoteClient();
     private WorkshopVoteSession _session = null!;
-    private NGameOverScreen _screen = null!;
+    private NGameOverScreen? _summary;
+    private NCharacterSelectScreen? _selection;
+    private bool _selected;
+    private bool _interactable = true;
     private Control _mainMenu = null!;
     private Control _leaderboardButton = null!;
     private Control _leaderboard = null!;
@@ -34,49 +38,97 @@ public partial class NNagatoWorkshopVoteButton : NButton
         if (!MainFile.EnableWorkshopVote)
             return;
 
-        RitsuLibFramework.GetNodeAttachmentRegistry(MainFile.ModId)
-            .RegisterReadyChildFromScene<NGameOverScreen, NNagatoWorkshopVoteButton>(
-                "workshop-vote", ScenePath, (screen, button) => button._screen = screen,
-                new NodeAttachmentOptions
-                {
-                    Name = nameof(NNagatoWorkshopVoteButton),
-                    AttachParentSelector = screen => screen.GetNode<Control>("%Ui"),
-                    DuplicatePolicy = NodeAttachmentDuplicatePolicy.SkipIfExistingByName
-                });
+        var registry = RitsuLibFramework.GetNodeAttachmentRegistry(MainFile.ModId);
+        registry.RegisterReadyChildFromScene<NGameOverScreen, NNagatoWorkshopVoteButton>(
+            "workshop-vote", ScenePath, (screen, button) => button._summary = screen,
+            AttachTo("%Ui"));
+        registry.RegisterReadyChildFromScene<NCharacterSelectScreen, NNagatoWorkshopVoteButton>(
+            "workshop-vote-selection", ScenePath, (screen, button) => button._selection = screen,
+            AttachTo("InfoPanel"));
     }
+
+    private static NodeAttachmentOptions AttachTo(string path) => new()
+    {
+        Name = nameof(NNagatoWorkshopVoteButton),
+        AttachParentSelector = screen => screen.GetNode<Control>(path),
+        DuplicatePolicy = NodeAttachmentDuplicatePolicy.SkipIfExistingByName
+    };
+
+    internal static NNagatoWorkshopVoteButton? ForSelection(NCharacterSelectScreen screen) =>
+        MainFile.EnableWorkshopVote
+            ? screen.GetNodeOrNull<NNagatoWorkshopVoteButton>($"InfoPanel/{nameof(NNagatoWorkshopVoteButton)}")
+            : null;
 
     public override void _Ready()
     {
         SetProcess(false);
-        var run = RunManager.Instance.DebugOnlyGetState();
-        if (run == null || LocalContext.GetMe(run)?.Character is not NagatoCharacter ||
-            !(RunManager.Instance.History?.Win ?? run.CurrentRoom?.IsVictoryRoom ?? false))
+        if (_selection != null)
         {
-            QueueFree();
-            return;
+            // Share the backyard entrance's centerline, above its hit area.
+            SetAnchorsPreset(LayoutPreset.TopRight);
+            OffsetLeft = -42;
+            OffsetRight = 46;
+            OffsetTop = 14;
+            OffsetBottom = 102;
+            ZIndex = 20;
+            MouseDefaultCursorShape = CursorShape.Arrow;
+            _selection.VisibilityChanged += OnContextChanged;
+        }
+        else
+        {
+            var run = RunManager.Instance.DebugOnlyGetState();
+            if (_summary == null || run == null || LocalContext.GetMe(run)?.Character is not NagatoCharacter ||
+                !(RunManager.Instance.History?.Win ?? run.CurrentRoom?.IsVictoryRoom ?? false))
+            {
+                QueueFree();
+                return;
+            }
+
+            _mainMenu = _summary.GetNode<Control>("%MainMenuButton");
+            _leaderboardButton = _summary.GetNode<Control>("%LeaderboardButton");
+            _leaderboard = _summary.GetNode<Control>("%DailyRunLeaderboard");
+            _mainMenu.VisibilityChanged += OnContextChanged;
+            _leaderboardButton.VisibilityChanged += OnContextChanged;
+            _leaderboard.VisibilityChanged += OnContextChanged;
         }
 
-        _mainMenu = _screen.GetNode<Control>("%MainMenuButton");
-        _leaderboardButton = _screen.GetNode<Control>("%LeaderboardButton");
-        _leaderboard = _screen.GetNode<Control>("%DailyRunLeaderboard");
         _background = GetNode<TextureRect>("Background");
         _session = new WorkshopVoteSession(_client, message => MainFile.Logger.Warn(message));
         _session.Changed += RefreshVisibility;
-        _mainMenu.VisibilityChanged += OnSummaryChanged;
-        _leaderboardButton.VisibilityChanged += OnSummaryChanged;
-        _leaderboard.VisibilityChanged += OnSummaryChanged;
         ConnectSignals();
         Connect(NClickableControl.SignalName.Released, Callable.From<NClickableControl>(OnReleased));
-        OnSummaryChanged();
+        OnContextChanged();
     }
 
-    private bool OnSummary => !_leaderboard.Visible &&
-        (_mainMenu.IsVisibleInTree() || _leaderboardButton.IsVisibleInTree());
-
-    private void OnSummaryChanged()
+    internal void SetCharacterSelected(bool selected)
     {
-        SetProcess(OnSummary);
-        if (OnSummary && _session.State == WorkshopVoteState.Unknown)
+        _selected = selected;
+        _interactable = selected && !_selection!.Lobby.LocalPlayer.isReady;
+        OnContextChanged();
+    }
+
+    internal void SetInteractable(bool interactable)
+    {
+        _interactable = interactable;
+        OnContextChanged();
+    }
+
+    internal void CloseSelection()
+    {
+        _selected = false;
+        _interactable = true;
+        _session.Reset();
+        OnContextChanged();
+    }
+
+    private bool CanShow => _selection != null
+        ? _selected && _interactable && _selection.IsVisibleInTree()
+        : !_leaderboard.Visible && (_mainMenu.IsVisibleInTree() || _leaderboardButton.IsVisibleInTree());
+
+    private void OnContextChanged()
+    {
+        SetProcess(CanShow);
+        if (CanShow && _session.State == WorkshopVoteState.Unknown)
             _ = TaskHelper.RunSafely(_session.RefreshAsync());
         RefreshVisibility();
     }
@@ -100,9 +152,14 @@ public partial class NNagatoWorkshopVoteButton : NButton
     {
         if (_session != null)
         {
-            _mainMenu.VisibilityChanged -= OnSummaryChanged;
-            _leaderboardButton.VisibilityChanged -= OnSummaryChanged;
-            _leaderboard.VisibilityChanged -= OnSummaryChanged;
+            if (_selection != null)
+                _selection.VisibilityChanged -= OnContextChanged;
+            else
+            {
+                _mainMenu.VisibilityChanged -= OnContextChanged;
+                _leaderboardButton.VisibilityChanged -= OnContextChanged;
+                _leaderboard.VisibilityChanged -= OnContextChanged;
+            }
             _session.Changed -= RefreshVisibility;
             _session.Reset();
             NHoverTipSet.Remove(this);
@@ -114,7 +171,7 @@ public partial class NNagatoWorkshopVoteButton : NButton
     {
         if (!IsInsideTree())
             return;
-        Visible = OnSummary && _session.State is WorkshopVoteState.Available or WorkshopVoteState.Submitting;
+        Visible = CanShow && _session.State is WorkshopVoteState.Available or WorkshopVoteState.Submitting;
         SetEnabled(Visible && _session.State == WorkshopVoteState.Available);
         if (!Visible)
             NHoverTipSet.Remove(this);
@@ -122,7 +179,7 @@ public partial class NNagatoWorkshopVoteButton : NButton
 
     private void OnReleased(NClickableControl button)
     {
-        if (IsEnabled && IsVisibleInTree() && OnSummary && NModalContainer.Instance?.OpenModal == null &&
+        if (IsEnabled && IsVisibleInTree() && CanShow && NModalContainer.Instance?.OpenModal == null &&
             _session.State == WorkshopVoteState.Available)
             _ = TaskHelper.RunSafely(_session.VoteUpAsync(_session.UserId));
     }

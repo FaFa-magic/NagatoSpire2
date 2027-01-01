@@ -7,6 +7,8 @@
   "config.battleRewards.description": "Local visual setting. Disable to use the original rewards screen next time.",
   "config.events.label": "Enable Nagato events",
   "config.events.description": "Allow the Unknown Mirror Rift to appear in new runs. Multiplayer uses the host’s setting.",
+  "config.nagatoOnly.label": "Restrict Nagato events and Act IV to Nagato",
+  "config.nagatoOnly.description": "When enabled, only runs started as Nagato can access these features. In multiplayer, the host’s setting and character apply to everyone.",
   "config.reset.label": "Nagato settings",
   "config.reset.button": "Reset to defaults",
   "config.page.title": "Nagato Settings",
@@ -20,5 +22,5 @@
   "config.cardFrame.second": "Frame 2 (Sakura Moon)",
   "config.cardFrame.third": "Frame 3 (Sakura Crest)",
   "config.fourthAct.label": "Enter Act IV: Ink-Stained Steel Sakura",
-  "config.fourthAct.description": "Applies to new runs containing Nagato. Multiplayer uses the host's setting. Saved runs retain their original route."
+  "config.fourthAct.description": "Applies to new runs. Multiplayer uses the host's setting. Saved runs retain their original route."
 }
